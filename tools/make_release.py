@@ -19,7 +19,7 @@ PUBLIC_EXCLUDE = [
     "figs/external/*", "*/photos/*", "report/phase1/inverter/figs/crosscheck/*",         # third-party figure crops, photos
     "report/team_brief/*", "figs/team_brief/*", "report/phase1/inverter_deprecated/*",  # meeting decks, xlsx, old record with IDs
     "CLAUDE.md", "GEMINI.md", "log.md", "log_archive.md", "todo.md", "request.md",      # agent / internal records
-    "report/final_report/review_*.md", "tools/release_README_public.md",              # internal reviews; README template
+    "report/final_report/review_*.md", "report/final_report/overview.md", "report/final_report/instruction.md", "tools/release_README_public.md",              # internal reviews; README template
     "cfd/*/log.*", "cfd/*/postProcessing/*", "cfd/*.vtk", "cfd/*.raw",                  # solver logs and fields: size only;
 ]                                                                                        # results/ holds the post-processed values
 ID_RE = re.compile(r"\(C\d{6}\)")                                                       # student IDs in the title block
@@ -80,7 +80,7 @@ def main():
     copy(pub_files, pub)
     for tex in pub.glob("report/final_report/report*.tex"):
         txt = tex.read_text()
-        tex.write_text(ID_RE.sub("", txt).replace(" ,", ","))
+        tex.write_text(re.sub(r"% Writing rules: instruction\.md[^\n]*\n", "", ID_RE.sub("", txt).replace(" ,", ",")))
     for f in pub.rglob("*"):                                                             # local paths and logins (private infra)
         if f.is_file() and f.suffix in (".md", ".typ", ".py", ".sh", ".tex"):
             t = f.read_text(errors="ignore")

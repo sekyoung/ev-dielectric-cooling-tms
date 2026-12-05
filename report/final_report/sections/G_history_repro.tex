@@ -88,6 +88,7 @@ Layout M1 & candidate (or switchable M0/M1 return) if a battery coolant rise of 
 \end{longtable}}
 
 \section{Reproducibility}\label{app:repro}
+The code, result files, CFD case set-ups and report sources are public at \url{https://github.com/sekyoung/ev-dielectric-cooling-tms} (code MIT, report CC~BY~4.0). Third-party papers and datasheets are not redistributed; without them \code{run\_all.sh} skips the steps that re-read them and uses the stored component fits, and reproduces every result file of this report unchanged.
 \subsection{Environment}
 All system calculations are Python scripts in the project repository, run from its root in a local virtual environment: Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2, CoolProp 8.0.0; the pump-chart digitiser also needs Pillow 13.0.0 and poppler's \code{pdfimages}. Fluid properties are in \code{calc/fluids.py}; \code{calc/projpaths.py} puts the module folders on the path and writes result files atomically. The CFD programs (OpenFOAM: \code{blockMesh}, \code{snappyHexMesh}, \code{topoSet}, \code{createPatch}, \code{splitMeshRegions}, \code{checkMesh} and the solver) and their settings are described in \cref{app:inv-cfd}.
 
