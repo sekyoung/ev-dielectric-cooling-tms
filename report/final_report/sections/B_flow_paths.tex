@@ -1,0 +1,38 @@
+\section{Flow-path alternatives: series, parallel and mixed}\label{app:flowpath}
+We compare four layouts with the same parts, heat loads, component models, constraints and objective (least auxiliary power, compressor plus pumps), with the battery inlet held at \SI{30}{\celsius} (\code{flowpath\_model.py}; \cref{tab:fpdef}).
+\begin{table}[H]\centering\small
+\caption{Flow-path layouts. P1: main pump; P2: boost pump; V1: split valve.}\label{tab:fpdef}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Layout & Flow path\\\midrule
+M0 (design, mixed) & P1, inverter, split: fraction $x$ to the motor branch (with P2 from the battery outlet) and radiator, $1-x$ to the chiller; merge, battery, P1\\
+S (series) & P1, chiller, battery, inverter, motor, radiator, P1; one flow of \SI{10}{\litre\per\minute}\\
+P (parallel) & P1, chiller, then battery, inverter and motor in parallel (all fed at \SI{30}{\celsius}), radiator, P1\\
+M1 (mixed, radiator to suction) & as M0, but the radiator outlet returns to the pump suction instead of the battery inlet; the battery sees only chiller outlet oil\\\bottomrule
+\end{tabularx}
+\end{table}
+We add the constraint that the battery coolant rises by at most \SI{10}{\kelvin}. This is our assumed uniformity criterion (the brief gives none); M0 reaches at most \SI{8.8}{\kelvin}. A run with \SI{15}{\kelvin} shows the sensitivity (\code{flowpath\_model\_dT15.json}).
+\begin{table}[H]\centering\footnotesize
+\caption{Auxiliary power of each layout, or the reason it fails (\code{flowpath\_model.json}). Bold: lowest feasible value of the row.}\label{tab:fpres}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+Case & M0 & S & P\textsuperscript{*} & M1\\\midrule
+55\,kW, 25\,°C & 121\,W & fails: spray 13.9\,kPa & 270\,W (24\,L/min, 149\,kPa) & \textbf{107\,W}\\
+55\,kW, 40\,°C & 1349\,W & fails: spray 13.9\,kPa & 1918\,W & \textbf{463\,W}\\
+100\,kW, 25\,°C & \textbf{845\,W} & fails: battery rise 13.7\,K & over relief (242\,kPa at 33\,L/min) & fails: battery rise\\
+100\,kW, 40\,°C & \textbf{3113\,W} & fails: battery rise 13.7\,K & over relief (243\,kPa) & fails: battery rise\\
+150\,kW, 25\,°C & 971\,W & 449\,W & 1207\,W & \textbf{287\,W} ($T_j$ 112\,°C)\\
+150\,kW, 40\,°C & 3318\,W & 1868\,W & 4321\,W & \textbf{1137\,W} ($T_j$ 120\,°C)\\\bottomrule
+\end{tabularx}
+
+{\footnotesize \textsuperscript{*}The P results marked as powers are within the relief pressure, but the selected pump would need about \SI{7000}{rpm} for \SI{24}{\litre\per\minute}, above its \SI{3500}{rpm} limit; P is therefore not feasible with the selected pump, and its values are not counted for bold.}
+\end{table}
+With the \SI{15}{\kelvin} limit, S and M1 also close at \SI{100}{\kilo\watt}: at \SI{40}{\celsius} S needs \SI{1619}{\watt} (rise \SI{13.7}{\kelvin}) and M1 \SI{1469}{\watt} (\SI{14.4}{\kelvin}).
+
+\begin{itemize}
+ \item Series fails on the battery: at one \SI{10}{\litre\per\minute} flow, \SI{4.05}{\kilo\watt} of battery heat raises the coolant by \SI{13.7}{\kelvin}. At \SI{55}{\kilo\watt} the spray ring with cool oil is marginally over its limit (13.9 against \SI{13.8}{\kilo\pascal}). Where S closes (\SI{150}{\kilo\watt}) it needs about half the auxiliary power of M0.
+ \item Parallel is thermally best ($T_j = \SI{65}{\celsius}$ at \SI{100}{\kilo\watt}, all parts fed at \SI{30}{\celsius}), but \SIrange{24}{33}{\litre\per\minute} pass through chiller, radiator and filter. It needs 1.2 to 2.2 times the auxiliary power of M0 where it stays within the relief pressure, exceeds the \SI{170}{\kilo\pascal} relief at \SI{100}{\kilo\watt}, and needs more pump capacity in every case.
+ \item Mixed M0 is the only layout that closes every case with the selected parts and a battery rise below \SI{10}{\kelvin} (default models; \SI{150}{\kilo\watt} with the battery heat of the \SI{30}{\second} pulse, \SI{55}{\kilo\watt}). Its cost is the mixing penalty: radiator outlet oil (\SI{49}{\celsius} at the sizing point) returns to the battery inlet and must be over-cooled by the chiller.
+ \item Mixed M1 removes the penalty and needs 1.1 to 3.4 times less auxiliary power where it closes (2.9 times at \SI{55}{\kilo\watt}, \SI{40}{\celsius}). Its battery flow cannot exceed the \SI{10}{\litre\per\minute} of the inverter, so at \SI{100}{\kilo\watt} the battery rise is \SI{14.4}{\kelvin}. It also runs the inverter hotter (up to \SI{120}{\celsius}, still below \SI{150}{\celsius}).
+\end{itemize}
+The \SI{10}{\kelvin} cap is a default-model criterion: with the pessimistic set of \cref{sec:error}, M0 itself reaches \SI{10.1}{\kelvin} (\SI{100}{\kilo\watt}, \SI{40}{\celsius}) and \SI{10.4}{\kelvin} (\SI{100}{\kilo\watt}, \SI{25}{\celsius}), so M0 against M1 is not settled under that set.
+
+\textbf{Decision.} We keep M0. M1 is the candidate if a battery coolant rise of about \SI{14}{\kelvin} is accepted; at the sizing point it would roughly halve the auxiliary power.

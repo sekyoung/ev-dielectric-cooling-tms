@@ -1,0 +1,287 @@
+% Inverter cooler selection in detail. Sources: report/phase1/inverter/inverter_report.typ (+ appendix_cfd_notes.typ),
+% report/phase1/inverter_deprecated/ (candidate history, generated tables), results/phase1/inverter{,_deprecated}/*.json.
+\section{인버터 냉각기 선정 상세}\label{app:inv-select}
+
+\subsection{후보 형상과 설계 변수}
+치수 단위는 모두 mm이다. A--D는 먼저 동일 수력 동력 상한 0.25\,W/module(실제로는 모든 단상 후보가 유량 상한 3.33\,L/min에 걸림)에서 상관식 모델로 격자 최적화하였으며 CFD
+최종 후보는 아래 형상을 사용한다. 공극률(porosity)은 핀 또는 격자층의 유체 체적 분율이다.
+
+\begin{table}[H]\centering\small
+\caption{필러(핀) 설계 변수(모든 선형 치수 단위는 mm).}\label{tab:inv-pins}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}rrrrr>{\raggedright\arraybackslash}X@{}}\toprule
+설계 & $d$ [mm] & $H$ [mm] & $S_T$ [mm] & $S_L$ [mm] & 공극률 & 배열\\\midrule
+A(및 C1, C2) & 0.75 & 6.0 & 1.75 & 1.52 & 0.834 & 엇갈림, 간극 1.0\,mm, 전 높이\\
+D(2상) & 2.0 & 6.0 & 3.0 & 2.60 & 0.60(계산값) & 엇갈림\\
+E7(2상) & 2.0 & 4.0 & 3.0 & -- & -- & 엇갈림, 6\,mm Cu 위\\\bottomrule
+\end{tabularx}
+\end{table}
+A의 탐색 범위: $d$ 0.75--3\,mm, 간극 1--2\,mm, $H$ 2--6\,mm, $S_L=\tfrac{\sqrt3}{2}S_T$. 모듈 CFD에서 첫 번째 핀 열은
+입구 면에 의해 잘리고, 측벽에서는 짝수 열이 0.875\,mm의 채널(1\,mm 규칙 미달)을 남긴다.
+
+\begin{table}[H]\centering\small
+\caption{제트 설계 변수(모든 선형 치수 단위는 mm). 다이 피치는 열 안에서 7.54\,mm, 열 사이에서 16\,mm이다.}\label{tab:inv-jets}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}@{}}\toprule
+설계 & 노즐 [mm] & 간격 [mm] & 제트--표면 거리 [mm]\\\midrule
+B 평판 제트 & 원형 $d_j=2.5$(탐색 1--4) & 다이당 하나 & $H=2.5$ ($H/d_j=1$; 탐색 1--4)\\
+C1 핀 위 제트 & 원형 $d_j=2.5$, 핀 제거 반경 2.5 & 다이당 하나 & 6(덮개에서 바닥, 본 C1 CFD)\\
+C2 핀 위 슬롯 & 슬롯 폭 1.0 & 다이 셀당 입구 슬롯 하나 & 6\,mm 핀 위\\
+\code{jetc}(선정) & 슬롯 $1\times5$ & 다이당 하나 & 4(덮개에서 바닥); 바닥 위 1까지 기둥 영역 비움\\
+\code{jetc}, 3슬롯 변형 & 다이당 1\,mm 슬롯 세 개 & $5/3$ & 4\\
+Sung-type 혼합형 & 다이당 채널별 $1\times1$ 구멍 세 개 & 1.83 피치의 1\,mm 채널을 따라 $5/3$ & 4\\
+E7 & 다이 위에만 $1\times5$ 슬롯 & 다이당 하나 & 4\,mm 핀 위\\\bottomrule
+\end{tabularx}
+\end{table}
+Phase 1은 제트 속도를 2\,m/s로 제한하였다. \code{jetc}는 모듈당 3.33\,L/min에서 1.85\,m/s로 작동한다(6.67\,L/min에서는
+한계를 넘으며 이 유량은 시스템에서 더 이상 쓰지 않는다).
+
+\begin{table}[H]\centering\small
+\caption{격자 변수(\cite{kemerli2025}를 따른 네트워크 자이로이드; 선형 치수 단위는 mm).}\label{tab:inv-lattice}
+\begin{tabular}{@{}lrrrrl@{}}\toprule
+격자 & 셀 $a$ [mm] & 높이 [mm] & 공극률(바닥$\to$덮개) & 통과 가능 구 [mm] & 1\,mm 규칙\\\midrule
+F-1(문헌 그대로) & 1.6 & 4 & 0.5$\to$0.8 & 0.65 & 위반\\
+F-2(선정) & 2.5 & 4 & 0.5$\to$0.8 & 1.02 & 만족\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig2_candidates.png}
+\caption{1단계의 후보 개념(다이 열 하나의 단면). 빨간 태그는 1\,mm 규칙이 적용되는 유동상 핵심
+유로를 표시한다. A--D는 DBC 패키지, E2--E7과 F는 package E 위.}\label{fig:inv-cands}
+\end{figure}
+
+\subsection{비교 대상 냉각유}
+\begin{table}[H]\centering\footnotesize
+\caption{65\,\si{\celsius}에서의 1단계 비교 유체 물성(단상 유체는 1\,atm; 2상 유체는 포화액).
+후보 선별과 안전/적합성 데이터는 \cref{sec:basis}(\cref{tab:fluid-cands}).}\label{tab:inv-fluids}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}rrrr>{\raggedright\arraybackslash}X@{}}\toprule
+유체 & $\rho$ [kg/m$^3$] & $c_p$ [J/(kg\,K)] & $k$ [W/(m\,K)] & $\mu$ [mPa\,s] & 비고\\\midrule
+AC-110 \cite{ampcool} & 794 & 2307 & 0.134 & 3.36 & $>$60\,kV/2\,mm, 인화점 193\,\si{\celsius}, GWP~0, PFAS 없음\\
+WEG 50/50(참고) \cite{osman2024} & 1048 & 3519 & 0.420 & 1.20 & 전도성, 세라믹 절연 필요\\
+R245fa (D) (CoolProp) & 1221 & 1431 & 0.080 & 0.25 & $p_\mathrm{sat}=5.32$\,bar, $h_{fg}=166$\,kJ/kg, GWP~1030\\
+R-1336mzz(Z) (A2-Z, M2-Z, E7) & 1257 & 1305 & 0.077 & 0.25 & 2.74\,bar에서 포화 63.8\,\si{\celsius}, $h_{fg}=149$\,kJ/kg, $10^8$\,\si{\ohm}\,cm, GWP~2\\\bottomrule
+\end{tabularx}
+\end{table}
+65\,\si{\celsius}에서 AC-110은 WEG에 비해 열전도율이 0.32배, 점도가 2.8배, Prandtl 수가 5.7배이다.
+이 불리함이 핵심 설계 문제이다.
+
+\subsection{상관식 단계}
+\paragraph{기준 DBC 전도 적층과 선별 모델.} \Cref{tab:inv-stack}은 다이당 기준 DBC 전도 적층을 분해한 것이다(세라믹 Si$_3$N$_4$가 지배 항이며 세라믹 없는 package~E의 동기가 된다). 1단계 선별에서는 각 냉각 표면을 바닥 면적 기준의 유효 열전달 계수로 환산하고
+(핀 효율을 고려한 Zukauskas 핀 뱅크, Martin 원형 제트, Gaddis--Gnielinski 핀 뱅크 압력 강하, 비등은 Cooper와
+Zuber; 예컨대 \cite{incropera2011} 참조) 모듈 전체의 3-D FD 전도 모델에 균일하게 적용하였다. 벽면 점도 보정, 형상 최적화, 스크립트는 Phase~1 예비 연구 저장소에 보관되어 있다. 수력 동력 상한 0.25\,W/module에서 유로 1\,mm의 모든 단상 후보가 유량 상한 3.33\,L/min에 먼저 걸리므로(수력 동력 0.04--0.14\,W) \cref{tab:inv-corr}는 동일 유량 비교가 된다.
+
+\begin{table}[H]\centering\small
+\caption{다이당 DBC 기준 패키지의 전도 적층(층 데이터는 Osman 등 \cite{osman2024}; SiC
+두께와 열전도율은 가정; Phase~1 예비 기록).}
+\label{tab:inv-stack}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+층 & $t$ [mm] & $k$ [W/(m\,K)] & $R''_{1D}$ [mm$^2$K/W] & $R''_{45^\circ}$ [mm$^2$K/W]\\\midrule
+SiC 다이(가정) & 0.18 & 300 & 0.60 & 0.56\\
+Ag 소결 & 0.05 & 247 & 0.20 & 0.17\\
+Cu(상부) & 0.80 & 383.5 & 2.09 & 1.35\\
+Si$_3$N$_4$ & 0.32 & 58 & 5.52 & 2.54\\
+Cu(바닥) & 0.80 & 383.5 & 2.09 & 0.82\\\midrule
+합계 & & & 10.49 & 5.45\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{상관식 단계: 동일 유량 상한 3.33\,L/min(모두 수력 동력 상한 0.25\,W/module 미만)에서 각 후보의 최선 실현 가능 형상, DBC 패키지, 입구
+65\,\si{\celsius}, 113\,W/die(D는 65\,\si{\celsius} 포화의 R245fa). $T_{j,\max}$는 FD 모델 값; 다이 편차는
+최고 다이와 최저 다이의 차. 출처: Phase 1 기록.}\label{tab:inv-corr}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+후보 & $\dot V$ [L/min] & $\Delta p$ [kPa] & $W_\mathrm{hyd}$ [W] & $R''_{j\text{-}f}$ [mm$^2$K/W] & $T_{j,\max}$ [\si{\celsius}] & 다이 편차 [K]\\\midrule
+A 핀 & 3.33 & 2.59 & 0.144 & 20.0 & 155 & 10.1\\
+B 평판 제트 & 3.33 & 2.19 & 0.121 & 39.0 & 241 & 10.1\\
+C1 핀 위 제트 & 3.33 & 2.24 & 0.124 & 26.0 & 183 & 8.5\\
+C2 핀 위 슬롯 & 3.33 & 0.75 & 0.041 & 24.5 & 176 & 8.2\\
+D 2상 & 0.67 & 6.44 & 0.072 & 12.1 & 120 & 3.5\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{상관식 사슬의 부분별 검증.}\label{tab:inv-corrcheck}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xll@{}}\toprule
+검증 항목 & 기준 / 모델 & 판정\\\midrule
+핀 뱅크 $h$ 대 본 CFD(등온 핀) & 3851 / 3973\,W/(m$^2$\,K) & $+3$\,\%\\
+핀 뱅크 $\Delta p$ 대 본 CFD & 687 / 1422\,Pa & 모델 $\times2.1$(보수적)\\
+핀 효율 대 복합 열전달 CFD & 0.654 / 0.693 & A\,+\,E에서 $+2.4$\,K\\
+3-D FD 대 Osman의 유한요소 패키지 해석 \cite{osman2021thesis} & -- & 8\,\% 이내\\
+핀 위 제트: Osman의 검증된 $h_\mathrm{eff}$ \cite{osman2021thesis} & 32\,900 / 17\,906\,W/(m$^2$\,K) & 모델 $-46$\,\%\\\bottomrule
+\end{tabularx}
+\end{table}
+Osman 등 \cite{osman2024}이 발표한 모듈 열저항(11.8\,mm$^2$K/W)은 재현되지 않았다. 학위논문
+\cite{osman2021thesis}은 모듈에 대해 14.52\,mm$^2$K/W를 제시하며 이는 본 계산 사슬과 정합한다. AC-110에서의 C1에
+대한 본 팀의 복합 열전달 CFD(1/4 다이 셀, 2.5\,mm 제트, 등온 바닥)는 바닥 열전달 계수 11\,731\,W/(m$^2$\,K)를 주었는데
+이는 같은 설정의 A의 0.79배, 즉 본 상관식의 1.25--1.35배이다. FD 사슬을 거치면 C1\,+\,E는
+154.1--158.2\,\si{\celsius}로 A\,+\,E의 144.8\,\si{\celsius}와 대비된다. 층류 오일 제트($\mathrm{Re}\approx1100$)는
+물--글리콜($\mathrm{Re}\approx4300$)보다 핀 바닥에 덜 도달한다. Osman의 검증된 핀 위 제트 데이터가 물--글리콜에서 본 상관식 매핑의 1.84배였고 핀 채널 자체도 상관식과 복합 열전달 CFD 간에 12--18\,K 차이가 났으므로 최종 비교는 통일된 복합 열전달 CFD로 옮겼다(\cref{sec:inv-cfdcomp}).
+
+\begin{table}[H]\centering\scriptsize
+\caption{상관식 단계의 전체 가중 평가 행렬(D, A2-Z, M2-Z는 DBC, E7은 6\,mm Cu, 그 외는 package E).
+근거 수준: 1 본 CFD로 검증한 상관식, 2 기구(mechanism)를 담지 못하는 상관식, 3 문헌 데이터 또는
+본 케이스로 환산한 CFD, 4 외삽 상관식. 승률: 무작위 가중치 5000세트\,/\,판단 점수의 무작위 $\pm1$ 교란
+5000회 중의 비율. 출처: Phase~1 기록(\code{final\_matrix.json}).}
+\label{tab:inv-fullmatrix}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrrrrrll@{}}\toprule
+ & $T_j$ & $\Delta T$ & $\Delta p$ & \multicolumn{6}{c}{점수: $T_j$, $\Delta T$, $\Delta p$, 비등, 막힘/제조, 절연/비용} & & \\
+안 & [\si{\celsius}] & [K] & [kPa] & $T_j$ & $\Delta T$ & $\Delta p$ & 비등 & 막/제 & 절/비 & 총점(승률) & 수준\\\midrule
+A + E & 144.8 & 8.5 & 2.59 & 3.42 & 1.61 & 3.96 & 5 & 2/4 & 3/4 & 3.48 (52/74\,\%) & 1\\
+C1 + E & 158.2 & 5.7 & 2.24 & 2.34 & 2.73 & 4.11 & 5 & 3/3 & 3/3 & 3.23 (24/18\,\%) & 3\\
+E7 (2-ph) & 119.2 & 3.3 & 8.21 & 5.00 & 3.69 & 1.71 & 5 & 2/1 & 3/1 & 3.04 (9/4\,\%) & 4\\
+M2-Z (2-ph) & 123.6 & 4.2 & 0.67 & 5.00 & 3.33 & 4.73 & 2.81 & 2/1 & 3/1.5 & 3.00 (13/2\,\%) & 2\\
+F-2 + E & 137.3 & 8.1 & 6.40 & 4.02 & 1.75 & 2.44 & 5 & 2/2 & 3/2 & 2.98 (0/2\,\%) & 3\\
+A2-Z (2-ph) & 125.3 & 4.4 & 4.45 & 4.98 & 3.25 & 3.22 & 1 & 2/2 & 3/2 & 2.78 (1/0\,\%) & 2\\
+C2 + E & 165.2 & 5.8 & 0.75 & 1.78 & 2.66 & 4.70 & 5 & 2/2 & 3/2 & 2.77 (1/0\,\%) & 2\\
+B + E & 232.5 & 6.6 & 2.19 & 1.00 & 2.34 & 4.13 & 5 & 5/5 & 3/5 & 제외: $T_j>175$ & 2\\
+F-1 + E & 123.1 & 7.2 & 10.30 & 5.00 & 2.13 & 1.00 & 5 & 1/2 & 3/2 & 제외: 1\,mm & 3\\
+D (R245fa) & 119.8 & 3.5 & 6.44 & 5.00 & 3.59 & 2.42 & 1 & 2/1 & 3/1 & 제외: 압력 & 2\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{상관식 단계 평가 행렬의 가중치 시나리오.}\label{tab:inv-scen}
+\begin{tabular}{@{}ll@{}}\toprule
+시나리오 & 상위 4개(총점)\\\midrule
+기본 & A+E 3.48, C1+E 3.23, E7 3.04, M2-Z 3.00\\
+Phase 1 가중치만(비등 기준 제외) & A+E 3.21, A2-Z 3.09, M2-Z 3.03, C1+E 2.92\\
+열 성능 우선 & E7 3.75, M2-Z 3.73, A2-Z 3.58, A+E 3.46\\
+비등 안전성 우선 & A+E 3.75, C1+E 3.54, E7 3.38, F-2+E 3.34\\
+비용과 제조 우선 & A+E 3.65, C1+E 3.16, F-2+E 2.66, A2-Z 2.52\\\bottomrule
+\end{tabular}
+\end{table}
+A, B, C1, C2를 다른 입구 온도, 열부하, 펌핑 동력, 저점도 등급 AC-122, 0.5\,mm 여과 간극 규칙에 대해 다시
+최적화해도 모든 경우에서 A가 1위였다(우위 3--26\,K, 집중 모델).
+
+\subsection{2상 냉각을 제외한 이유}\label{app:inv-2ph}
+2상 후보는 과제가 허용하는 대로 각자의 포화 상태와 유량에서 계산하였다
+(\cref{tab:inv-2ph}). 열수지는 $\dot Q=\dot m\,\Delta h$이다. D의 경우 모듈의 678\,W를 출구 건도
+0.3, $h_{fg}=166$\,kJ/kg로 처리하려면 $\dot m=0.0136$\,kg/s, 즉 포화 R245fa 0.67\,L/min이 필요하다.
+\begin{table}[H]\centering\footnotesize
+\caption{2상 안. CHF 여유: 접액 면적 열유속에 대한 임계 열유속(평균 또는 최고점의 Zuber; 혼합형은 Sung과
+Mudawar의 중첩 \cite{sung2006chf,mudawar1991}). $x$: 증기 건도.}\label{tab:inv-2ph}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrrrr@{}}\toprule
+안, 포화 상태 & $\dot V$ [L/min] & $\Delta p$ [kPa] & $T_{j,\max}$ [\si{\celsius}] & 평균 여유 & 최고점 여유 & 최고점 $x$\\\midrule
+D, R245fa, 65\,\si{\celsius}, 5.32\,bar & 0.67 & 6.4 & 119.8 & 1.53 & -- & 0.30 (출구)\\
+A2-Z, R-1336mzz(Z), 63.8\,\si{\celsius}, 2.74\,bar & 0.72 & 4.45 & 125.3 & 1.03 & 0.57 & 0.30\\
+M2-Z, 매니폴드 판, 동일 & 0.72 & 0.67 & 123.6 & 1.27 & 0.69 & 0.02\\
+A2-N, Novec 649, 65\,\si{\celsius}, 1.71\,bar & 1.11 & 13.6 & 134.6 & 0.73 & 0.43 & 0.30\\
+M2-N, 매니폴드 판, 동일 & 1.11 & 1.88 & 132.9 & 0.86 & 0.50 & 0.02\\
+E7, 핀 위 슬롯 제트, 40\,K 과냉(입구 23.8\,\si{\celsius}) & 3.33 & 8.2 & 119.2 & -- & 1.50--1.55 & 0\\\bottomrule
+\end{tabularx}
+\end{table}
+E7은 1단계 전체에서 열적으로 가장 우수하다. 그럼에도 2상 냉각은 다음 이유로
+제외하였다.
+\begin{enumerate}\itemsep0pt
+\item 비등 냉매는 Phase 2의 공용 구동계 냉각유가 될 수 없으므로(오일은 이 조건에서 비등하지 않는다),
+압력과 온도를 따로 제어하는 별도의 밀폐 루프를 강제하며 이는 과제의 단일 공용 절연 루프에 어긋난다.
+\item E7의 임계 열유속 여유는 FC-72와 PF-5052의 상관식을 슬롯 폭, 셀 비, 밀도비에서 외삽한 것에 근거하며 본
+케이스의 시험 데이터는 없다. A 판(A2-Z)에서 하류 최고점은 체적 기준 97\,\%의 증기에 노출된다.
+\item E7은 24\,\si{\celsius} 입구를 위해 칠러(가정 COP 3.7에서 약 0.55\,kW$_\mathrm{e}$)가 필요하고
+통전 구리 위에서 R-1336mzz(Z)($10^8$\,\si{\ohm}\,cm)의 전기적 허용성은 입증된 것이 아니라 가정이다.
+\item R-1336mzz(Z)는 불소계 화합물(OECD 정의의 PFAS)이다. R245fa는 지구 온난화 지수가 높고($\approx$1000)
+허용 입구 압력을 초과한다.
+\end{enumerate}
+
+\subsection{상관식 순위에서 자이로이드까지}
+상관식 단계는 A\,+\,E를 선정하였다. 자이로이드는 Kemerli 등의 AC-110 CFD 결과 \cite{kemerli2025}를 통해 도입되었다.
+이를 본 형상으로 환산하면 핀 뱅크 열전달 계수의 약 1.9배였고, 1\,mm 규칙에 맞게 환산한 것(F-2)이 통합 루프의
+프로토타입 인버터가 되었다. 경사 네트워크 자이로이드의 상관식은 없고 A\,+\,E의 상관식 사슬도 CFD와 12--18\,K
+달랐으므로 남은 모든 최종 후보를 하나의 CFD 모델로 계산하였다.
+
+\begin{table}[H]\centering\small
+\caption{같은 설계 A\,+\,E를 같은 운전점에서 두 계산 사슬로 구한 결과(65\,\si{\celsius}, 3.33\,L/min,
+$6\times113$\,W). $\theta_j=T_j-T_\mathrm{in}$. 출처: \code{results/phase1/inverter/ae\_gap\_check.json}.}
+\label{tab:inv-aegap}
+\begin{tabular}{@{}lrrr@{}}\toprule
+냉각유 측 열전달 계수 $h_b$의 출처 & $h_b$ [W/(m$^2$\,K)] & $T_j$ [\si{\celsius}] & $\theta_j$ [K]\\\midrule
+벽면 점도 보정을 넣은 Zukauskas 상관식 & 18\,428 & 144.8 & 79.8\\
+동일, 일정 물성 & 17\,066 & -- & 83.1\\
+모듈 CFD, 표준 격자(FD 등가 $h_b$) & 12\,816 & 162.7 & 97.7\\
+모듈 CFD, 조밀 격자 & 14\,238 & 156.9 & 91.9\\
+Richardson 외삽, 차수 2 / 1 & 15\,380 / 17\,080 & -- & 87.2 / 80.2\\\bottomrule
+\end{tabular}
+\end{table}
+표준 격자의 17.9\,K 차이 중 일정 점도가 약 3.3\,K, 격자 해상도가 약 6\,K(외삽에 따르면 최대 14\,K일 수 있음),
+나머지(0--8\,K)는 상관식 불확도이다(핀 뱅크가 상관식 Reynolds 수 범위의 가장자리에 있다).
+
+\paragraph{자이로이드를 택한 이유.} 네트워크 자이로이드는 같은 높이에서 핀 뱅크보다 넓은 표면, 반 셀마다 갈라지고
+다시 합쳐지는 상호 연결된 3차원 기공(경계층을 새로 시작시키고 최고점으로의 횡류를 허용), 입자 규칙을 위한 잘 정의된
+단일 유로 크기, 그리고 본 유체에서의 발표된 CFD 결과 \cite{kemerli2025}를 제공한다. 단점은 구리의 적층 제조가 필요하다는
+점이다.
+
+\subsection{격자의 공급 방식}
+같은 모듈에서 F-2의 세 가지 공급 방식: \code{par}(단부 입구와 출구), \code{jet}(다이마다 1\,mm 덮개 슬롯),
+\code{jetc}(\code{jet}과 같되 슬롯 아래의 격자를 바닥 위 1\,mm까지 비움).
+\begin{table}[H]\centering\small
+\caption{공급 방식 연구(표준 격자). 출처: \code{results/phase1/inverter/cfd\_module.json}.}\label{tab:inv-feed}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+공급 & $\dot V$ [L/min] & $T_\mathrm{Cu,max}$ [\si{\celsius}] & $\Delta T$ [K] & $\Delta p$ [kPa] & $W_\mathrm{hyd}$ [W]\\\midrule
+\code{par} & 3.33 & 147.3 & 82.3 & 5.65 & 0.31\\
+\code{par} & 6.67 & 139.5 & 74.5 & 17.45 & 1.94\\
+\code{jet} & 3.33 & 154.7 & 89.7 & 2.19 & 0.12\\
+\code{jet} & 6.67 & 143.4 & 78.4 & 8.07 & 0.90\\
+\code{jetc} & 3.33 & 156.4 & 91.4 & 0.91 & 0.05\\
+\code{jetc} & 6.67 & 144.3 & 79.3 & 3.24 & 0.36\\\bottomrule
+\end{tabular}
+\end{table}
+동일 정압 $\Delta p$ 1\,/\,3\,/\,10\,kPa에서 $\Delta T$는 \code{jetc}가 90.4\,/\,80.0\,/\,70.0\,K,
+\code{par}가 95.8\,/\,87.0\,/\,78.3\,K, \code{jet}이 97.2\,/\,86.8\,/\,76.7\,K이다. 3.33\,L/min에서 기각한 변형안은
+다이당 슬롯 세 개(0.98\,kPa에서 접합 온도 169.0\,\si{\celsius}, 대비 160.0\,\si{\celsius})와 다이에서 떨어진 영역의 열린
+격자(공극률 0.8--0.9; 0.62\,kPa에서 구리 최고 165.6\,\si{\celsius}: 냉각유가 다이를 우회)이다.
+
+\subsection{최종 후보 상세}
+\begin{table}[H]\centering\small
+\caption{두 격자에서의 최종 후보 유량 스윕. $T_j=T_\mathrm{Cu,max}+3.63$\,K.}\label{tab:inv-sweeps}
+\begin{tabular}{@{}llrrr@{}}\toprule
+설계 & 격자 & 1.67/3.33/6.67\,L/min의 $T_j$ [\si{\celsius}] & $\Delta p$ [kPa] & 3.33의 다이 편차 [K]\\\midrule
+\code{jetc} & 표준 & 179.7 / 160.0 / 148.0 & 0.27 / 0.91 / 3.24 & 4.7\\
+\code{jetc} & 조밀 & 175.1 / 152.5 / 139.2 & 0.26 / 0.86 / 3.06 & 4.3\\
+A + E & 표준 & 180.7 / 162.7 / 154.3 & 0.47 / 1.35 / 4.13 & 9.4\\
+A + E & 조밀 & 179.0 / 156.9 / 145.5 & 0.48 / 1.38 / 4.55 & 10.1\\
+Sung-type & 표준 & 289.4 / 234.9 / 209.0 & 1.74 / 6.55 / 25.6 & 0.5\\
+Sung-type & 조밀 & -- / 225.6 / 190.3 & -- / 5.50 / 21.25 & --\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{온도 분해(접합 빼기 입구), 3.33\,L/min(표준 격자).}\label{tab:inv-breakdown}
+\begin{tabular}{@{}lrrr@{}}\toprule
+층 & \code{jetc} & A + E & Sung-type\\\midrule
+SiC 다이 + Ag 소결(1-D) [K] & 3.6 & 3.6 & 3.6\\
+Cu 3\,mm 방열판 [K] & 19.6 & 18.6 & 21.4\\
+Cu 표면에서 냉각유 입구까지 [K] & 71.8 & 75.5 & 144.9\\
+합계 [K] & 95.0 & 97.7 & 169.9\\
+최고 온도 다이 & 중앙, 슬롯 아래 & 하류 & 바깥쪽\\\bottomrule
+\end{tabular}
+\end{table}
+패키지 층은 3\,K 이내로 일치하며 설계의 차이는 대류 단계에만 있다.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{두 비교 기준(표준 격자)의 최종 후보 가중 총점과 Dirichlet(1) 무작위 가중치 5000세트에 대한 강건성.
+판단 점수(막힘/제조/절연/비용): A+E 2/4/3/4, \code{jetc}
+2/2/3/2, Sung-type 3/3/3/3(가정). 조밀 격자 행: \code{cfd\_finalists.json}, \code{equal\_dp\_3kPa\_c24}.}\label{tab:inv-final}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+기준 & 최종 후보 & 총점 & 승률, 전체 & 열 기준만 & 실현 가능안만\\\midrule
+동일 유량 3.33\,L/min & A + E & 3.19 & 53\,\% & 0\,\% & 71\,\%\\
+ & \code{jetc} & 2.90 & 11\,\% & 75\,\% & 29\,\%\\
+ & Sung-type & 2.97 & 36\,\% & 25\,\% & 실현 불가\\
+동일 $\Delta p$ 3\,kPa & A + E & 3.27 & 42\,\% & 0\,\% & 73\,\%\\
+ & \code{jetc} & 3.02 & 8\,\% & 56\,\% & 27\,\%\\
+ & Sung-type & 3.09 & 50\,\% & 44\,\% & 실현 불가\\
+동일 $\Delta p$ 3\,kPa, 조밀 격자 & A+E / \code{jetc} & 3.38 / 3.19 & -- & 0 / 100\,\% (실현) & 66 / 34\,\%\\\bottomrule
+\end{tabular}
+\end{table}
+세 후보 가중치 추출에서 Sung-type이 열 기준에서 거두는 승리는 다이 온도 편차가 지배하는 가중치에서 나오며
+175\,\si{\celsius} 관문이 이를 제거한다. 다이 편차는 A\,+\,E의 1/2 모듈(하류로 갈수록 냉각유가 데워짐)과 슬롯 공급
+설계의 1/4 모듈을 비교한 것이다.
+
+\paragraph{본 모듈에서 Sung-type 혼합형이 실패하는 이유.} 이 설계는 원래의 HFE-7100 조건에서는 자이로이드를 확실히
+이긴다(\cref{app:inv-cfd}). 65\,\si{\celsius}의 AC-110은 동점성계수가 0\,\si{\celsius} HFE-7100의 8.5배이므로 제트
+Reynolds 수가 천이 영역(900--3600)에서 약 250으로 떨어지고, 유량 상한은 제트를 많으면서 빠르게 만드는 것을 허용하지
+않는다. 다이를 지난 냉각유는 횡방향 재분배 없이 닫힌 $1\times4$\,mm 채널을 약 0.4\,m/s로 4--6\,mm 흐르는 반면
+자이로이드의 기공은 이를 재분배한다. 단일 제트를 세 제트 열로 바꾸어도 $T_j$는 $+2.5$\,K만 변했다. 6.55\,kPa의 상당
+부분은 좁은 출구 띠에서 생기며 출구를 넓혀도 열적으로 실현 가능해지지는 않는다.
+
+\subsection{벤치마크의 주의점}\label{app:inv-bench}
+양산 인버터(\cref{tab:inv-bench})는 비용과 신뢰성이 입증된 반면 본 설계의 값은 추정이고 그들의 데이터는 다른 다이 면적과 출력 정격의 물--글리콜 값이므로 의사 결정 행렬에서 제외한다. 기존 WEG 인버터에 대해 NREL은 세라믹과 열 계면 페이스트가 전체 열저항의 64--83\,\%라고 밝힌다 \cite{moreno2022jep}. 이 층들의 제거가 AC-110의 열등한 전달 물성에도 불구하고 본 설계의 $R''_{j\text{-}f}$가 0.16--0.39$\times$ 낮은 이유이다. 최신 SiC 하드웨어(Wieland CP3009 위의 Cree)에 대한 $-11$\,\%의 차이는 본 격자 이동(21.0 대 19.4\,mm$^2$K/W)과 8--17\,\%의 낙관적 CFD 검증 편향(\cref{tab:inv-val}) 안에 있으므로 ``더 낫다''가 아니라 ``비슷하다''고 주장한다. NREL AC-110 시제품은 0.43\,mm 핀 간극(본 설계의 1\,mm 입자 규칙 미달)을 쓰며 \cref{tab:inv-bench}의 일부 문헌값은 그래프에서 디지타이즈하거나 역산한 것이다.

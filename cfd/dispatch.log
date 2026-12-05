@@ -1,0 +1,371 @@
+2026-11-19T07:47:15Z [local] waiting for running 41d24029b047
+2026-11-19T07:47:15Z [desktop] waiting for running 64452c4fe1bc
+2026-11-19T08:08:53Z [local] running case finished
+2026-11-19T08:08:53Z [local] start G_moreno_q2
+2026-11-19T08:51:47Z [desktop] running case finished
+2026-11-19T08:51:47Z [desktop] start you_v0.1
+2026-11-19T08:57:50Z [desktop] end you_v0.1:  
+2026-11-19T08:57:50Z [desktop] start you_v0.2_sst
+2026-11-19T09:07:54Z [desktop] end you_v0.2_sst:  
+2026-11-19T09:07:54Z [desktop] start you_v0.1_sst
+2026-11-19T09:15:11Z [manual] you_v0.2_sst failed at solver start (no wallDist for SST); generator fixed, re-queued
+2026-11-19T09:18:49Z [local] end G_moreno_q2: DONE Time = 4000
+2026-11-19T09:18:49Z [local] start G_moreno_q1
+2026-11-19T09:31:19Z [manual] added F1_val18o_c28 (Kemerli dp test: a 1.8 mm, velocity on open inlet) at the front
+2026-11-19T09:42:45Z [manual] throughput test: second desktop worker (desktop2, dispatch_w.sh); baseline you_v0.1_sst alone 11.6 s/iteration
+2026-11-19T09:42:45Z [desktop2] start you_v0.2_sst
+2026-11-19T09:52:14Z [manual] second jinjuserver worker (local2, dispatch_any.sh)
+2026-11-19T09:52:14Z [local2] start F1_val18o_c28
+2026-11-19T10:08:21Z [manual] throughput test jinjuserver: 2 runs gave 0.70 of one-run throughput (G_moreno_q1 1.05->3.64 s/it, F1_val18o 4.46->10.8 s/it) -> local2 stopped, F1_val18o_c28 re-queued at front
+2026-11-19T10:38:13Z [local] end G_moreno_q1: DONE Time = 4000
+2026-11-19T10:38:13Z [local] start F1_val18o_c28
+2026-11-19T10:38:27Z [manual] throughput test desktop: 2 runs gave 0.83 of one-run throughput (you_v0.1_sst ~10->22.9 s/it, you_v0.2_sst 24.7 s/it) -> desktop2 stopped, you_v0.2_sst re-queued; rule: one case per machine
+2026-11-19T11:58:30Z [manual] F1_val18o_c28 endTime 4000 -> 1500 (dp, heated T, mdot steady to 7 digits since ~350)
+2026-11-19T12:03:56Z [local] end F1_val18o_c28: DONE Time = 1500
+2026-11-19T12:03:56Z [local] start G_osman_q6.17
+2026-11-19T12:18:35Z [manual] added F1_val18_c28 (a 1.8 mm, flow-rate inlet: separates cell size from inlet definition) at the front
+2026-11-19T12:57:46Z [desktop] end you_v0.1_sst: DONE Time = 1500
+2026-11-19T12:57:46Z [desktop] start you_v0.2_sst
+2026-11-19T13:24:45Z [local] end G_osman_q6.17: DONE Time = 4000
+2026-11-19T13:24:45Z [local] start F1_val18_c28
+2026-11-19T14:13:16Z [manual] trial: you_v0.2_keps (standard k-epsilon + wall functions, as You et al.) after you_v0.4_sst
+2026-11-19T14:13:59Z [manual] F1_val18_c28 endTime 1500 -> 850 (steady to 8 digits since 600)
+2026-11-19T14:16:25Z [local] end F1_val18_c28: DONE Time = 850
+2026-11-19T14:16:25Z [local] start G_osman_q13.8
+2026-11-19T14:17:15Z [manual] trial T9: F1_val18_c40 (mesh 40 cells/unit cell vs 28: is the Kemerli dp gap a mesh effect?) at the end
+2026-11-19T14:24:06Z [manual] You RAS cases endTime 1500 -> 1000 (pseudo-steady from ~250: heater T +-0.3 K, dp +-20 Pa; mean of 250-1000 within ~0.5 % of R)
+2026-11-19T14:39:05Z [manual] G_osman_q13.8 endTime 4000 -> 1500 (G cases steady from ~200: G_osman_q6.17 heater T +-0.1 K over 4000)
+2026-11-19T14:49:04Z [local] end G_osman_q13.8: DONE Time = 1500
+2026-11-19T14:49:04Z [local] start osman_q617_sst
+2026-11-19T14:59:23Z [manual] osman_* (2) endTime 3000 -> 1500 (thermal steady from ~200; inlet p +-7 %); cfd_repro_post now averages the 2nd half instead of the last sample
+2026-11-19T15:14:17Z [desktop] end you_v0.2_sst: DONE Time = 1000
+2026-11-19T15:14:17Z [desktop] start you_v0.4_sst
+2026-11-19T15:15:10Z [manual] trial T11: you_v0.2_dx06 (laminar, background 0.6 mm vs 0.8: mesh effect on the weak flow dependence), after you_v0.2_keps
+2026-11-19T15:24:46Z [local] end osman_q617_sst: DONE Time = 1500
+2026-11-19T15:24:46Z [local] start osman_q1380_sst
+2026-11-19T16:01:13Z [local] end osman_q1380_sst: DONE Time = 1500
+2026-11-19T16:01:13Z [local] start osman_q925_lam
+2026-11-19T16:01:58Z [manual] trial T12: osman_q617_sst_dx075 (Osman pins 6.17 on 0.075 mm cells vs 0.1: mesh effect on the weak flow dependence)
+2026-11-19T16:02:06Z [manual] trial T12: osman_q617_sst_dx067 (Osman pins 6.17 on 0.067 mm cells vs 0.1: mesh effect on the weak flow dependence), before F1_val18_c40
+2026-11-19T16:34:33Z [local] end osman_q925_lam: DONE Time = 1500
+2026-11-19T16:34:33Z [local] start osman_q617_sst_dx067
+2026-11-19T16:35:01Z [manual] trial T13: osman_q617_sst_ti15 (inlet turbulence 15 % vs 5 %: SST = laminar in our domain without the jet hole)
+2026-11-19T16:44:19Z [manual] osman_q617_sst_dx067 endTime 1500 -> 600 (6 it/min; Osman cases steady from ~200)
+2026-11-19T17:30:49Z [desktop] end you_v0.4_sst: DONE Time = 1000
+2026-11-19T17:30:49Z [desktop] start you_v0.2_keps
+2026-11-19T17:33:35Z [manual] trial T14: you_v0.2_fig5 (paper Fig. 5 domain: no wall, q'' on the 16 mm top face) at the front
+2026-11-19T17:34:39Z [manual] you_v0.2_keps stopped while meshing (4 min lost); you_v0.2_fig5 (T14) runs first, keps re-queued behind it
+2026-11-19T17:34:51Z [desktop] end you_v0.2_keps:  
+2026-11-19T17:34:51Z [desktop] start you_v0.2_fig5
+2026-11-19T18:00:12Z [manual] T14 you_v0.2_fig5 stopped at ~290: R_total 174.6 C/kW (no wall: 72 % of the heated face over fluid) -> the paper's domain must include the wall; rig model kept
+2026-11-19T18:00:58Z [desktop] end you_v0.2_fig5:  Time = 296
+2026-11-19T18:00:58Z [desktop] start you_v0.2_keps
+2026-11-19T18:11:58Z [local] end osman_q617_sst_dx067: DONE Time = 600
+2026-11-19T18:11:58Z [local] start osman_q617_sst_ti15
+2026-11-19T18:12:26Z [manual] T12 result: Osman pins 6.17 on 0.067 mm: R'' 12.22 -> 11.25 (-8 %), dp +9 % -> mesh not converged; queued T15 G_osman_q6.17_c28 (gyroid fine mesh, fair comparison) and T16 osman_q1380_sst_dx067 (slope on the fine mesh)
+2026-11-19T18:19:34Z [manual] osman_q617_sst_ti15 endTime 1500 -> 600 (Osman cases steady from ~200)
+2026-11-19T18:27:03Z [local] end osman_q617_sst_ti15: DONE Time = 600
+2026-11-19T18:27:03Z [local] start G_osman_q6.17_c28
+2026-11-19T18:39:37Z [manual] G_osman_q6.17_c28 endTime 1500 -> 600 (12 it/min; G cases steady from ~200)
+2026-11-19T19:22:08Z [local] end G_osman_q6.17_c28: DONE Time = 600
+2026-11-19T19:22:08Z [local] start osman_q1380_sst_dx067
+2026-11-19T19:30:05Z [manual] trial T17: fine-mesh set for Osman (G_osman_q13.8_c28, osman_q925_sst_dx067, G_osman_q9.25_c28; 600 it) before F1_val18_c40
+2026-11-19T20:15:28Z [desktop] end you_v0.2_keps: DONE Time = 1000
+2026-11-19T20:15:29Z [desktop] start you_v0.2_dx06
+2026-11-19T20:40:00Z [manual] you_v0.2_dx06 endTime 1000 -> 400 (2 it/min; You runs steady from ~250)
+2026-11-19T21:03:54Z [local] end osman_q1380_sst_dx067: DONE Time = 600
+2026-11-19T21:03:54Z [local] start G_osman_q13.8_c28
+2026-11-19T22:00:30Z [local] end G_osman_q13.8_c28: DONE Time = 600
+2026-11-19T22:00:30Z [local] start osman_q925_sst_dx067
+2026-11-19T22:54:31Z [manual] trial T18: you_v0.2_keps_dx06 (k-epsilon on the 0.6 mm mesh: do the two improvements add up?)
+2026-11-19T23:40:00Z [local] end osman_q925_sst_dx067: DONE Time = 600
+2026-11-19T23:40:00Z [local] start G_osman_q9.25_c28
+2026-11-19T23:48:21Z [desktop] end you_v0.2_dx06: DONE Time = 400
+2026-11-19T23:48:21Z [desktop] start you_v0.2_keps_dx06
+2026-11-19T23:50:53Z [manual] trial T19: F2_c36 (our design F-2 on 36 cells per unit cell vs 20/28: mesh convergence of the design h_b), before F1_val18_c40
+2026-11-20T00:35:45Z [local] end G_osman_q9.25_c28: DONE Time = 600
+2026-11-20T00:35:45Z [local] start F2_c36
+2026-11-20T01:45:23Z [local] end F2_c36: DONE Time = 800
+2026-11-20T01:45:23Z [local] start F1_val18_c40
+2026-11-20T01:49:02Z [manual] T19 result: F2_c36 h_b +20.5 % vs c28 (c20->c28 -2.4 %), mesh quality worse (non-ortho 62, skew 3.8); suspected root-contact sensitivity of the fixed-T BC. Trial T20: F2f_c28/F2f_c36 (flux on 0.8 mm Cu base) first; F1_val18_c40 stopped while meshing and re-queued last
+2026-11-20T01:49:02Z [local] end F1_val18_c40:  
+2026-11-20T01:49:02Z [local] start F2f_c28
+2026-11-20T02:24:37Z [local] end F2f_c28: DONE Time = 800
+2026-11-20T02:24:37Z [local] start F2f_c36
+2026-11-20T02:36:10Z [manual] F2f_c36 endTime 800 -> 500 (F2f_c28 steady from ~200, +-0.05 K)
+2026-11-20T03:14:17Z [manual] Sung & Mudawar 2008 queued (user 11-20): pins (2) and gyroid (3) at the six Fig. 9 points, 800 iterations each
+2026-11-20T03:25:08Z [manual] Lee & Kim 2024 microscale (user 11-20): pins (2) and gyroid (3, a 90 um, phi 0.75) in the MMC unit cell at 50/150/300 ml/min, queued first (small meshes)
+2026-11-20T03:27:41Z [manual] F1_val18_c40 endTime 1500 -> 850 (F1_val18 family steady from ~350)
+2026-11-20T03:37:37Z [local] end F2f_c36: DONE Time = 500
+2026-11-20T03:37:37Z [local] start leekim_pins_q150
+2026-11-20T03:39:53Z [local] end leekim_pins_q150: DONE Time = 1500
+2026-11-20T03:39:53Z [local] start leekim_gyroid_q150
+2026-11-20T03:44:44Z [manual] Lee & Kim pins cases had an inward-oriented STL (no pins in the mesh: R_eff 5x too high); generator fixed (orientation by signed volume, weld, header), pins + gyroid q50/q300 regenerated and re-queued first; leekim_gyroid_q150 (lattice zone OK) keeps running
+2026-11-20T03:48:03Z [local] end leekim_gyroid_q150: DONE Time = 1500
+2026-11-20T03:48:03Z [local] start leekim_pins_q150
+2026-11-20T03:50:21Z [local] end leekim_pins_q150: DONE Time = 1500
+2026-11-20T03:50:21Z [local] start leekim_pins_q50
+2026-11-20T03:52:52Z [local] end leekim_pins_q50: DONE Time = 1500
+2026-11-20T03:52:52Z [local] start leekim_pins_q300
+2026-11-20T03:55:06Z [local] end leekim_pins_q300: DONE Time = 1500
+2026-11-20T03:55:06Z [local] start leekim_gyroid_q50
+2026-11-20T04:02:58Z [local] end leekim_gyroid_q50: DONE Time = 1500
+2026-11-20T04:02:58Z [local] start leekim_gyroid_q300
+2026-11-20T04:10:46Z [local] end leekim_gyroid_q300: DONE Time = 1500
+2026-11-20T04:10:46Z [local] start sung_q50_re2320
+2026-11-20T04:11:32Z [desktop] end you_v0.2_keps_dx06: DONE Time = 400
+2026-11-20T04:11:32Z [desktop] start G_sung0_q2320
+2026-11-20T04:23:01Z [manual] T23: Sung jets 2x too hot on the uniform channel mesh (43 um at the floor vs ~10 um impingement BL); wall-refined jets cases sungf_* queued first; sung_q50_re2320 (coarse) kept as the mesh reference
+2026-11-20T04:26:33Z [manual] sung_q50_re2320 (coarse reference) endTime 800 -> 450 (steady from ~100)
+2026-11-20T04:27:38Z [local] end sung_q50_re2320: DONE Time = 450
+2026-11-20T04:27:38Z [local] start sungf_q50_re2320
+2026-11-20T04:37:30Z [manual] trial T24: sungf_q50_re2320_keps (paper's standard k-epsilon on the refined mesh); refined SST early: dT_th 31.7 vs 20.5 K (+55 %, coarse +92 %)
+2026-11-20T04:43:40Z [desktop] end G_sung0_q2320: DONE Time = 800
+2026-11-20T04:43:40Z [desktop] start sungf_q50_re2320_keps
+2026-11-20T04:51:39Z [manual] Sung jets and gyroid cases endTime 800 -> 500 (steady from ~150)
+2026-11-20T04:52:46Z [local] end sungf_q50_re2320: DONE Time = 500
+2026-11-20T04:52:46Z [local] start sungf_q50_re900
+2026-11-20T05:13:48Z [desktop] end sungf_q50_re2320_keps: DONE Time = 500
+2026-11-20T05:13:48Z [desktop] start sungf_q50_re3610
+2026-11-20T05:15:51Z [manual] T24 k-eps jets +4.8 % vs measured (SST +53 %): remaining jets cases -> k-eps (sungf_*_keps), SST q91 jets dropped; trial T25 G_sung0k_q2320 (gyroid with k-eps) first; laminar gyroid cases kept pending T25
+2026-11-20T05:17:39Z [local] end sungf_q50_re900: DONE Time = 500
+2026-11-20T05:17:39Z [local] start G_sung0k_q2320
+2026-11-20T05:27:48Z [manual] T25 early (it 250): k-eps gyroid dT_th ~40.8 vs laminar 53.5 K (-24 %) -> laminar gyroid cases replaced by G_sung*k_*
+2026-11-20T05:32:54Z [local] end G_sung0k_q2320: DONE Time = 500
+2026-11-20T05:32:54Z [local] start sungf_q91_re1980_keps
+2026-11-20T05:45:56Z [desktop] end sungf_q50_re3610: DONE Time = 500
+2026-11-20T05:45:56Z [desktop] start G_sung20k_q1980
+2026-11-20T05:57:48Z [local] end sungf_q91_re1980_keps: DONE Time = 500
+2026-11-20T05:57:48Z [local] start sungf_q50_re900_keps
+2026-11-20T06:08:05Z [desktop] end G_sung20k_q1980: DONE Time = 500
+2026-11-20T06:08:05Z [desktop] start G_sung0k_q900
+2026-11-20T06:22:32Z [local] end sungf_q50_re900_keps: DONE Time = 500
+2026-11-20T06:22:32Z [local] start sungf_q91_re890_keps
+2026-11-20T06:30:10Z [desktop] end G_sung0k_q900: DONE Time = 500
+2026-11-20T06:30:10Z [desktop] start G_sung20k_q890
+2026-11-20T06:47:13Z [local] end sungf_q91_re890_keps: DONE Time = 500
+2026-11-20T06:47:13Z [local] start sungf_q91_re3050_keps
+2026-11-20T06:52:17Z [desktop] end G_sung20k_q890: DONE Time = 500
+2026-11-20T06:52:17Z [desktop] start G_sung20k_q3050
+2026-11-20T07:02:49Z [manual] trial T26: Osman pins (fine dx 0.067) and gyroid (c28) with k-eps at 9.25 cm3/s (k-eps fixed Sung jets; Osman flow dependence too weak with SST/laminar)
+2026-11-20T07:12:10Z [local] end sungf_q91_re3050_keps: DONE Time = 500
+2026-11-20T07:12:10Z [local] start sungf_q50_re3610_keps
+2026-11-20T07:13:23Z [manual] osman_q925_keps_dx067 endTime 800 -> 600 (as the SST fine runs); queue reordered: Osman pair before F1_val18_c40
+2026-11-20T07:14:24Z [desktop] end G_sung20k_q3050: DONE Time = 500
+2026-11-20T07:14:24Z [desktop] start G_sung0k_q3610
+2026-11-20T07:36:30Z [desktop] end G_sung0k_q3610: DONE Time = 500
+2026-11-20T07:36:30Z [desktop] start G_osmank_q9.25_c28
+2026-11-20T07:37:13Z [local] end sungf_q50_re3610_keps: DONE Time = 500
+2026-11-20T07:37:13Z [local] start osman_q925_keps_dx067
+2026-11-20T08:48:49Z [desktop] end G_osmank_q9.25_c28: DONE Time = 600
+2026-11-20T08:48:49Z [desktop] start F1_val18_c40
+2026-11-20T08:52:29Z [manual] pool cleared by hand: F1_val18_c40 (already on desktop) stayed in the pool because grep -vx of the last line exits 1, so the mv was skipped (dispatch.sh line 15; fix when the workers are idle)
+2026-11-20T08:57:47Z [manual] T26 extended: Osman k-eps pins + gyroid at 6.17 and 13.8 cm3/s (flow dependence under k-eps; same-model gyroid/pins at all three flows)
+2026-11-20T09:14:19Z [manual] F1_val18_c40 on desktop at ~26 s/it (solid h PCG ~760 iterations per step to 1e-12, relTol 0): solid h relTol 0 -> 0.01 live (runTimeModifiable; same steady solution)
+2026-11-20T09:19:15Z [local] end osman_q925_keps_dx067: DONE Time = 600
+2026-11-20T09:19:15Z [local] start osman_q617_keps_dx067
+2026-11-20T09:20:58Z [manual] user 11-20: DOE 1 mm rule re-checked (2017 EETT and 2024 EDTT roadmaps both: max particle 1 mm) -> trial T27: Sung jets with 1 mm holes (sungd1_*), same flows, k-eps + laminar at the low flows; queued first
+2026-11-20T09:21:17Z [manual] osman_q617_keps_dx067 stopped during meshing (local) and re-queued after the 1 mm jet cases (user request first)
+2026-11-20T09:21:22Z [local] end osman_q617_keps_dx067:  
+2026-11-20T09:21:22Z [local] start sungd1_q50_re2320_keps
+2026-11-20T09:37:41Z [manual] user 11-20: T27b queued after the 1 mm set: 1 mm holes, 8 jets at 2.5 mm pitch (sungd1n8_*; even count for the x = 0 symmetry), jets 1.75x faster at the same flow
+2026-11-20T09:42:53Z [manual] G_sung0k_q9000 added: gyroid partner for the new 9000 flow point of T27/T27b (equal-flow comparison)
+2026-11-20T09:46:25Z [local] end sungd1_q50_re2320_keps: DONE Time = 500
+2026-11-20T09:46:25Z [local] start sungd1_q50_re900_keps
+2026-11-20T10:11:37Z [local] end sungd1_q50_re900_keps: DONE Time = 500
+2026-11-20T10:11:37Z [local] start sungd1_q50_re3610_keps
+2026-11-20T10:29:30Z [manual] user 11-20 (top priority): gyroid optimisation step O1 in our module envelope (tools/cfd_case_module.py): feeds par / jet / jetc at 3.33, 6.67, 1.67 L/min/module, queued first
+2026-11-20T10:40:15Z [local] end sungd1_q50_re3610_keps: DONE Time = 500
+2026-11-20T10:40:15Z [local] start mod_jet_q3.33
+2026-11-20T11:04:48Z [manual] mod_* endTime 1000 -> 500 (mod_jet_q3.33 steady from ~150, <0.1 K per 50 it)
+2026-11-20T11:05:38Z [desktop] end F1_val18_c40: DONE Time = 850
+2026-11-20T11:05:38Z [desktop] start mod_par_q3.33
+2026-11-20T11:17:40Z [local] end mod_jet_q3.33: DONE Time = 500
+2026-11-20T11:17:40Z [local] start mod_jetc_q3.33
+2026-11-20T11:51:58Z [local] end mod_jetc_q3.33: DONE Time = 500
+2026-11-20T11:51:58Z [local] start mod_jet_q6.67
+2026-11-20T12:20:20Z [manual] mod_par_q3.33 endTime 500 -> 350 live on the desktop (die T_max steady: 0.07 K between 150 and 200, dp ~1 %); mod_par_q6.67/q1.67 -> 400
+2026-11-20T12:30:06Z [local] end mod_jet_q6.67: DONE Time = 500
+2026-11-20T12:30:06Z [local] start mod_par_q6.67
+2026-11-20T12:48:11Z [desktop] end mod_par_q3.33: DONE Time = 350
+2026-11-20T12:48:11Z [desktop] start mod_jetc_q6.67
+2026-11-20T13:16:15Z [manual] step O1 provisional verdict: jetc wins at equal dp (~75 K vs par 82 K at 5.65 kPa; jetc_q6.67 at it 150) -> step O2a queued first on the jetc base: phi_off 0.8-0.9 (3.33, 6.67 L/min) and 0.9-0.95 (6.67); jetc_q1.67 moved up
+2026-11-20T13:36:24Z [desktop] end mod_jetc_q6.67: DONE Time = 500
+2026-11-20T13:36:24Z [desktop] start mod_jetc_q3.33_phi_off0.8-0.9
+2026-11-20T13:49:13Z [manual] user 11-20: decisive comparison in our module: Sung-type hybrid (1 mm slots into 1 mm channels between Cu fins, mod_sung_q*) vs jet-fed gyroid (jetc) under identical modelling; queued first. Mesh test: fluid by channel boxes (snappy zone walk left 1 channel fluid)
+2026-11-20T13:51:02Z [manual] user 11-20: queue cleared to the three finalists (Sung-type hybrid, jet-fed gyroid jetc, A+E in the module CFD); removed: step O2a, jet/par 1.67, sungd1/sungd1n8, G_sung0k_q9000, Osman k-eps sweep (list in scratchpad pending_before_clear.txt); running cases finish
+2026-11-20T13:53:16Z [manual] finalist A+E added (feed pins: design A pins d 0.75 S_T 1.75 S_L 1.52 H 6 mm on 3 mm Cu, parallel flow) at 3 flows; queue: sung / pins interleaved, jetc_q1.67 last
+2026-11-20T13:56:34Z [local] end mod_par_q6.67: DONE Time = 400
+2026-11-20T13:56:34Z [local] start mod_sung_q3.33
+2026-11-20T14:16:36Z [desktop] end mod_jetc_q3.33_phi_off0.8-0.9: DONE Time = 500
+2026-11-20T14:16:36Z [desktop] start mod_pins_q3.33
+2026-11-20T14:40:13Z [local] end mod_sung_q3.33: DONE Time = 500
+2026-11-20T14:40:13Z [local] start mod_sung_q6.67
+2026-11-20T15:23:26Z [local] end mod_sung_q6.67: DONE Time = 500
+2026-11-20T15:23:26Z [local] start mod_pins_q6.67
+2026-11-20T16:53:18Z [desktop] end mod_pins_q3.33: DONE Time = 500
+2026-11-20T16:53:18Z [desktop] start mod_sung_q1.67
+2026-11-20T17:16:37Z [local] end mod_pins_q6.67: DONE Time = 500
+2026-11-20T17:16:37Z [local] start mod_pins_q1.67
+2026-11-20T17:39:30Z [desktop] end mod_sung_q1.67: DONE Time = 500
+2026-11-20T17:39:30Z [desktop] start mod_jetc_q1.67
+2026-11-20T18:15:41Z [desktop] end mod_jetc_q1.67: DONE Time = 500
+2026-11-20T18:15:41Z [desktop] start mod_jetc_q1.67
+2026-11-20T18:25:44Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T18:25:44Z [desktop] start mod_jetc_q1.67
+2026-11-20T18:35:47Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T18:35:47Z [desktop] start mod_jetc_q1.67
+2026-11-20T18:45:49Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T18:45:50Z [desktop] start mod_jetc_q1.67
+2026-11-20T18:55:52Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T18:55:52Z [desktop] start mod_jetc_q1.67
+2026-11-20T19:05:55Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T19:05:55Z [desktop] start mod_jetc_q1.67
+2026-11-20T19:07:25Z [local] end mod_pins_q1.67: DONE Time = 500
+2026-11-20T19:07:25Z [local] start mod_jetc_q1.67
+2026-11-20T19:15:57Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T19:15:57Z [desktop] start mod_jetc_q1.67
+2026-11-20T19:26:00Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T19:26:00Z [desktop] start mod_jetc_q1.67
+2026-11-20T19:36:03Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T19:36:03Z [desktop] start mod_jetc_q1.67
+2026-11-20T19:37:59Z [local] end mod_jetc_q1.67:  
+2026-11-20T19:37:59Z [local] start mod_jetc_q1.67
+2026-11-20T19:46:06Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T19:46:06Z [desktop] start mod_jetc_q1.67
+2026-11-20T19:46:08Z [local] end mod_jetc_q1.67:  
+2026-11-20T19:46:08Z [local] start mod_jetc_q1.67
+2026-11-20T19:54:17Z [local] end mod_jetc_q1.67:  
+2026-11-20T19:54:17Z [local] start mod_jetc_q1.67
+2026-11-20T19:56:10Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T19:56:10Z [desktop] start mod_jetc_q1.67
+2026-11-20T20:02:28Z [local] end mod_jetc_q1.67:  
+2026-11-20T20:02:28Z [local] start mod_jetc_q1.67
+2026-11-20T20:06:16Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T20:06:16Z [desktop] start mod_jetc_q1.67
+2026-11-20T20:10:37Z [local] end mod_jetc_q1.67:  
+2026-11-20T20:10:37Z [local] start mod_jetc_q1.67
+2026-11-20T20:15:41Z [manual] pool cleared: mod_jetc_q1.67 had finished at 18:15 (desktop, Time = 500) but the last-line pop bug kept re-queuing it; the reruns abort on stale processor dirs (field size mismatch), results unaffected
+2026-11-20T20:16:19Z [desktop] end mod_jetc_q1.67:  
+2026-11-20T20:16:19Z [desktop] pool empty, worker done
+2026-11-20T20:18:49Z [local] end mod_jetc_q1.67:  
+2026-11-20T20:18:49Z [local] pool empty, worker done
+2026-11-20T22:37:10Z [manual] user 11-21: Sung-type with Sung's jet rows (jets=3: three 1 mm strips per die -> 3 holes per channel per die, jets 3x slower) + jetc with the same feed; dispatch.sh pop fixed for the last line
+2026-11-20T22:37:15Z [desktop] start mod_sung_q3.33_jets3
+2026-11-20T22:37:15Z [local] start mod_jetc_q3.33_jets3
+2026-11-20T23:09:52Z [local] end mod_jetc_q3.33_jets3: DONE Time = 500
+2026-11-20T23:09:52Z [local] start mod_sung_q6.67_jets3
+2026-11-20T23:23:27Z [desktop] end mod_sung_q3.33_jets3: DONE Time = 500
+2026-11-20T23:23:27Z [desktop] start mod_jetc_q6.67_jets3
+2026-11-20T23:53:43Z [local] end mod_sung_q6.67_jets3: DONE Time = 500
+2026-11-20T23:53:43Z [local] start mod_sung_q1.67_jets3
+2026-11-21T00:03:38Z [desktop] end mod_jetc_q6.67_jets3: DONE Time = 500
+2026-11-21T00:03:38Z [desktop] pool empty, worker done
+2026-11-21T00:20:29Z [manual] user 11-21: mesh check of the Sung-type (jets3, 3.33) at 24 cells per a (dx 104 um vs 156 um): is its 231 C mesh-limited at Pr 58?
+2026-11-21T00:23:12Z [desktop] start mod_sung_q3.33_c24_jets3
+2026-11-21T00:25:05Z [manual] mesh check pair: jetc 3.33 at 24 cells per a, same rule as the Sung-type c24 check
+2026-11-21T00:31:28Z [manual] user 11-21: A + E pins 3.33 at 24 cells per a added to the mesh check (gyroid vs A + E gap is only 3-8 K)
+2026-11-21T00:36:20Z [local] end mod_sung_q1.67_jets3: DONE Time = 500
+2026-11-21T00:36:20Z [local] start mod_jetc_q3.33_c24
+2026-11-21T01:57:45Z [manual] user 11-21: battery conventional baseline, bottom cold plate under one cell (tools/cfd_case_batt_plate.py): batt_CPW (WEG), batt_CPA (AC-110), appended after the pins c24 check; 0.28 M cells, 8000 its; queued by session thermoproject-89
+2026-11-21T02:08:44Z [manual] batt_CPW/CPA (not started): endTime 8000 -> 3000 after a coarse test converged by 1500 its with exact energy balance (thermoproject-89)
+2026-11-21T02:24:06Z [manual] user 11-21: batt_row2d (2-D row manifold CFD, 136 k cells, validates calc/batt_manifold.py; tools/cfd_case_batt_row2d.py) put at the head of the pool, before batt_CPW/CPA (thermoproject-89)
+2026-11-21T02:27:52Z [local] end mod_jetc_q3.33_c24: DONE Time = 500
+2026-11-21T02:27:52Z [local] start batt_row2d
+2026-11-21T02:28:15Z [local] end batt_row2d: DONE Time = 115
+2026-11-21T02:28:15Z [local] start mod_pins_q3.33_c24
+2026-11-21T03:50:07Z [desktop] end mod_sung_q3.33_c24_jets3: DONE Time = 500
+2026-11-21T03:50:07Z [desktop] start batt_CPW
+2026-11-21T03:58:10Z [desktop] end batt_CPW: DONE Time = 3000
+2026-11-21T03:58:10Z [desktop] start batt_CPA
+2026-11-21T04:08:13Z [desktop] end batt_CPA: DONE Time = 3000
+2026-11-21T04:08:13Z [desktop] pool empty, worker done
+2026-11-21T04:16:54Z [manual] desktop idle: jetc 6.67 at 24 cells per a (second fine-mesh point for an equal-dp comparison)
+2026-11-21T04:16:54Z [desktop] start mod_jetc_q6.67_c24
+2026-11-21T06:40:09Z [manual] user 11-21: battery same-operating-point set (55 kW, AC-110 30 C, per-cell flow = worst gap of the optimised splitter FF 0.919): plate baseline batt_CPA_f919 + immersion with anisotropic cell cores (tools/cfd_case_batt_cell.py, stretched coordinates) batt_cP2 (overall best), batt_cP4 (pressure best), batt_cR4 (heat best); thermoproject-89
+2026-11-21T06:45:07Z [manual] batt_CPA_f919, batt_cP2/cP4/cR4 regenerated before start: section planes moved off mesh faces (thermoproject-89)
+2026-11-21T06:59:37Z [desktop] end mod_jetc_q6.67_c24: DONE Time = 500
+2026-11-21T06:59:37Z [desktop] start batt_CPA_f919
+2026-11-21T07:09:41Z [desktop] end batt_CPA_f919: DONE Time = 3000
+2026-11-21T07:09:41Z [desktop] start batt_cP2
+2026-11-21T07:21:46Z [desktop] end batt_cP2: DONE Time = 4000
+2026-11-21T07:21:46Z [desktop] start batt_cP4
+2026-11-21T07:35:52Z [desktop] end batt_cP4: DONE Time = 4000
+2026-11-21T07:35:52Z [desktop] start batt_cR4
+2026-11-21T08:00:13Z [local] end mod_pins_q3.33_c24: DONE Time = 500
+2026-11-21T08:00:13Z [local] pool empty, worker done
+2026-11-21T08:00:22Z [manual] jinjuserver idle: A + E pins 6.67 at 24 cells per a (second fine-mesh point -> fine-mesh equal-dp matrix); local only (11 M cells)
+2026-11-21T08:00:41Z [local] start mod_pins_q6.67_c24
+2026-11-21T09:32:14Z [desktop] end batt_cR4: DONE Time = 4000
+2026-11-21T09:32:14Z [desktop] pool empty, worker done
+2026-11-21T09:42:38Z [manual] desktop idle: jetc 1.67 at 24 cells per a (third fine-mesh point of the gyroid sweep)
+2026-11-21T09:42:39Z [desktop] start mod_jetc_q1.67_c24
+2026-11-21T11:55:15Z [desktop] end mod_jetc_q1.67_c24: DONE Time = 500
+2026-11-21T11:55:15Z [desktop] pool empty, worker done
+2026-11-21T12:05:32Z [manual] desktop idle: Sung-type jets3 6.67 at 24 cells per a (second fine-mesh point -> fine-mesh equal-dp for all three finalists)
+2026-11-21T12:05:33Z [desktop] start mod_sung_q6.67_c24_jets3
+2026-11-21T13:18:15Z [manual] A + E pins 1.67 at 24 cells per a (third fine-mesh point; jinjuserver only, 11 M cells)
+2026-11-21T13:33:03Z [local] end mod_pins_q6.67_c24: DONE Time = 500
+2026-11-21T13:33:03Z [local] start mod_pins_q1.67_c24
+2026-11-21T18:55:17Z [local] end mod_pins_q1.67_c24: DONE Time = 500
+2026-11-21T18:55:17Z [local] pool empty, worker done
+2026-11-21T23:24:20Z [manual] desktop: mod_sung_q6.67_c24_jets3 died at it 381 when the PC went down (~14:43Z); restarted solve-only from time 250 (Allsolve/solve_podman.sh, log.cht.restart250; end line goes to desktop queueD.log) (thermoproject-16)
+2026-11-22T01:28:35Z [manual] desktop restart of mod_sung_q6.67_c24_jets3 done 01:16Z (DONE Time = 500): 186.7 C vs 205.3 C standard (-18.6 K), dp 21.25 kPa, energy +1.0 %; copied back, cfd_module.json regenerated, draft §6 updated (thermoproject-16)
+2026-11-23T00:39:15Z [manual] queued BYD Short Blade 2.0 4.8C CFD set: batt_sb2_row2d_fc (desktop first), batt_sb2_gap_fc, batt_sb2_plate_fc
+2026-11-23T00:39:15Z [desktop] start batt_sb2_row2d_fc
+2026-11-23T00:40:51Z [local] start batt_sb2_gap_fc
+2026-11-23T00:40:52Z [local] end batt_sb2_gap_fc:  
+2026-11-23T00:40:52Z [local] start batt_sb2_plate_fc
+2026-11-23T00:43:06Z [local] end batt_sb2_plate_fc: DONE Time = 600
+2026-11-23T00:43:06Z [local] pool empty, worker done
+2026-11-23T00:47:12Z [manual] re-queued batt_sb2_gap_fc after fixing 0.orig/*/p missing value uniform 1e5
+2026-11-23T00:47:12Z [local] start batt_sb2_gap_fc
+2026-11-23T00:47:14Z [local] end batt_sb2_gap_fc:  Time = 0.75
+2026-11-23T00:47:14Z [local] pool empty, worker done
+2026-11-23T00:51:18Z [desktop] end batt_sb2_row2d_fc: DONE Time = 323
+2026-11-23T00:51:18Z [desktop] pool empty, worker done
+2026-11-23T01:02:50Z [manual] re-queued Stage1+Stage2 batt_sb2_gap_fc (600 s Boussinesq transient) for desktop
+2026-11-23T01:02:50Z [desktop] start batt_sb2_gap_fc
+2026-11-23T01:06:52Z [desktop] end batt_sb2_gap_fc:  Time = 18
+2026-11-23T01:06:52Z [desktop] pool empty, worker done
+2026-11-23T01:10:07Z [manual] re-queued Stage1+Stage2 frozenFlow 600s batt_sb2_gap_fc for local
+2026-11-23T01:10:07Z [local] start batt_sb2_gap_fc
+2026-11-23T01:10:41Z [local] end batt_sb2_gap_fc: DONE Time = 600
+2026-11-23T01:10:41Z [local] pool empty, worker done
+2026-11-24T23:51:46Z [manual] cases moved to cfd/<topic>/<case> (inverter, battery, inverter_deprecated; calc/cfdpaths.py). Pool lines stay bare case names; dispatch*.sh/queueJ.sh resolve cfd/*/<case>. Remote ~/thermocfd unchanged (flat).
+2026-11-25T02:59:10Z [manual] leftover ignored mesh/field data (processor*, time dirs, polyMesh) of ~100 cases merged from cfd/<case> into cfd/<topic>/<case> (no file conflicts, nothing running); cfd/README.md added
+2026-11-26T03:55:44Z [manual] queued 17 finalist module cases *_viscvar (tools/cfd_case_module.py visc=var: AC-110 mu(T) tabulated, rho/cp/k at 65 C, else identical to the const-property runs; user 11-26); local worker started, desktop offline
+2026-11-26T03:55:44Z [local] start inverter/mod_pins_q3.33_viscvar
+2026-11-26T04:03:37Z [manual] removed 15 *_viscvar cases from the pool (user 11-26: mesh to be reworked for precision); pilot pair mod_pins/jetc_q3.33_viscvar kept (isolates the viscosity effect on the old mesh)
+2026-11-26T05:51:37Z [local] end inverter/mod_pins_q3.33_viscvar: DONE Time = 500
+2026-11-26T05:51:37Z [local] start inverter/mod_jetc_q3.33_viscvar
+2026-11-26T06:28:05Z [local] end inverter/mod_jetc_q3.33_viscvar: DONE Time = 500
+2026-11-26T06:28:05Z [local] pool empty, worker done
+2026-11-26T08:52:06Z [manual] pilot pair mod_{pins,jetc}_q3.33_viscvar post-processed (calc/cfd_module_post.py) -> appendix R11; no case running, pool empty
+2026-11-30T01:05:41Z [manual] queued batt_sb2_gap_fc_T20 (gap_fc with 20 C inlet, AC-110 props at 22 C; fast-charge Track 2 check, D73 draft; user 11-30); local worker started
+2026-11-30T01:05:48Z [local] start battery/batt_sb2_gap_fc_T20
+2026-11-30T01:06:21Z [local] end battery/batt_sb2_gap_fc_T20: DONE Time = 600
+2026-11-30T01:06:21Z [local] pool empty, worker done
+2026-12-03T22:54:16Z [manual] queued mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar (loop sizing point 100 kW/40 C: 47.32 W/die, T_in 37.6 C, mu(T), props at T_in; examiner M8 T_j-law check, worker C 12-03) and mod_jetc_q3.33_qdie88.81_tin32.7_viscvar (150 kW/40 C point, c16); new generator options tin=, qdie=; local worker started, desktop offline
+2026-12-03T22:54:16Z [local] start inverter/mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar
+2026-12-04T00:21:37Z [manual] batt_sb2_{gap,plate}_p150 (150 kW drive battery figure, worker D 12-04): short runs outside the pool, NP=4, one after the other, beside the running inverter case (not touched)
+2026-12-04T00:21:37Z [manual] start battery/batt_sb2_gap_p150
+2026-12-04T00:25:48Z [manual] end battery/batt_sb2_gap_p150: rc=0 DONE Time = 1800
+2026-12-04T00:25:48Z [manual] start battery/batt_sb2_plate_p150
+2026-12-04T00:35:28Z [manual] end battery/batt_sb2_plate_p150: rc=124  Time = 1521
+2026-12-04T00:36:38Z [manual] battery/batt_sb2_plate_p150: client timeout at t=1521 left own container running; it finished: Time = 1800
+2026-12-04T00:39:04Z [local] end inverter/mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar: DONE Time = 500
+2026-12-04T00:39:04Z [local] start inverter/mod_jetc_q3.33_qdie88.81_tin32.7_viscvar
+2026-12-04T00:39:14Z [manual] scratch copy of batt_sb2_gap_p150 with nOuterCorrectors 20 (energy-closure check, outside the repo, NP=4, worker D)
+2026-12-04T00:48:02Z [manual] worker D: p150 battery cases rebuilt with nOuterCorrectors 20 (3 left 12 % energy unaccounted); gap result taken from the scratch run; scratch checks fc20 / oc40 and plate_p150, NP=4
+2026-12-04T01:18:56Z [local] end inverter/mod_jetc_q3.33_qdie88.81_tin32.7_viscvar: DONE Time = 500
+2026-12-04T01:18:56Z [local] pool empty, worker done
+2026-12-04T01:23:41Z [manual] worker C: both loop-point jetc cases post-processed (calc/phase1/inverter/cfd_module_post.py -> cfd_module.json); 100 kW c24: T_Cu 73.87 C, T_j 75.39 vs law 73.71 (+1.7 K); 150 kW c16: T_j 107.0 vs 100.1 (c24-scaled +1.1 K) -> appendix R12, report app:inv-loopcheck; pool empty, nothing running
+2026-12-04T01:23:45Z [manual] start battery/batt_sb2_plate_p150 (oc20)
+2026-12-04T01:45:12Z [manual] end battery/batt_sb2_plate_p150: rc=0 DONE Time = 1800
+2026-12-04T02:01:19Z [manual] start battery/batt_sb2_gap_fc (worker D rerun, nOuterCorrectors 20, NP=6, outside pool)
+2026-12-04T02:03:43Z [manual] end battery/batt_sb2_gap_fc: rc=0 DONE Time = 600
+2026-12-04T02:03:43Z [manual] start battery/batt_sb2_gap_fc_T20 (worker D rerun, nOuterCorrectors 20, NP=6, outside pool)
+2026-12-04T02:06:05Z [manual] end battery/batt_sb2_gap_fc_T20: rc=0 DONE Time = 600
+2026-12-04T02:06:05Z [manual] start battery/batt_sb2_plate_fc (worker D rerun, nOuterCorrectors 20, NP=6, outside pool)
+2026-12-04T02:12:59Z [manual] end battery/batt_sb2_plate_fc: rc=0 DONE Time = 600

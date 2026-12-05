@@ -1,0 +1,269 @@
+% Sources: report/phase2/component_remodel/component_remodel_notes.typ; results/phase2/component_remodel/*.json
+\section{Component models: derivation, fit and conservatism}\label{app:models}
+Every selected part has a small model calibrated on its public data, so that the loop computes each component value at
+its operating point and each model can be re-fitted to measurements. All models are in
+\code{calc/phase2/component\_remodel/component\_models.py} (output
+\code{results/phase2/component\_remodel/component\_models.json}); conservatism checks and the pessimistic set are in
+\code{model\_conservatism.py}, fit scores in \code{model\_summary.py}, family checks in \code{family\_priors.py}.
+\code{calc/phase2/run\_all.sh} reruns the chain in dependency order. \Cref{fig:cm} compares each model with its evidence.
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{cm_validation.png}
+\caption{Each model against its own evidence (\code{tools/phase2/component\_remodel/make\_component\_fit\_figs.py}):
+(a) motor efficiency error over all digitised map points; (b) battery heat against current; (c) switching-energy fit;
+(d) Concentric~200 data-sheet chart (digitised) and fit; (e) chiller capacity, default and pessimistic; (f) battery inlet each case can hold under the
+pessimistic set.}\label{fig:cm}
+\end{figure}
+
+\subsection{Motor loss}\label{app:models-motor}
+\paragraph{Data.} Map A: Remy HVH250-090-SOM data sheet p.\,2 (our variant; the map states no voltage or oil condition,
+and 70~\si{\celsius} / 15~L/min are assumed from the torque curves on the same page). Map B: BorgWarner HVH250 product sheet
+\cite{bw_hvh250_sheet} (typical series map, voltage not stated; its envelope reaches 420~Nm, above the about 315--325~Nm
+peak of the -090 machine (about 405~Nm for the -115 stack) \cite{remy_hvh250_specs}, so map B is not the -090 envelope,
+although the default loss is map B $\times1.344$).
+Envelope \cite{remy_hvh250_specs}: 315~Nm peak, 210~Nm continuous; corner power against bus voltage fitted as $P=aV$
+with $a_\mathrm{pk}=250$ and $a_\mathrm{co}=194$~W/V.
+\paragraph{Digitisation by colour.}
+\begin{enumerate}\itemsep0pt
+\item Map A is rendered with \code{pdftoppm} at 300~dpi (crop origin 150, 300~px); map B uses the saved crop
+\code{report/phase1/motor/photos/hvh250\_map.png}.
+\item Axes from the gridlines. A: $x=170$~px at 1000~rpm, 0.092857~px/rpm; $y=610$~px at 50~Nm, 2.202~px/Nm upward.
+B: $x=135$~px at 0~rpm, 0.0707~px/rpm; $y=712.5$~px at 0~Nm, 1.58~px/Nm.
+\item Colour bar: A, column 887~px, ends 94 and 74\,\%; B, column 960~px, 94\,\% at row 106 and 74\,\% at row 712.5,
+clipped at 95.8\,\%.
+\item Every third pixel in the plot frame: reject colour spread $<60$ (contours, grid, white), take the nearest colour-bar
+colour, reject squared RGB distance $>600$; keep $n>300$~rpm, $T>5$~Nm. Result: 27\,349 (A) and 25\,394 (B) points; the
+colour bands limit resolution to about $\pm0.5$ percentage points.
+\end{enumerate}
+\paragraph{Fit.} \Cref{eq:motor-loss} is fitted by non-negative least squares (\code{scipy.optimize.nnls}) to
+$P_\mathrm{mech}(1/\eta-1)$ in watts (D103). The earlier residual $1/\eta-1$ weights by $1/P$ and left the fit 0.79 (A)
+and 0.24~kW (B) low on average at $\ge5000$~rpm and $\ge40$~kW, where the loop operates; the loss residual gives
+$+0.01$ and $+0.05$~kW (rms 0.70 and 1.08~kW there). An 11-term basis did not remove this bias on the old residual; a
+binned map is tighter (0.21 / 0.86~kW held out) but cannot reach 150~kW. The digitisation itself scatters 0.18 (A) and
+0.44~kW (B) rms.
+\paragraph{Default and temperature.} On a 250~rpm $\times$ 10~Nm grid inside both envelopes (533 points) the A/B loss
+ratio has median 1.81 (quartiles 1.64--1.91). The default is B $\times\sqrt{1.81}=1.344$: $c_0=151$~W,
+$k_c=0.0481$~W/(Nm)$^2$, $k_w=2.52\times10^{-6}$~W\,s$^3$, $k_\mathrm{Fe}=1.011\times10^{-4}$~W\,s$^2$/Nm, $k_h=k_e=0$.
+Relative to an assumed 90~\si{\celsius} map condition the copper term scales with $1+0.00393(T_w-90)$ and
+$[k_E(90)/k_E(T_r)]^2$, with the back-EMF constant linear from 50 ($-40$~\si{\celsius}) to 36~V/krpm
+(160~\si{\celsius}); in drive-loop runs (\code{loop\_model.py}) the motor is evaluated at the fixed 90~\si{\celsius} reference because no winding/rotor thermal model is coupled (temperature scaling is exercised in cold-start sensitivity only).
+\paragraph{Conservatism.} Against map B the default efficiency is at or below the map at 95.6\,\% of points (mean
+$-1.84$ points); its peak over the 650~V envelope is 95.34\,\% (data sheet 95.8\,\%). Against the older map A it is not
+conservative (9.7\,\% of points, mean $+1.99$ points); map A level is the pessimistic bound. All loss goes to the oil.
+
+\subsection{Inverter loss and junction temperature}\label{app:models-inv}
+\paragraph{Data.} Infineon FS03MR12A6MA1B data sheet v1.00 \cite{infineon_hpd_sic}. $R_\mathrm{DS(on)}$ at 400~A:
+2.75, 2.92, 3.18, 3.55, 4.00, 4.55~m$\Omega$ at 25, 50, 75, 100, 125, 150~\si{\celsius} (typical; maximum 3.70 at
+25~\si{\celsius} only), relative current slope $9\times10^{-5}$~A$^{-1}$. $E_\mathrm{on}+E_\mathrm{off}$ at 600~V,
+150~\si{\celsius}: 4.2, 18.0, 38.4, 59.0, 83.0~mJ at 50--800~A; $E_\mathrm{rec}=4.7$~mJ at 400~A.
+\paragraph{Procedure.} (1) Least squares of $aI+bI^2$ to the switching points: $a=86.07$~\si{\micro\joule}/A,
+$b=21.84$~nJ/A$^2$. (2) Quadratic in $T$ through $R_\mathrm{DS(on)}$. (3) Sine PWM, assumed $m=0.9$,
+$\cos\varphi=0.9$, $f_\mathrm{sw}=10$~kHz:
+\begin{align}
+\hat I&=\frac{\sqrt2 P_\mathrm{ac}}{3V_\mathrm{ph}\cos\varphi},\quad V_\mathrm{ph}=\frac{mV_\mathrm{dc}}{2\sqrt2},\qquad
+P_\mathrm{cond}=\frac{R_\mathrm{DS(on)}(T_j,\hat I/2)\,\hat I^2}{4},\\
+P_\mathrm{sw}&=f_\mathrm{sw}\left(\frac{a\hat I}{\pi}+\frac{b\hat I^2}{4}\right)\left(\frac{V_\mathrm{dc}}{600}\right)^{1.3},\quad
+P_\mathrm{rec}=f_\mathrm{sw}E_\mathrm{rec}\frac{\hat I/\pi}{400}\frac{V_\mathrm{dc}}{600},
+\end{align}
+for each of six switches (three of our 18 dies each). (4) $T_j$ from the module CFD point (152.5~\si{\celsius} at
+65~\si{\celsius} inlet, 113.4~W per die; \cref{app:inv-cfd}),
+$T_j=65+87.5\,(Q_\mathrm{die}/113.4)^{0.968}+1.053\,(T_\mathrm{in}-65)$ (exponents from the Phase~1 correlation/FD sensitivity \code{sens\_AE\_fd.json}; because the inlet slope $1.053>1$, extrapolation to 33--38~\si{\celsius} is non-conservative; 1.7~K at the sizing point by CFD, \cref{app:inv-loopcheck}), iterated with $R_\mathrm{DS(on)}(T_j)$.
+At 100~kW and 650~V (converged 37.6~\si{\celsius} inlet): $\hat I=253.2$~A, $R_\mathrm{DS(on)}(T_j,\hat I/2)=3.09$~m$\Omega$ and $49.5+80.9+10.3=140.6$~W per switch, 0.844~kW (46.9~W/die), $\eta=99.16$\,\%,
+$T_j=73.4$~\si{\celsius}. The path is $R_{\mathrm{th},j\text{-}f}=0.772$~K/W per die at the
+CFD reference ($UA=23.3$~W/K for 18 dies) and 0.73--0.76~K/W in the loop cases.
+\paragraph{Conservatism.} Switching energies are the 150~\si{\celsius} values ($+3.4$\,\% over 25~\si{\celsius}).
+$R_\mathrm{DS(on)}$ is typical: the maximum ($\times1.345$) raises the 100~kW heat at the converged inlet from 0.844 to 0.95~kW and $T_j$ from
+73.4 to 78.1~\si{\celsius}.
+
+\subsection{Battery heat, voltage and thermal path}\label{app:models-batt}
+\paragraph{Data.} Batemo Cell Explorer page of the BYD Blade 2.0 \cite{batemo_blade2}: 13 constant-power discharges at
+25~\si{\celsius} (energy, runtime, maximum surface temperature), capacity 140.88~Ah, mass 2.50~kg. Points are taken from
+exact SVG coordinates (energy: 65~px offset, 153.143~px/kW, 366~px at 150~Wh, 86.857~px per 100~Wh; temperature:
+366~px at 20~\si{\celsius}, 6.08~px/K; runtime: 366~px at 100~s, 101.333~px per decade); the printed values are
+reproduced exactly.
+\paragraph{Stage 1, heat.} For the seven runs of 70--563~A that deliver about the full charge ($P\le1.7$~kW) the
+energy shortfall against the C/10 run is heat, $q=(E_{C/10}-E(P))/t$ at $I=Q/t$. We fit
+\begin{equation}
+q=\left(R_hI^2+bI\,\mathrm{asinh}(I/I_0)\right)\exp\!\left[\frac{E_a}{R}\left(\frac1T-\frac1{298.15}\right)\right]
+\label{eq:batt-heat}
+\end{equation}
+(\code{scipy} \code{curve\_fit}, weights $\max(0.05q,1~\mathrm{W})$): $R_h=0.07263$~m$\Omega$, $b=77.3$~mV,
+$I_0=59.6$~A, maximum deviation 3.8\,\% ($kI^n$: 16.5\,\%; $uI+RI^2$: 34.7\,\%; \code{open\_items\_model.json}, \code{fastcharge\_heat}). $E_a=20.4$~kJ/mol comes from the
+$-20$/25~\si{\celsius} resistance ratio of \cite{wu2021}; it is not fitted.
+\paragraph{Stage 2, voltage.} With the heat fixed, $V=\mathrm{OCV}-R_0I-v_{R_1C_1}$ (generic LFP OCV shape, assumed) and
+a two-node cell (half the heat capacity each, $c_p=1420$~J\,kg$^{-1}$K$^{-1}$) are fitted by Nelder--Mead in log space
+to energy, runtime and surface temperature: $R_0=0.452$~m$\Omega$, $R_1=1.239$~m$\Omega$, $\tau=418$~s,
+$\Delta V=-1.3$~mV, $hA=0.034$~W/K, $R_c=0.034$~K/W. The pack current uses this branch, whereas heat uses Stage~1 only: because Stage~2 fits across high-power cutoffs (energy NRMSE 5.6\,\%, max 42.9~Wh), its implied voltage loss $I(V_\mathrm{ocv}-V_\mathrm{term})=7.73$~kW at 100~kW contradicts Stage~1's measured energy shortfall (4.05~kW); Stage~2 over-estimates current by $\approx4$\,\% (conservative for current only) and its voltage loss is not used as heat (\cref{sec:loads-batt,sec:chain}).
+\paragraph{Thermal path.} Each cell lies between two 2~mm oil gaps: $\mathrm{Nu}=7.54$, $D_h=4$~mm,
+$h=257$~W\,m$^{-2}$K$^{-1}$ at 35~\si{\celsius}, 21.6~m$^2$ per pack ($UA_\mathrm{film}=5.55$~kW/K). With half
+thickness 10~mm and $k_\perp=1.15$~W\,m$^{-1}$K$^{-1}$, adding $L/3k$ gives 3.18~kW/K to the mean cell temperature and
+a further $L/6k$ gives 2.62~kW/K to the core; cell time constant 221~s.
+\paragraph{Conservatism.} The heat lies $-0.8$ to $+3.8$\,\% from the energy balance and 1.10--1.50 times above the
+adiabatic surface-rise bound $q\ge mc\,\Delta T_s/t$. It is higher than the earlier $1.25\times0.65$~m$\Omega$ basis
+below 203~A per cell and lower above. The Arrhenius credit above the 25~\si{\celsius} data ($\times0.828$ at
+32~\si{\celsius}) is \emph{not} conservative. There are no data above 563~A (the 4.8\,C charge is 662~A) nor in charge.
+The stage-2 bench thermal fit under-predicts surface temperature by up to 9.8~K and is not used for cell temperatures.
+
+\subsection{Chiller}\label{app:models-chiller}
+\paragraph{Calibration.} (1) Valeo plate $132.8\times62$~mm: flow length 0.105~m and width 0.050~m (assumed), 0.4~mm Al,
+chevron angle $\phi=60^\circ$ (measured from the main flow axis), area enlargement 1.17, ports 16~mm. (2) Oil side after Martin \cite{martin1996},
+$\mathrm{Nu}=0.122\,\mathrm{Pr}^{1/3}(\xi\,\mathrm{Re}^2\sin2\phi)^{0.374}$ (viscosity-ratio factor $(\mu/\mu_w)^{1/6}$ omitted, which is non-conservative here because the oil is cooled toward $T_\mathrm{evap}=0$--5~\si{\celsius}, so $\mu_w>\mu$ and $(\mu/\mu_w)^{1/6}<1$, over-predicting $Q_\mathrm{max}$ by $4.1$--$4.9$\,\% at the sizing point, \cref{sec:error}; covered by the pessimistic $\times0.8$ capacity factor), $D_h=2B/1.17$, with Hagen--Martin friction factor $1/\sqrt{\xi}=\cos\phi/\sqrt{0.18\tan\phi+0.36\sin\phi+\xi_0/\cos\phi}+(1-\cos\phi)/\sqrt{3.8\,\xi_1}$ ($\xi_0=64/\mathrm{Re}$, $\xi_1=597/\mathrm{Re}+3.85$ for $\mathrm{Re}<2000$; $\xi_0=(1.8\log_{10}\mathrm{Re}-1.5)^{-2}$, $\xi_1=39/\mathrm{Re}^{0.289}$ for $\mathrm{Re}\ge2000$); refrigerant side
+$h=3000$~W\,m$^{-2}$K$^{-1}$ (assumed). (3) $\varepsilon=1-e^{-UA/C}$; $\Delta p$ = channel friction plus 1.5 port
+velocity heads; coolant properties at the mean of $T_\mathrm{in}$ and $T_\mathrm{evap}+10$~K. (4) Gap $B$ (0.6--2.0~mm
+in 0.05~mm steps) and plate number $N$ chosen to give the class rating and 10~kPa in water--glycol at 10~L/min,
+35~\si{\celsius} inlet, $T_\mathrm{evap}=5$~\si{\celsius}: 12~kW gives $N=49$, $B=0.60$~mm. The loop uses the
+equal-capacity 1.0~mm, 77-plate pack (\code{calc/phase2/total\_design/open\_items\_model.py}; D98; comparison across plate gaps in \cref{tab:gap}).
+(5) $\eta_{II}=0.445$ in \cref{eq:chiller-model} is the mean from two assumed COP points (3.5 at 25, 2.5 at
+40~\si{\celsius} ambient).
+\paragraph{Conservatism.} Not demonstrably conservative: a class mid-point, an assumed refrigerant-side $h$ and constant
+65~\si{\celsius} water--glycol properties. Against a measured R-1234yf EV heat pump \cite{song2023} (sink coolant
+temperature taken as ambient, $T_\mathrm{evap}=5$~\si{\celsius}) the model COP is 4.12, 3.09, 2.47 at 20, 30,
+40~\si{\celsius}, against 3.52, 3.05, 2.01 in cabin mode and 4.20, 3.87, inoperable in battery-chiller mode. Our
+40~\si{\celsius} cases therefore carry a refrigerant-side risk that the model cannot see.
+
+\subsection{Radiator}\label{app:models-rad}
+\paragraph{Data.} HYDAC OK-ELD catalogue \cite{hydac}, sizes 2--6: red curves of the embedded capacity chart, tracked
+pixel column by column (axes $x=92.5+2.825\dot V$, $y=580.5-11.275P$ in px, L/min, kW), 203 points at
+$\Delta T=40$~K, stated tolerance $\pm5$\,\%; fan air flows 910--5020~m$^3$/h. Test oil assumed 30~cSt,
+870~kg\,m$^{-3}$, 1900~J\,kg$^{-1}$K$^{-1}$, $k=0.13$~W\,m$^{-1}$K$^{-1}$.
+\paragraph{Procedure.} (1) Cross-flow effectiveness, both fluids unmixed, with the real air capacity rate at a fraction
+$\varphi$ of the fan flow. (2) $1/UA=1/(AV^m)+1/B_\mathrm{air}$ with one $m$ for the family and $A$, $B_\mathrm{air}$ per
+size, least squares on the relative capacity error, for $\varphi=0.6,0.8,1.0$: $m=0.68,0.76,0.91$. (3) OK-ELD~4.5 moved
+to AC-110 at 65~\si{\celsius} with the laminar developing-flow ratio $h\propto k^{2/3}(\rho c_p)^{1/3}$ (1.06, no
+viscosity credit). (4) Converted to the loop basis (infinite air capacity), minimum over $\varphi$: 323, 359, 386,
+406~W/K at 6, 8, 10, 12~L/min. (5) Power-law fit: $UA_{10}=384.2$~W/K, $n=0.329$ (\cref{eq:rad-model}). A turbulent
+oil-side assumption would give 25--40\,\% more.
+
+\subsection{Pumps}\label{app:models-pump}
+\paragraph{Concentric 200.} The data sheet prints a chart of flow against pressure rise at 1000--3500~rpm (six speeds) in
+Shell Spirax S6 at 95~\si{\celsius} \cite{concentric_200eop}. We digitised it (\code{digitise\_concentric200.py}; 138 points,
+0.6--5.0~bar) and fitted $Q=Dn-K_s\Delta p/\mu_\mathrm{ref}$ by least squares: $D=3.55$~cm$^3$/rev,
+$K_s=7.21\times10^{-13}$~m$^3$, RMSE 0.10 and maximum 0.24~L/min. The oil grade is not given, so
+$\mu_\mathrm{ref}=6.2$~mPa\,s assumes an ATF class (35 / 7.0~cSt at 40 / 100~\si{\celsius}, Walther line to 7.7~cSt,
+800~kg\,m$^{-3}$). The slip exponent and the torque come from the measured
+1.4~cm$^3$/rev gerotor pump of \cite{schumacher2024} (30--110~\si{\celsius}, 1000--5000~rpm; read from the PDF vector
+paths): slip is independent of speed ($\pm5$\,\%) and scales as $\mu^{-0.66}$ (the oil is not named; a standard
+lubricant viscosity is assumed). The torque fit to 20 efficiency points (15\,\% rms) is
+\begin{equation}
+T_\mathrm{sh}=D_r\Delta p+C_v\mu\omega D_r+f_p\,C_0D_r\Delta p+f_c\,c_0\frac{D}{D_\mathrm{ref}},\qquad D_r=\frac{D}{2\pi},
+\end{equation}
+$C_v=1.51\times10^4$, $C_0=0.219$, $c_0=0.0244$~Nm, $D_\mathrm{ref}=1.4$~cm$^3$/rev. One test pressure cannot separate
+the two constant-loss terms: default $f_p=f_c=0.5$, pessimistic 1 and 1. The torque transfer to the larger pump is a size
+scaling, so the model is only partly conservative; electrical power at low $\Delta p$ is the uncertain part.
+\paragraph{MAHLE eP80 (record only since D100).} $\Delta p=a_0s^2+a_1s\dot V+a_2\dot V^2$ fitted to seven points of the
+Pierburg CWA400 curve \cite{pierburg_cwa400} ($a_0=81.39$~kPa, $a_1=285.7$~Pa\,min/L, $a_2=-1.835$~Pa\,(min/L)$^2$),
+scaled to the platform limits of 2~bar and 235~L/min \cite{mahle_ep80}; efficiency parabola from 0.48; viscosity
+correction after ANSI/HI 9.6.7 \cite{hi967}, $B=16.5\,\nu^{0.5}H^{0.0625}/(Q^{0.375}N^{0.25})$ with $\nu$ in cSt, $H$ in m, $Q$ in m$^3$/h and $N$ in rpm.
+
+\subsection{Fitted parameters and fit quality}\label{app:models-scores}
+{\raggedright All scores are in-sample (\code{results/phase2/component\_remodel/model\_summary.json}); NRMSE is RMSE over the mean
+magnitude of the data. Calibrations with as many unknowns as data (chiller gap and plate
+number, $\eta_{II}$) have no score.\par}
+\begin{table}[H]\centering\footnotesize
+\caption{Fit quality on the fitted quantity ($N$ points, $p$ parameters).}\label{tab:fit-scores}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Fit & $N$ & $p$ & RMSE & NRMSE & max & $R^2$\\\midrule
+Motor map A, loss & 27\,349 & 6 & 0.53 kW & 13.0\,\% & 3.9 kW & 0.965\\
+\quad same, efficiency & & & 1.66 pt & 1.8\,\% & 8.8 pt & 0.577\\
+Motor map B, loss & 25\,394 & 6 & 0.70 kW & 17.9\,\% & 6.3 kW & 0.930\\
+\quad same, efficiency & & & 1.12 pt & 1.2\,\% & 17.5 pt & 0.821\\
+Inverter $E_\mathrm{on}+E_\mathrm{off}$ & 5 & 2 & 0.33 mJ & 0.8\,\% & 0.50 mJ & 0.99986\\
+Inverter $R_\mathrm{DS(on)}(T)$ & 6 & 3 & 0.003 m$\Omega$ & 0.08\,\% & 0.005 m$\Omega$ & 0.99998\\
+Battery heat per cell & 7 & 3 & 0.41 W & 0.6\,\% & 0.89 W & 0.99992\\
+Battery runs, energy & 13 & 6 (shared) & 20.8 Wh & 5.6\,\% & 42.9 Wh & 0.939\\
+\quad runtime & 13 & & 69 s & 1.6\,\% & 113 s & 0.99995\\
+\quad surface temperature & 13 & & 4.1 K & 8.6\,\% & 9.8 K & 0.795\\
+Radiator family, $\varphi=0.6$ & 203 & 13 & 0.45 kW & 2.7\,\% & 1.44 kW & 0.9973\\
+Radiator family, $\varphi=0.8$ & 203 & 13 & 0.22 kW & 1.3\,\% & 0.86 kW & 0.9994\\
+Radiator family, $\varphi=1.0$ & 203 & 13 & 0.25 kW & 1.5\,\% & 0.97 kW & 0.9992\\
+Radiator loop power law & 4 & 2 & 2.0 W/K & 0.55\,\% & 2.4 W/K & 0.996\\
+Concentric 200 chart, flow & 138 & 2 & 0.10 L/min & 1.7\,\% & 0.24 L/min & 0.999\\
+CWA400 curve & 7 & 3 & 0.94 kPa & 1.2\,\% & 2.0 kPa & 0.994\\\bottomrule
+\end{tabular}
+\end{table}
+The motor loss is the least certain fitted quantity, and the 1.8-fold difference between the two maps is larger than any
+fit error. The inverter and battery fits are tight but rest on few points; the family checks test how far they carry.
+
+\subsection{Family checks}\label{app:models-family}
+One data sheet per part leaves values open. We therefore take a physical law with the right form, fit it on family
+members that do publish the missing curve, and test it on held-out data (\code{family\_priors.py};
+\cref{fig:family}). Changes adopted from these checks: AC-110 viscosity below 40~\si{\celsius} now follows a Walther
+(ASTM D341) line through the 0 and 40~\si{\celsius} data (D93); the pump slip and torque law and the eP80
+viscosity correction (D93); the radiator model (D92).
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fp_family.png}
+\caption{Family checks: (a) Walther hold-out errors; (b) gerotor slip against viscosity; (c) HYDAC OK-ELD family;
+(d) radiator $UA$ (prototype and present loop models) against the family estimate; (e) chiller capacity against refrigerant-side $h$ (open diamonds Cooper, filled with the superheat-zone allowance); (f) battery
+heat-law hold-out (\code{tools/phase2/component\_remodel/make\_family\_figs.py}).}\label{fig:family}
+\end{figure}
+\begin{itemize}\itemsep0pt
+\item \textbf{AC-110 viscosity.} Walther through 40/100~\si{\celsius} over-predicts the 0~\si{\celsius} value of the five
+AmpCool grades by 0 to 4.9\,\% (AC-110: 4.9\,\%); on PAO~4 it is 124\,\% high at $-40$~\si{\celsius}. At
+70~\si{\celsius} it is 12.5\,\% below the value used in \cite{kemerli2025}; the pessimistic set, with
+$\times1.12$, covers all but about 2\,\% of it. Measured sub-zero values are still requested.
+\item \textbf{Pump.} With $D$ and $K_s$ fitted to the chart, a laminar slip exponent instead of 0.66 changes the speed
+by less than 25~rpm at the four check points; the family gives a hydro-mechanical efficiency of only 0.27--0.55 at the
+normal point.
+\item \textbf{Battery.} Fitted on the lower three quarters of the current range, \cref{eq:batt-heat} predicts the top
+points of two BYD LFP cells within 3\,\% at 1.3--1.5-fold extrapolation (single-resistance forms: 17--39\,\%); on an NMC
+4680 cell it is up to 19\,\% low. The 662~A charge ($\times1.18$) is thus expected within about 3\,\% for LFP, in
+discharge.
+\item \textbf{Chiller.} The Cooper correlation \cite{cooper1984}, with a superheat-zone allowance, gives a capacity
+factor of 0.97--1.01; across $h=2000$--5000~W\,m$^{-2}$K$^{-1}$ the capacity moves $-10$ to $+9$\,\%.
+\item \textbf{Inverter.} Four Wolfspeed 1200~V SiC modules give a voltage exponent of 1.21--1.43 (one outlier 2.3),
+changing the 100~kW heat by at most 5\,\% at 650~V; their maximum/typical $R_\mathrm{DS(on)}$ is 1.30--1.42.
+Numerical integration matches the closed form within 1.2\,\%; neglected dead-time conduction adds 2--4\,\% (0.5~\si{\micro\second},
+4~V assumed). No independent loss measurement of this module was found.
+\item \textbf{Not covered:} motor (bounded by its two maps), inverter junction path (CFD), small parts.
+\end{itemize}
+
+\subsection{Conservatism and the pessimistic whole-loop check}\label{app:models-pess}
+\begin{table}[H]\centering\footnotesize
+\caption{Conservatism per model and the pessimistic setting (applied all at once by
+\code{model\_conservatism.apply\_pessimistic()}).}\label{tab:pess-set}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Model & Default conservative? & Pessimistic setting\\\midrule
+Motor & against map B yes; between the two maps & default $\times1.344$ ($=\text{BW}\times1.81$, map A level)\\
+Inverter & switching energy yes; typical $R_\mathrm{DS(on)}$ no & $R_\mathrm{DS(on)}\times1.345$, switching energy $\times1.3$\\
+Battery heat & at 25~\si{\celsius}, $\le563$~A yes; warm-cell credit no & $\times1.10$, no Arrhenius credit above 25~\si{\celsius}\\
+Chiller & no (class calibration) & capacity $\times0.8$, $\Delta p\times1.3$, COP $\times0.8$\\
+Radiator & yes (family lower bound) & $UA\times0.9$\\
+AC-110 viscosity & slightly thin near 70~\si{\celsius} & $\times1.12$\\
+Pumps & partly & slip $\times1.5$, $f_p=f_c=1$, $\eta_\mathrm{mc}=0.75$\\\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\caption{Pessimistic set through the loop (\code{results/phase2/component\_remodel/model\_conservatism.json});
+default values in parentheses.}\label{tab:pess-loop}
+\begin{tabularx}{\textwidth}{@{}lrrr>{\raggedright\arraybackslash}X@{}}\toprule
+Case & Loop heat [kW] & Aux [W] & $T_j$ [\si{\celsius}] & Battery inlet held (target 30~\si{\celsius})\\\midrule
+55 kW, 25 \si{\celsius} & 8.16 (6.18) & 475 (121) & 54.9 (50.3) & 30.0\\
+55 kW, 40 \si{\celsius} & 8.16 (6.18) & 2563 (1349) & 53.8 (48.0) & 30.0\\
+100 kW, 25 \si{\celsius} & 19.70 (14.89) & 3034 (845) & 87.9 (74.7) & 30.0\\
+100 kW, 40 \si{\celsius} & 19.70 (14.88) & 5772 (3113) & 87.9 (73.4) & short 2.47 kW at 30; holds 38.0 ($T_j$ 97, motor out 99~\si{\celsius})\\
+150 kW, 25 \si{\celsius} & 23.12 (17.60) & 3499 (971) & 126.2 (99.9) & no steady state (motor outlet $>100$~\si{\celsius} from a 32~\si{\celsius} inlet)\\
+150 kW, 40 \si{\celsius} & 23.12 (17.60) & 6481 (3318) & 126.2 (99.7) & no steady state up to 52~\si{\celsius}\\\bottomrule
+\end{tabularx}
+\end{table}
+\noindent The $T_j$ and auxiliary power of the unclosed rows are those of the 30~\si{\celsius} target column in the
+result file, not of a steady operating state. Up to 100~kW every thermal hard limit holds even with all models pessimistic
+(at 100~kW, 40~\si{\celsius} the held 38.0~\si{\celsius} inlet gives a hottest cell core of 51.0~\si{\celsius} including $\approx0.8$~K weakest-gap maldistribution, margin 1.0~K to 52~\si{\celsius}). P1 stays at or below about 3000~rpm throughout (2941~rpm at 100~kW / 25~\si{\celsius} at 30~\si{\celsius} oil, 2972~rpm
+at its warm suction; 2967 / 3000~rpm at the held 100~kW / 40~\si{\celsius} state; \cref{sec:error}). The
+30~\si{\celsius} battery-inlet target at 40~\si{\celsius} above 55~kW, and any steady state at 150~kW, may be claimed only
+``with the default models'' (rule D86). 150~kW is treated as a time-limited event (\cref{sec:p150}).
+
+\subsection{Refitting to measurements}\label{app:models-refit}
+Fits work on instances; a variant never patches a model class.
+\begin{table}[H]\centering\footnotesize
+\caption{Measurements and the function that re-fits each model.}\label{tab:models-refit}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Model & Measure & Call\\\midrule
+Motor & dynamometer map $(n,T,\eta)$ at our oil flow and 650~V & \code{fit\_motor}, then \code{Motor(c=...)}\\
+Inverter & heat at several $(P_\mathrm{ac},V_\mathrm{dc},T_\mathrm{in})$ & \code{fit\_inverter\_scale}\\
+Battery & constant-power discharges; charge runs at 3--5\,C & \code{fit\_cell\_heat}, \code{fit\_cell}\\
+Chiller & capacity at $(T_\mathrm{in},\dot V,T_\mathrm{evap})$ in AC-110 & \code{fit\_chiller\_UA}\\
+Radiator & chart or bench $UA(\dot V)$ in AC-110 & \code{fit\_radiator\_ua} (catalogue family)\\
+Pumps & flow against speed at 2--3 heads, electrical power & \code{fit\_pd\_pump}, \code{fit\_centrifugal}\\\bottomrule
+\end{tabularx}
+\end{table}
+Open data: motor loss map at 650--700~V (B20); inverter loss run in the maker's tool (B23); charge-direction cell data
+(B21); chiller oil-side rating and gap (B16); radiator in thin oil (B22); pump chart-oil grade and AC-110 slip and motor current (B24).

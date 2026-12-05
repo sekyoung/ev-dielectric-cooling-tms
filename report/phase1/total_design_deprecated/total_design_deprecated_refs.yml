@@ -1,0 +1,250 @@
+# References of report/phase2/total_design/total_design_notes.typ (Hayagriva format, rendered by Typst's bibliography, IEEE style).
+# Entries shared with report/phase1/battery/battery_refs.yml are copied with the same keys. Papers in refs/ are named in 'note'.
+# Only cited entries are printed. Battery-gap literature (Zhao, Suresh, Dhamodharan, Wang 2025) is cited in battery_notes.typ.
+
+doe2017:
+  type: report
+  title: Electrical and Electronics Technical Team Roadmap
+  author: U.S. DRIVE
+  organization: U.S. Department of Energy
+  date: 2017-10
+  note: "App. A (comparison basis: 100 kW, Δp ≤ 2 psi, ≤ 10 L/min, 1 mm particles); refs/USDRIVE_2017_EETT-Roadmap.pdf"
+
+doe2024:
+  type: report
+  title: Electric Drive Technical Team Roadmap
+  author: U.S. DRIVE
+  organization: U.S. Department of Energy
+  date: 2024
+  note: refs/USDRIVE_2024_EDTT-Roadmap.pdf
+
+usabc2025:
+  type: report
+  title: USABC Goals for Advanced Batteries for Light Duty Electric Vehicles
+  author: USABC (USCAR)
+  date: 2025-10-06
+  note: "Appendix A, EV performance targets; refs/USABC_2025_EV-performance-targets.pdf"
+
+sdi94:
+  type: report
+  title: Introduction of Samsung SDI's 94Ah cells
+  author: Samsung SDI
+  date: 2015
+  url: https://files.gwl.eu/inc/_doc/attach/StoItem/7213/Samsung_SDI_94Ah_Datasheet.pdf
+  note: "pp. 3–6 (2.70–4.15 V, 2.0–2.1 kg, 0.75–0.99 mΩ DCIR); refs/datasheets/Samsung_SDI_94Ah_Datasheet.pdf"
+
+ampcool:
+  type: report
+  title: AmpCool AC-100 Series Dielectric Coolants, technical data sheet
+  author: AmpCool
+  date: 2026-05-05
+  note: refs/datasheets/AmpCool_AC-1XX_TDS_2026-06.pdf
+
+das2026:
+  type: article
+  title: "Advances in thermal management optimization for small electric vehicles using lithium-ion batteries: a comprehensive review"
+  author: ["Das, Kaushik", "Rawat, Sandeep", "Saini, Devender Kumar"]
+  date: 2026
+  page-range: 118–139
+  serial-number:
+    doi: 10.1093/ce/zkaf065
+  parent:
+    type: periodical
+    title: Clean Energy
+    volume: 10
+  note: refs/Das_2026_CleanEnergy_small-EV-BTMS-review.pdf
+
+esen2026:
+  type: article
+  title: "Integrated thermal management strategies for electric vehicles: a system-level review of battery cooling, heat pump technologies, PCM integration, and cold-climate performance"
+  author: ["Esen, Dilek Özlem", "Shabaneh, Sief Addeen Yacoub A."]
+  date: 2026
+  page-range: 4891–4924
+  serial-number:
+    doi: 10.1007/s10973-026-15364-z
+  parent:
+    type: periodical
+    title: Journal of Thermal Analysis and Calorimetry
+    volume: 151
+  note: refs/Esen_2026_JTAC_integrated-TMS-heat-pump-cold-climate-review.pdf
+
+shah1978:
+  type: book
+  title: Laminar Flow Forced Convection in Ducts
+  author: ["Shah, R. K.", "London, A. L."]
+  publisher: Academic Press
+  date: 1978
+
+batemo_blade2:
+  type: web
+  title: "Batemo Cell Explorer: BYD Blade 2.0 (141 Ah, 1002 A)"
+  author: Batemo GmbH
+  url: https://www.batemo.com/products/batemo-cell-explorer/byd-blade-2-0/
+  note: "lab-measured 430×126×20.5 mm, 2.50 kg, 140.88 Ah, 3.24 V mean, 183 Wh/kg, 409 Wh/L, 1182 W/kg peak; refs/datasheets/Batemo_CellExplorer_BYD-Blade-2-0.html"
+
+byd2026:
+  type: web
+  title: BYD Unveils 2nd Generation Blade Battery and FLASH Charging Technology
+  author: BYD Co. Ltd.
+  date: 2026-03-05
+  url: https://www.byd.com/za/news-list/byd-unveils-2nd-generation-blade-battery-and-flash-charging-technologyw
+  note: "10–70% SOC in 5 min, 10–97% SOC in 9 min (-30 °C 20–97% in 12 min); refs/datasheets/BYD_Blade2_2026-03_Launch.html"
+
+incropera2011:
+  type: book
+  title: Fundamentals of Heat and Mass Transfer
+  author: ["Bergman, T. L.", "Lavine, A. S.", "Incropera, F. P.", "DeWitt, D. P."]
+  edition: 7
+  publisher: Wiley
+  date: 2011
+  note: "Ch. 11 (effectiveness–NTU; C_r → 0: ε = 1 − exp(−NTU))"
+
+kemerli2025:
+  type: article
+  title: Thermal performance of triply periodic minimal surface lattice structures in single-phase dielectric fluid cooling of power electronics
+  author: ["Kemerli, U.", "Moreno, G.", "Chaudhary, R.", "Narumanchi, S.", "Joshi, Y."]
+  date: 2025
+  page-range: "111501"
+  parent:
+    type: periodical
+    title: ASME Journal of Heat and Mass Transfer
+    volume: 147
+    issue: 11
+  note: refs/Kemerli-Moreno_2025_JHMT_TPMS-gyroid-lattice-AC110-dielectric-cooling.pdf
+
+osman2024:
+  type: article
+  title: Automotive silicon carbide power module cooling with a novel modular manifold and embedded heat sink
+  author: ["Osman, A.", "Moreno, G.", "Myers, S.", "Major, J.", "Feng, X.", "Narumanchi, S.", "Joshi, Y."]
+  date: 2024
+  page-range: "021007"
+  parent:
+    type: periodical
+    title: ASME Journal of Electronic Packaging
+    volume: 146
+    issue: 2
+  note: refs/Osman_2024_JEP_SiC-modular-manifold-embedded-heat-sink.pdf
+
+nrel17:
+  type: report
+  title: Electrification Annual Progress Report FY2017
+  author: U.S. Department of Energy
+  date: 2018
+  note: 2015 BMW i3 motor thermal tests (NREL)
+
+hydac:
+  type: report
+  title: OK-ELD mobile oil coolers, data sheet E 5.805.3/08.16
+  author: HYDAC
+  date: 2016-08
+  note: refs/datasheets/Hydac_OK-ELD_E5805-3-08-16.html
+
+farrington1999:
+  type: article
+  title: Opportunities to reduce air-conditioning loads through lower cabin soak temperatures
+  author: ["Farrington, R.", "Cuddy, M.", "Keyser, M.", "Rugh, J."]
+  date: 1999-10
+  serial-number: NREL/CP-540-26615
+  parent:
+    type: proceedings
+    title: 16th Electric Vehicle Symposium (EVS-16), Beijing
+  note: "peak A/C 7 kW thermal, net COP 2.33 → 3 kW electrical; ≈ 1 kW steady for a small sedan; refs/Farrington_1999_NREL-EVS16_AC-loads-cabin-soak.pdf"
+
+adac2024:
+  type: web
+  title: "ADAC test reveals the effects of air conditioning on electric cars' range"
+  author: McDee, Max
+  date: 2024-08-05
+  url: https://www.arenaev.com/air_conditioning_vs_electric_car_range-news-3792.php
+  note: "secondary report of an ADAC lab test (Tesla Model Y, 35 °C outside, 20 °C inside, 8 h): 1.3–1.5 kW to hold the cabin; ADAC source https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/elektroauto-reichweite-klimaanlage-verbrauch/ (not read)"
+
+doe2024cold:
+  type: report
+  title: Impact of Cold Ambient Temperature and Extreme Conditions on Electric Vehicles
+  author: ["Walsh, Patrick", "Isaac, Raphael", "Vijayagopal, Ram", "Rousseau, Aymeric", "Seo, Jigu", "Kim, Namdoo"]
+  organization: U.S. Department of Energy, Vehicle Technologies Office (program record; ANL dynamometer tests)
+  date: 2024-09-12
+  url: https://www.energy.gov/sites/default/files/2024-10/Impact_of_Cold_Ambient_Temperature_on_BEV_Performance_v15_TechEditFinal_12Sep2024__0.pdf
+  note: "Fig. 6: HVAC incl. battery thermal management 1.8–3.7 kW at 0/20 °F; refs/DOE-ANL_2024_program-record_cold-ambient-BEV.pdf"
+
+p3_2024:
+  type: report
+  title: "Cell behavior at low temperatures and the importance of preconditioning"
+  author: ["Hackmann, Markus", "Miller, Ines", "Meister, Alexander", "Daake, Christian"]
+  organization: P3 automotive GmbH (white paper, version 1.0)
+  date: 2022-03-14
+  url: https://www.p3-group.com/wp-content/uploads/2024/04/P3-Cell_behavior_at_low_temperatures.pdf
+  note: "summary p. 2: internal resistance ≈ 5× at −20 °C vs room temperature (Li-ion in general; resistance-vs-temperature chart marked 'illustrative'); LFP cathode charge-transfer resistance 3× at −20 °C, citing Ma et al. 2018 (Prog. Nat. Sci. 28(6)). Original link 404 on 2026-11-25; read from the Wayback Machine copy; refs/Hackmann_2022_P3_cell-behaviour-low-temperatures.pdf"
+
+wu2021:
+  type: article
+  title: Effects of temperature on electrochemical impedance spectroscopy of the LiFePO4 battery
+  author: ["Wu, Xijin", "He, Zhenyu", "Wang, Tianqi", "Li, Xin", "Yang, Dongmei", "Wang, Qingshan", "Li, Yan"]
+  date: 2021
+  page-range: "012220"
+  serial-number:
+    doi: 10.1088/1755-1315/675/1/012220
+  parent:
+    type: periodical
+    title: "IOP Conference Series: Earth and Environmental Science"
+    volume: 675
+  note: "open access; prismatic 40 Ah LFP (Lixin), EIS at 100 % SOC, Table 2: R_Ω 4.92/4.65/4.40/4.17 mΩ, R_ct 34.08/7.47/4.61/4.24 mΩ at −20/5/25/45 °C; refs/Wu_2021_IOP-EES_LFP-EIS-temperature.pdf"
+
+concentric_200eop:
+  type: report
+  title: Electric Oil Pump (200 Series integrated oil pump), technical data sheet
+  author: Concentric AB
+  date: 2023-09
+  url: https://www.concentricab.com/content/uploads/2023/09/IntegratedOilPumpDataSheet.pdf
+  note: refs/datasheets/Concentric_200Series_eOP_Datasheet.pdf
+
+emp_op80:
+  type: report
+  title: "Quick Start Guide: OP80, OP40 and OP3530 electric oil pumps"
+  author: Engineered Machined Products (EMP)
+  date: 2023-01-05
+  url: https://www.emp-corp.com/wp-content/uploads/2021/04/Quick-Start-Guide_OP3530_OP40_OP80.pdf
+  note: refs/datasheets/EMP_OP80_QuickStartGuide.pdf
+
+mahle_ep80:
+  type: web
+  title: Motors for electric pumps for water and other liquids (eP80 platform)
+  author: MAHLE GmbH
+  date: 2026
+  url: https://www.mahle.com/en/products-and-services/passenger-cars/mechatronics/motors-for-electric-pumps-for-water-and-other-liquids/
+  note: refs/datasheets/MAHLE_eP80_ProductPage.html
+
+concentric_600w:
+  type: report
+  title: 600W Electric Water Pump, technical data sheet
+  author: Concentric AB
+  date: 2024-04
+  url: https://www.concentricab.com/content/uploads/2024/04/600WPumpDataSheet-1.pdf
+  note: refs/datasheets/Concentric_600W_eWP_Datasheet.pdf
+
+pierburg_cwa400:
+  type: report
+  title: Pierburg CWA400 (PWM version) electric water pump, technical data sheet
+  author: Pierburg GmbH / Tecomotive
+  date: 2024
+  url: https://tecomotive.com/download/datasheets/CWA400_PWM_EN.pdf
+  note: refs/datasheets/Pierburg_CWA400_Datasheet_EN.pdf
+
+bw_hvh250_sheet:
+  type: report
+  title: HVH250 electric motor series for electric and hybrid vehicles, product sheet
+  author: BorgWarner
+  note: refs/datasheets/BorgWarner_HVH250_ProductSheet.pdf
+
+remy_hvh250_specs:
+  type: report
+  title: HVH250-090 IPM-OC motor specifications (preliminary)
+  author: Remy International
+  date: 2010-10
+  note: refs/datasheets/Remy_HVH250_090_115_Specs_2010.pdf
+
+yasa_p400r:
+  type: report
+  title: YASA P400 R series datasheet, rev. 13 (June 2019)
+  author: YASA Ltd.
+  note: refs/datasheets/YASA_P400R_Datasheet_Rev14.pdf

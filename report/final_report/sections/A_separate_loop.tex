@@ -1,0 +1,74 @@
+\section{Separate-loop baseline}\label{app:separate}
+\subsection{Layout}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{td_separate.png}
+\caption{Separate-loop baseline at \SI{100}{\kilo\watt} and \SI{40}{\celsius} (\code{make\_separate\_pid\_fig.py}, from \code{separate\_model.json}). The integrated P\&ID is \cref{fig:pid}.}\label{fig:separate}
+\end{figure}
+\begin{itemize}
+ \item \textbf{Drive loop:} tank 1 and strainer F1, pump, filter F2, inverter, motor spray (43 holes of \SI{1.2}{mm}, one more than the integrated ring), bypass valve V3, radiator, tank 1; relief V4.
+ \item \textbf{Battery loop:} tank 2 and F1, pump, F2, battery, chiller, tank 2; its own relief V4.
+ \item \textbf{Refrigerant loop} (R-1234yf): compressor, condenser, expansion valve, chiller; separate from AC-110 as the brief requires.
+ \item \textbf{Sensors:} pressure at the drive-pump outlet; temperatures at the inverter inlet, motor outlet, battery inlet and battery outlet; a level switch on each tank and a clogging indicator on each F2 (assumed, as in the integrated loop).
+\end{itemize}
+
+\subsection{Model}
+Component models, heat loads, hydraulics, pumps and chiller are those of the integrated loop (\code{loop\_model.py}). The drive loop runs at \SI{10}{\litre\per\minute}, fixed by the DOE flow caps of inverter and motor and by the \SI{13.8}{\kilo\pascal} point of the spray ring. The separate design's ring has the smallest number of \SI{1.2}{mm} holes that meets \SI{13.8}{\kilo\pascal} in every case: 43, against 42 in the integrated loop (with 42 holes it would reach \SI{13.87}{\kilo\pascal} at \SI{55}{\kilo\watt} and \SI{25}{\celsius}, where the oil is coldest). All drive heat $Q$ goes to the radiator, so at steady state the inverter inlet equals the radiator outlet:
+\begin{equation}
+ T_\mathrm{inv,in} = T_\mathrm{amb} + \frac{Q\,e}{C\,(1-e)}, \qquad e = \exp(-UA/C), \label{eq:sepinv}
+\end{equation}
+with $C$ the oil capacity rate and $UA$ the radiator conductance (\SI{384}{\watt\per\kelvin} at \SI{10}{\litre\per\minute}). The battery loop is run at \SI{10}{\litre\per\minute} by choice (no DOE flow cap applies to the battery; its pump draws only \SI{25.9}{\watt}, so a higher flow such as \SI{18}{\litre\per\minute} would match the integrated battery rise) through the \SI{12}{\kilo\watt}-class chiller, which must deliver the whole battery heat at a \SI{30}{\celsius} outlet with an evaporating temperature $\ge$\SI{0}{\celsius}; the evaporating temperature sets the COP. Limits: inverter inlet $\le$\SI{65}{\celsius} (our basis), motor outlet $\le$\SI{100}{\celsius}, motor inlet $\le$\SI{85}{\celsius}, $T_j \le$ \SI{150}{\celsius}, chiller capacity.
+
+\subsection{Results}
+\begin{table}[H]\centering\small
+\caption{Integrated against separate loops (\code{separate\_model.json}). Auxiliary power is compressor plus pumps; the radiator fan (\SI{0.30}{\kilo\watt}, to be added to every entry) is equal in both. The \SI{150}{\kilo\watt} rows carry the battery heat of the \SI{30}{\second} pulse (\SI{55}{\kilo\watt}).}\label{tab:sepcases}
+\begin{tabular}{lrrrrl}\toprule
+ & \multicolumn{2}{c}{Integrated} & \multicolumn{2}{c}{Separate} & \\
+Case & aux [W] & $T_j$ [°C] & aux [W] & $T_j$ / inverter in / motor out [°C] & Separate result\\\midrule
+55\,kW, 25\,°C & 121 & 50 & 182 & 46 / 31 / 47 & feasible\\
+55\,kW, 40\,°C & 1349 & 48 & 338 & 62 / 46 / 62 & feasible\\
+100\,kW, 25\,°C & 845 & 75 & 508 & 75 / 39 / 75 & feasible\\
+100\,kW, 40\,°C & 3113 & 73 & 963 & 92 / 54 / 90 & feasible\\
+150\,kW, 25\,°C & 971 & 100 & 178 & 117 / 46 / 99 & feasible\\
+150\,kW, 40\,°C & 3318 & 100 & 336 & 136 / 62 / 114 & fails (motor outlet)\\\bottomrule
+\end{tabular}
+
+\end{table}
+All integrated cases are feasible.
+\begin{table}[H]\centering\small
+\caption{Parts, mass and inventory of the differing equipment (radiator, chiller and fast-charge set are common and excluded; totals summed from unrounded values). If the separate battery loop also carries a fast-charge isolation valve, the delta is 2 parts and \SI{4.7}{\kilo\gram} wet (\SI{3.0}{\kilo\gram} dry).}\label{tab:sepmass}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+ & Integrated & Separate\\\midrule
+Hydraulic parts & 10: two pumps, V1, V3, V4, P2 check, P1 iso, F1, F2, one tank (\SI{4.9}{\litre} computed, \SI{5}{\litre} nominal) & 11: two pumps, V3, two each of V4, F1, F2, two tanks\\
+Sensors & 9: six NTC, one pressure, F2 clogging indicator, level switch & 9: four NTC, one pressure, two clogging indicators, two level switches\\
+Control outputs (integral to the parts above) & 5: P1 and P2 speed, V1, V3, P1 iso & 3: two pump speeds, V3\\
+Thermal controller (assumed) & 1 & 1\\
+Parts with sensors and controller & 20 & 21\\
+Balance-of-loop mass & \SI{9.7}{\kilo\gram} & \SI{12.2}{\kilo\gram}\\
+AC-110 inventory (circuits plus \SI{1}{\litre} reserve per tank; integrated \SI{42.4}{\litre} with FC stubs and filter) & \SI{39.5}{\litre} (\SI{31.9}{\kilo\gram}) & \SI{41.5}{\litre} (\SI{33.5}{\kilo\gram})\\
+Total of the differing basis & \SI{41.6}{\kilo\gram} & \SI{45.7}{\kilo\gram}\\
+Hose length (assumed for mass; \SI{6}{\metre} hydraulic placeholder, \SI{9.2}{\metre} routing est.) & \SI{7}{\metre} & \SI{12}{\metre}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cost of the differing parts}
+The separate design adds the parts of \cref{tab:sepcost} and saves the split valve V1 (USD 50--150, estimate; sold on quotation only; the added P2 check and P1 isolation valves are likewise quote-only and not yet priced). The net difference is about USD 370--870 (preliminary) more for the separate loops. These are single-unit or list prices, not volume prices, and the estimates must be replaced by quotations (\cref{sec:cost}).
+\begin{table}[H]\centering\small
+\caption{Parts added by the separate loops (W: web price of 30 November 2026; E: our estimate).}\label{tab:sepcost}
+\begin{tabular}{llp{7cm}}\toprule
+Part & USD & Basis\\\midrule
+HYDAC LF 30 filter & 342--408 & W (motion.com)\\
+Relief cartridge & 40--120 & E\\
+Strainer & 20--60 & E\\
+Second tank & 50--150 & E\\
+5\,m of oil hose & 50--125 & E, USD 10--25 per metre\\
+2\,L of AC-110 & 20--60 & E, USD 10--30 per litre; price not published\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretation}
+\begin{enumerate}
+ \item Where both work, the separate loops need $1.7$ to $5.4$ times less auxiliary power at every point except \SI{55}{\kilo\watt} and \SI{25}{\celsius}, where the integrated loop needs \SI{61}{\watt} less (121 against \SI{182}{\watt}, a factor 1.5). In the integrated loop the radiator outlet (\SI{49}{\celsius} at the sizing point) returns to the battery inlet, so the chiller must over-cool its stream to \SI{14.9}{\celsius} (evaporating temperature \SI{5.1}{\celsius}, COP 2.5). In the separate drive loop the radiator outlet goes back to the inverter (\SI{54}{\celsius}, within the \SI{65}{\celsius} limit), and the battery chiller evaporates at about \SI{25}{\celsius}. At \SI{55}{\kilo\watt} and \SI{25}{\celsius} the cheap radiator duty of the integrated loop needs little compressor work, while the separate design still runs its battery chiller and two pumps; the \SI{61}{\watt} difference is about one fifth of the \SI{0.30}{\kilo\watt} radiator fan.
+ \item Only the integrated loop covers \SI{150}{\kilo\watt} at \SI{40}{\celsius} (battery heat of the \SI{30}{\second} pulse, \SI{55}{\kilo\watt}). A single \SI{10}{\litre\per\minute} drive loop through one radiator holds it at \SI{25}{\celsius} (motor outlet \SI{99}{\celsius}) but not at \SI{40}{\celsius}; the integrated loop adds the chiller to the drive heat path and the boost flow.
+ \item At \SI{40}{\celsius} the integrated loop runs the inverter \SIrange{14}{37}{\kelvin} cooler; at \SI{25}{\celsius} between \SI{4}{\kelvin} warmer and \SI{17}{\kelvin} cooler. With the P2 check and P1 isolation valves counted, it saves one hydraulic part (two if the separate battery loop also isolates its pump for fast charging) and \SI{4.2}{\kilo\gram} wet (\SI{2.5}{\kilo\gram} dry).
+ \item The mixing penalty motivates layout M1 of \cref{app:flowpath}.
+\end{enumerate}

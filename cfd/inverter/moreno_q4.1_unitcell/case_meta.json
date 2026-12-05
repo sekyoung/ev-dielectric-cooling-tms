@@ -1,0 +1,28 @@
+{
+ "paper": "Moreno 2022 TPEL",
+ "mode": "unitcell",
+ "fluid": {
+  "rho": 793.0,
+  "cp": 2308.0,
+  "k": 0.14,
+  "mu": 0.0091,
+  "name": "Alpha 6 (fluid A)"
+ },
+ "flow_total_lpm": 4.1,
+ "Q_quarter": 1.423611111111111e-06,
+ "v_slot": 0.32539682539682535,
+ "Re_slot": 99.24603174603173,
+ "Pr": 150.01999999999998,
+ "q": 500000.0,
+ "T_in": 343.15,
+ "k_cu": 390.0,
+ "fin": 0.0002,
+ "pitch": 0.000625,
+ "slot_half": 0.000875,
+ "X1": 0.005,
+ "Y1": 0.005,
+ "t_base": 0.002,
+ "H_fin": 0.004,
+ "heater_quarter": null,
+ "cells": 530000
+}

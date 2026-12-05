@@ -1,0 +1,41 @@
+\section{Cold start at $-20$\,°C}\label{sec:cold}
+\subsection{Pump and battery heat}
+At \SI{-20}{\celsius} (V3 bypassing the radiator, P2 off, V1 splitting the flow between the 42-hole spray ring and the chiller) the main pump delivers \SI{8.5}{\litre\per\minute} (motor \SI{6.9}{\litre\per\minute}, chiller \SI{1.6}{\litre\per\minute}) at \SI{174}{\kilo\pascal}. The flow is limited by the \SI{170}{\kilo\pascal} relief V4, which leaves no pressure margin; the spray drop (\SI{6.9}{\kilo\pascal}) is below its \SI{13.8}{\kilo\pascal} cap. Piping (\SI{71}{\kilo\pascal}), filter F2 (\SI{53}{\kilo\pascal}) and the inverter core (\SI{28}{\kilo\pascal}, CFD value scaled as laminar) dominate (\code{coldstart\_model.py}). At \num{154}\,cSt (Walther extrapolation below the \SI{0}{\celsius} datasheet point, \cref{sec:fluid}) the spray holes run at low Reynolds number, where the $C_d=0.6$ orifice law underpredicts their drop, so the motor-side flow is optimistic.
+The pump model gives \SI{2453}{rpm}, volumetric efficiency 0.98 and \SI{136}{\watt}, dominated by viscous friction (hydromechanical efficiency 0.23, extrapolated beyond the measured friction data); the pump is sufficient. The slip law is extrapolated here far from the \SI{95}{\celsius} chart oil.
+
+At the same current the battery heat is larger by $\exp\!\left[(E_a/R)(1/253.15 - 1/298.15)\right] = 4.32$ (at \SI{50}{\ampere}: 13.5 against \SI{3.1}{\watt} per cell), which helps the pack warm itself.
+Between 20 and \SI{-20}{\celsius} the same law gives $\times 3.75$, which matches the full-charge value measured by impedance spectroscopy on LFP/graphite cells
+($\times 3.74$, $5.11$ and $6.20$ at 100, 50 and \SI{0}{\percent} state of charge \cite{yi2018}); the rise sits mainly in the graphite anode. We run the 50 and \SI{0}{\percent} values as variants.
+
+\subsection{Warm-up from $-20$ to 15\,°C}
+The pack and the circulating oil warm together, with no loss to ambient (radiator bypassed, compressor off), at a \SI{55}{\kilo\watt} drive at \SI{90}{\kilo\metre\per\hour} (\SI{6099}{rpm}) with a
+\SI{3.7}{\kilo\watt} cabin heater; every heat rate is recomputed at the current temperature (\code{coldstart\_model.py}, $C_\mathrm{pack}=\SI{704.3}{\kilo\joule\per\kelvin}$). The adiabatic warm-up takes \SI{44.2}{\minute}
+(\SIrange{44.0}{44.3}{\minute} for assumed winding temperature offsets of \SIrange{20}{60}{\kelvin}); because convective heat loss from the underbody pack to \SI{-20}{\celsius} ambient air at \SI{90}{\kilo\metre\per\hour} is omitted, \SIrange{40.3}{44.5}{\minute} is an optimistic lower bound. The battery heat falls from \SI{13.6}{\kilo\watt} at \SI{-20}{\celsius} to \SI{2.7}{\kilo\watt} at \SI{15}{\celsius};
+the motor heat stays at \SIrange{4.2}{4.3}{\kilo\watt} (iron loss dominates, so the winding temperature hardly matters) and the inverter at \SIrange{0.37}{0.38}{\kilo\watt}.
+
+\subsection{Cell voltage cut-off and derated start}
+The warm-up draws about \SI{59}{\kilo\watt} (drive, inverter loss, cabin heater and pump). At \SI{-20}{\celsius} the default pack model delivers at most \SI{52.6}{\kilo\watt} within the
+\SI{2.5}{\volt} per cell cut-off (open-circuit voltage at \SI{50}{\percent} charge, using Stage~2's fitted steady resistance \SI{1.69}{\milli\ohm}/cell with the Arrhenius factor; this is about $1.9\times$ the Stage~1 heat-consistent resistance of \cref{sec:loads-batt}, so \cref{tab:cold} is a conservative lower bound; with the heat-consistent resistance no derating is needed); \SI{59}{\kilo\watt} would pull the cells to about \SI{2.35}{\volt}.
+With a cold cut-off of 2.2 or \SI{2.0}{\volt} the limit rises to 64 or \SI{69}{\kilo\watt} (\code{coldstart\_model.json}; the EVE LF280 specification rates \SI{-20}{\celsius} capacity to \SI{2.0}{\volt} \cite{evelf280});
+with the measured resistance rise at 50 or \SI{0}{\percent} charge \cite{yi2018} it falls to 37 or \SI{30}{\kilo\watt}. Hence \SI{55}{\kilo\watt} is not available at \SI{-20}{\celsius}.
+We resolve this by a derated start: the vehicle drives at the largest power within the cut-off, up to \SI{55}{\kilo\watt} (\cref{tab:cold}).
+\begin{table}[H]\centering\small
+\caption{Derated cold start (\code{results/phase2/total\_design/coldstart\_model.json}).}\label{tab:cold}
+\begin{tabular}{lrrr}\toprule
+Case & Drive at \SI{-20}{\celsius} & Full \SI{55}{\kilo\watt} after & Warm-up to \SI{15}{\celsius}\\\midrule
+Default ($\times 3.75$) & \SI{48.7}{\kilo\watt} & \SI{2.6}{\minute} & \SI{44.5}{\minute}\\
+Cabin heater \SI{7}{\kilo\watt} & \SI{45.4}{\kilo\watt} & \SI{3.8}{\minute} & \SI{42.4}{\minute}\\
+$\times 5.11$ (\SI{50}{\percent} charge) & \SI{33.6}{\kilo\watt} & \SI{9.8}{\minute} & \SI{41.7}{\minute}\\
+$\times 6.20$ (\SI{0}{\percent} charge) & \SI{26.4}{\kilo\watt} & \SI{14.4}{\minute} & \SI{41.5}{\minute}\\
+$\times 6.20$ and \SI{7}{\kilo\watt} heater & \SI{23.1}{\kilo\watt} & \SI{15.5}{\minute} & \SI{40.3}{\minute}\\\bottomrule
+\end{tabular}
+\end{table}
+The warm-up time barely changes (\SIrange{40.3}{44.5}{\minute}), because at the cut-off the battery produces the most heat it can, so high-resistance cases warm fastest. The measure
+needs a power limit in the battery management system for the first \SIrange{2.6}{15.5}{\minute} and no hardware; a real system would keep a voltage margin, giving a few kilowatts less and a
+somewhat longer limit. We infer that \SIrange{23}{49}{\kilo\watt} is enough to drive, \SI{55}{\kilo\watt} being a grade or acceleration demand.
+
+The steady cabin load of \SI{3.7}{\kilo\watt} agrees with \SI{3.73}{\kilo\watt} measured at \SI{-17.8}{\celsius} \cite{doe2024cold}. Warm-up peaks are higher
+(up to \SI{8.75}{\kilo\watt} reported at \SI{-10}{\celsius} \cite{humphries2026}; we have not verified this value against an archived copy), and the \SI{7}{\kilo\watt} variant covers most of this range. Still needed are
+the Blade 2.0 power map against temperature and its cold cut-off voltage; the only public LFP map we found (EVE LF280, a 1\,C cell \cite{evelf280}) makes the \SI{-20}{\celsius} limits depend on state of
+charge (0.3\,C pulse at 50--60\,\%, 0.5\,C at $\ge70$\,\%, 0.1\,C at 20--40\,\%; 0.1\,C continuous at 40--70\,\%, none at
+$\le20$\,\%), so it is not a bound at every state of charge. As our baseline cold-start strategy, boost pump P2 remains off while the oil is cold.

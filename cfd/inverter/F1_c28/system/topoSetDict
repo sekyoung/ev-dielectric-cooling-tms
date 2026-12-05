@@ -1,0 +1,11 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions (
+  { name allFluid; type cellSet; action new; source zoneToCell; zones (solid); }
+  { name allFluid; type cellSet; action invert; }
+  { name fluidCells; type cellSet; action new; source regionToCell; set allFluid; nErode 0;
+    insidePoints ((0.00517552857 0.000975995238 0.00317639524)); }
+  { name pockets; type cellSet; action new; source cellToCell; sets (allFluid); }
+  { name pockets; type cellSet; action subtract; source cellToCell; sets (fluidCells); }
+  { name fluid; type cellZoneSet; action new; source setToCellZone; set fluidCells; }
+  { name solid; type cellZoneSet; action add; source setToCellZone; set pockets; }
+);

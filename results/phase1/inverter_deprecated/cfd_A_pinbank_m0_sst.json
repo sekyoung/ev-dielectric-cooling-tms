@@ -1,0 +1,17 @@
+{
+ "case": "/home/window_fedora_sek/thermoproject/cfd/inverter_deprecated/A_pinbank_m0_sst",
+ "iterations": 600,
+ "T_out": 0.11086896544498351,
+ "A_wet_cfd": 0.000163421081,
+ "A_wet_analytic": 0.0001634758327333285,
+ "h_cfd": 3764.525980559453,
+ "h_model": 3972.651613979414,
+ "h_ratio_model_over_cfd": 1.0552860132974913,
+ "dp_cfd": 696.0799575838884,
+ "dp_model": 1421.5700044888715,
+ "dp_ratio_model_over_cfd": 2.04225102159697,
+ "Re_max": 84.49872103198159,
+ "Pr": 57.58780206721696,
+ "flux_change_last_200_it": 0.0014041849561095329,
+ "warn": []
+}

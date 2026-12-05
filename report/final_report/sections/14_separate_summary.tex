@@ -1,0 +1,57 @@
+\section{Integrated loop versus separate-loop baseline}\label{sec:separate}
+The brief requires a comparison with separate cooling loops. Our baseline uses the same parts and component models in two AC-110 loops, a drive loop (pump, inverter, motor, radiator) and a battery loop (pump, battery, chiller); the derivation and all cases are in \cref{app:separate}. The main findings are:
+\begin{itemize}
+ \item At \SI{40}{\celsius} and at high load, where both designs work, the separate loops need $1.7$ to $5.4$ times less auxiliary power ($3.2$ times at the sizing point), because the integrated loop pays a mixing penalty when the radiator outlet returns to the battery inlet. Only at the mild cruising point (\SI{55}{\kilo\watt}, \SI{25}{\celsius}) does the integrated loop need less (\SI{121}{\watt} against \SI{182}{\watt}; the separate drive loop has its own 43-hole spray ring, which meets \SI{13.8}{\kilo\pascal} in every case). The \SI{61}{\watt} difference is about one fifth of the \SI{0.30}{\kilo\watt} radiator fan.
+ \item Only the integrated loop covers \SI{150}{\kilo\watt} at \SI{40}{\celsius} with the battery heat of the \SI{30}{\second} pulse (\SI{55}{\kilo\watt}) (separate: motor outlet \SI{114}{\celsius}, limit \SI{100}{\celsius}). At \SI{40}{\celsius} it also runs the inverter \SIrange{14}{37}{\kelvin} cooler (\SI{18}{\kelvin} at the sizing point). The smaller battery coolant rise (\SI{7.6}{\kelvin} against \SI{13.7}{\kelvin}) is \emph{not} an inherent advantage of integration: the separate battery loop was held at \SI{10}{\litre\per\minute} by choice (no DOE flow cap applies to the battery, and its pump draws only \SI{25.9}{\watt}), so running it at \SI{18}{\litre\per\minute} would match the integrated rise.
+ \item \textbf{Energy trade-off against \cref{sec:fc}.} At the hot cruising point (\SI{55}{\kilo\watt}, \SI{40}{\celsius}, \SI{90}{\kilo\metre\per\hour}), integration adds $\SI{1349}{\watt}-\SI{338}{\watt}=\SI{1.01}{\kilo\watt}$ of auxiliary power, or about \SI{11.2}{\watt\hour\per\kilo\metre} ($\approx\SI{7.5}{\percent}$ of the \SI{150}{\watt\hour\per\kilo\metre} reference car of \cref{sec:fc}, where \SI{18.6}{\kilogram} of on-board fast-charge hardware was removed to save \SIrange{1.0}{1.7}{\watt\hour\per\kilo\metre}), and \SI{2.15}{\kilo\watt} (\SI{17.9}{\watt\hour\per\kilo\metre} at \SI{120}{\kilo\metre\per\hour}) at the sizing point. This energy cost is traded against one fewer hydraulic part (10 against 11, including the P2 check and P1 isolation valves; two fewer if the separate battery loop also isolates its pump for fast charging; sensor count is the same), \SI{4.2}{\kilogram} wet (\SI{2.5}{\kilogram} dry), about \SI{5.1}{\litre} of envelope, roughly USD 370--870 (preliminary, \cref{app:separate}), and \SI{150}{\kilo\watt} coverage at \SI{40}{\celsius}; layout M1 (\SI{463}{\watt} at \SI{55}{\kilo\watt}, \SI{40}{\celsius}, \cref{app:flowpath}) removes most of this penalty (battery rise \SI{9.6}{\kelvin} there); closing \SI{100}{\kilo\watt} with M1 needs a \SI{14.4}{\kelvin} battery rise.
+\end{itemize}
+
+\subsection{Same-basis comparison at the sizing point}
+\Cref{tab:sepsum} compares the two designs at \SI{100}{\kilo\watt} and \SI{40}{\celsius} ambient. Parts common to both (radiator, chiller, cells, motor, inverter; fast charge at the charger) are left out of the differences.
+\begin{table}[H]\centering\small
+\caption{Integrated (layout M0) against separate loops, same models, sizing point (\code{loop\_model.py}, \code{separate\_model.py}). Auxiliary power excludes the constant \SI{0.30}{\kilo\watt} radiator fan (including it: \SI{3413}{\watt} against \SI{1263}{\watt}).}\label{tab:sepsum}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.2cm}}\toprule
+Quantity & Integrated & Separate\\\midrule
+Hydraulic parts (pumps, valves, filters, strainers, relief, tanks; incl.\ P2 check \& P1 iso) & 10 & 11\\
+Sensors (temperature, pressure, clogging indicators, level switches) & 9 & 9\\
+Control outputs (pump speeds, valve actuators; integral to the parts above) & 5 & 3\\
+Thermal controller (assumed, one per vehicle) & 1 & 1\\
+Parts with sensors and controller & 20 & 21\\
+Balance-of-loop mass, dry / with fluid & 9.7 / \SI{41.6}{\kilo\gram} & 12.2 / \SI{45.7}{\kilo\gram}\\
+AC-110 inventory (circuits plus \SI{1}{\litre} reserve per tank; integrated \SI{42.4}{\litre} with FC stubs and filter) & \SI{39.5}{\litre} & \SI{41.5}{\litre}\\
+Envelope volume of the differing parts (estimate) & reference & about \SI{+5.1}{\litre}\\
+Cost of the differing parts (prelim.\ list/est., \cref{sec:cost}) & reference & about +USD 370--870\\
+Auxiliary power (compressor and pumps, excl.\ fan) & \SI{3113}{\watt} & \SI{963}{\watt}\\
+Hot-cruise aux.\ energy at \SI{55}{\kilo\watt}, \SI{40}{\celsius}, \SI{90}{\kilo\metre\per\hour} (excl.\ fan) & \SI{15.0}{\watt\hour\per\kilo\metre} & \SI{3.8}{\watt\hour\per\kilo\metre}\\
+Maximum $T_j$ & \SI{73}{\celsius} & \SI{92}{\celsius}\\
+Motor oil outlet & \SI{80}{\celsius} & \SI{90}{\celsius}\\
+Battery coolant rise (separate flow fixed at \SI{10}{\litre\per\minute} by choice) & \SI{7.6}{\kelvin} (\SI{18}{\litre\per\minute}) & \SI{13.7}{\kelvin} (\SI{10}{\litre\per\minute})\\
+Inverter die-to-die spread (Phase~1 CFD, \SI{113}{\watt}/die, std.\ mesh\textsuperscript{*}) & \SI{4.7}{\kelvin} & \SI{4.7}{\kelvin}\\
+\SI{150}{\kilo\watt} at \SI{40}{\celsius} (battery heat at \SI{55}{\kilo\watt}) & closes & fails (motor outlet \SI{114}{\celsius})\\\bottomrule
+\end{tabularx}
+{\footnotesize \textsuperscript{*}Evaluated at the Phase~1 reference load (\SI{113}{\watt}/die; fine mesh gives \SI{4.3}{\kelvin}); at the sizing point (\SI{47}{\watt}/die) the spread scales down proportionally.}
+\end{table}
+The volume estimate is made of a second filter (\SI{1.3}{\litre}), \SI{5}{\metre} of additional hose (about \SI{2.3}{\litre}; based on \SI{7}{\metre} integrated vs.\ \SI{12}{\metre} separate assumed hose lengths), relief and strainer (about \SI{0.4}{\litre}) and tanks of 1.7 and \SI{4.3}{\litre} against one of \SI{4.9}{\litre} computed (\SI{5}{\litre} nominal, i.e.\ \SI{+1.1}{\litre}), totalling about \SI{+5.1}{\litre}; it rests on catalogue envelopes and is an estimate. At \SI{55}{\kilo\watt} and \SI{40}{\celsius} the battery coolant rise is \SI{2.7}{\kelvin} integrated against \SI{4.8}{\kelvin} separate (again reflecting the \SI{10}{\litre\per\minute} separate battery flow choice).
+
+\subsection{Comparison with production cars}
+Production data refer to water--glycol systems; we know of no production car with one dielectric loop shared by battery, inverter and motor (\cref{tab:cars}).
+\begin{table}[H]\centering\footnotesize
+\caption{Thermal architectures of production cars and of this design.}\label{tab:cars}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}\toprule
+Vehicle & Battery cooling & Drive unit & Loops / integration & Source\\\midrule
+Nissan Leaf Plus 2019 & air, passive; no active heating; heat pump and PTC for the cabin & liquid-cooled inverter (water--glycol) & separate & \cite{alhaddad2025,moreno2022jep}\\
+Chevrolet Bolt 2020 & coolant loop with chiller, PTC heating & own coolant loop and radiator & separate battery and drive loops & \cite{alhaddad2025}\\
+Tesla Model 3 2020 & glycol, chiller, PTC & glycol; motor heat can warm the battery & integrated: multi-way valve routes coolant among battery, motor and cabin & \cite{alhaddad2025}\\
+Tesla Model Y & glycol, chiller; heat-pump cabin & glycol & integrated manifold valve (``Octovalve'') & \cite{insideevs2020modely}\\
+BMW i3 & refrigerant evaporator plate under the modules & water--glycol, pin-fin baseplate module & separate (refrigerant for the battery) & \cite{khalaf2025,moreno2022jep}\\
+This design & AC-110 immersion, chiller; assumed \SI{3.7}{\kilo\watt} cabin heater & same AC-110: jet-fed gyroid on ceramic-free Cu; motor spray & one dielectric loop, two pumps, one split valve & this report\\\bottomrule
+\end{tabularx}
+\end{table}
+\begin{itemize}
+ \item \textbf{Integration trend.} Tesla moved from integrated coolant routing (Model 3) to a single manifold valve with a heat pump (Model Y \cite{insideevs2020modely}); our loop extends integration to one dielectric fluid across battery, inverter and motor with no glycol-to-oil interface.
+ \item \textbf{Inverter.} Measured area-specific resistances of production inverters are about 124 (Leaf), 69 (Accord) and \SI{50}{\milli\metre\squared\kelvin\per\watt} (i3) \cite{moreno2022jep}. Ours is \SI{19.4}{\milli\metre\squared\kelvin\per\watt} at a lower pumping power; most of the gain comes from the ceramic-free package (\cref{sec:inverter}).
+ \item \textbf{Battery.} The air-cooled Leaf reaches a cell-to-cell difference of about \SI{8}{\kelvin} in extreme climates, and liquid cold-plate packs are typically held below \SI{5}{\kelvin} \cite{khalaf2025}. Our immersion pack has a coolant rise of \SIrange{2.7}{8.8}{\kelvin} across drive cases and a small wall-to-coolant step in the gaps (about \SI{0.23}{\kelvin} at \SI{1.42}{\kilo\watt}, \SI{0.67}{\kelvin} at \SI{4.05}{\kilo\watt}; $h=\SI{281}{\watt\per\metre\squared\per\kelvin}$).
+ \item \textbf{Final drive.} Production ratios of 9.04 (Model 3), 8.14 (Leaf) and 7.05 (Bolt) \cite{alhaddad2025} (preprint) are all below our 9.07, the Model~3 ratio closest (\cref{sec:loads}).
+ \item \textbf{Energy.} The measured air-conditioning penalty on the highway cycle at \SI{35}{\celsius} is \SIrange{7}{11}{\percent} of the energy (Bolt \SI{7.25}{\percent}, Leaf \SI{10}{\percent}, Model 3 \SI{10.8}{\percent}) \cite{alhaddad2025}. It includes the cabin and is not directly comparable with our figure of \SI{1.35}{\kilo\watt} thermal auxiliary power at \SI{55}{\kilo\watt} and \SI{40}{\celsius} (\SI{2.5}{\percent} of the drive power, or \SI{1.65}{\kilo\watt} / \SI{3.0}{\percent} including the \SI{0.30}{\kilo\watt} radiator fan).
+ \item \textbf{Limitation.} Production systems also condition the cabin and use heat pumps; we model the drive and battery heat only, with an assumed cabin heater for the cold start.
+\end{itemize}

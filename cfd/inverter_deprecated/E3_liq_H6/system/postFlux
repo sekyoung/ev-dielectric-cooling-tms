@@ -1,0 +1,27 @@
+FoamFile { version 2.0; format ascii; class dictionary; object postFlux; }
+functions {
+  qL_mid { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name qL_mid;
+    sampledSurfaceDict { type cuttingPlane; planeType pointAndNormal;
+      pointAndNormalDict { point (0.0045 0 0); normal (1 0 0); } bounds (0.004399999999999999 0.017 -1) (0.0046 0.0195 1); interpolate false; }
+    operation areaNormalIntegrate; fields (U); writeFields false; log true; }
+  qL_out { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name qL_out;
+    sampledSurfaceDict { type cuttingPlane; planeType pointAndNormal;
+      pointAndNormalDict { point (0.0045 0 0); normal (1 0 0); } bounds (0.004399999999999999 0.02204 -1) (0.0046 0.02704 1); interpolate false; }
+    operation areaNormalIntegrate; fields (U); writeFields false; log true; }
+  qL_full { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name qL_full;
+    sampledSurfaceDict { type cuttingPlane; planeType pointAndNormal;
+      pointAndNormalDict { point (0.0045 0 0); normal (1 0 0); } bounds (0.004399999999999999 0.017 -1) (0.0046 0.034 1); interpolate false; }
+    operation areaNormalIntegrate; fields (U); writeFields false; log true; }
+  qR_mid { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name qR_mid;
+    sampledSurfaceDict { type cuttingPlane; planeType pointAndNormal;
+      pointAndNormalDict { point (0.0095 0 0); normal (1 0 0); } bounds (0.0094 0.017 -1) (0.0096 0.0195 1); interpolate false; }
+    operation areaNormalIntegrate; fields (U); writeFields false; log true; }
+  qR_out { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name qR_out;
+    sampledSurfaceDict { type cuttingPlane; planeType pointAndNormal;
+      pointAndNormalDict { point (0.0095 0 0); normal (1 0 0); } bounds (0.0094 0.02204 -1) (0.0096 0.02704 1); interpolate false; }
+    operation areaNormalIntegrate; fields (U); writeFields false; log true; }
+  qR_full { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name qR_full;
+    sampledSurfaceDict { type cuttingPlane; planeType pointAndNormal;
+      pointAndNormalDict { point (0.0095 0 0); normal (1 0 0); } bounds (0.0094 0.017 -1) (0.0096 0.034 1); interpolate false; }
+    operation areaNormalIntegrate; fields (U); writeFields false; log true; }
+}

@@ -1,0 +1,13 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions (
+  { name fluidCells; type cellSet; action new; source boxToCell; boxes ((-1e-07 -1e-07 0.0076199) (0.0100001 0.0005001 0.0106201) (0.000806786537 -1e-07 0.0106199) (0.00169321346 0.000443213463 0.0122701) (0.00330678654 -1e-07 0.0106199) (0.00419321346 0.000443213463 0.0122701) (0.00580678654 -1e-07 0.0106199) (0.00669321346 0.000443213463 0.0122701) (0.00830678654 -1e-07 0.0106199) (0.00919321346 0.000443213463 0.0122701)); }
+  { name fluid; type cellZoneSet; action new; source setToCellZone; set fluidCells; }
+  { name solidCells; type cellSet; action new; source cellToCell; set fluidCells; }
+  { name solidCells; type cellSet; action invert; }
+  { name solid; type cellZoneSet; action new; source setToCellZone; set solidCells; }
+  { name inletFaces; type faceSet; action new; source patchToFace; patch top; }
+  { name inletFaces; type faceSet; action subset; source boxToFace; boxes ((0.000806786537 -1e-07 0.0106199) (0.00169321346 0.000443213463 0.0122701) (0.00330678654 -1e-07 0.0106199) (0.00419321346 0.000443213463 0.0122701) (0.00580678654 -1e-07 0.0106199) (0.00669321346 0.000443213463 0.0122701) (0.00830678654 -1e-07 0.0106199) (0.00919321346 0.000443213463 0.0122701)); }
+  { name outletFaces; type faceSet; action new; source patchToFace; patch endX; }
+  { name outletFaces; type faceSet; action subset; source boxToFace; boxes ((-1e-07 -1e-07 0.0076199) (0.0100001 0.0005001 0.0106201)); }
+  { name heaterFaces; type faceSet; action new; source patchToFace; patch bottom; }
+);

@@ -1,0 +1,20 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions (
+  { name allFluid; type cellSet; action new; source zoneToCell; zones (solid); }
+  { name allFluid; type cellSet; action invert; }
+  { name fluidCells; type cellSet; action new; source boxToCell; boxes ((-0.000625 -0.0005 0) (0.015625 0.0005 0.004625) (-0.000625 0.00133 0) (0.015625 0.00233 0.004625) (-0.000625 0.00316 0) (0.015625 0.00416 0.004625) (-0.000625 0.00499 0) (0.015625 0.00599 0.004625) (-0.000625 0.00682 0) (0.015625 0.00782 0.004625) (-0.000625 0.00865 0) (0.015625 0.00965 0.004625) (-0.000625 0.01048 0) (0.015625 0.01148 0.004625) (-0.000625 0.01231 0) (0.015625 0.01331 0.004625) (-0.000625 0.01414 0) (0.015625 0.01514 0.004625) (-0.000625 0.01597 0) (0.015625 0.01697 0.004625) (-0.000625 0.0178 0) (0.015625 0.0188 0.004625)); }
+  { name pockets; type cellSet; action new; source cellToCell; sets (allFluid); }
+  { name pockets; type cellSet; action subtract; source cellToCell; sets (fluidCells); }
+  { name fluid; type cellZoneSet; action new; source setToCellZone; set fluidCells; }
+  { name solidCells; type cellSet; action new; source cellToCell; sets (fluidCells); }
+  { name solidCells; type cellSet; action invert; }
+  { name solid; type cellZoneSet; action new; source setToCellZone; set solidCells; }
+  { name h1; type faceSet; action new; source patchToFace; patch bottom; }
+  { name h1; type faceSet; action subset; source boxToFace; boxes ((0.0045 -3.90625e-05 -0.0030390625) (0.0095 0.0025390625 -0.0029609375)); }
+  { name h2; type faceSet; action new; source patchToFace; patch bottom; }
+  { name h2; type faceSet; action subset; source boxToFace; boxes ((0.0045 0.0050009375 -0.0030390625) (0.0095 0.0100790625 -0.0029609375)); }
+  { name in; type faceSet; action new; source patchToFace; patch cover; }
+  { name in; type faceSet; action subset; source boxToFace; boxes ((0.0065 -3.90625e-05 0.0039609375) (0.0075 0.0025390625 0.0040390625) (0.0065 0.0050009375 0.0039609375) (0.0075 0.0100790625 0.0040390625)); }
+  { name out; type faceSet; action new; source patchToFace; patch cover; }
+  { name out; type faceSet; action subset; source boxToFace; boxes ((-3.90625e-05 -3.90625e-05 0.0039609375) (0.0005 0.0170390625 0.0040390625) (0.0145 -3.90625e-05 0.0039609375) (0.0150390625 0.0170390625 0.0040390625)); }
+);

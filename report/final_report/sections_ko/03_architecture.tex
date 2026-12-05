@@ -1,0 +1,82 @@
+\section{시스템 구성}\label{sec:arch}
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{td_loop.png}
+\caption{사이징점 100~kW, 40~$^\circ$C에서의 통합 AC-110 루프
+(\code{tools/phase2/total\_design/make\_td\_loop\_fig.py}). 전체 상세는 \cref{fig:pid}.}\label{fig:loop}
+\end{figure}
+
+\subsection{구동 모드의 유로}\label{sec:arch-path}
+\begin{enumerate}
+\item \textbf{주 펌프 P1}(Concentric 200 e-OP, 10~L/min): 탱크와 스트레이너 F1 $\rightarrow$ P1 $\rightarrow$ 필터 F2
+(10~$\mu$m) $\rightarrow$ 인버터(package E 위의 제트 공급식 자이로이드 \code{jetc}).
+\item \textbf{분배 밸브 V1:} 인버터 유량의 분율 $x$는 모터 분기로, $1-x$는 칠러로 간다.
+\item \textbf{승압 펌프 P2}(두 번째 Concentric 200, D80): F1 뒤의 흡입 헤더에서 배터리 출구 오일을 빨아들여 모터
+분기에 공급한다. 모터 유량 $V_m=xV+V_b$는 8~L/min(HVH250 정격, D81)과 10~L/min(DOE 부록~B) 사이이다.
+\item \textbf{모터 분기:} HVH250-090의 엔드 권선 분사($42\times1.2$~mm) $\rightarrow$ V3(워밍업 바이패스)
+$\rightarrow$ 라디에이터 HYDAC OK-ELD 4.5 $\rightarrow$ 합류.
+\item \textbf{칠러 분기:} 간극 1.0~mm인 Valeo 12~kW 글리콜급 브레이징 판형 칠러(D98) $\rightarrow$ 합류.
+\item \textbf{합류} $\rightarrow$ 배터리(침지, $4\times51$ 간극, BYD Blade 2.0 200S1P) $\rightarrow$ 탱크.
+배터리와 귀환 배관에는 $V+V_b$가 흐른다.
+\end{enumerate}
+본 설계의 게로터 펌프 모델에는 압력에 의한 내부 누설($K_s\Delta p/\mu$; \cref{sec:dp-pump})이 포함되며 전원이 없는 습식 로터 펌프는 배압을 받으면 역회전(windmill)할 수 있으므로 정지한 펌프는 해당 분기를 확실히 밀봉하지 \emph{못한다}. 냉간 시동에서는 모터 분기가 가압된 상태에서 P2가 꺼져 있고 급속 충전에서는 P1이 충전기 측 압력을 받는다. 따라서 루프에는 P2 출구의 1/2\,in 인라인 포핏 체크 밸브(Circle Seal 200-series \code{-4PP} Al, 0.145~kg, 8~L/min에서 4.2~kPa)와 급속 충전 격리를 위한 P1의 상시 열림 2방향 인라인 차단 밸브(Rheinmetall 776.65.8, 0.50~kg 가정, 10~L/min에서 1.3~kPa)를 둔다. 두 밸브는 유압 부품 목록(BOM)과 질량 비교에 모두 포함한다(\cref{sec:comp-small,sec:separate,app:separate}).
+
+\paragraph{유로 선정(직렬, 병렬, 혼합).}
+이 혼합 토폴로지(M0)의 타당성을 확인하기 위해 같은 구성품 모델, 열부하, 제약 조건에 배터리 오일 온도 상승 $\le10$~K라는 균일성 상한(가정)을 추가하여 네 가지 유로 배치를 비교하였다(\cref{app:flowpath}, \cref{tab:fpres}).
+\begin{itemize}\itemsep0pt
+\item 직렬(S, 10~L/min 단일 루프)은 100~kW에서 성립하지 않는다. 배터리 발열 4.05~kW가 냉각유 온도를 13.7~K 올리기 때문이다(55~kW에서는 분사 압력 상한 13.8~kPa도 약간 넘는다).
+\item 병렬(P, 모든 부품 30~$^\circ$C)은 칠러, 라디에이터, 필터를 지나는 24--33~L/min이 필요하다. 모든 케이스에서 펌프 상한 3500~rpm을 넘고(24~L/min에서 $\sim7000$~rpm) 100~kW에서는 170~kPa 릴리프를 넘는다(242--243~kPa).
+\item 혼합 M1(라디에이터 귀환을 펌프 흡입으로 연결)은 혼합 손실이 없어 10~K 상한에서 성립하는 케이스의 보조 동력을 1.1--3.4배 줄이지만 배터리 유량이 10~L/min으로 제한되고 그 케이스에서 배터리 온도 상승이 최대 9.6~K이다. 상한을 15~K로 하면 100~kW도 성립하며(40~$^\circ$C에서 3113 대비 1469~W) 이때 온도 상승은 14.4~K이다.
+\item 혼합 M0(선정)은 선정 하드웨어로 모든 구동 케이스가 성립하면서(기본 모델; 150~kW는 30~s 펄스의 배터리 발열 55~kW 적용) 배터리 오일 온도 상승을 $\le8.8$~K로 유지하는 유일한 토폴로지이며 그 대가로 칠러 혼합 손실이 생긴다.
+\end{itemize}
+
+\paragraph{냉매 루프.}
+과제 요구에 따라 냉매 루프(R-1234yf: 압축기, 응축기, 팽창 밸브, 칠러)는 AC-110 루프와 분리하며 두 유체는 칠러
+판을 사이에 두고만 만난다. 냉매 루프는 실내 증발기와 공유한다. 칠러를 $T_\mathrm{evap}=0~^\circ$C로 운전할 때 실내
+증발기에는 별도의 팽창 밸브와 증발 압력 조절기가 필요하다. 이 냉매 측 상세 설계는 미해결 과제이다.
+
+\subsection{운전 모드}\label{sec:arch-modes}
+\begin{table}[H]\centering\footnotesize
+\caption{운전 모드별 구성품 상태(모두 정상 운전).}\label{tab:modes}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.12\textwidth}*{5}{>{\raggedright\arraybackslash}X}>{\raggedright\arraybackslash}p{0.06\textwidth}}
+\toprule 모드 & 주 펌프 P1 & 승압 펌프 P2 & 분배 V1(모터 측 $x$) & V3 라디에이터 바이패스 & 칠러 & 팬 \\ \midrule
+구동 55--150~kW & 가동, 10~L/min & 정지 또는 5.5--8~L/min, 모터 유량 8~L/min 목표로 결정(D80, D81) & $x=0$--0.80, 운전점별 보조 동력 최소 & 라디에이터 통과(D70) & 가동; 용량 검사, $T_\mathrm{evap}\ge0~^\circ$C (D81) & 가동 \\
+냉간 시동, $-20~^\circ$C & 가동, 8.5~L/min, 170~kPa 릴리프로 제한(D75, D109, D110) & 정지(기본 냉간 시동 규칙) & 모터 측 6.9~L/min(D75, D110) & 모터 출구가 약 50~$^\circ$C가 될 때까지 바이패스(D70) & 분기 개방, 압축기 정지(D75) & 정지 \\
+충전기에서의 급속 충전 & 정지; P1 차단 밸브 닫힘(\cref{sec:arch-path}) & 정지 & 구동 유동 없음 & 임의 & 정지; 충전기가 배터리의 AC-110을 순환·냉각(D100) & 정지 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+급속 충전은 \cref{sec:fc}에서, 냉간 시동은 \cref{sec:cold}에서 다룬다.
+
+\begin{landscape}
+\begin{figure}[p]\centering
+\includegraphics[width=0.96\linewidth,height=0.80\textwidth,keepaspectratio]{fig27_td_loop_pid.png}
+\caption{계산 결과를 반영한 전체 배관 계장도(P\&ID)
+(\code{tools/phase2/total\_design/make\_td\_pid\_fig.py}; 수치는 \code{results/phase2/total\_design/loop\_model.json}).
+위: 사이징점(100~kW, 40~$^\circ$C)의 모든 구성품과 소형 부품, 절점 온도, 유량, 열부하, 압력 강하, 펌프 운전점,
+냉매 루프와 제약 조건 검사. 아래: 전체 케이스.}\label{fig:pid}
+\end{figure}
+\end{landscape}
+
+\subsection{제어 및 고장 안전}\label{sec:arch-control}
+\cref{tab:modes}의 모든 모드는 정상 운전이다. 제어는 루프를 설정값에 유지하고 고장 안전 기능은 고장 시에만 작동한다.
+태그는 \cref{fig:pid}를 따른다. 제어 동특성은 모의하지 않았다.
+
+\paragraph{정상 제어.}
+\begin{itemize}
+\item 배터리 입구 30~$^\circ$C: 칠러 팽창 밸브(증발 온도)와 V1의 분배율 $x$.
+\item 모터 유량 8~L/min: 승압 펌프 P2의 회전수.
+\item 워밍업: 모터 출구가 약 50~$^\circ$C에 이를 때까지 V3가 라디에이터를 우회시킨다.
+\end{itemize}
+\paragraph{고장 안전.}
+\begin{itemize}
+\item 과압: 릴리프 V4가 1.7~bar(170~kPa)에서 열려 P1 출구에서 탱크로 되돌린다.
+\item 전원 상실: V3는 ``라디에이터 통과'' 위치가 되고 V1은 기존 위치를 유지한다.
+\item 경고: 탱크 저유위 스위치; F2의 막힘 표시기.
+\item 급속 충전은 구동 펌프가 정지하고 충전기 커플링이 체결되며 충전 유로의 유동이 확인된 뒤에만 시작한다.
+차량 측의 절연·수분 센서가 충전기에서 돌아오는 AC-110을 검사한다(D73).
+\end{itemize}
+단일 부품 고장은 \cref{sec:materials}에서 계산한다.
+
+\bigskip
+이어지는 절에서는 이 구성의 각 부분을 루프에서의 역할부터 설명한다. 순서는 인버터 냉각기(\cref{sec:inverter}),
+침지 배터리(\cref{sec:battery}), 나머지 구성품(\cref{sec:components})이다.

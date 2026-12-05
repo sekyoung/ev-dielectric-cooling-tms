@@ -1,0 +1,128 @@
+\section{Design history}\label{app:history}
+The first complete integrated design (the prototype) used fixed component values. We then replaced them by models fitted to the data of the selected parts and rebuilt the loop; the intermediate steps explain why the final layout differs from the prototype. The D-labels refer to the project's internal decision log (\code{steps.md}).
+\begin{longtable}{p{1.3cm}>{\raggedright\arraybackslash}p{6.7cm}>{\raggedright\arraybackslash}p{6.7cm}}
+\caption{Main design steps.}\label{tab:app-history}\\\toprule
+Step & Change & Result\\\midrule\endfirsthead
+\toprule Step & Change & Result\\\midrule\endhead
+D77--D78 & component models fitted to public data; conservative motor default between the two maps & motor heat about 1.6--1.9 times that of an assumed efficiency of 0.95 (as of D78--D92; 2.0 times after D103); inverter heat halved; battery heat \SI{+12}{\percent} at \SI{100}{\kilo\watt}\\
+D79 & motor speed from the gear ratio and tyre; \SI{10}{\kilo\hertz} switching; first loop run on the models & closes at \SI{55}{\kilo\watt} only; chiller short at \SI{100}{\kilo\watt}; no feasible split at \SI{150}{\kilo\watt}\\
+D80 & flow limit applied per component (inverter and motor); motor-branch boost pump; 42-hole spray ring & \SI{25}{\celsius} cases close; \SI{40}{\celsius} short by \SIrange{0.2}{1.6}{\kilo\watt}\\
+D81 & \SI{12}{\kilo\watt} chiller class, evaporating temperature $\ge$\SI{0}{\celsius}, motor flow $\ge$\SI{8}{\litre\per\minute} & all but the steady high-power cases at \SI{40}{\celsius} close\\
+D84 & separate-loop baseline, transient and cold start rerun on the models & basis of \cref{sec:separate,sec:p150,sec:cold}\\
+D86 & safe-use rule adopted (\code{model\_conservatism.apply\_pessimistic()}) & design on default models; 30~\si{\celsius}-inlet and 150~kW steady claims verified or qualified against the pessimistic stack (\cref{sec:error,app:models})\\
+D92 & radiator catalogue point corrected (it had been read from the neighbouring cooler size); family fit & $UA$ \SI{+28}{\percent} at \SI{10}{\litre\per\minute}; every case closes (default models)\\
+D93 & measured-gerotor pump slip and torque; viscosity corrections & pump power about doubled, \SIrange{2}{5}{\percent} of the compressor power at \SI{40}{\celsius}\\
+D95--D97 & compressor COP and cold-start cut-off checked against measurements; pessimistic viscosity; $T_j$ constraint & derated cold start (\cref{sec:cold}); no design change\\
+D98 & chiller gap \SI{1.0}{\milli\metre} (77 plates, same capacity) to respect the \SI{1}{\milli\metre} particle rule & main pump head 84.5 to \SI{56.5}{\kilo\pascal} at the sizing point (pre-D103; \SI{56.4}{\kilo\pascal} after D103)\\
+D99 & \SI{20}{\litre\per\minute} high-flow mode dropped & no hard limit exceeded in \SI{30}{\minute} at \SI{150}{\kilo\watt} (motor outlet reaches \SI{100}{\celsius}; battery-inlet target lost at \SI{40}{\celsius}); base pump variant sufficient\\
+D100 & fast charge only through a heat exchanger at the charger & \SI{18.6}{\kilogram} removed from the car\\
+D102 & tank from 6 to \SI{5}{\litre} & integrated loop \SI{4.8}{\kilo\gram} lighter than separate loops (pre-D107; \SI{4.2}{\kilo\gram} after adding P2 check and P1 isolation valves in D107)\\
+D103 & motor loss fitted on the loss instead of on $1/\eta-1$ & motor heat \SI{+0.71}{\kilo\watt} at \SI{100}{\kilo\watt}; chiller margin 17 to \SI{14}{\percent}; pessimistic \SI{150}{\kilo\watt} no longer steady at \SI{25}{\celsius}\\
+D106 & 43-hole separate-loop spray ring, cell-core pessimistic/failure checks, 20-corrector fast-charge CFD, inverter manifold network & closes separate-loop spray cap; tracks weakest-gap cell core across pessimistic/failure states; adds 1-D manifold model (\cref{sec:inv-manifold})\\
+D107 & consistent $Q_\mathrm{inv}$ at converged $T_\mathrm{inv,in}$, p150 $\dot C(V+V_b)$ and $C_\mathrm{pack}=\SI{704.3}{\kilo\joule\per\kelvin}$, flow-dependent $f_\mathrm{wc}(V_\mathrm{bat})$, Bajura--Jones $1/2$ factor + pitch check, P2 check + P1 iso valves in BOM, four sensitivities & p150 \SI{40}{\celsius} saturation \SI{7.6}{\minute} ($T_b=\SI{32.4}{\celsius}$, $T_j=\SI{111.3}{\celsius}$); \SI{100}{\kilo\watt} shaft closes ($+7.1$\,\%); condenser preheat break-even $+\SI{5.8}{\kelvin}$; chiller wall-viscosity $-4.1$/$-4.9$\,\% (margin $9.5$/$8.6$\,\%); $\Delta 1$ hydraulic part, \SI{4.2}{\kilo\gram} wet\\
+D109 & 150~kW transient starts from the consistent \SI{55}{\kilo\watt} state; \SI{-20}{\celsius} pump point on the current loop; P2 check and P1 isolation valves in the pressure budget; battery benchmark at \SI{1.42}{\kilo\watt} & saturation \SI{5.5}{\minute}, $T_b=\SI{32.6}{\celsius}$, $T_j=\SI{111.5}{\celsius}$; cold point \SI{8.6}{\litre\per\minute}, \SI{174}{\kilo\pascal}, relief-limited; P1 head \SI{57.7}{\kilo\pascal}; \SI{55}{\kilo\watt} surface spread \SI{5.2}{\kelvin}\\
+D110 & Round-4 verification fixes: explicit isothermal $T_\mathrm{mean}=T$ in \code{Chiller.run} for \SI{-20}{\celsius} cold start; switching-frequency limits, held-state pessimistic P1 speeds, warm-suction P1 shift, no-floor check, cut-off check, gear-ratio and HV wiring persisted to JSON; \code{benchmark\_battery.py} added to \code{run\_all.sh} & \SI{-20}{\celsius} point \SI{8.5}{\litre\per\minute} (motor \SI{6.9}, chiller \SI{1.6}), spray \SI{6.9}{\kilo\pascal}, \SI{2807}{rpm}, \SI{153}{\watt}; \SI{150}{\kilo\watt} / \SI{65}{\celsius} $f_\mathrm{sw}\le\SI{12.1}{\kilo\hertz}$ (\SI{150}{\celsius} target); pessimistic held \SI{100}{\kilo\watt} / \SI{40}{\celsius} P1 \SI{3527}{rpm} (\SI{3610}{rpm} warm suction)\\
+D111 & Concentric~200 displacement and slip fitted to the data-sheet flow chart instead of one inferred point & $D=\SI{3.55}{\centi\metre\cubed}$ per revolution; P1 about \SI{2900}{rpm} (pessimistic $\le\SI{3000}{rpm}$); sizing-point auxiliary power \SI{3113}{\watt}; cold point \SI{2453}{rpm}, \SI{136}{\watt}; B19 resolved; data-sheet speed range 250--3500~rpm then enforced for P1 and a running P2 (final review), P2 off at \SI{55}{\kilo\watt} and \SI{25}{\celsius}\\\bottomrule
+\end{longtable}
+
+\subsection{Index of internal record labels}\label{app:history-labels}
+\Cref{tab:app-labels} indexes the project-log codes cited in the text (\code{steps.md} and \code{request.md}).
+\begin{table}[H]\centering\footnotesize
+\caption{Internal project-record labels used across the report.}\label{tab:app-labels}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X@{}}\toprule
+Prefix / code & Meaning and key instances\\\midrule
+\code{D\#} & Dated engineering decisions in \code{steps.md}: \code{D3} AC-110 selection; \code{D17} Phase~1.5b Novec~649 CHF rejection; \code{D44}--\code{D75} Phase~1 prototype loop, motor (D64), pumps (D62), radiator (D63), chiller (D68), small parts/valves (D69--D70), cold start (D75); \code{D77}--\code{D111} Phase~2 model-based rebuild (\cref{tab:app-history}), including safe-use rule \code{D86}.\\
+\code{[S\#]} & Explicit modelling assumptions: \code{[S12]} self-chosen \SI{100}{\celsius} motor oil-outlet limit; \code{[S13]} two assumed chiller COP points ($\eta_\mathrm{II}=0.445$); \code{[S14]} \SI{6}{\metre} of \SI{16}{\milli\metre} hose hydraulic placeholder; \code{[S35]} single-motor RWD drive layout; \code{[S36]} provisional \SIrange{145}{160}{\celsius} AC-110 wall film-temperature limit.\\
+\code{[O\#]} & Process observations: \code{[O20]} \SI{8}{\litre\per\minute} minimum motor flow resolved in D81; \code{[O26]} the Walther fit reading 5--\SI{12.5}{\percent} below published AC-110 viscosity points at \SI{70}{\celsius} (motivating $\times1.12$ pessimistic viscosity).\\
+\code{B\#} / \code{C\#} & External data / supplier requests (\code{request.md}): \code{B13} AC-110 film-temperature limit; \code{B16} Valeo chiller rating in AC-110; \code{B17} component/seal AC-110 compatibility; \code{B19} Concentric~200 displacement (resolved by the data-sheet chart, D111); \code{B24} its chart-oil grade; \code{B20} HVH250 650--700\,V loss map; \code{B21} 4.8\,C charge-direction cell heat; \code{B22} HYDAC radiator rating in 4--5\,cSt oil; \code{B23} IPOSIM inverter loss run; \code{C1}--\code{C9} Phase~1/2 component and cell test requests.\\
+Superseded terms & ``Prototype'' = fixed-efficiency pre-D77 loop (\cref{app:history-proto}); ``Track~1'' = dropped on-board fast-charge branch (\code{B427} HX, \code{eP80} pump, \code{V2} isolation); ``turbo'' = dropped \SI{20}{\litre\per\minute} high-flow \SI{150}{\kilo\watt} mode (\cref{app:history-dropped}).\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The prototype design on the component models}\label{app:history-proto}
+We ran the prototype layout (no boost pump, 25-hole spray ring, no minimum motor flow) on the same component models (\code{loop\_model.old\_design\_on\_models()}; \cref{tab:proto}). A: prototype with its fixed values; B: same design on the models with its \SI{9}{\kilo\watt}-class chiller and evaporating temperature $\ge$\SI{5}{\celsius}; B2: B with the \SI{12}{\kilo\watt}, \SI{0}{\celsius} chiller; C: final design.
+\begin{table}[H]\centering\small
+\caption{Prototype layout on the models (D92 snapshot; after the D103 motor refit \code{old\_design\_on\_models()} returns no feasible split at \SI{100}{\kilo\watt}; the values are those of commit \code{9096d3e}). ``Short'': missing chiller capacity. \SI{150}{\kilo\watt} with the battery heat of the \SI{30}{\second} pulse (\SI{55}{\kilo\watt}).}\label{tab:proto}
+\begin{tabularx}{\linewidth}{lX>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.8cm}}\toprule
+Case & A & B & B2 & C\\\midrule
+55\,kW, 25 / 40\,°C & closes & closes (motor 2.3\,L/min, outlet 99\,°C) & closes & closes (motor 8\,L/min, 51--55\,°C)\\
+100\,kW, 25\,°C & closes & closes & closes & closes\\
+100\,kW, 40\,°C & closes & short 1.42\,kW & short 0.18\,kW & closes\\
+150\,kW, 25 / 40\,°C & closes / outlet floor relaxed & no feasible split & no feasible split & closes\\\bottomrule
+\end{tabularx}
+\end{table}
+The prototype fails on the models (evaluated as of D92, before the final D103 motor fit that raised \SI{100}{\kilo\watt} motor heat further to \SI{9.99}{\kilo\watt}) for four reasons: the motor heat rises from 5.0 to \SI{9.3}{\kilo\watt} at \SI{100}{\kilo\watt} (\SI{13.4}{\kilo\watt} at \SI{150}{\kilo\watt}), so the motor branch needs at least \SI{58}{\percent} of the \SI{10}{\litre\per\minute}; the chiller loses the flow the motor takes, so a larger chiller alone (B2) cannot close \SI{40}{\celsius}; the inverter was never the bottleneck (0.85 against \SI{2.04}{\kilo\watt}, $T_j$ 80 against \SI{130}{\celsius}); and only a second flow source for the motor decouples the branches, which led to the boost pump.
+
+\subsection{Dropped design options and basis evolution}\label{app:history-dropped}
+\begin{itemize}\itemsep2pt
+ \item \textbf{On-board fast-charge branch (Track~1, dropped in D100).} The earlier on-board fast-charge option carried a SWEP B427-class brazed-plate heat exchanger, a MAHLE eP80 charging pump \cite{mahle_ep80}, a strainer, two isolation valves (incl.\ V2) and a flow meter: \SI{20.4}{\kilogram} in total against \SI{1.8}{\kilogram} for the remaining charger-interface parts (DN32 couplings, \SI{10}{\micro\metre} inlet filter, relief, dielectric sensor). Carrying the extra \SI{18.6}{\kilogram} on every drive would cost \SIrange{48}{77}{\watt} (\SIrange{1.0}{1.7}{\watt\hour\per\kilo\metre} at \SIrange{2.6}{4.2}{\watt\per\kilogram} on WLTC, 60\,\% or no regen, $C_{rr}=0.010$, drivetrain $\eta=0.85$; \SIrange{0.7}{1.1}{\percent} of a \SI{150}{\watt\hour\per\kilo\metre} vehicle, or \SIrange{2}{3}{\percent} with an industrial-frame exchanger). Removing the \SI{7.8}{\litre} on-board branch left only \SI{2.4}{\litre} of \SI{32}{\milli\metre} stubs plus $\approx\SI{0.5}{\litre}$ filter, shrinking the nominal expansion tank from \SI{6}{\litre} to \SI{5}{\litre} (D102). Note also that on the \SI{71.3}{\kilo\watt} fast-charge bound, pre-chilling \SI{704.3}{\kilo\joule\per\kelvin} of cells from 30 to \SI{20}{\celsius} would consume $\approx\SI{7}{\mega\joule}$ ($\approx\SI{13.5}{\minute}$ of full \SI{8.66}{\kilo\watt} chiller output); starting from post-drive \SI{30}{\celsius} cells with a \SI{20}{\celsius} charger return gives $\approx\SI{55.5}{\celsius}$ core against \SI{63.9}{\celsius} at a \SI{30}{\celsius} return.
+ \item \textbf{High-flow \SI{20}{\litre\per\minute} ``turbo'' mode (dropped in D99).} An earlier prototype doubled main-loop flow to \SI{20}{\litre\per\minute} (\SI{6.67}{\litre\per\minute} per inverter module) at \SI{150}{\kilo\watt} because $T_j$ reached \SI{161}{\celsius} at \SI{10}{\litre\per\minute}. That required a $\ge\SI{7.0}{\centi\metre\cubed}$ per revolution main-pump variant and operated near the \SI{170}{\kilo\pascal} relief setting (yielding $T_j=\SI{87}{\celsius}$ vs.\ \SI{100}{\celsius} at \SI{10}{\litre\per\minute}). With boost pump P2 and the corrected radiator fit, \SI{10}{\litre\per\minute} suffices, eliminating the high-flow mode.
+ \item \textbf{Early radiator conductance (\SI{300}{\watt\per\kelvin}, corrected in D92).} Prototype runs used $UA=\SI{300}{\watt\per\kelvin}$ at \SI{10}{\litre\per\minute}, which had been read from the curve of the next smaller HYDAC cooler size before the catalogue-family fit raised it to \SI{384}{\watt\per\kelvin}.
+ \item \textbf{Battery two-heat-basis evolution and SDI carry-over.} The battery manifold ($f_\mathrm{wc}\ge 0.868$, set for $\le\SI{0.5}{\kelvin}$ excess at \SI{969}{\watt} / \SI{10}{\litre\per\minute}) and 3-D fast-charge CFD were completed first on a beginning-of-life constant-resistance basis (\SI{0.65}{\milli\ohm}/cell, an unverified team-survey value; $\times1.25$ at 4.8\,C giving \SI{71.3}{\kilo\watt}). The later Batemo discharge-energy cell model (\cref{sec:loads-batt}) gives \SI{1.42}{\kilo\watt} at \SI{55}{\kilo\watt}, \SI{4.05}{\kilo\watt} at \SI{100}{\kilo\watt} and \SIrange{33.3}{37.4}{\kilo\watt} at 4.8\,C. Gap-enhancement CFD (\cref{app:battery-carry}) was carried over from an earlier Samsung SDI \SI{94}{\ampere\hour} NMC baseline.
+\end{itemize}
+
+\subsection{Open items checklist}\label{app:open}
+\Cref{tab:open} archives the itemised open engineering tasks summarised in \cref{sec:conclusion}.
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{11cm}}
+\caption{Open items checklist.}\label{tab:open}\\\toprule
+Item & What is needed\\\midrule\endfirsthead
+\toprule Item & What is needed\\\midrule\endhead
+Manufacturing & manufacturability and process route of the full system: not yet assessed.\\
+Cost & system cost: open, see \cref{sec:cost}; only a rough estimate of the parts that differ from the separate baseline exists (\cref{app:separate}).\\
+Fast-charge heat & charge-direction heat data or a 4.8\,C bench test before the charger-side duty is specified.\\
+Fast charge at the charger & charger-side AC-110 quality limits, coupling interface and uncomputed fallback charge rate on the \SI{8.7}{\kilo\watt} on-board chiller alone; the charger must return the volume it takes (the \SI{5}{\litre} tank holds \SI{1}{\litre} reserve).\\
+Charger heat exchanger & size and bench-test the charger-side AC-110 heat exchanger once 4.8\,C charge-direction heat is confirmed (up to \SI{58.9}{\kilo\watt} into the oil at \SI{120}{\litre\per\minute} on the \SI{71.3}{\kilo\watt} bound).\\
+Fast-charge DC path & the \SI{662}{\ampere} inlet-to-pack cable needs about $2\times$\SIrange{95}{120}{\milli\metre\squared} per pole or liquid cooling; inlet, contactors and fuse need a \SI{662}{\ampere}, 10-min rating.\\
+Motor map and thermal model & HVH250-090 loss map at \SIrange{650}{700}{\volt} (supplier request); winding hot-spot and magnet thermal model for \SI{100}{\kilo\watt} and \SI{150}{\kilo\watt} beyond \SI{60}{\second}.\\
+Cold power of the cells & Blade 2.0 power map against temperature and cold cut-off voltage.\\
+Single-failure fallback & derating strategy for a lost chiller or boost pump: continuous drive power is limited by the \SI{52}{\celsius} cell core to \SI{58}{\kilo\watt} (chiller lost, \SI{40}{\celsius}), \SI{93}{\kilo\watt} (chiller lost, \SI{25}{\celsius}) and \SI{92}{\kilo\watt} (P2 lost, \SI{40}{\celsius}) with the default models (\cref{tab:fail}); not checked with the pessimistic set, and detection and control are not designed.\\
+Main pump & grade and viscosity of the chart oil, and flow and motor current in AC-110 (B24; the displacement question B19 is resolved by the data-sheet chart: \SI{3.55}{\centi\metre\cubed} per revolution fitted, \SI{2.93}{\centi\metre\cubed} needed).\\
+Chiller & supplier rating in AC-110 (B16) and \SI{40}{\celsius} refrigerant-side verification (measured R-1234yf chiller mode was inoperable at a \SI{40}{\celsius} sink \cite{song2023}). With the pessimistic set, \SI{100}{\kilo\watt} at \SI{40}{\celsius} stays \SI{2.5}{\kilo\watt} short of a \SI{30}{\celsius} inlet, so we do not propose a smaller class.\\
+Radiator and front-end air path & manufacturer calculation of the cooler in a 4--5\,cSt oil (B22); confirm a parallel or upstream front-end air path so A/C condenser heat does not preheat the radiator air inlet (\SI{30}{\celsius} closure breaks above $+\SI{5.8}{\kelvin}$ preheat, \cref{sec:error}).\\
+Refrigerant side & evaporator pressure regulator on the cabin evaporator for the \SI{0}{\celsius} evaporating temperature, and coupled condenser sizing with \SI{40}{\celsius} cabin A/C load.\\
+Pipe routing and manifold & vehicle layout (estimate: \SI{9.2}{\metre}, \SI{11.9}{\kilo\pascal} main path against \SI{23.4}{\kilo\pascal} placeholder, \cref{sec:dp}); three-module inverter manifold: 1-D pitch check shows \SI{12}{mm} riser / \SI{6}{mm} fingers fit the \SI{24}{mm} pitch (\SI{5.9}{\kilo\pascal} total, max/min 1.31), while \SI{16}{mm}/\SI{8}{mm} meets the \SI{3.8}{\kilo\pascal} reserve if brazed (\SI{25}{mm} O-ring boss exceeds \SI{24}{mm}); 3-D CFD still required (\cref{sec:inv-manifold}).\\
+Fluid limits and fire safety & AC-110 elastomer swell test, moisture threshold for \SI{650}{\volt} insulation, film-temperature limit, hydrocarbon fire-load assessment ($\approx\SI{40}{\litre}$ in runaway) and vent-gas/electrolyte quarantine between cells and live inverter copper.\\
+Pump reverse-flow isolation & P2 check valve and P1 fast-charge isolation valve added to the BOM and mass count (D107, \cref{sec:arch-path,app:separate}); bench verification of cracking pressure and shut-off sequencing remains open.\\
+Layout M1 & candidate (or switchable M0/M1 return) if a battery coolant rise of about \SI{14}{\kelvin} is acceptable (\cref{app:flowpath}).\\\bottomrule
+\end{longtable}}
+
+\section{Reproducibility}\label{app:repro}
+\subsection{Environment}
+All system calculations are Python scripts in the project repository, run from its root in a local virtual environment: Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2, CoolProp 8.0.0; the pump-chart digitiser also needs Pillow 13.0.0 and poppler's \code{pdfimages}. Fluid properties are in \code{calc/fluids.py}; \code{calc/projpaths.py} puts the module folders on the path and writes result files atomically. The CFD programs (OpenFOAM: \code{blockMesh}, \code{snappyHexMesh}, \code{topoSet}, \code{createPatch}, \code{splitMeshRegions}, \code{checkMesh} and the solver) and their settings are described in \cref{app:inv-cfd}.
+
+\subsection{Calculation chain}
+Running \code{sh calc/phase2/run\_all.sh} reruns the whole system calculation in dependency order: the loop model takes the component fits from \code{component\_models.json}, and downstream scripts read \code{loop\_model.json}. The final step fails if any loop case loses its feasible design on the default models (the loop model checks the heat balance to within \SI{1}{\percent}). \Cref{tab:chain-scripts} lists the steps in order under \code{calc/phase2/} and \code{results/phase2/}.
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\caption{The run chain (\code{run\_all.sh}). CR: \code{component\_remodel}; TD: \code{total\_design}.}\label{tab:chain-scripts}\\\toprule
+Script & Result file & Report section\\\midrule\endfirsthead
+\toprule Script & Result file & Report section\\\midrule\endhead
+CR/\code{digitise\_concentric200.py} & CR/\code{concentric200\_chart.json} & \cref{app:models}\\
+CR/\code{component\_models.py} & CR/\code{component\_models.json} & \cref{sec:loads,app:models}\\
+CR/\code{family\_priors.py} & CR/\code{family\_priors.json} & \cref{app:models}\\
+TD/\code{loop\_model.py} & TD/\code{loop\_model.json} & \cref{sec:loads,sec:loop,sec:dp}\\
+TD/\code{separate\_model.py} & TD/\code{separate\_model.json} & \cref{sec:separate,app:separate}\\
+TD/\code{p150\_duration\_model.py} & TD/\code{p150\_duration\_model.json} & \cref{sec:p150}\\
+TD/\code{coldstart\_model.py} & TD/\code{coldstart\_model.json} & \cref{sec:cold}\\
+TD/\code{open\_items\_model.py} & TD/\code{open\_items\_model.json} & \cref{sec:fc,sec:dp,sec:conclusion}\\
+TD/\code{flowpath\_model.py} & TD/\code{flowpath\_model.json} & \cref{app:flowpath}\\
+TD/\code{reliability\_model.py} & TD/\code{reliability\_model.json} & \cref{sec:materials}\\
+TD/\code{inverter\_manifold\_model.py} & TD/\code{inverter\_manifold\_model.json} & \cref{sec:inv-manifold}\\
+TD/\code{sensitivities\_model.py} & TD/\code{sensitivities\_model.json} & \cref{sec:basis,sec:loads,sec:chain,sec:error,sec:conclusion}\\
+CR/\code{model\_conservatism.py} & CR/\code{model\_conservatism.json} & \cref{sec:error,app:models}\\
+CR/\code{model\_summary.py} & CR/\code{model\_summary.json} & \cref{app:models}\\
+TD/\code{flowpath\_model.py} with \code{DT\_BAT\_MAX=15} & TD/\code{flowpath\_model\_dT15.json} & \cref{app:flowpath}\\
+\code{phase1/battery/benchmark\_battery.py} & \code{phase1/battery/benchmark\_battery.json} & \cref{sec:battery-bench}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Supporting Phase~1 scripts imported or cited by Phase~2:}}\\
+\code{phase1/small\_parts/small\_parts.py} & (imported module) & \cref{sec:comp-small,sec:dp,app:separate}\\
+\code{phase1/motor/motor\_jacket\_check.py} & \code{phase1/motor/motor\_jacket\_check.json} & \cref{sec:comp-motor}\\\bottomrule
+\end{longtable}
+\sloppy
+The pessimistic check of any design variant imports \code{model\_conservatism as MC}, calls \code{MC.apply\_pessimistic()}, and then runs \code{loop\_model.best(case, T\_amb)} in a separate process (because the call modifies the shared model objects). Variants set parameters on model instances, never on classes.\par
+\fussy
+
+Figures are regenerated from the result files by \code{make\_td\_loop\_fig.py}, \code{make\_td\_pid\_fig.py} (needs XeLaTeX and \code{pdftoppm}) and \code{make\_separate\_pid\_fig.py} under \code{tools/phase2/total\_design/}, and by \code{make\_component\_fit\_figs.py} and \code{make\_family\_figs.py} under \code{tools/phase2/component\_remodel/}.
+
+\subsection{Refitting the component models}
+Each component model can be refitted to bench or vehicle measurements using the \code{fit\_*} functions in \code{component\_models.py}; the required measurements and function names are listed in \cref{app:models-refit} (\cref{tab:models-refit}).

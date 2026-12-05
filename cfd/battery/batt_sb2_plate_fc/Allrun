@@ -1,0 +1,23 @@
+#!/bin/bash
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+set -e
+NP=${NP:-16}
+mv system system_s2 && cp -r system_s1 system
+for r in system/decomposeParDict system/*/decomposeParDict; do sed -i "s/numberOfSubdomains [0-9]*/numberOfSubdomains $NP/" $r; done
+blockMesh > log.blockMesh 2>&1
+topoSet > log.topoSet 2>&1
+splitMeshRegions -cellZonesOnly -overwrite > log.splitMeshRegions 2>&1
+rm -rf 0 && cp -r 0.orig 0
+for r in fluid plate tim can core; do checkMesh -region $r > log.checkMesh.$r 2>&1 || true; done
+decomposePar -allRegions -force > log.decomposePar.s1 2>&1
+mpirun -np $NP --use-hwthread-cpus chtMultiRegionSimpleFoam -parallel > log.cht.s1 2>&1
+reconstructPar -allRegions -time 400 > log.reconstructPar 2>&1
+rm -rf processor* 0 && cp -r 0.orig 0
+cp 400/fluid/U 400/fluid/phi 400/fluid/p 400/fluid/p_rgh 0/fluid/
+rm -rf 400 system && mv system_s2 system
+for r in system/decomposeParDict system/*/decomposeParDict; do sed -i "s/numberOfSubdomains [0-9]*/numberOfSubdomains $NP/" $r; done
+decomposePar -allRegions -force > log.decomposePar 2>&1
+for p in processor*; do cp constant/g $p/constant/; done
+mpirun -np $NP --use-hwthread-cpus chtMultiRegionFoam -parallel > log.cht 2>&1
+echo DONE

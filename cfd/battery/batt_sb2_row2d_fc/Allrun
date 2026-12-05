@@ -1,0 +1,15 @@
+#!/bin/bash
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+set -e
+NP=${NP:-16}
+sed -i "s/numberOfSubdomains [0-9]*/numberOfSubdomains $NP/" system/decomposeParDict
+blockMesh > log.blockMesh 2>&1
+topoSet > log.topoSet 2>&1
+rm -rf 0 && cp -r 0.orig 0
+checkMesh > log.checkMesh 2>&1 || true
+decomposePar -force > log.decomposePar 2>&1
+mpirun -np $NP --use-hwthread-cpus simpleFoam -parallel > log.cht 2>&1
+reconstructPar -latestTime > log.reconstructPar 2>&1
+postProcess -func sample -latestTime > log.sample 2>&1
+echo DONE

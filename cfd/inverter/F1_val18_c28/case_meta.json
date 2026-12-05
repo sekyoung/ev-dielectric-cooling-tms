@@ -1,0 +1,41 @@
+{
+ "preset": "F1_val18",
+ "a": 0.0018,
+ "L": 0.01,
+ "H": 0.004,
+ "t_s": 0.0004,
+ "phi": [
+  0.5,
+  0.8
+ ],
+ "bc": "flux",
+ "u": 0.4,
+ "T_in": 343.15,
+ "T_root": null,
+ "q": 500000.0,
+ "W": 0.0018,
+ "side": "symmetry",
+ "heater": null,
+ "flow_paper_unit": null,
+ "rho": 783.0,
+ "cp": 2326.0,
+ "k": 0.134,
+ "mu": 0.0034,
+ "Pr": 59.01791044776119,
+ "k_s": 387.6,
+ "A_base": 1.8e-05,
+ "flow_per_width": 0.0016,
+ "dx": 6.428571428571429e-05,
+ "background_cells": 297024,
+ "stl_triangles": 507648,
+ "stl_closed": true,
+ "porosity_lattice": 0.6504427876369492,
+ "d_pass_base_mm": 0.7311634393919484,
+ "locationInMesh": [
+  0.0038349696428571414,
+  0.0009104946428571425,
+  0.0031734446428571417
+ ],
+ "refined_fraction": 0.3598448179182801,
+ "est_cells": 1045201.8303815146
+}

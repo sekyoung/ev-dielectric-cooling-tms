@@ -1,0 +1,41 @@
+\section{$-20$\,°C 냉간 시동}\label{sec:cold}
+\subsection{펌프와 배터리 발열}
+\SI{-20}{\celsius}(V3가 라디에이터를 우회, P2 정지, V1이 42구멍 분사 링과 칠러로 유량 분배)에서 주 펌프는 \SI{174}{\kilo\pascal}에서 \SI{8.5}{\litre\per\minute}(모터 \SI{6.9}{\litre\per\minute}, 칠러 \SI{1.6}{\litre\per\minute})를 공급한다. 유량은 \SI{170}{\kilo\pascal} 릴리프 V4가 제한하므로 압력 여유가 없다. 분사 압력 강하(\SI{6.9}{\kilo\pascal})는 상한 \SI{13.8}{\kilo\pascal}보다 낮다. 배관(\SI{71}{\kilo\pascal}), 필터 F2(\SI{53}{\kilo\pascal}), 인버터 코어(\SI{28}{\kilo\pascal}, CFD 값을 층류로 환산)가 지배적이다(\code{coldstart\_model.py}). \num{154}\,cSt(데이터시트의 \SI{0}{\celsius}점 아래의 Walther 외삽, \cref{sec:fluid})에서 분사 구멍은 낮은 Reynolds 수에서 작동하며 $C_d=0.6$ 오리피스 법칙은 그 압력 강하를 과소 예측하므로 모터 측 유량은 낙관적이다.
+펌프 모델은 \SI{2453}{rpm}, 체적 효율 0.98, \SI{136}{\watt}를 주며 점성 마찰이 지배적이다(유압--기계 효율 0.23, 실측 마찰 데이터 밖의 외삽). 펌프 용량은 충분하다. 누설 법칙은 \SI{95}{\celsius}의 선도 오일에서 멀리 외삽한 것이다.
+
+같은 전류에서 배터리 발열은 $\exp\!\left[(E_a/R)(1/253.15 - 1/298.15)\right] = 4.32$배 커지며(\SI{50}{\ampere}에서 셀당 13.5 대 \SI{3.1}{\watt}) 이는 팩의 자체 가열에 도움이 된다.
+20과 \SI{-20}{\celsius} 사이에서 같은 법칙은 $\times 3.75$를 주는데 LFP/흑연 셀의 임피던스 분광으로 측정한 만충전 값
+($\times 3.74$; 충전 상태 100, 50, \SI{0}{\percent}에서 $5.11$, $6.20$ \cite{yi2018})과 일치한다. 증가분은 주로 흑연 음극에서 생긴다. 50과 \SI{0}{\percent} 값은 변형 케이스로 계산한다.
+
+\subsection{$-20$에서 15\,°C까지의 워밍업}
+\SI{90}{\kilo\metre\per\hour}(\SI{6099}{rpm})의 \SI{55}{\kilo\watt} 구동과 \SI{3.7}{\kilo\watt} 실내 히터 조건에서 외기로의 손실 없이(라디에이터 우회, 압축기 정지)
+팩과 순환 오일이 함께 데워지며 모든 열률은 현재 온도에서 다시 계산한다(\code{coldstart\_model.py}, $C_\mathrm{pack}=\SI{704.3}{\kilo\joule\per\kelvin}$). 단열 워밍업에는 \SI{44.2}{\minute}가 걸린다
+(권선 온도 오프셋 가정 \SIrange{20}{60}{\kelvin}에서 \SIrange{44.0}{44.3}{\minute}). 바닥 하부의 팩에서 \SI{90}{\kilo\metre\per\hour}의 \SI{-20}{\celsius} 외기로 가는 대류 손실을 생략하였으므로 \SIrange{40.3}{44.5}{\minute}는 낙관적인 하한이다. 배터리 발열은 \SI{-20}{\celsius}의 \SI{13.6}{\kilo\watt}에서 \SI{15}{\celsius}의 \SI{2.7}{\kilo\watt}로 줄고
+모터 발열은 \SIrange{4.2}{4.3}{\kilo\watt}를 유지하며(철손이 지배적이므로 권선 온도의 영향은 거의 없다) 인버터 발열은 \SIrange{0.37}{0.38}{\kilo\watt}이다.
+
+\subsection{셀 전압 차단과 출력 제한 시동}
+워밍업에는 약 \SI{59}{\kilo\watt}가 필요하다(구동, 인버터 손실, 실내 히터, 펌프). \SI{-20}{\celsius}에서 기본 팩 모델은 셀당 \SI{2.5}{\volt} 차단 전압 이내에서
+최대 \SI{52.6}{\kilo\watt}를 공급한다(충전 상태 \SI{50}{\percent}의 개방 회로 전압, Arrhenius 인자를 적용한 Stage~2의 맞춤 정상 저항 \SI{1.69}{\milli\ohm}/셀 사용. 이 값은 \cref{sec:loads-batt}의 Stage~1 발열 정합 저항의 약 $1.9\times$이므로 \cref{tab:cold}는 보수적인 하한이며 발열 정합 저항을 쓰면 출력 제한은 필요 없다). \SI{59}{\kilo\watt}는 셀을 약 \SI{2.35}{\volt}까지 끌어내린다.
+저온 차단 전압을 2.2 또는 \SI{2.0}{\volt}로 하면 한계는 64 또는 \SI{69}{\kilo\watt}로 오른다(\code{coldstart\_model.json}; EVE LF280 사양서는 \SI{-20}{\celsius} 용량을 \SI{2.0}{\volt}까지 정격화한다 \cite{evelf280}).
+충전 상태 50 또는 \SI{0}{\percent}의 실측 저항 증가 \cite{yi2018}를 적용하면 37 또는 \SI{30}{\kilo\watt}로 낮아진다. 따라서 \SI{-20}{\celsius}에서는 \SI{55}{\kilo\watt}를 쓸 수 없다.
+이는 출력 제한 시동으로 해결한다. 차량은 차단 전압 이내의 최대 출력으로, 최대 \SI{55}{\kilo\watt}까지 주행한다(\cref{tab:cold}).
+\begin{table}[H]\centering\small
+\caption{출력 제한 냉간 시동(\code{results/phase2/total\_design/coldstart\_model.json}).}\label{tab:cold}
+\begin{tabular}{lrrr}\toprule
+케이스 & \SI{-20}{\celsius}에서의 구동 출력 & \SI{55}{\kilo\watt} 전출력까지 & \SI{15}{\celsius}까지 워밍업\\\midrule
+기본($\times 3.75$) & \SI{48.7}{\kilo\watt} & \SI{2.6}{\minute} & \SI{44.5}{\minute}\\
+실내 히터 \SI{7}{\kilo\watt} & \SI{45.4}{\kilo\watt} & \SI{3.8}{\minute} & \SI{42.4}{\minute}\\
+$\times 5.11$(충전 \SI{50}{\percent}) & \SI{33.6}{\kilo\watt} & \SI{9.8}{\minute} & \SI{41.7}{\minute}\\
+$\times 6.20$(충전 \SI{0}{\percent}) & \SI{26.4}{\kilo\watt} & \SI{14.4}{\minute} & \SI{41.5}{\minute}\\
+$\times 6.20$ 및 \SI{7}{\kilo\watt} 히터 & \SI{23.1}{\kilo\watt} & \SI{15.5}{\minute} & \SI{40.3}{\minute}\\\bottomrule
+\end{tabular}
+\end{table}
+워밍업 시간은 거의 변하지 않는다(\SIrange{40.3}{44.5}{\minute}). 차단 전압에서는 배터리가 낼 수 있는 최대의 열을 내므로 저항이 큰 케이스가 가장 빨리 데워지기 때문이다. 이 대책에는
+처음 \SIrange{2.6}{15.5}{\minute} 동안의 배터리 관리 시스템 출력 제한만 필요하고 하드웨어는 필요 없다. 실제 시스템은 전압 여유를 두므로 출력은 수 킬로와트 낮고
+제한 시간은 다소 길어질 것이다. \SIrange{23}{49}{\kilo\watt}면 주행에 충분하며 \SI{55}{\kilo\watt}는 등판이나 가속 요구라고 추론한다.
+
+정상 실내 부하 \SI{3.7}{\kilo\watt}는 \SI{-17.8}{\celsius}의 실측값 \SI{3.73}{\kilo\watt} \cite{doe2024cold}와 일치한다. 워밍업 피크는 더 높으며
+(\SI{-10}{\celsius}에서 최대 \SI{8.75}{\kilo\watt}가 보고됨 \cite{humphries2026}; 이 값은 보관본과 대조하여 검증하지 못했다) \SI{7}{\kilo\watt} 변형 케이스가 이 범위의 대부분을 포괄한다. 아직 필요한 것은
+Blade 2.0의 온도별 출력 지도와 저온 차단 전압이다. 본 연구에서 찾은 유일한 공개 LFP 지도(EVE LF280, 1\,C 셀 \cite{evelf280})에서는 \SI{-20}{\celsius} 한계가 충전 상태에
+따라 달라지므로(50--60\,\%에서 0.3\,C 펄스, $\ge70$\,\%에서 0.5\,C, 20--40\,\%에서 0.1\,C; 40--70\,\%에서 연속 0.1\,C,
+$\le20$\,\%에서는 없음) 모든 충전 상태의 상한이 되지는 않는다. 기본 냉간 시동 전략으로 오일이 차가운 동안 승압 펌프 P2는 정지 상태를 유지한다.

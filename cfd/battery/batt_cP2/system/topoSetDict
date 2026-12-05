@@ -1,0 +1,16 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions (
+  { name coreA; type cellSet; action new; source boxToCell; boxes ((-1 -1 -1) (1 -0.0005 1)); }
+  { name coreB; type cellSet; action new; source boxToCell; boxes ((-1 0.0025 -1) (1 1 1)); }
+  { name canA; type cellSet; action new; source boxToCell; boxes ((-1 -0.0005 -1) (1 0 1)); }
+  { name canA; type cellSet; action subtract; source cellToCell; sets (coreA coreB); }
+  { name canB; type cellSet; action new; source boxToCell; boxes ((-1 0.002 -1) (1 0.0025 1)); }
+  { name canB; type cellSet; action subtract; source cellToCell; sets (coreA coreB); }
+  { name fl; type cellSet; action new; source cellToCell; sets (canA canB coreA coreB); }
+  { name fl; type cellSet; action invert; }
+  { name fluid; type cellZoneSet; action new; source setToCellZone; set fl; }
+  { name canA; type cellZoneSet; action new; source setToCellZone; set canA; }
+  { name canB; type cellZoneSet; action new; source setToCellZone; set canB; }
+  { name coreA; type cellZoneSet; action new; source setToCellZone; set coreA; }
+  { name coreB; type cellZoneSet; action new; source setToCellZone; set coreB; }
+);

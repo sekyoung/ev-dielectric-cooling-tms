@@ -1,0 +1,128 @@
+\section{설계 이력}\label{app:history}
+최초의 완결된 통합 설계(프로토타입)는 고정된 구성품 값을 사용하였다. 이후 이를 선정 부품의 데이터에 맞춘 모델로 대체하고 루프를 다시 구성하였으며 중간 단계는 최종 배치가 프로토타입과 다른 이유를 설명한다. D 번호는 프로젝트의 내부 의사 결정 기록(\code{steps.md})을 가리킨다.
+\begin{longtable}{p{1.3cm}>{\raggedright\arraybackslash}p{6.7cm}>{\raggedright\arraybackslash}p{6.7cm}}
+\caption{주요 설계 단계.}\label{tab:app-history}\\\toprule
+단계 & 변경 & 결과\\\midrule\endfirsthead
+\toprule 단계 & 변경 & 결과\\\midrule\endhead
+D77--D78 & 공개 데이터에 맞춘 구성품 모델; 두 지도 사이의 보수적 모터 기본값 & 모터 발열이 효율 0.95 가정의 약 1.6--1.9배(D78--D92 기준; D103 이후 2.0배); 인버터 발열 절반; \SI{100}{\kilo\watt}에서 배터리 발열 \SI{+12}{\percent}\\
+D79 & 감속비와 타이어에 의한 모터 회전수; \SI{10}{\kilo\hertz} 스위칭; 모델 기반 첫 루프 실행 & \SI{55}{\kilo\watt}만 성립; \SI{100}{\kilo\watt}에서 칠러 부족; \SI{150}{\kilo\watt}에서 실현 가능한 분배 없음\\
+D80 & 유량 한계를 구성품별로 적용(인버터와 모터); 모터 분기 승압 펌프; 42구멍 분사 링 & \SI{25}{\celsius} 케이스 성립; \SI{40}{\celsius}는 \SIrange{0.2}{1.6}{\kilo\watt} 부족\\
+D81 & \SI{12}{\kilo\watt}급 칠러, 증발 온도 $\ge$\SI{0}{\celsius}, 모터 유량 $\ge$\SI{8}{\litre\per\minute} & \SI{40}{\celsius}의 고출력 정상 케이스를 제외하고 모두 성립\\
+D84 & 분리형 루프 기준안, 과도 해석, 냉간 시동을 모델로 재계산 & \cref{sec:separate,sec:p150,sec:cold}의 기준\\
+D86 & 안전 사용 규칙 채택(\code{model\_conservatism.apply\_pessimistic()}) & 기본 모델로 설계; 30~\si{\celsius} 입구와 150~kW 정상 상태 주장은 비관 중첩에 대해 검증하거나 조건을 붙임(\cref{sec:error,app:models})\\
+D92 & 라디에이터 카탈로그 점 수정(인접 냉각기 크기에서 읽혔음); 계열 맞춤 & \SI{10}{\litre\per\minute}에서 $UA$ \SI{+28}{\percent}; 모든 케이스 성립(기본 모델)\\
+D93 & 측정 제로터 펌프 슬립과 토크; 점도 보정 & 펌프 동력 약 두 배, \SI{40}{\celsius}에서 압축기 동력의 \SIrange{2}{5}{\percent}\\
+D95--D97 & 압축기 COP와 냉간 시동 차단을 측정값과 대조; 비관 점도; $T_j$ 제약 & 디레이팅 냉간 시동(\cref{sec:cold}); 설계 변경 없음\\
+D98 & \SI{1}{\milli\metre} 입자 규칙 준수를 위한 칠러 간극 \SI{1.0}{\milli\metre}(77판, 동일 용량) & 사이징점의 주 펌프 양정 84.5에서 \SI{56.5}{\kilo\pascal}(D103 이전; D103 이후 \SI{56.4}{\kilo\pascal})\\
+D99 & \SI{20}{\litre\per\minute} 고유량 모드 폐지 & \SI{150}{\kilo\watt}의 \SI{30}{\minute}에서 하드 한계 초과 없음(모터 출구는 \SI{100}{\celsius}에 도달; \SI{40}{\celsius}에서 배터리 입구 목표 상실); 기본 펌프 사양으로 충분\\
+D100 & 충전기의 열교환기를 통해서만 급속 충전 & 차량에서 \SI{18.6}{\kilogram} 제거\\
+D102 & 탱크 6에서 \SI{5}{\litre} & 통합 루프가 분리형보다 \SI{4.8}{\kilo\gram} 가벼움(D107 이전; D107에서 P2 체크와 P1 차단 밸브 추가 후 \SI{4.2}{\kilo\gram})\\
+D103 & 모터 손실을 $1/\eta-1$ 대신 손실에 맞춤 & \SI{100}{\kilo\watt}에서 모터 발열 \SI{+0.71}{\kilo\watt}; 칠러 여유 17에서 \SI{14}{\percent}; 비관 \SI{150}{\kilo\watt}는 \SI{25}{\celsius}에서 더 이상 정상 상태 없음\\
+D106 & 43구멍 분리형 루프 분사 링, 셀 내부 비관/고장 점검, 보정 20회 급속 충전 CFD, 인버터 매니폴드 네트워크 & 분리형 루프 분사 상한 충족; 비관/고장 상태에서 최약 간극 셀 내부를 추적; 1-D 매니폴드 모델 추가(\cref{sec:inv-manifold})\\
+D107 & 수렴 $T_\mathrm{inv,in}$에서의 일관된 $Q_\mathrm{inv}$, p150 $\dot C(V+V_b)$와 $C_\mathrm{pack}=\SI{704.3}{\kilo\joule\per\kelvin}$, 유량 의존 $f_\mathrm{wc}(V_\mathrm{bat})$, Bajura--Jones $1/2$ 계수와 피치 점검, BOM의 P2 체크와 P1 차단 밸브, 민감도 네 건 & p150 \SI{40}{\celsius} 포화 \SI{7.6}{\minute}($T_b=\SI{32.4}{\celsius}$, $T_j=\SI{111.3}{\celsius}$); \SI{100}{\kilo\watt} 축동력 성립($+7.1$\,\%); 응축기 예열 손익분기 $+\SI{5.8}{\kelvin}$; 칠러 벽면 점도 $-4.1$/$-4.9$\,\%(여유 $9.5$/$8.6$\,\%); 유압 부품 $\Delta 1$, 습중량 \SI{4.2}{\kilo\gram}\\
+D109 & 150~kW 과도 해석은 일관된 \SI{55}{\kilo\watt} 상태에서 시작; 현재 루프의 \SI{-20}{\celsius} 펌프점; 압력 예산의 P2 체크와 P1 차단 밸브; \SI{1.42}{\kilo\watt}의 배터리 벤치마크 & 포화 \SI{5.5}{\minute}, $T_b=\SI{32.6}{\celsius}$, $T_j=\SI{111.5}{\celsius}$; 냉간점 \SI{8.6}{\litre\per\minute}, \SI{174}{\kilo\pascal}, 릴리프 제한; P1 양정 \SI{57.7}{\kilo\pascal}; \SI{55}{\kilo\watt} 표면 편차 \SI{5.2}{\kelvin}\\
+D110 & 4차 검증 수정: \SI{-20}{\celsius} 냉간 시동을 위한 \code{Chiller.run}의 명시적 등온 $T_\mathrm{mean}=T$; 스위칭 주파수 한계, 유지 상태의 비관 P1 회전수, 따뜻한 흡입의 P1 변화, 하한 없는 점검, 차단 점검, 감속비와 고전압 배선을 JSON에 저장; \code{run\_all.sh}에 \code{benchmark\_battery.py} 추가 & \SI{-20}{\celsius} 점 \SI{8.5}{\litre\per\minute}(모터 \SI{6.9}, 칠러 \SI{1.6}), 분사 \SI{6.9}{\kilo\pascal}, \SI{2807}{rpm}, \SI{153}{\watt}; \SI{150}{\kilo\watt} / \SI{65}{\celsius} $f_\mathrm{sw}\le\SI{12.1}{\kilo\hertz}$(\SI{150}{\celsius} 목표); 비관 유지 \SI{100}{\kilo\watt} / \SI{40}{\celsius} P1 \SI{3527}{rpm}(따뜻한 흡입 \SI{3610}{rpm})\\
+D111 & Concentric~200 배제 용적과 슬립을 추론점 하나 대신 데이터시트 유량 선도에 맞춤 & 회전당 $D=\SI{3.55}{\centi\metre\cubed}$; P1 약 \SI{2900}{rpm}(비관 $\le\SI{3000}{rpm}$); 사이징점 보조 동력 \SI{3113}{\watt}; 냉간점 \SI{2453}{rpm}, \SI{136}{\watt}; B19 해결; 이후 P1과 운전 중인 P2에 데이터시트 회전수 범위 250--3500~rpm 강제(최종 검토), \SI{55}{\kilo\watt}, \SI{25}{\celsius}에서 P2 정지\\\bottomrule
+\end{longtable}
+
+\subsection{내부 기록 번호 색인}\label{app:history-labels}
+\Cref{tab:app-labels}는 본문에서 인용한 프로젝트 기록 코드(\code{steps.md}와 \code{request.md})를 색인한다.
+\begin{table}[H]\centering\footnotesize
+\caption{보고서 전반에서 사용한 내부 프로젝트 기록 번호.}\label{tab:app-labels}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X@{}}\toprule
+접두어 / 코드 & 의미와 주요 항목\\\midrule
+\code{D\#} & \code{steps.md}의 날짜가 있는 공학적 결정: \code{D3} AC-110 선정; \code{D17} Phase~1.5b Novec~649 CHF 기각; \code{D44}--\code{D75} Phase~1 프로토타입 루프, 모터(D64), 펌프(D62), 라디에이터(D63), 칠러(D68), 소형 부품/밸브(D69--D70), 냉간 시동(D75); \code{D77}--\code{D111} Phase~2 모델 기반 재구성(\cref{tab:app-history}), 안전 사용 규칙 \code{D86} 포함.\\
+\code{[S\#]} & 명시적 모델링 가정: \code{[S12]} 자체 설정한 \SI{100}{\celsius} 모터 오일 출구 한계; \code{[S13]} 가정한 칠러 COP 두 점($\eta_\mathrm{II}=0.445$); \code{[S14]} \SI{16}{\milli\metre} 호스 \SI{6}{\metre}의 유압 임시값; \code{[S35]} 단일 모터 후륜 구동 배치; \code{[S36]} 잠정 \SIrange{145}{160}{\celsius} AC-110 벽면 막 온도 한계.\\
+\code{[O\#]} & 과정 관찰: \code{[O20]} 최소 모터 유량 \SI{8}{\litre\per\minute}, D81에서 해결; \code{[O26]} Walther 맞춤이 \SI{70}{\celsius}의 공개 AC-110 점도점보다 5--\SI{12.5}{\percent} 낮게 읽음(비관 점도 $\times1.12$의 근거).\\
+\code{B\#} / \code{C\#} & 외부 데이터 / 공급업체 요청(\code{request.md}): \code{B13} AC-110 막 온도 한계; \code{B16} Valeo 칠러의 AC-110 정격; \code{B17} 부품/실의 AC-110 적합성; \code{B19} Concentric~200 배제 용적(데이터시트 선도로 해결, D111); \code{B24} 그 선도의 오일 등급; \code{B20} HVH250 650--700\,V 손실 지도; \code{B21} 4.8\,C 충전 방향 셀 발열; \code{B22} 4--5\,cSt 오일의 HYDAC 라디에이터 정격; \code{B23} IPOSIM 인버터 손실 계산; \code{C1}--\code{C9} Phase~1/2 부품 및 셀 시험 요청.\\
+대체된 용어 & ``프로토타입'' = D77 이전의 고정 효율 루프(\cref{app:history-proto}); ``Track~1'' = 폐기한 차량 탑재 급속 충전 분기(\code{B427} 열교환기, \code{eP80} 펌프, \code{V2} 차단); ``turbo'' = 폐지한 \SI{20}{\litre\per\minute} 고유량 \SI{150}{\kilo\watt} 모드(\cref{app:history-dropped}).\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{구성품 모델에 올린 프로토타입 설계}\label{app:history-proto}
+프로토타입 배치(승압 펌프 없음, 25구멍 분사 링, 모터 최소 유량 없음)를 같은 구성품 모델로 실행하였다(\code{loop\_model.old\_design\_on\_models()}; \cref{tab:proto}). A: 고정값을 쓴 프로토타입; B: \SI{9}{\kilo\watt}급 칠러와 증발 온도 $\ge$\SI{5}{\celsius}를 둔 같은 설계의 모델 계산; B2: B에 \SI{12}{\kilo\watt}, \SI{0}{\celsius} 칠러 적용; C: 최종 설계.
+\begin{table}[H]\centering\small
+\caption{모델에 올린 프로토타입 배치(D92 시점; D103 모터 재맞춤 후 \code{old\_design\_on\_models()}는 \SI{100}{\kilo\watt}에서 실현 가능한 분배를 반환하지 않는다; 값은 커밋 \code{9096d3e}의 것). ``부족'': 모자란 칠러 용량. \SI{150}{\kilo\watt}는 \SI{30}{\second} 펄스의 배터리 발열(\SI{55}{\kilo\watt}) 적용.}\label{tab:proto}
+\begin{tabularx}{\linewidth}{lX>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.8cm}}\toprule
+케이스 & A & B & B2 & C\\\midrule
+55\,kW, 25 / 40\,°C & 성립 & 성립(모터 2.3\,L/min, 출구 99\,°C) & 성립 & 성립(모터 8\,L/min, 51--55\,°C)\\
+100\,kW, 25\,°C & 성립 & 성립 & 성립 & 성립\\
+100\,kW, 40\,°C & 성립 & 1.42\,kW 부족 & 0.18\,kW 부족 & 성립\\
+150\,kW, 25 / 40\,°C & 성립 / 출구 하한 완화 & 실현 가능한 분배 없음 & 실현 가능한 분배 없음 & 성립\\\bottomrule
+\end{tabularx}
+\end{table}
+프로토타입은 네 가지 이유로 모델에서 불성립한다(\SI{100}{\kilo\watt} 모터 발열을 \SI{9.99}{\kilo\watt}로 더 높인 최종 D103 모터 맞춤 이전, D92 기준 평가). 모터 발열이 \SI{100}{\kilo\watt}에서 5.0에서 \SI{9.3}{\kilo\watt}로 늘어(\SI{150}{\kilo\watt}에서 \SI{13.4}{\kilo\watt}) 모터 분기가 \SI{10}{\litre\per\minute}의 최소 \SI{58}{\percent}를 필요로 하고; 칠러는 모터가 가져가는 유량을 잃으므로 칠러를 키우는 것만으로는(B2) \SI{40}{\celsius}를 성립시킬 수 없으며; 인버터는 병목이 아니었고(0.85 대 \SI{2.04}{\kilo\watt}, $T_j$ 80 대 \SI{130}{\celsius}); 모터를 위한 두 번째 유동원만이 분기들을 분리할 수 있어 승압 펌프로 이어졌다.
+
+\subsection{폐기한 설계안과 기준의 변천}\label{app:history-dropped}
+\begin{itemize}\itemsep2pt
+ \item \textbf{차량 탑재 급속 충전 분기(Track~1, D100에서 폐기).} 이전의 차량 탑재 급속 충전안은 SWEP B427급 브레이징 판형 열교환기, MAHLE eP80 충전 펌프 \cite{mahle_ep80}, 스트레이너, 차단 밸브 두 개(V2 포함), 유량계로 총 \SI{20.4}{\kilogram}였고, 남은 충전기 접속 부품(DN32 커플링, \SI{10}{\micro\metre} 입구 필터, 릴리프, 절연 센서)은 \SI{1.8}{\kilogram}이다. 추가 \SI{18.6}{\kilogram}를 매 주행에 싣고 다니면 \SIrange{48}{77}{\watt}가 든다(\SIrange{1.0}{1.7}{\watt\hour\per\kilo\metre}, WLTC의 \SIrange{2.6}{4.2}{\watt\per\kilogram}, 회생 60\,\% 또는 없음, $C_{rr}=0.010$, 구동계 $\eta=0.85$; \SI{150}{\watt\hour\per\kilo\metre} 차량의 \SIrange{0.7}{1.1}{\percent}, 산업용 프레임 열교환기라면 \SIrange{2}{3}{\percent}). \SI{7.8}{\litre}의 탑재 분기를 제거하면 \SI{32}{\milli\metre} 스터브 \SI{2.4}{\litre}와 필터 $\approx\SI{0.5}{\litre}$만 남아 공칭 팽창 탱크가 \SI{6}{\litre}에서 \SI{5}{\litre}로 줄었다(D102). 또한 \SI{71.3}{\kilo\watt} 급속 충전 상한에서 \SI{704.3}{\kilo\joule\per\kelvin}의 셀을 30에서 \SI{20}{\celsius}로 예냉하려면 $\approx\SI{7}{\mega\joule}$(칠러 전체 출력 \SI{8.66}{\kilo\watt}로 $\approx\SI{13.5}{\minute}$)이 소요된다. 주행 후의 \SI{30}{\celsius} 셀에서 \SI{20}{\celsius} 충전기 회수로 시작하면 내부 온도는 $\approx\SI{55.5}{\celsius}$이며 \SI{30}{\celsius} 회수에서는 \SI{63.9}{\celsius}이다.
+ \item \textbf{\SI{20}{\litre\per\minute} 고유량 ``turbo'' 모드(D99에서 폐지).} 이전 프로토타입은 \SI{10}{\litre\per\minute}에서 $T_j$가 \SI{161}{\celsius}에 이르렀기 때문에 \SI{150}{\kilo\watt}에서 주 루프 유량을 \SI{20}{\litre\per\minute}(인버터 모듈당 \SI{6.67}{\litre\per\minute})로 두 배로 하였다. 이는 회전당 $\ge\SI{7.0}{\centi\metre\cubed}$의 주 펌프 사양을 요구하였고 \SI{170}{\kilo\pascal} 릴리프 설정 부근에서 작동하였다($T_j=\SI{87}{\celsius}$, \SI{10}{\litre\per\minute}에서는 \SI{100}{\celsius}). 승압 펌프 P2와 수정한 라디에이터 맞춤으로 \SI{10}{\litre\per\minute}면 충분해져 고유량 모드를 없앴다.
+ \item \textbf{초기 라디에이터 컨덕턴스(\SI{300}{\watt\per\kelvin}, D92에서 수정).} 프로토타입 실행은 \SI{10}{\litre\per\minute}에서 $UA=\SI{300}{\watt\per\kelvin}$를 썼는데 이는 계열 카탈로그 맞춤이 \SI{384}{\watt\per\kelvin}로 올리기 전에 한 단계 작은 HYDAC 냉각기 크기의 곡선에서 읽은 값이었다.
+ \item \textbf{배터리의 두 발열 기준 변천과 SDI 이어받기.} 배터리 매니폴드($f_\mathrm{wc}\ge 0.868$, \SI{969}{\watt} / \SI{10}{\litre\per\minute}에서 초과 $\le\SI{0.5}{\kelvin}$로 설정)와 3-D 급속 충전 CFD는 초기 수명 일정 저항 기준(셀당 \SI{0.65}{\milli\ohm}, 확인하지 못한 팀 조사값; 4.8\,C에서 $\times1.25$로 \SI{71.3}{\kilo\watt})으로 먼저 완료하였다. 이후의 Batemo 방전 에너지 셀 모델(\cref{sec:loads-batt})은 \SI{55}{\kilo\watt}에서 \SI{1.42}{\kilo\watt}, \SI{100}{\kilo\watt}에서 \SI{4.05}{\kilo\watt}, 4.8\,C에서 \SIrange{33.3}{37.4}{\kilo\watt}를 준다. 간극 향상 CFD(\cref{app:battery-carry})는 이전의 Samsung SDI \SI{94}{\ampere\hour} NMC 기준에서 이어받았다.
+\end{itemize}
+
+\subsection{미해결 과제 점검표}\label{app:open}
+\Cref{tab:open}은 \cref{sec:conclusion}에 요약한 미해결 공학 과제를 항목별로 보관한 것이다.
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{11cm}}
+\caption{미해결 과제 점검표.}\label{tab:open}\\\toprule
+항목 & 필요한 것\\\midrule\endfirsthead
+\toprule 항목 & 필요한 것\\\midrule\endhead
+제조 & 전체 시스템의 제조성과 공정 경로: 아직 평가하지 않음.\\
+비용 & 시스템 비용: 미해결, \cref{sec:cost} 참조; 분리형 기준안과 다른 부품의 개략 추정만 있음(\cref{app:separate}).\\
+급속 충전 발열 & 충전기 측 부하를 규정하기 전에 충전 방향 발열 데이터 또는 4.8\,C 벤치 시험.\\
+충전기에서의 급속 충전 & 충전기 측 AC-110 품질 한계, 결합 인터페이스, 탑재 \SI{8.7}{\kilo\watt} 칠러만 쓸 때의 미계산 대체 충전율; 충전기는 가져간 체적을 돌려주어야 함(\SI{5}{\litre} 탱크의 예비는 \SI{1}{\litre}).\\
+충전기 열교환기 & 4.8\,C 충전 방향 발열이 확인되면 충전기 측 AC-110 열교환기의 크기 결정과 벤치 시험(\SI{71.3}{\kilo\watt} 상한, \SI{120}{\litre\per\minute}에서 오일로 최대 \SI{58.9}{\kilo\watt}).\\
+급속 충전 DC 경로 & \SI{662}{\ampere} 인입구--팩 케이블은 극당 약 $2\times$\SIrange{95}{120}{\milli\metre\squared} 또는 액냉 필요; 인입구, 접촉기, 퓨즈는 \SI{662}{\ampere}, 10분 정격 필요.\\
+모터 지도와 열 모델 & \SIrange{650}{700}{\volt}의 HVH250-090 손실 지도(공급업체 요청); \SI{60}{\second}를 넘는 \SI{100}{\kilo\watt}와 \SI{150}{\kilo\watt}의 권선 열점과 자석 열 모델.\\
+셀의 저온 출력 & 온도와 저온 차단 전압에 대한 Blade 2.0 출력 지도.\\
+단일 고장 대체 운전 & 칠러 또는 승압 펌프 상실에 대한 디레이팅 전략: 연속 구동 출력은 \SI{52}{\celsius} 셀 내부에 의해 기본 모델 기준 \SI{58}{\kilo\watt}(칠러 상실, \SI{40}{\celsius}), \SI{93}{\kilo\watt}(칠러 상실, \SI{25}{\celsius}), \SI{92}{\kilo\watt}(P2 상실, \SI{40}{\celsius})로 제한됨(\cref{tab:fail}); 비관 세트로는 점검하지 않았고 검출과 제어는 설계하지 않음.\\
+주 펌프 & 선도 오일의 등급과 점도, AC-110에서의 유량과 모터 전류(B24; 배제 용적 문제 B19는 데이터시트 선도로 해결: 맞춤 회전당 \SI{3.55}{\centi\metre\cubed}, 필요 \SI{2.93}{\centi\metre\cubed}).\\
+칠러 & 공급업체의 AC-110 정격(B16)과 \SI{40}{\celsius} 냉매 측 검증(측정한 R-1234yf 칠러 모드는 \SI{40}{\celsius} 방열 측에서 작동 불가 \cite{song2023}). 비관 세트에서 \SI{40}{\celsius}의 \SI{100}{\kilo\watt}는 \SI{30}{\celsius} 입구에 \SI{2.5}{\kilo\watt} 부족하므로 더 작은 등급은 제안하지 않음.\\
+라디에이터와 전면 공기 경로 & 4--5\,cSt 오일에서의 냉각기 제조사 계산(B22); A/C 응축기 열이 라디에이터 공기 입구를 예열하지 않도록 병렬 또는 상류 전면 공기 경로 확인(예열 $+\SI{5.8}{\kelvin}$를 넘으면 \SI{30}{\celsius} 성립 불가, \cref{sec:error}).\\
+냉매 측 & \SI{0}{\celsius} 증발 온도를 위한 실내 증발기의 증발 압력 조절기와, \SI{40}{\celsius} 실내 A/C 부하를 포함한 연성 응축기 사이징.\\
+배관 경로와 매니폴드 & 차량 배치(추정: \SI{9.2}{\metre}, 주 경로 \SI{11.9}{\kilo\pascal} 대 임시값 \SI{23.4}{\kilo\pascal}, \cref{sec:dp}); 3모듈 인버터 매니폴드: 1-D 피치 점검에서 \SI{12}{mm} 라이저 / \SI{6}{mm} 핑거가 \SI{24}{mm} 피치에 맞고(총 \SI{5.9}{\kilo\pascal}, 최대/최소 1.31), \SI{16}{mm}/\SI{8}{mm}는 브레이징하면 \SI{3.8}{\kilo\pascal} 예비분을 만족함(\SI{25}{mm} O-ring 보스는 \SI{24}{mm} 초과); 3-D CFD는 여전히 필요(\cref{sec:inv-manifold}).\\
+유체 한계와 화재 안전 & AC-110 탄성체 팽윤 시험, \SI{650}{\volt} 절연의 수분 문턱값, 막 온도 한계, 탄화수소 화재 하중 평가(열폭주 시 $\approx\SI{40}{\litre}$), 셀과 통전 인버터 구리 사이의 배출 가스/전해액 격리.\\
+펌프 역류 차단 & P2 체크 밸브와 P1 급속 충전 차단 밸브를 BOM과 질량 집계에 추가(D107, \cref{sec:arch-path,app:separate}); 개방 압력과 정지 순서의 벤치 검증은 미해결.\\
+배치 M1 & 약 \SI{14}{\kelvin}의 배터리 냉각유 온도 상승이 허용된다면 후보(또는 전환식 M0/M1 회수)(\cref{app:flowpath}).\\\bottomrule
+\end{longtable}}
+
+\section{재현성}\label{app:repro}
+\subsection{환경}
+모든 시스템 계산은 프로젝트 저장소의 Python 스크립트이며 저장소 루트에서 로컬 가상 환경으로 실행한다: Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2, CoolProp 8.0.0; 펌프 선도 디지타이저는 Pillow 13.0.0과 poppler의 \code{pdfimages}도 필요하다. 유체 물성은 \code{calc/fluids.py}에 있고, \code{calc/projpaths.py}는 모듈 폴더를 경로에 추가하며 결과 파일을 원자적으로 기록한다. CFD 프로그램(OpenFOAM: \code{blockMesh}, \code{snappyHexMesh}, \code{topoSet}, \code{createPatch}, \code{splitMeshRegions}, \code{checkMesh}와 솔버)과 그 설정은 \cref{app:inv-cfd}에 기술하였다.
+
+\subsection{계산 사슬}
+\code{sh calc/phase2/run\_all.sh}를 실행하면 전체 시스템 계산이 의존 순서대로 다시 수행된다. 루프 모델은 \code{component\_models.json}에서 구성품 맞춤을 가져오고, 하위 스크립트는 \code{loop\_model.json}을 읽는다. 기본 모델에서 어떤 루프 케이스라도 실현 가능한 설계를 잃으면 마지막 단계가 실패한다(루프 모델은 열수지를 \SI{1}{\percent} 이내로 확인한다). \Cref{tab:chain-scripts}는 \code{calc/phase2/}와 \code{results/phase2/} 아래의 단계를 순서대로 나열한다.
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\caption{실행 사슬(\code{run\_all.sh}). CR: \code{component\_remodel}; TD: \code{total\_design}.}\label{tab:chain-scripts}\\\toprule
+스크립트 & 결과 파일 & 보고서 절\\\midrule\endfirsthead
+\toprule 스크립트 & 결과 파일 & 보고서 절\\\midrule\endhead
+CR/\code{digitise\_concentric200.py} & CR/\code{concentric200\_chart.json} & \cref{app:models}\\
+CR/\code{component\_models.py} & CR/\code{component\_models.json} & \cref{sec:loads,app:models}\\
+CR/\code{family\_priors.py} & CR/\code{family\_priors.json} & \cref{app:models}\\
+TD/\code{loop\_model.py} & TD/\code{loop\_model.json} & \cref{sec:loads,sec:loop,sec:dp}\\
+TD/\code{separate\_model.py} & TD/\code{separate\_model.json} & \cref{sec:separate,app:separate}\\
+TD/\code{p150\_duration\_model.py} & TD/\code{p150\_duration\_model.json} & \cref{sec:p150}\\
+TD/\code{coldstart\_model.py} & TD/\code{coldstart\_model.json} & \cref{sec:cold}\\
+TD/\code{open\_items\_model.py} & TD/\code{open\_items\_model.json} & \cref{sec:fc,sec:dp,sec:conclusion}\\
+TD/\code{flowpath\_model.py} & TD/\code{flowpath\_model.json} & \cref{app:flowpath}\\
+TD/\code{reliability\_model.py} & TD/\code{reliability\_model.json} & \cref{sec:materials}\\
+TD/\code{inverter\_manifold\_model.py} & TD/\code{inverter\_manifold\_model.json} & \cref{sec:inv-manifold}\\
+TD/\code{sensitivities\_model.py} & TD/\code{sensitivities\_model.json} & \cref{sec:basis,sec:loads,sec:chain,sec:error,sec:conclusion}\\
+CR/\code{model\_conservatism.py} & CR/\code{model\_conservatism.json} & \cref{sec:error,app:models}\\
+CR/\code{model\_summary.py} & CR/\code{model\_summary.json} & \cref{app:models}\\
+TD/\code{flowpath\_model.py}(\code{DT\_BAT\_MAX=15}) & TD/\code{flowpath\_model\_dT15.json} & \cref{app:flowpath}\\
+\code{phase1/battery/benchmark\_battery.py} & \code{phase1/battery/benchmark\_battery.json} & \cref{sec:battery-bench}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Phase~2에서 불러오거나 인용하는 Phase~1 보조 스크립트:}}\\
+\code{phase1/small\_parts/small\_parts.py} & (불러오는 모듈) & \cref{sec:comp-small,sec:dp,app:separate}\\
+\code{phase1/motor/motor\_jacket\_check.py} & \code{phase1/motor/motor\_jacket\_check.json} & \cref{sec:comp-motor}\\\bottomrule
+\end{longtable}
+\sloppy
+어떤 설계 변형의 비관 점검은 \code{model\_conservatism as MC}를 불러와 \code{MC.apply\_pessimistic()}을 호출한 뒤 별도 프로세스에서 \code{loop\_model.best(case, T\_amb)}를 실행한다(이 호출은 공유 모델 객체를 수정하기 때문이다). 변형은 매개변수를 클래스가 아니라 모델 인스턴스에 설정한다.\par
+\fussy
+
+그림은 \code{tools/phase2/total\_design/}의 \code{make\_td\_loop\_fig.py}, \code{make\_td\_pid\_fig.py}(XeLaTeX와 \code{pdftoppm} 필요), \code{make\_separate\_pid\_fig.py}와 \code{tools/phase2/component\_remodel/}의 \code{make\_component\_fit\_figs.py}, \code{make\_family\_figs.py}로 결과 파일에서 다시 생성한다.
+
+\subsection{구성품 모델의 재맞춤}
+각 구성품 모델은 \code{component\_models.py}의 \code{fit\_*} 함수로 벤치 또는 차량 측정값에 다시 맞출 수 있으며 필요한 측정 항목과 함수 이름은 \cref{app:models-refit}(\cref{tab:models-refit})에 있다.

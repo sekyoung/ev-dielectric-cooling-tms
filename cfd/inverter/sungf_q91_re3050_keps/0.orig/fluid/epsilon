@@ -1,0 +1,5 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object epsilon; }
+dimensions [0 2 -3 0 0 0 0]; internalField uniform 187.651;
+boundaryField { ".*" { type epsilonWallFunction; value uniform 187.651; } #includeEtc "caseDicts/setConstraintTypes"
+  inlet { type fixedValue; value uniform 187.651; }
+  outlet { type inletOutlet; inletValue uniform 187.651; value uniform 187.651; } }

@@ -1,0 +1,114 @@
+% Korean edition of report.tex (the English file is the source; change both together).
+% Final report -- Thermal System Design term project (2026 Fall). Whole project: brief Phase 1 (inverter cooler selection)
+% and Phase 2 (integrated AC-110 loop). Structure follows report/phase2/total_design/total_design_notes.typ (D105, 12-03).
+% Writing rules: instruction.md (same folder). Each section is one file in sections/ (one writer per file).
+% Build (in this folder): latexmk -xelatex report.tex   (biber runs automatically)
+\documentclass[11pt,a4paper]{article}
+\usepackage{kotex}
+\setmainhangulfont{Noto Sans CJK KR}[AutoFakeSlant=0.2,BoldFont=*,ItalicFont=*,SmallCapsFont=*]
+\setsanshangulfont{Noto Sans CJK KR}[AutoFakeSlant=0.2,BoldFont=*,ItalicFont=*,SmallCapsFont=*]
+\xetexkofontregime{latin}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,tabularx,threeparttable,float,array,longtable,multirow,needspace}
+\usepackage{pdflscape}
+\usepackage[per-mode=symbol,detect-all,retain-explicit-plus]{siunitx}
+\DeclareSIUnit{\revolution}{rev}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\setcounter{biburlnumpenalty}{9000}
+\addbibresource{refs.bib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\graphicspath{{../../figs/phase1/inverter_deprecated/}{../../figs/phase1/inverter/}{../../figs/phase1/battery/}{../../figs/phase1/total_design_deprecated/}{../../figs/phase2/total_design/}{../../figs/team_brief/}{../../figs/external/}{../phase2/total_design/}{../phase2/component_remodel/}{../phase1/battery/figs/}{../phase1/inverter/figs/}{../phase1/}}
+\setlength{\parskip}{3pt}\setlength{\emergencystretch}{3em}
+% Korean names for captions, headings and cross-references
+\AtBeginDocument{\renewcommand{\abstractname}{초록}\renewcommand{\contentsname}{목차}%
+  \renewcommand{\figurename}{그림}\renewcommand{\tablename}{표}\renewcommand{\appendixname}{부록}}
+\DefineBibliographyStrings{english}{bibliography={참고문헌},references={참고문헌}}
+\newcommand{\kocref}[3]{% type, prefix, suffix
+  \crefformat{#1}{#2##2##1##3#3}%
+  \crefrangeformat{#1}{#2##3##1##4--##5##2##6#3}%
+  \crefmultiformat{#1}{#2##2##1##3}{, ##2##1##3#3}{, ##2##1##3}{, ##2##1##3#3}%
+  \crefrangemultiformat{#1}{#2##3##1##4--##5##2##6}{, ##3##1##4--##5##2##6#3}{, ##3##1##4--##5##2##6}{, ##3##1##4--##5##2##6#3}}
+\kocref{section}{}{절}
+\kocref{subsection}{}{절}
+\kocref{subsubsection}{}{절}
+\kocref{appendix}{부록~}{}
+\kocref{figure}{그림~}{}
+\kocref{table}{표~}{}
+\kocref{equation}{식~(}{)}
+\newcommand{\crefpairconjunction}{, }
+\newcommand{\crefmiddleconjunction}{, }
+\newcommand{\creflastconjunction}{, }
+\newcommand{\TBD}[1][]{\textcolor{red!70!black}{\textbf{TBD}\ifx&#1&\else: #1\fi}}
+\newcommand{\Rjf}{R_{\mathrm{th},j\text{-}f}}
+\ExplSyntaxOn
+\NewDocumentCommand{\code}{m}{%
+  \begingroup
+  \ttfamily\small
+  \tl_set:Nn \l_tmpa_tl {#1}%
+  \tl_replace_all:Nnn \l_tmpa_tl {\_} {\textunderscore\allowbreak}%
+  \tl_replace_all:Nnn \l_tmpa_tl {/} {/\allowbreak}%
+  \tl_replace_all:Nnn \l_tmpa_tl {,} {,\allowbreak}%
+  \tl_replace_all:Nnn \l_tmpa_tl {:} {:\allowbreak}%
+  \tl_replace_all:Nnn \l_tmpa_tl {-} {-\allowbreak}%
+  \tl_use:N \l_tmpa_tl
+  \endgroup
+}
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+
+\title{\textbf{절연 냉각유체 직접 냉각 기반 전기차 전력반도체 스위치 및\\
+구동계 통합 열관리 시스템 설계}\\[4pt]
+\large Dielectric-fluid direct cooling of EV traction-inverter SiC switches and an integrated thermal management system for the traction drive}
+\author{10조 \\ 송도근, 김상헌, 정하람, 김세경\\ 기계·시스템디자인공학과, 열시스템 디자인, 2026년 2학기}
+\date{최종 보고서, 2026-12-04}
+
+\begin{document}
+\maketitle
+\input{sections_ko/00_abstract}
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{sections_ko/01_terminology}
+\input{sections_ko/02_basis}
+\input{sections_ko/03_architecture}
+\input{sections_ko/03a_inverter}
+\input{sections_ko/03b_battery}
+\input{sections_ko/03c_components}
+\input{sections_ko/04_heat_loads}
+\input{sections_ko/05_loop_model}
+\input{sections_ko/06_pressure_pumps}
+\input{sections_ko/07_fast_charge}
+\input{sections_ko/08_p150}
+\input{sections_ko/09_power_chain}
+\input{sections_ko/10_error}
+\input{sections_ko/11_cold_start}
+\input{sections_ko/12_materials}
+\input{sections_ko/13_cost}
+\input{sections_ko/14_separate_summary}
+\input{sections_ko/15_conclusion}
+
+\clearpage
+{\raggedright\printbibliography[heading=bibintoc]\par}
+
+\clearpage
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\crefalias{subsubsection}{appendix}
+\input{sections_ko/A_separate_loop}
+\input{sections_ko/B_flow_paths}
+\input{sections_ko/C_inverter_selection}
+\input{sections_ko/D_inverter_cfd}
+\input{sections_ko/E_battery_design}
+\input{sections_ko/F_component_models}
+\input{sections_ko/H_system_models}
+\input{sections_ko/G_history_repro}
+\end{document}

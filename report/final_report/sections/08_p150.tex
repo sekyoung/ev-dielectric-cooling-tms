@@ -1,0 +1,22 @@
+\section{The 150\,kW peak}\label{sec:p150}
+\SI{150}{\kilo\watt} is the DOE 2024 peak power level \cite{doe2024} (applied here as inverter AC output $P_\mathrm{ac}=\SI{150}{\kilo\watt}$, delivering \SI{135.4}{\kilo\watt} at the motor shaft; see \cref{sec:basis}) and, for the HVH250 motor on our \SI{650}{\volt} bus, a peak operating point: the continuous rating
+is about \SIrange{115}{140}{\kilo\watt} at \SIrange{600}{700}{\volt} (\cref{sec:comp-motor}) \cite{remy2011manual} and the rated peak time is \SI{60}{\second}. With the motor-branch boost pump and final radiator model, the \SI{10}{\litre\per\minute} main loop handles \SI{150}{\kilo\watt} without a dedicated high-flow pump mode (dropped prototype \SI{20}{\litre\per\minute} mode archived in \cref{app:history}).
+
+\subsection{Steady state}
+The \SI{150}{\kilo\watt} cases of \cref{sec:loop} close at \SI{25}{\celsius} and \SI{40}{\celsius} ambient, with the battery heat of the \SI{30}{\second} pulse
+stored in the cells: $T_j \approx \SI{100}{\celsius}$, motor oil outlet \SIrange{94}{95}{\celsius}
+(self-chosen surrogate limit \SI{100}{\celsius} [S12]), compressor input \SIrange{0.9}{3.3}{\kilo\watt} and total auxiliary power \SI{971}{\watt} / \SI{3318}{\watt} at 25 / \SI{40}{\celsius}. With the full battery heat of a \SI{150}{\kilo\watt} drive,
+\SI{150}{\kilo\watt} is not a steady state at \SI{40}{\celsius} (next subsection).
+
+\subsection{Duration}
+We integrate a two-node transient (cells and coolant) at \SI{10}{\litre\per\minute}, re-optimising the split and the boost flow every \SI{5}{\second},
+with the battery heat taken from the cell model at \SI{150}{\kilo\watt} and the current cell temperature (\code{p150\_duration\_model.py}, default
+component models). The start is the steady state at \SI{55}{\kilo\watt} (battery inlet \SI{30}{\celsius}, pack-mean cell 32.9 / \SI{31.8}{\celsius} at 25 / \SI{40}{\celsius} ambient). The results are:
+\begin{itemize}
+ \item No hard limit is exceeded within \SI{30}{\minute}, but the motor oil outlet rises to the self-chosen \SI{100}{\celsius} surrogate limit [S12] (peak \SI{99.9}{\celsius} at \SI{8.5}{\minute} for \SI{25}{\celsius} ambient, and \SI{99.997}{\celsius} at \SI{27.5}{\minute} for \SI{40}{\celsius} ambient) before the optimiser shifts split and boost flow to hold it $\le\SI{100}{\celsius}$.
+ \item At \SI{25}{\celsius} the battery inlet stays at \SI{30}{\celsius} throughout; at \SI{40}{\celsius} the chiller reaches capacity after \SI{5.5}{\minute} (\SI{330}{\second}), the \SI{30}{\celsius} battery-inlet target is lost thereafter, and the battery inlet drifts to \SI{32.6}{\celsius} at \SI{30}{\minute}.
+ \item After \SI{60}{\second} (25 / \SI{40}{\celsius}): $T_j$ 102.5 / \SI{100.7}{\celsius}, motor outlet 96.6 / \SI{95.2}{\celsius}, cell core 33.8 / \SI{32.9}{\celsius}, chiller duty 5.67 / \SI{7.91}{\kilo\watt} against 8.65 / \SI{8.32}{\kilo\watt} transient capacity (above the \SI{8.14}{\kilo\watt} steady value at \SI{40}{\celsius} because the warmer cells give warmer inverter-outlet oil).
+ \item After \SI{30}{\minute}: pack-mean cell core 38.4 / \SI{39.6}{\celsius}, $T_j$ 111.1 / \SI{111.5}{\celsius} (higher than the 30~s pulse case because sustained battery heat raises the inverter inlet), motor outlet 99.8 / \SI{96.6}{\celsius}.
+\end{itemize}
+The motor's \SI{60}{\second} rated peak is therefore the shortest limit on \SI{150}{\kilo\watt} that we identify. The \SI{30}{\minute} result is a thermal bound only: drawing \SI{159.7}{\kilo\watt} chemical power (\cref{tab:chain}) for \SI{30}{\minute} would consume about \SI{80}{\kilo\watt\hour} (\SI{89}{\percent} of the \SI{89.7}{\kilo\watt\hour} pack), and sustained \SI{150}{\kilo\watt} at constant \SI{120}{\kilo\metre\per\hour} is not a steady road-load state (it represents a grade or acceleration event). A longer event also has practically no margin to the self-chosen \SI{100}{\celsius} oil-outlet surrogate and lacks any winding hot-spot or magnet temperature estimate (\cref{sec:error}). These duration results hold with the default models only (\cref{sec:error}): with every model pessimistic there is no
+steady state at \SI{150}{\kilo\watt}, and the case is safe only as a time-limited event.

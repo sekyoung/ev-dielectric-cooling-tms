@@ -1,0 +1,268 @@
+% Sources: report/phase2/component_remodel/component_remodel_notes.typ; results/phase2/component_remodel/*.json
+\section{구성품 모델: 유도, 맞춤, 보수성}\label{app:models}
+선정한 모든 부품은 공개 데이터로 보정한 소형 모델을 가지므로 루프는 각 구성품 값을 해당 운전점에서
+계산하고 각 모델은 측정값에 다시 맞출 수 있다. 모든 모델은
+\code{calc/phase2/component\_remodel/component\_models.py}에 있고(출력
+\code{results/phase2/component\_remodel/component\_models.json}), 보수성 점검과 비관 세트는
+\code{model\_conservatism.py}, 맞춤 점수는 \code{model\_summary.py}, 계열 점검은 \code{family\_priors.py}에 있다.
+\code{calc/phase2/run\_all.sh}는 의존 순서대로 전체를 다시 실행한다. \Cref{fig:cm}은 각 모델을 그 근거와 비교한다.
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{cm_validation.png}
+\caption{각 모델 대 자체 근거(\code{tools/phase2/component\_remodel/make\_component\_fit\_figs.py}):
+(a) 모든 디지타이즈 지도 점에서의 모터 효율 오차; (b) 전류에 대한 배터리 발열; (c) 스위칭 에너지 맞춤;
+(d) Concentric~200 데이터시트 선도(디지타이즈)와 맞춤; (e) 칠러 용량, 기본과 비관; (f) 비관 세트에서 각 케이스가
+유지할 수 있는 배터리 입구 온도.}\label{fig:cm}
+\end{figure}
+
+\subsection{모터 손실}\label{app:models-motor}
+\paragraph{데이터.} 지도 A: Remy HVH250-090-SOM 데이터시트 p.\,2(본 설계의 변형; 지도에는 전압이나 오일 조건이 없으며
+70~\si{\celsius} / 15~L/min은 같은 페이지의 토크 곡선에서 가정). 지도 B: BorgWarner HVH250 제품 시트
+\cite{bw_hvh250_sheet}(대표 시리즈 지도, 전압 미명시; 그 외곽선은 420~Nm에 이르러 -090 기기의 최대 약 315--325~Nm(-115
+적층은 약 405~Nm) \cite{remy_hvh250_specs}를 넘으므로 지도 B는 -090의 외곽선이 아니다. 다만 기본 손실은 지도 B
+$\times1.344$이다).
+외곽선 \cite{remy_hvh250_specs}: 최대 315~Nm, 연속 210~Nm; 버스 전압에 대한 코너 출력은 $P=aV$로 맞추며
+$a_\mathrm{pk}=250$, $a_\mathrm{co}=194$~W/V.
+\paragraph{색상에 의한 디지타이즈.}
+\begin{enumerate}\itemsep0pt
+\item 지도 A는 \code{pdftoppm}으로 300~dpi 렌더링(잘라내기 원점 150, 300~px); 지도 B는 저장한 잘라내기
+\code{report/phase1/motor/photos/hvh250\_map.png}를 사용.
+\item 격자선에서 축을 정함. A: 1000~rpm에서 $x=170$~px, 0.092857~px/rpm; 50~Nm에서 $y=610$~px, 위쪽으로 2.202~px/Nm.
+B: 0~rpm에서 $x=135$~px, 0.0707~px/rpm; 0~Nm에서 $y=712.5$~px, 1.58~px/Nm.
+\item 색상 막대: A, 887~px 열, 양 끝 94와 74\,\%; B, 960~px 열, 106행에서 94\,\%, 712.5행에서 74\,\%,
+95.8\,\%에서 절단.
+\item 도표 틀 안의 세 픽셀마다: 색 편차 $<60$(등고선, 격자, 흰색)은 기각, 가장 가까운 색상 막대 색을 택하고
+RGB 제곱 거리 $>600$은 기각; $n>300$~rpm, $T>5$~Nm만 유지. 결과: A 27\,349점, B 25\,394점; 색 띠가 분해능을
+약 $\pm0.5$ 퍼센트 포인트로 제한.
+\end{enumerate}
+\paragraph{맞춤.} \Cref{eq:motor-loss}는 $P_\mathrm{mech}(1/\eta-1)$(와트)에 대한 비음수 최소제곱(\code{scipy.optimize.nnls})으로
+맞춘다(D103). 이전 잔차 $1/\eta-1$은 $1/P$로 가중되어, 루프가 작동하는 $\ge5000$~rpm, $\ge40$~kW에서 평균 0.79~kW(A)와
+0.24~kW(B) 낮은 맞춤을 남겼다. 손실 잔차는
+$+0.01$과 $+0.05$~kW를 준다(그 영역의 rms 0.70과 1.08~kW). 이전 잔차에서는 11항 기저로도 이 편향이 제거되지 않았다.
+구간화 지도는 더 정밀하지만(제외 검증 0.21 / 0.86~kW) 150~kW에 이를 수 없다. 디지타이즈 자체의 산포는 rms 0.18~kW(A)와
+0.44~kW(B)이다.
+\paragraph{기본값과 온도.} 두 외곽선 안의 250~rpm $\times$ 10~Nm 격자(533점)에서 A/B 손실
+비의 중앙값은 1.81이다(사분위수 1.64--1.91). 기본값은 B $\times\sqrt{1.81}=1.344$이다: $c_0=151$~W,
+$k_c=0.0481$~W/(Nm)$^2$, $k_w=2.52\times10^{-6}$~W\,s$^3$, $k_\mathrm{Fe}=1.011\times10^{-4}$~W\,s$^2$/Nm, $k_h=k_e=0$.
+가정한 90~\si{\celsius} 지도 조건에 대해 동손 항은 $1+0.00393(T_w-90)$과
+$[k_E(90)/k_E(T_r)]^2$로 환산하며 역기전력 상수는 50($-40$~\si{\celsius})에서 36~V/krpm
+(160~\si{\celsius})까지 선형이다. 구동 루프 실행(\code{loop\_model.py})에서는 권선/회전자 열 모델이 결합되지 않으므로 모터를 고정 90~\si{\celsius} 기준에서 평가한다(온도 환산은 냉간 시동 민감도에서만 쓴다).
+\paragraph{보수성.} 지도 B에 대해 기본 효율은 95.6\,\%의 점에서 지도 이하이다(평균
+$-1.84$ 포인트). 650~V 외곽선의 최고 효율은 95.34\,\%이다(데이터시트 95.8\,\%). 더 오래된 지도 A에 대해서는 보수적이지
+않다(점의 9.7\,\%, 평균 $+1.99$ 포인트). 지도 A 수준이 비관 한계이다. 모든 손실은 오일로 간다.
+
+\subsection{인버터 손실과 접합 온도}\label{app:models-inv}
+\paragraph{데이터.} Infineon FS03MR12A6MA1B 데이터시트 v1.00 \cite{infineon_hpd_sic}. 400~A의 $R_\mathrm{DS(on)}$:
+25, 50, 75, 100, 125, 150~\si{\celsius}에서 2.75, 2.92, 3.18, 3.55, 4.00, 4.55~m$\Omega$(대표값; 최대 3.70은
+25~\si{\celsius}만), 상대 전류 기울기 $9\times10^{-5}$~A$^{-1}$. 600~V, 150~\si{\celsius}의 $E_\mathrm{on}+E_\mathrm{off}$:
+50--800~A에서 4.2, 18.0, 38.4, 59.0, 83.0~mJ; 400~A에서 $E_\mathrm{rec}=4.7$~mJ.
+\paragraph{절차.} (1) 스위칭 점에 $aI+bI^2$의 최소제곱: $a=86.07$~\si{\micro\joule}/A,
+$b=21.84$~nJ/A$^2$. (2) $R_\mathrm{DS(on)}$을 지나는 $T$의 2차식. (3) 정현파 PWM, 가정 $m=0.9$,
+$\cos\varphi=0.9$, $f_\mathrm{sw}=10$~kHz:
+\begin{align}
+\hat I&=\frac{\sqrt2 P_\mathrm{ac}}{3V_\mathrm{ph}\cos\varphi},\quad V_\mathrm{ph}=\frac{mV_\mathrm{dc}}{2\sqrt2},\qquad
+P_\mathrm{cond}=\frac{R_\mathrm{DS(on)}(T_j,\hat I/2)\,\hat I^2}{4},\\
+P_\mathrm{sw}&=f_\mathrm{sw}\left(\frac{a\hat I}{\pi}+\frac{b\hat I^2}{4}\right)\left(\frac{V_\mathrm{dc}}{600}\right)^{1.3},\quad
+P_\mathrm{rec}=f_\mathrm{sw}E_\mathrm{rec}\frac{\hat I/\pi}{400}\frac{V_\mathrm{dc}}{600},
+\end{align}
+여섯 스위치 각각(본 설계 다이 18개 중 스위치당 셋)에 적용한다. (4) $T_j$는 모듈 CFD 점(65~\si{\celsius} 입구,
+다이당 113.4~W에서 152.5~\si{\celsius}; \cref{app:inv-cfd})에서
+$T_j=65+87.5\,(Q_\mathrm{die}/113.4)^{0.968}+1.053\,(T_\mathrm{in}-65)$로 구한다(지수는 Phase~1 상관식/FD 민감도 \code{sens\_AE\_fd.json}; 입구 기울기 $1.053>1$이므로 33--38~\si{\celsius}로의 외삽은 비보수적이며 CFD에 의하면 사이징점에서 1.7~K, \cref{app:inv-loopcheck}). $R_\mathrm{DS(on)}(T_j)$와 반복 계산한다.
+100~kW, 650~V(수렴 입구 37.6~\si{\celsius})에서: $\hat I=253.2$~A, $R_\mathrm{DS(on)}(T_j,\hat I/2)=3.09$~m$\Omega$, 스위치당 $49.5+80.9+10.3=140.6$~W, 0.844~kW(다이당 46.9~W), $\eta=99.16$\,\%,
+$T_j=73.4$~\si{\celsius}. 열 경로는 CFD 기준에서 다이당 $R_{\mathrm{th},j\text{-}f}=0.772$~K/W
+(다이 18개에 $UA=23.3$~W/K), 루프 케이스에서 0.73--0.76~K/W이다.
+\paragraph{보수성.} 스위칭 에너지는 150~\si{\celsius} 값이다(25~\si{\celsius} 대비 $+3.4$\,\%).
+$R_\mathrm{DS(on)}$은 대표값이다. 최대값($\times1.345$)은 수렴 입구에서 100~kW 발열을 0.844에서 0.95~kW로, $T_j$를
+73.4에서 78.1~\si{\celsius}로 올린다.
+
+\subsection{배터리 발열, 전압, 열 경로}\label{app:models-batt}
+\paragraph{데이터.} BYD Blade 2.0의 Batemo Cell Explorer 페이지 \cite{batemo_blade2}: 25~\si{\celsius}의 정전력 방전
+13회(에너지, 지속 시간, 최고 표면 온도), 용량 140.88~Ah, 질량 2.50~kg. 점은
+정확한 SVG 좌표에서 얻었으며(에너지: 65~px 오프셋, 153.143~px/kW, 150~Wh에서 366~px, 100~Wh당 86.857~px; 온도:
+20~\si{\celsius}에서 366~px, 6.08~px/K; 지속 시간: 100~s에서 366~px, 십진당 101.333~px), 인쇄된 값이
+정확히 재현된다.
+\paragraph{1단계, 발열.} 전체 전하를 거의 방전하는 70--563~A의 일곱 실행($P\le1.7$~kW)에서 C/10 실행 대비
+에너지 부족분이 열이며 $I=Q/t$에서 $q=(E_{C/10}-E(P))/t$이다. 다음 식을 맞춘다.
+\begin{equation}
+q=\left(R_hI^2+bI\,\mathrm{asinh}(I/I_0)\right)\exp\!\left[\frac{E_a}{R}\left(\frac1T-\frac1{298.15}\right)\right]
+\label{eq:batt-heat}
+\end{equation}
+(\code{scipy} \code{curve\_fit}, 가중치 $\max(0.05q,1~\mathrm{W})$): $R_h=0.07263$~m$\Omega$, $b=77.3$~mV,
+$I_0=59.6$~A, 최대 편차 3.8\,\%($kI^n$: 16.5\,\%; $uI+RI^2$: 34.7\,\%; \code{open\_items\_model.json}, \code{fastcharge\_heat}). $E_a=20.4$~kJ/mol은
+\cite{wu2021}의 $-20$/25~\si{\celsius} 저항비에서 얻은 것으로 맞춘 값이 아니다.
+\paragraph{2단계, 전압.} 발열을 고정한 상태에서 $V=\mathrm{OCV}-R_0I-v_{R_1C_1}$(일반 LFP OCV 형상, 가정)과
+2절점 셀(열용량 각 절반, $c_p=1420$~J\,kg$^{-1}$K$^{-1}$)을 로그 공간의 Nelder--Mead로
+에너지, 지속 시간, 표면 온도에 맞춘다: $R_0=0.452$~m$\Omega$, $R_1=1.239$~m$\Omega$, $\tau=418$~s,
+$\Delta V=-1.3$~mV, $hA=0.034$~W/K, $R_c=0.034$~K/W. 팩 전류는 이 분기를 쓰고 발열은 1단계만 쓴다. 2단계는 고출력 차단점에 걸쳐 맞추므로(에너지 NRMSE 5.6\,\%, 최대 42.9~Wh) 그 암묵적 전압 손실 $I(V_\mathrm{ocv}-V_\mathrm{term})=7.73$~kW(100~kW)가 1단계의 측정 에너지 부족분(4.05~kW)과 모순된다. 2단계는 전류를 $\approx4$\,\% 과대 추정하며(전류에 대해서만 보수적), 그 전압 손실은 발열로 쓰지 않는다(\cref{sec:loads-batt,sec:chain}).
+\paragraph{열 경로.} 각 셀은 2~mm 오일 간극 두 개 사이에 있다: $\mathrm{Nu}=7.54$, $D_h=4$~mm,
+35~\si{\celsius}에서 $h=257$~W\,m$^{-2}$K$^{-1}$, 팩당 21.6~m$^2$($UA_\mathrm{film}=5.55$~kW/K). 두께 절반
+10~mm, $k_\perp=1.15$~W\,m$^{-1}$K$^{-1}$에서 $L/3k$를 더하면 셀 평균 온도까지 3.18~kW/K이고
+추가로 $L/6k$를 더하면 내부까지 2.62~kW/K이며 셀 시정수는 221~s이다.
+\paragraph{보수성.} 발열은 에너지 수지에서 $-0.8$ ~ $+3.8$\,\% 벗어나고, 단열 표면 온도 상승 하한
+$q\ge mc\,\Delta T_s/t$의 1.10--1.50배이다. 셀당 203~A 미만에서는 이전 $1.25\times0.65$~m$\Omega$ 기준보다 높고
+그 이상에서는 낮다. 25~\si{\celsius} 데이터를 넘는 Arrhenius 감면(32~\si{\celsius}에서
+$\times0.828$)은 보수적이지 \emph{않다}. 563~A 초과의 데이터는 없으며(4.8\,C 충전은 662~A) 충전 방향 데이터도 없다.
+2단계의 벤치 열 맞춤은 표면 온도를 최대 9.8~K 낮게 예측하며 셀 온도에는 쓰지 않는다.
+
+\subsection{칠러}\label{app:models-chiller}
+\paragraph{보정.} (1) Valeo 판 $132.8\times62$~mm: 유로 길이 0.105~m, 폭 0.050~m(가정), 0.4~mm Al,
+셰브론 각 $\phi=60^\circ$(주 유동 축에서 측정), 면적 확대 1.17, 포트 16~mm. (2) 오일 측은 Martin \cite{martin1996}의
+$\mathrm{Nu}=0.122\,\mathrm{Pr}^{1/3}(\xi\,\mathrm{Re}^2\sin2\phi)^{0.374}$(점도비 계수 $(\mu/\mu_w)^{1/6}$는 생략. 오일이 $T_\mathrm{evap}=0$--5~\si{\celsius}를 향해 냉각되어 $\mu_w>\mu$, $(\mu/\mu_w)^{1/6}<1$이므로 이 생략은 비보수적이며 사이징점에서 $Q_\mathrm{max}$를 $4.1$--$4.9$\,\% 과대 예측한다, \cref{sec:error}; 비관 용량 계수 $\times0.8$이 이를 포괄), $D_h=2B/1.17$, Hagen--Martin 마찰 계수 $1/\sqrt{\xi}=\cos\phi/\sqrt{0.18\tan\phi+0.36\sin\phi+\xi_0/\cos\phi}+(1-\cos\phi)/\sqrt{3.8\,\xi_1}$($\mathrm{Re}<2000$에서 $\xi_0=64/\mathrm{Re}$, $\xi_1=597/\mathrm{Re}+3.85$; $\mathrm{Re}\ge2000$에서 $\xi_0=(1.8\log_{10}\mathrm{Re}-1.5)^{-2}$, $\xi_1=39/\mathrm{Re}^{0.289}$); 냉매 측
+$h=3000$~W\,m$^{-2}$K$^{-1}$(가정). (3) $\varepsilon=1-e^{-UA/C}$; $\Delta p$ = 채널 마찰에 포트
+속도 수두 1.5배를 더함; 냉각유 물성은 $T_\mathrm{in}$과 $T_\mathrm{evap}+10$~K의 평균에서. (4) 간극 $B$(0.6--2.0~mm,
+0.05~mm 간격)와 판 수 $N$은 물--글리콜 10~L/min,
+35~\si{\celsius} 입구, $T_\mathrm{evap}=5$~\si{\celsius}에서 등급 정격과 10~kPa를 주도록 선택: 12~kW는 $N=49$, $B=0.60$~mm. 루프는
+용량이 같은 1.0~mm, 77판 팩을 쓴다(\code{calc/phase2/total\_design/open\_items\_model.py}; D98; 판 간극별 비교는 \cref{tab:gap}).
+(5) \cref{eq:chiller-model}의 $\eta_{II}=0.445$는 가정한 COP 두 점(외기 25에서 3.5, 40~\si{\celsius}에서
+2.5)의 평균이다.
+\paragraph{보수성.} 보수적임을 입증할 수 없다: 등급 중앙값, 가정한 냉매 측 $h$, 일정한
+65~\si{\celsius} 물--글리콜 물성. 측정한 R-1234yf 전기차 히트 펌프 \cite{song2023}(방열측 냉각수 온도를 외기로 간주,
+$T_\mathrm{evap}=5$~\si{\celsius})에 대해 모델 COP는 20, 30,
+40~\si{\celsius}에서 4.12, 3.09, 2.47이고 측정값은 실내 모드 3.52, 3.05, 2.01, 배터리 칠러 모드 4.20, 3.87, 작동 불가이다. 따라서
+40~\si{\celsius} 케이스에는 모델이 볼 수 없는 냉매 측 위험이 있다.
+
+\subsection{라디에이터}\label{app:models-rad}
+\paragraph{데이터.} HYDAC OK-ELD 카탈로그 \cite{hydac}, 크기 2--6: 내장된 용량 선도의 적색 곡선을 픽셀
+열마다 추적(축은 px 단위로 $x=92.5+2.825\dot V$, $y=580.5-11.275P$, L/min, kW), $\Delta T=40$~K에서 203점,
+명시 허용차 $\pm5$\,\%; 팬 풍량 910--5020~m$^3$/h. 시험 오일은 30~cSt,
+870~kg\,m$^{-3}$, 1900~J\,kg$^{-1}$K$^{-1}$, $k=0.13$~W\,m$^{-1}$K$^{-1}$로 가정.
+\paragraph{절차.} (1) 양쪽 유체가 비혼합인 직교류 유용도, 실제 공기 열용량률은 팬 풍량의 분율
+$\varphi$에서. (2) 계열에 하나의 $m$, 크기별 $A$, $B_\mathrm{air}$를 두는 $1/UA=1/(AV^m)+1/B_\mathrm{air}$를
+상대 용량 오차의 최소제곱으로 맞춤, $\varphi=0.6,0.8,1.0$: $m=0.68,0.76,0.91$. (3) OK-ELD~4.5를
+65~\si{\celsius}의 AC-110으로 옮기며 층류 발달 유동비 $h\propto k^{2/3}(\rho c_p)^{1/3}$(1.06, 점도
+감면 없음)를 적용. (4) 루프 기준(무한 공기 열용량)으로 환산하고 $\varphi$에 대한 최소값: 6, 8, 10, 12~L/min에서 323, 359, 386,
+406~W/K. (5) 거듭제곱 맞춤: $UA_{10}=384.2$~W/K, $n=0.329$(\cref{eq:rad-model}). 오일 측을
+난류로 가정하면 25--40\,\% 더 커진다.
+
+\subsection{펌프}\label{app:models-pump}
+\paragraph{Concentric 200.} 데이터시트에는 95~\si{\celsius}의 Shell Spirax S6에서 1000--3500~rpm(6개 회전수)의 압력 상승 대 유량
+선도가 인쇄되어 있다 \cite{concentric_200eop}. 이를 디지타이즈하고(\code{digitise\_concentric200.py}; 138점,
+0.6--5.0~bar) $Q=Dn-K_s\Delta p/\mu_\mathrm{ref}$를 최소제곱으로 맞추었다: $D=3.55$~cm$^3$/rev,
+$K_s=7.21\times10^{-13}$~m$^3$, RMSE 0.10, 최대 0.24~L/min. 오일 등급이 주어지지 않아
+$\mu_\mathrm{ref}=6.2$~mPa\,s는 ATF 등급을 가정한 것이다(40 / 100~\si{\celsius}에서 35 / 7.0~cSt, Walther 직선으로 7.7~cSt,
+800~kg\,m$^{-3}$). 슬립 지수와 토크는 측정한
+1.4~cm$^3$/rev 제로터 펌프 \cite{schumacher2024}(30--110~\si{\celsius}, 1000--5000~rpm; PDF 벡터
+경로에서 판독)에서 가져왔다: 슬립은 회전수와 무관하며($\pm5$\,\%) $\mu^{-0.66}$에 비례한다(오일 명칭이 없어 표준
+윤활유 점도를 가정). 효율 20점에 대한 토크 맞춤(rms 15\,\%)은
+\begin{equation}
+T_\mathrm{sh}=D_r\Delta p+C_v\mu\omega D_r+f_p\,C_0D_r\Delta p+f_c\,c_0\frac{D}{D_\mathrm{ref}},\qquad D_r=\frac{D}{2\pi},
+\end{equation}
+$C_v=1.51\times10^4$, $C_0=0.219$, $c_0=0.0244$~Nm, $D_\mathrm{ref}=1.4$~cm$^3$/rev이다. 시험 압력이 하나여서 두 일정 손실 항은
+분리할 수 없으므로 기본값 $f_p=f_c=0.5$, 비관값 1과 1을 둔다. 더 큰 펌프로의 토크 전이는 크기
+환산이므로 모델은 부분적으로만 보수적이며 낮은 $\Delta p$의 전력이 불확실한 부분이다.
+\paragraph{MAHLE eP80(D100 이후 기록용).} $\Delta p=a_0s^2+a_1s\dot V+a_2\dot V^2$를 Pierburg CWA400 곡선
+\cite{pierburg_cwa400}의 일곱 점에 맞추고($a_0=81.39$~kPa, $a_1=285.7$~Pa\,min/L, $a_2=-1.835$~Pa\,(min/L)$^2$),
+플랫폼 한계 2~bar, 235~L/min \cite{mahle_ep80}으로 환산하였다. 효율 포물선은 0.48에서 시작하며 점도
+보정은 ANSI/HI 9.6.7 \cite{hi967}을 따른다: $B=16.5\,\nu^{0.5}H^{0.0625}/(Q^{0.375}N^{0.25})$, $\nu$는 cSt, $H$는 m, $Q$는 m$^3$/h, $N$은 rpm.
+
+\subsection{맞춤 매개변수와 맞춤 품질}\label{app:models-scores}
+{\raggedright 모든 점수는 표본 내 값이다(\code{results/phase2/component\_remodel/model\_summary.json}). NRMSE는 RMSE를
+데이터의 평균 크기로 나눈 값이다. 미지수와 데이터 수가 같은 보정(칠러 간극과 판
+수, $\eta_{II}$)에는 점수가 없다.\par}
+\begin{table}[H]\centering\footnotesize
+\caption{맞춘 물리량에 대한 맞춤 품질($N$개 점, $p$개 매개변수).}\label{tab:fit-scores}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+맞춤 & $N$ & $p$ & RMSE & NRMSE & 최대 & $R^2$\\\midrule
+모터 지도 A, 손실 & 27\,349 & 6 & 0.53 kW & 13.0\,\% & 3.9 kW & 0.965\\
+\quad 동일, 효율 & & & 1.66 pt & 1.8\,\% & 8.8 pt & 0.577\\
+모터 지도 B, 손실 & 25\,394 & 6 & 0.70 kW & 17.9\,\% & 6.3 kW & 0.930\\
+\quad 동일, 효율 & & & 1.12 pt & 1.2\,\% & 17.5 pt & 0.821\\
+인버터 $E_\mathrm{on}+E_\mathrm{off}$ & 5 & 2 & 0.33 mJ & 0.8\,\% & 0.50 mJ & 0.99986\\
+인버터 $R_\mathrm{DS(on)}(T)$ & 6 & 3 & 0.003 m$\Omega$ & 0.08\,\% & 0.005 m$\Omega$ & 0.99998\\
+셀당 배터리 발열 & 7 & 3 & 0.41 W & 0.6\,\% & 0.89 W & 0.99992\\
+배터리 실행, 에너지 & 13 & 6 (공유) & 20.8 Wh & 5.6\,\% & 42.9 Wh & 0.939\\
+\quad 지속 시간 & 13 & & 69 s & 1.6\,\% & 113 s & 0.99995\\
+\quad 표면 온도 & 13 & & 4.1 K & 8.6\,\% & 9.8 K & 0.795\\
+라디에이터 계열, $\varphi=0.6$ & 203 & 13 & 0.45 kW & 2.7\,\% & 1.44 kW & 0.9973\\
+라디에이터 계열, $\varphi=0.8$ & 203 & 13 & 0.22 kW & 1.3\,\% & 0.86 kW & 0.9994\\
+라디에이터 계열, $\varphi=1.0$ & 203 & 13 & 0.25 kW & 1.5\,\% & 0.97 kW & 0.9992\\
+라디에이터 루프 거듭제곱 법칙 & 4 & 2 & 2.0 W/K & 0.55\,\% & 2.4 W/K & 0.996\\
+Concentric 200 선도, 유량 & 138 & 2 & 0.10 L/min & 1.7\,\% & 0.24 L/min & 0.999\\
+CWA400 곡선 & 7 & 3 & 0.94 kPa & 1.2\,\% & 2.0 kPa & 0.994\\\bottomrule
+\end{tabular}
+\end{table}
+모터 손실이 가장 불확실한 맞춤량이며 두 지도 사이의 1.8배 차이는 어떤
+맞춤 오차보다 크다. 인버터와 배터리 맞춤은 정밀하지만 점이 적으며 계열 점검은 그 적용 범위를 시험한다.
+
+\subsection{계열 점검}\label{app:models-family}
+부품당 데이터시트 하나로는 값이 미정으로 남으므로 올바른 형태의 물리 법칙을 가져와, 빠진 곡선을
+공개하는 계열 제품에 맞추고, 제외한 데이터로 시험한다(\code{family\_priors.py};
+\cref{fig:family}). 이 점검에서 채택한 변경: 40~\si{\celsius} 미만의 AC-110 점도는 0과 40~\si{\celsius} 데이터를 지나는 Walther
+(ASTM D341) 직선을 따른다(D93); 펌프 슬립과 토크 법칙 및 eP80
+점도 보정(D93); 라디에이터 모델(D92).
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fp_family.png}
+\caption{계열 점검: (a) Walther 제외 검증 오차; (b) 점도에 대한 제로터 슬립; (c) HYDAC OK-ELD 계열;
+(d) 라디에이터 $UA$(프로토타입과 현재 루프 모델) 대 계열 추정; (e) 냉매 측 $h$에 대한 칠러 용량(빈 마름모 Cooper, 채운 마름모는 과열 구간 보정 포함); (f) 배터리
+발열 법칙 제외 검증(\code{tools/phase2/component\_remodel/make\_family\_figs.py}).}\label{fig:family}
+\end{figure}
+\begin{itemize}\itemsep0pt
+\item \textbf{AC-110 점도.} 40/100~\si{\celsius}를 지나는 Walther는 AmpCool 다섯 등급의 0~\si{\celsius} 값을 0 ~ 4.9\,\%
+과대 예측하며(AC-110: 4.9\,\%), PAO~4에서는 $-40$~\si{\celsius}에서 124\,\% 높다.
+70~\si{\celsius}에서는 \cite{kemerli2025}에서 쓴 값보다 12.5\,\% 낮으며 비관 세트의
+$\times1.12$는 약 2\,\%를 제외한 전부를 포괄한다. 영하 측정값은 계속 요청 중이다.
+\item \textbf{펌프.} $D$와 $K_s$를 선도에 맞추면, 0.66 대신 층류 슬립 지수를 써도 네 확인점에서 회전수 변화는
+25~rpm 미만이다. 계열에서 정상점의 수력--기계 효율은 0.27--0.55에 불과하다.
+\item \textbf{배터리.} 전류 범위의 아래 4분의 3에 맞춘 \cref{eq:batt-heat}는 BYD LFP 셀 두 종의 상위 점을
+1.3--1.5배 외삽에서 3\,\% 이내로 예측한다(단일 저항 형식: 17--39\,\%). NMC
+4680 셀에서는 최대 19\,\% 낮다. 따라서 662~A 충전($\times1.18$)은 LFP의
+방전에서 약 3\,\% 이내로 예상된다.
+\item \textbf{칠러.} 과열 구간 보정을 포함한 Cooper 상관식 \cite{cooper1984}의 용량 계수는
+0.97--1.01이며 $h=2000$--5000~W\,m$^{-2}$K$^{-1}$에서 용량은 $-10$ ~ $+9$\,\% 변한다.
+\item \textbf{인버터.} Wolfspeed 1200~V SiC 모듈 네 종의 전압 지수는 1.21--1.43(이상치 하나 2.3)이며
+650~V에서 100~kW 발열을 최대 5\,\% 바꾼다. 최대/대표 $R_\mathrm{DS(on)}$은 1.30--1.42이다.
+수치 적분은 닫힌 형식과 1.2\,\% 이내로 일치하며 생략한 데드타임 도통은 2--4\,\%를 더한다(0.5~\si{\micro\second},
+4~V 가정). 이 모듈의 독립적인 손실 측정은 찾지 못하였다.
+\item \textbf{점검 대상 외:} 모터(두 지도로 범위 한정), 인버터 접합 경로(CFD), 소형 부품.
+\end{itemize}
+
+\subsection{보수성과 비관 전체 루프 점검}\label{app:models-pess}
+\begin{table}[H]\centering\footnotesize
+\caption{모델별 보수성과 비관 설정(
+\code{model\_conservatism.apply\_pessimistic()}으로 전부 동시 적용).}\label{tab:pess-set}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+모델 & 기본값이 보수적인가? & 비관 설정\\\midrule
+모터 & 지도 B 대비 예; 두 지도 사이 & 기본 $\times1.344$($=\text{BW}\times1.81$, 지도 A 수준)\\
+인버터 & 스위칭 에너지는 예; 대표 $R_\mathrm{DS(on)}$은 아니오 & $R_\mathrm{DS(on)}\times1.345$, 스위칭 에너지 $\times1.3$\\
+배터리 발열 & 25~\si{\celsius}, $\le563$~A에서 예; 고온 셀 감면은 아니오 & $\times1.10$, 25~\si{\celsius} 초과의 Arrhenius 감면 없음\\
+칠러 & 아니오(등급 보정) & 용량 $\times0.8$, $\Delta p\times1.3$, COP $\times0.8$\\
+라디에이터 & 예(계열 하한) & $UA\times0.9$\\
+AC-110 점도 & 70~\si{\celsius} 부근에서 약간 낮음 & $\times1.12$\\
+펌프 & 부분적 & 슬립 $\times1.5$, $f_p=f_c=1$, $\eta_\mathrm{mc}=0.75$\\\bottomrule
+\end{tabularx}
+\end{table}
+\begin{table}[H]\centering\footnotesize
+\caption{루프를 통한 비관 세트(\code{results/phase2/component\_remodel/model\_conservatism.json});
+괄호 안은 기본값.}\label{tab:pess-loop}
+\begin{tabularx}{\textwidth}{@{}lrrr>{\raggedright\arraybackslash}X@{}}\toprule
+케이스 & 루프 발열 [kW] & 보조 [W] & $T_j$ [\si{\celsius}] & 유지 가능한 배터리 입구(목표 30~\si{\celsius})\\\midrule
+55 kW, 25 \si{\celsius} & 8.16 (6.18) & 475 (121) & 54.9 (50.3) & 30.0\\
+55 kW, 40 \si{\celsius} & 8.16 (6.18) & 2563 (1349) & 53.8 (48.0) & 30.0\\
+100 kW, 25 \si{\celsius} & 19.70 (14.89) & 3034 (845) & 87.9 (74.7) & 30.0\\
+100 kW, 40 \si{\celsius} & 19.70 (14.88) & 5772 (3113) & 87.9 (73.4) & 30에서 2.47 kW 부족; 38.0 유지($T_j$ 97, 모터 출구 99~\si{\celsius})\\
+150 kW, 25 \si{\celsius} & 23.12 (17.60) & 3499 (971) & 126.2 (99.9) & 정상 상태 없음(32~\si{\celsius} 입구에서 모터 출구 $>100$~\si{\celsius})\\
+150 kW, 40 \si{\celsius} & 23.12 (17.60) & 6481 (3318) & 126.2 (99.7) & 52까지 정상 상태 없음\\\bottomrule
+\end{tabularx}
+\end{table}
+\noindent 성립하지 않는 행의 $T_j$와 보조 동력은 결과 파일의 30~\si{\celsius} 목표 열의 값이며 정상 운전 상태의 값이 아니다.
+100~kW까지는 모든 모델이 비관이어도 모든 열 하드 한계가 지켜진다
+(100~kW, 40~\si{\celsius}에서 유지한 38.0~\si{\celsius} 입구는 최약 간극 분배 불균일 $\approx0.8$~K를 포함해 최고 셀 내부 51.0~\si{\celsius}, 52~\si{\celsius}까지 여유 1.0~K). P1은 전 구간에서 약 3000~rpm 이하이다(100~kW / 25~\si{\celsius}, 30~\si{\celsius} 오일에서 2941~rpm,
+따뜻한 흡입에서 2972~rpm; 유지된 100~kW / 40~\si{\celsius} 상태에서 2967 / 3000~rpm; \cref{sec:error}).
+55~kW를 넘는 40~\si{\celsius}에서의 30~\si{\celsius} 배터리 입구 목표와 150~kW의 모든 정상 상태는
+``with the default models''(기본 모델 기준)이라는 조건을 붙여서만 주장할 수 있다(규칙 D86). 150~kW는 시간 제한 사건으로 취급한다(\cref{sec:p150}).
+
+\subsection{측정값에 대한 재맞춤}\label{app:models-refit}
+맞춤은 인스턴스에 적용하며 변형은 모델 클래스를 수정하지 않는다.
+\begin{table}[H]\centering\footnotesize
+\caption{측정 항목과 각 모델을 다시 맞추는 함수.}\label{tab:models-refit}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+모델 & 측정 항목 & 호출\\\midrule
+모터 & 본 오일 유량과 650~V의 동력계 지도 $(n,T,\eta)$ & \code{fit\_motor}, 이어서 \code{Motor(c=...)}\\
+인버터 & 여러 $(P_\mathrm{ac},V_\mathrm{dc},T_\mathrm{in})$의 발열 & \code{fit\_inverter\_scale}\\
+배터리 & 정전력 방전; 3--5\,C 충전 실행 & \code{fit\_cell\_heat}, \code{fit\_cell}\\
+칠러 & AC-110에서 $(T_\mathrm{in},\dot V,T_\mathrm{evap})$의 용량 & \code{fit\_chiller\_UA}\\
+라디에이터 & AC-110에서의 선도 또는 벤치 $UA(\dot V)$ & \code{fit\_radiator\_ua} (카탈로그 계열)\\
+펌프 & 2--3개 양정의 회전수 대 유량, 전력 & \code{fit\_pd\_pump}, \code{fit\_centrifugal}\\\bottomrule
+\end{tabularx}
+\end{table}
+미확보 데이터: 650--700~V의 모터 손실 지도(B20); 제조사 도구의 인버터 손실 계산(B23); 충전 방향 셀 데이터
+(B21); 칠러 오일 측 정격과 간극(B16); 저점도 오일의 라디에이터(B22); 펌프 선도의 오일 등급, AC-110 슬립과 모터 전류(B24).

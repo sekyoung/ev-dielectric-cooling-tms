@@ -1,0 +1,118 @@
+{
+ "raw": {
+  "P2": {
+   "tmax": 7.258892000000003,
+   "spread": 4.685193999999967,
+   "dp": 7.9320000000006985,
+   "length": 1.0,
+   "mfg": 1.0
+  },
+  "P4": {
+   "tmax": 7.618338000000051,
+   "spread": 4.40085700000003,
+   "dp": 1.0059999999939464,
+   "length": 0.0,
+   "mfg": 1.0
+  },
+  "R4": {
+   "tmax": 7.251198000000045,
+   "spread": 4.570268999999996,
+   "dp": 12.02499999999418,
+   "length": 0.0,
+   "mfg": 0.3
+  }
+ },
+ "weights": {
+  "tmax": 0.35,
+  "spread": 0.2,
+  "dp": 0.1,
+  "length": 0.15,
+  "mfg": 0.2
+ },
+ "normalised": {
+  "tmax": {
+   "P2": 0.9790434166803998,
+   "P4": 0.0,
+   "R4": 1.0
+  },
+  "spread": {
+   "P2": 0.0,
+   "P4": 1.0,
+   "R4": 0.40418587802500777
+  },
+  "dp": {
+   "P2": 0.37144931481925714,
+   "P4": 1.0,
+   "R4": 0.0
+  },
+  "length": {
+   "P2": 1.0,
+   "P4": 0.0,
+   "R4": 0.0
+  },
+  "mfg": {
+   "P2": 1.0,
+   "P4": 1.0,
+   "R4": 0.3
+  }
+ },
+ "score": {
+  "P2": 0.7298101273200657,
+  "P4": 0.5,
+  "R4": 0.4908371756050015
+ },
+ "winner": "P2",
+ "sensitivity": [
+  {
+   "weight": "tmax",
+   "factor": 0.5,
+   "winner": "P2"
+  },
+  {
+   "weight": "tmax",
+   "factor": 1.5,
+   "winner": "P2"
+  },
+  {
+   "weight": "spread",
+   "factor": 0.5,
+   "winner": "P2"
+  },
+  {
+   "weight": "spread",
+   "factor": 1.5,
+   "winner": "P2"
+  },
+  {
+   "weight": "dp",
+   "factor": 0.5,
+   "winner": "P2"
+  },
+  {
+   "weight": "dp",
+   "factor": 1.5,
+   "winner": "P2"
+  },
+  {
+   "weight": "length",
+   "factor": 0.5,
+   "winner": "P2"
+  },
+  {
+   "weight": "length",
+   "factor": 1.5,
+   "winner": "P2"
+  },
+  {
+   "weight": "mfg",
+   "factor": 0.5,
+   "winner": "P2"
+  },
+  {
+   "weight": "mfg",
+   "factor": 1.5,
+   "winner": "P2"
+  }
+ ],
+ "winner_kept": 1.0
+}

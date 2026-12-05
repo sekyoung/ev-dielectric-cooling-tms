@@ -1,0 +1,6 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+dimensions [0 0 0 1 0 0 0]; internalField uniform 303.15;
+boundaryField { ".*" { type zeroGradient; } #includeEtc "caseDicts/setConstraintTypes"
+  "fluid_to_.*" { type compressible::turbulentTemperatureCoupledBaffleMixed; Tnbr T; kappaMethod fluidThermo; value uniform 303.15; }
+  inlet { type fixedValue; value uniform 303.15; }
+  outlet { type inletOutlet; inletValue uniform 303.15; value uniform 303.15; } }

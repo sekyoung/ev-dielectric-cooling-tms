@@ -1,0 +1,111 @@
+{
+ "weights": {
+  "driving": 0.25,
+  "margin": 0.2,
+  "integrity": 0.25,
+  "interface": 0.15,
+  "complexity": 0.15
+ },
+ "qual_why": {
+  "integrity": "B, B-light: the dielectric never leaves the vehicle (only station water-glycol crosses the plug); B2: the vehicle's AC-110 mixes with the charger loop's ~15 L used by other vehicles -> particles, water, foreign fluid reach the coolant that insulates package E unless the charger filters, dries and checks it",
+  "interface": "B, B-light: water-glycol coupling, close to the liquid-cooled cable loops chargers already run (no battery-coolant standard yet, B15); B2: an AC-110-specific loop and fluid standard at every charger",
+  "complexity": "B, B-light: HX + pump + strainer + 2 valves + flow meter on board (B-light needs a custom frame); B2: couplings + inlet filter + relief + sensor"
+ },
+ "T_core30": 62.63098400000001,
+ "rise": 32.63098400000001,
+ "opt": {
+  "B": {
+   "parts": {
+    "FC HX (B427, 2-pass, 25 plates)": 45.269999999999996,
+    "eP80 charging pump": 1.45,
+    "strainer F3": 0.5,
+    "2 x V2 (normally closed)": 1.0,
+    "flow meter": 0.2
+   },
+   "mass": 48.419999999999995,
+   "P_drive": [
+    123.68699117647056,
+    200.94537352941177
+   ],
+   "T_in": 30.0,
+   "T_core": 62.63098400000001,
+   "margin": 2.369015999999988,
+   "scores": {
+    "driving": 1.7536763529411763,
+    "margin": 1.6317375999999968,
+    "integrity": 5,
+    "interface": 3,
+    "complexity": 2
+   },
+   "total": 2.7647666082352935,
+   "gates": {
+    "usabc_10min": true,
+    "fallback_C": true
+   }
+  },
+  "B-light": {
+   "parts": {
+    "FC HX (B427 plates, light frame)": 17.25,
+    "eP80 charging pump": 1.45,
+    "strainer F3": 0.5,
+    "2 x V2 (normally closed)": 1.0,
+    "flow meter": 0.2
+   },
+   "mass": 20.4,
+   "P_drive": [
+    52.11099999999999,
+    84.661
+   ],
+   "T_in": 30.0,
+   "T_core": 62.63098400000001,
+   "margin": 2.369015999999988,
+   "scores": {
+    "driving": 3.63228,
+    "margin": 1.6317375999999968,
+    "integrity": 5,
+    "interface": 3,
+    "complexity": 2
+   },
+   "total": 3.234417519999999,
+   "gates": {
+    "usabc_10min": true,
+    "fallback_C": true
+   }
+  },
+  "B2": {
+   "parts": {
+    "inlet filter 10 um": 1.5,
+    "relief to tank": 0.2,
+    "dielectric/moisture sensor": 0.1
+   },
+   "mass": 1.8,
+   "P_drive": [
+    4.598029411764705,
+    7.470088235294118
+   ],
+   "T_in": 20.0,
+   "T_core": 52.69185300000004,
+   "margin": 12.308146999999963,
+   "scores": {
+    "driving": 4.879318823529411,
+    "margin": 4.282172533333323,
+    "integrity": 2,
+    "interface": 2,
+    "complexity": 4
+   },
+   "total": 3.4762642125490175,
+   "gates": {
+    "usabc_10min": true,
+    "fallback_C": true
+   }
+  }
+ },
+ "dirichlet": {
+  "N": 5000,
+  "wins": {
+   "B": 0.0,
+   "B-light": 0.3202,
+   "B2": 0.6798
+  }
+ }
+}

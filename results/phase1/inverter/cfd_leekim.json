@@ -1,0 +1,119 @@
+{
+ "measured_pins_400Wcm2": {
+  "50": 0.12,
+  "100": 0.08,
+  "150": 0.0625,
+  "200": 0.052,
+  "250": 0.047,
+  "300": 0.044
+ },
+ "runs": {
+  "leekim_gyroid_q150": {
+   "case": "leekim_gyroid_q150",
+   "kind": "gyroid",
+   "Q_ml_min": 150,
+   "iterations": 1500.0,
+   "energy_balance": -4.565449573945557e-08,
+   "R_tot_Kcm2W": 0.08875625750000012,
+   "R_eff_Kcm2W": 0.0600400412837839,
+   "dp_kPa": 7.532674812500002,
+   "P_pump_chip_mW": 18.831687031250006,
+   "R_eff_meas": 0.0625,
+   "R_eff_vs_meas": -0.039359339459457576,
+   "R_eff_vs_pins": -0.19277802521674425,
+   "dp_vs_pins": 0.9580717710229556,
+   "R_eff_corrected": 0.050451373423953484
+  },
+  "leekim_gyroid_q300": {
+   "case": "leekim_gyroid_q300",
+   "kind": "gyroid",
+   "Q_ml_min": 300,
+   "iterations": 1500.0,
+   "energy_balance": 1.0622224565493e-05,
+   "R_tot_Kcm2W": 0.06860964562500002,
+   "R_eff_Kcm2W": 0.039893429408783807,
+   "dp_kPa": 22.229566437500004,
+   "P_pump_chip_mW": 111.14783218750001,
+   "R_eff_meas": 0.044,
+   "R_eff_vs_meas": -0.09333114980036794,
+   "R_eff_vs_pins": -0.10242306931118106,
+   "dp_vs_pins": 0.8841047197860288,
+   "R_eff_corrected": 0.03949338495030803
+  },
+  "leekim_gyroid_q50": {
+   "case": "leekim_gyroid_q50",
+   "kind": "gyroid",
+   "Q_ml_min": 50,
+   "iterations": 1500.0,
+   "energy_balance": -1.665561564445639e-06,
+   "R_tot_Kcm2W": 0.1555658092187501,
+   "R_eff_Kcm2W": 0.1268495930025339,
+   "dp_kPa": 1.6402458124999975,
+   "P_pump_chip_mW": 1.3668715104166647,
+   "R_eff_meas": 0.12,
+   "R_eff_vs_meas": 0.05707994168778252,
+   "R_eff_vs_pins": -0.21655272542496473,
+   "dp_vs_pins": 0.9281402964424181,
+   "R_eff_corrected": 0.09401367294900423
+  },
+  "leekim_pins_q150": {
+   "case": "leekim_pins_q150",
+   "kind": "pins",
+   "Q_ml_min": 150,
+   "iterations": 1500.0,
+   "energy_balance": -0.00403927836888307,
+   "R_tot_Kcm2W": 0.10309481734374998,
+   "R_eff_Kcm2W": 0.07437860112753376,
+   "dp_kPa": 3.8469860625,
+   "P_pump_chip_mW": 9.61746515625,
+   "R_eff_meas": 0.0625,
+   "R_eff_vs_meas": 0.19005761804054022
+  },
+  "leekim_pins_q300": {
+   "case": "leekim_pins_q300",
+   "kind": "pins",
+   "Q_ml_min": 300,
+   "iterations": 1500.0,
+   "energy_balance": -0.001485956402262012,
+   "R_tot_Kcm2W": 0.07316191000000004,
+   "R_eff_Kcm2W": 0.044445693783783824,
+   "dp_kPa": 11.798477125000005,
+   "P_pump_chip_mW": 58.992385625000026,
+   "R_eff_meas": 0.044,
+   "R_eff_vs_meas": 0.01012940417690511
+  },
+  "leekim_pins_q50": {
+   "case": "leekim_pins_q50",
+   "kind": "pins",
+   "Q_ml_min": 50,
+   "iterations": 1500.0,
+   "energy_balance": -5.176240064019844e-06,
+   "R_tot_Kcm2W": 0.1906283156250001,
+   "R_eff_Kcm2W": 0.16191209940878387,
+   "dp_kPa": 0.8506879999999947,
+   "P_pump_chip_mW": 0.7089066666666622,
+   "R_eff_meas": 0.12,
+   "R_eff_vs_meas": 0.3492674950731989
+  }
+ },
+ "equal_pumping_power": {
+  "50": {
+   "P_pump_chip_mW": 0.7089066666666622,
+   "R_eff_pins": 0.16191209940878387,
+   "R_eff_gyroid_interp": 0.15296793702669378,
+   "gyroid_vs_pins": -0.05524085238070142
+  },
+  "150": {
+   "P_pump_chip_mW": 9.61746515625,
+   "R_eff_pins": 0.07437860112753376,
+   "R_eff_gyroid_interp": 0.07272103565513884,
+   "gyroid_vs_pins": -0.02228551555510938
+  },
+  "300": {
+   "P_pump_chip_mW": 58.992385625000026,
+   "R_eff_pins": 0.044445693783783824,
+   "R_eff_gyroid_interp": 0.046158252199048316,
+   "gyroid_vs_pins": 0.03853148121830707
+  }
+ }
+}

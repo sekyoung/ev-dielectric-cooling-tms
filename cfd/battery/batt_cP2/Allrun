@@ -1,0 +1,15 @@
+#!/bin/bash
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+set -e
+NP=${NP:-16}
+for r in system/decomposeParDict system/*/decomposeParDict; do sed -i "s/numberOfSubdomains [0-9]*/numberOfSubdomains $NP/" $r; done
+blockMesh > log.blockMesh 2>&1
+topoSet > log.topoSet 2>&1
+splitMeshRegions -cellZonesOnly -overwrite > log.splitMeshRegions 2>&1
+rm -rf 0 && cp -r 0.orig 0
+for r in fluid canA canB coreA coreB; do checkMesh -region $r > log.checkMesh.$r 2>&1 || true; done
+decomposePar -allRegions -force > log.decomposePar 2>&1
+for p in processor*; do cp constant/g $p/constant/; done
+mpirun -np $NP --use-hwthread-cpus chtMultiRegionSimpleFoam -parallel > log.cht 2>&1
+echo DONE

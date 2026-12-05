@@ -1,0 +1,199 @@
+% Battery immersion cooling (worker w4). Sources: report/phase1/battery/battery_notes.typ,
+% report/phase2/component_remodel/component_remodel_notes.typ (Battery), report/phase2/total_design/total_design_notes.typ.
+\subsection{Battery immersion cooling}\label{sec:battery}
+
+The battery is a single string of 200 BYD Blade~2.0 prismatic LFP-class cells (200S1P) immersed in the same AmpCool AC-110
+that cools the inverter and the motor. The oil rises through 204 parallel plain gaps of \SI{2}{mm} between the large cell
+faces (4~rows of 51~gaps), fed by a manifold with one inlet slot per gap. In the integrated loop (\cref{sec:loop}) the
+cell model gives \SI{1.42}{kW} and \SI{4.05}{kW} of pack heat at \SI{55}{kW} and \SI{100}{kW} drive power; at the 100~kW
+sizing point the pack takes \SI{18}{L/min}, its oil warms by \SI{7.6}{K} and the pressure drop is \SI{0.77}{kPa}
+(\code{results/phase2/total\_design/loop\_model.json}). The 4.8\,C fast charge is cooled by a heat exchanger and pump at
+the charger, not on board (\cref{sec:fc}).
+
+The loop and drive transients use the cell heat model (\cref{sec:loads-batt}), whereas the fast-charge CFD uses a \SI{71.3}{kW} constant-resistance high-heat bound to establish pack heat tolerance (\cref{sec:battery-fc}; historical basis evolution in \cref{app:history}).
+
+\subsubsection{Cell and pack choice}\label{sec:battery-cell}
+
+The requirements are a 650~V class pack that stays below the DOE operating maximum of \SI{775}{V}~\cite{doe2017}, delivers
+the DOE 2024 peak power level of \SI{150}{kW} (screened at \SI{153.1}{kW} DC for the earlier 98\,\% inverter basis; Phase~2 uses \SI{151.6}{kW} DC at $P_\mathrm{ac}=\SI{150}{kW}$, \cref{sec:chain})~\cite{doe2024} and meets
+the USABC 2025 fast-charge goal of 80\,\% of usable energy in \SI{10}{min} at \SI{30}{\degreeCelsius}
+(an average rate of 4.8\,C)~\cite{usabc2025}, while keeping prismatic cells that can be cooled on both large faces.
+Six cells were screened, including the Samsung SDI \SI{94}{Ah} NMC cell, our earlier baseline (\cref{app:battery-screen}).
+Only the BYD Blade~2.0 meets 4.8\,C: the maker states 10--97\,\% charge in \SI{9}{min}~\cite{byd2026}. The SDI cell fails
+both the 150~kW peak and the fast charge, the cylindrical cells do not fit the gap concept, and the LG~E63 pouch and the
+long BYD Blade C102F are limited to 1.5\,C.
+
+\begin{table}[H]\centering\small
+\caption{Selected cell and pack. Cell data: Batemo laboratory characterisation~\cite{batemo_blade2} and maker
+launch data~\cite{byd2026}; the lower-voltage (3.25~V, higher-current, higher-heat) of the two published data sets is used.}
+\label{tab:bat-cell}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule
+Item & Value\\\midrule
+Cell body, mass & $429\times126\times\SI{20}{mm}$, \SI{2.48}{kg} (Batemo measures $430\times126\times20.5$~mm, \SI{2.50}{kg})\\
+Capacity, nominal voltage & \SI{138}{Ah}, \SI{3.25}{V} (measured \SI{140.88}{Ah}, mean \SI{3.24}{V}); window 2.50--\SI{3.65}{V}\\
+Thermal properties & $c_p=\SI{1420}{J/(kg.K)}$, $k_\parallel=21.0$ and $k_\perp=\SI{1.15}{W/(m.K)}$\\
+Pack & 200S1P (4 rows of 50 cells), \SI{89.70}{kWh}, \SI{496.0}{kg} of cells, $mc_p=\SI{704.3}{kJ/K}$\\
+Pack voltage & \SI{650}{V} nominal, \SI{730}{V} maximum, \SI{500}{V} minimum\\\bottomrule
+\end{tabularx}
+\end{table}
+
+A second published data set (LMFP, \SI{3.80}{V}, 171S1P, \SI{424.1}{kg}, \SI{60.96}{kW} at fast charge on the
+constant-resistance basis) gives less heat; we size for the 200S1P set.
+
+\subsubsection{Temperature limits}\label{sec:battery-limits}
+
+USABC specifies an operating-environment temperature range for cells and systems ($-30$ to $+52$~\si{\celsius} in 2020~\cite{usabc2020}, $-30$ to $+65$~\si{\celsius} in 2025~\cite{usabc2025}), not a cell-core limit; taking its upper ends as our cell limits (\cref{tab:bat-limits}) is a design assumption.
+
+\begin{table}[H]\centering\small
+\caption{Battery temperature limits used in this work.}\label{tab:bat-limits}
+\begin{tabularx}{\textwidth}{@{}lll>{\raggedright\arraybackslash}X@{}}\toprule
+Limit & Value & Source & How it is applied\\\midrule
+Battery inlet target & \SI{30}{\degreeCelsius} & team design basis & held by the chiller and the split valve (\cref{sec:loop})\\
+Cell operating maximum, strict & \SI{52}{\degreeCelsius} & assumed, from USABC 2020~\cite{usabc2020} & continuous cell limit (inlet search cap in \cref{sec:error}; core checked separately)\\
+Cell operating maximum, design & \SI{65}{\degreeCelsius} & assumed, from USABC 2025~\cite{usabc2025} & limit on the hottest cell core at fast charge\\
+Battery oil rise & $\le\SI{10}{K}$ & assumed (no value in the brief) & uniformity criterion for the flow layouts (\cref{app:flowpath})\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsubsection{Immersion concept and gap width}\label{sec:battery-gap}
+
+Immersion was chosen over a bottom cold plate because the heat then leaves through both $429\times\SI{126}{mm}$ faces
+(\SI{21.6}{m^2} of wetted area per pack) and only has to cross half the \SI{20}{mm} cell thickness, instead of climbing
+the \SI{126}{mm} cell height to one end. It also puts the battery into the shared dielectric loop with no thermal pad; single-phase AC-110 immersion cooling of lithium-ion modules is also demonstrated experimentally in~\cite{dhamo2026}.
+
+The gap is a plain \SI{2}{mm} channel. At drive flows the film is a minor part of the temperature rise: at
+\SI{10}{L/min} ($\mathrm{Re}=0.36$, $D_h=2g=\SI{4}{mm}$, AC-110 at \SI{32}{\degreeCelsius}), fully developed laminar flow
+($Nu=8.235$ for uniform heat flux~\cite{shah1978}) gives $h=\SI{281}{W/(m^2.K)}$, leaving the wall-to-oil step below \SI{0.8}{K} up to \SI{100}{kW} (about \SI{1.3}{K} at \SI{150}{kW}). Cell temperature is therefore governed by the oil capacity rate $\dot m c_p$ and its even division among the gaps. Surface enhancements (fins or wavy walls) gain at most \SI{0.22}{K} on the face and \SI{0.01}{K} on the core (\cref{app:battery-carry}); narrower \SI{1.5}{mm} and \SI{1.0}{mm} gaps reduce fast-charge core temperature by only \SI{1.2}{K} and \SI{2.5}{K} (\cref{tab:bat-fd}) at higher pressure drop, less swelling allowance and, at \SI{1}{mm}, zero margin to the DOE \SI{1}{mm} particle guideline~\cite{doe2017}. We keep \SI{2}{mm}.
+
+\subsubsection{Manifold}\label{sec:battery-manifold}
+
+A single gap resists the flow very weakly (\SI{3.06}{Pa} at the mean flow of \SI{10}{L/min}), so pressure differences of a
+few pascals along the headers redistribute the oil. We therefore solve the whole manifold as a two-level resistance
+network (main headers, row headers, one slot and one gap per branch, return headers) with momentum recovery at each
+branch~\cite{bajura1976}, and search a design grid under two simultaneous requirements: drive at \SI{10}{L/min} and fast
+charge at \SI{120}{L/min} (\cref{app:battery-manifold}). Of \num{4339} solved designs, \num{1297} meet both. Without
+inlet slots the best design leaves its worst gap with 0.45 of the mean flow at \SI{10}{L/min}; a restrictor per gap is
+necessary.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Selected manifold (\code{results/phase1/battery/batt\_manifold\_sb2.json}; AC-110 at \SI{32}{\degreeCelsius}).
+$f_{\min}$ is the flow of the weakest gap divided by the mean gap flow; $f_{\mathrm{wc}}$ the same with that gap
+\SI{0.2}{mm} narrow and its slot \SI{0.05}{mm} narrow.}\label{tab:bat-manifold}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcc@{}}\toprule
+Quantity & drive, \SI{10}{L/min} & fast charge, \SI{120}{L/min}\\\midrule
+Layout & \multicolumn{2}{c}{4 rows $\times$ 51 gaps; Z-type rows in a U-type pack (ports at one end)}\\
+Row / main headers (square) & \multicolumn{2}{c}{\SI{20}{mm} / \SI{35}{mm}; \SI{8.06}{L}, \SI{6.54}{kg} of oil}\\
+Inlet slot per gap & \multicolumn{2}{c}{$1.5\times\SI{1.5}{mm}$ in a \SI{1}{mm} plate}\\
+Floor area & \multicolumn{2}{c}{$1.12\times\SI{1.82}{m}$ (\SI{2.04}{m^2})}\\
+Row / main header Reynolds number & 198 / 454 & 2381 / 5443\\
+$f_{\min}$ (nominal) / $f_{\mathrm{wc}}$ & 0.935 / 0.897 & 0.967 / 0.935\\
+$f_{\min}$, Monte Carlo p5 / p50 / p95 ($\pm\SI{0.03}{mm}$ slots) & 0.901 / 0.920 / 0.935 & 0.940 / 0.955 / 0.967\\
+Pack pressure drop & \SI{269}{Pa} & \SI{24.7}{kPa}\\
+Pump power at 50\,\% efficiency & \SI{0.09}{W} & \SI{98.9}{W}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\textwidth]{sb2_row_geometry.png}
+\caption{The selected $4\times51$ immersion manifold (schematic): cells at \SI{22}{mm} pitch with \SI{2}{mm} plain gaps,
+row supply and return headers, main headers and one inlet slot per gap (\code{tools/phase1/battery/make\_sb2\_row\_geometry\_fig.py}).}
+\label{fig:bat-geom}
+\end{figure}
+
+All 200 Monte Carlo trials meet both requirements, also with the slot tolerance relaxed to $\pm\SI{0.05}{mm}$; the random
+variables are the slot and gap widths and the four uncertain loss coefficients. Fouling is not covered by this analysis:
+on the earlier pack, uneven slot deposits of about \SI{0.03}{mm} used up a \SI{0.5}{K} uniformity budget, so fine
+filtration of the oil is a requirement (\cref{sec:materials}).
+
+With the cell model's drive coolant rises (\SI{4.8}{K} at \SI{55}{kW} and \SI{25}{\degreeCelsius} with \SI{10}{L/min}, \SI{7.6}{K} at the 100~kW sizing point with \SI{18}{L/min}; \SI{2.7}{K} at \SI{55}{kW} and \SI{40}{\degreeCelsius}), the transient and failure models interpolate the Monte Carlo p5 worst-gap factor across flow ($f_{\mathrm{wc}}=0.902$ at \SI{10}{L/min}, 0.923 at \SI{18}{L/min}, and 0.940 at \SI{120}{L/min}; this interpolation table is a separate Monte Carlo evaluation, 0.9017 at \SI{10}{L/min} against 0.901 in \cref{app:battery-manifold}), adding \SIrange{0.5}{0.6}{K} in the weakest gap at 55--\SI{100}{kW}.
+
+\subsubsection{Heat generation and cell-to-oil path in the loop}\label{sec:battery-heat}
+
+Pack heat in the loop and drive transients comes from the ohmic plus Butler--Volmer overpotential model fitted to Batemo's discharge energy balances (\cref{sec:loads-batt}, \cref{eq:bat-heat}; max error 3.8\,\% across 70--\SI{563}{A}; full derivation in \cref{app:models-batt}). At \SI{100}{kW} ($I=\SI{166.1}{A}$, \SI{32}{\degreeCelsius} cell) it yields \SI{4.05}{kW} per pack.
+
+For the cell-to-oil path the transient models combine a laminar film ($Nu=7.54$ for uniform wall temperature~\cite{shah1978}, AC-110 at \SI{35}{\degreeCelsius}, $h=\SI{257}{W/(m^2.K)}$) with half-cell conduction: $UA=\SI{5.55}{kW/K}$ for the film, \SI{3.18}{kW/K} to the mean cell and \SI{2.62}{kW/K} to the core per pack. The core therefore sits only \SI{1.5}{K} above the local oil at \SI{100}{kW} (time constant \SI{221}{s}), so oil temperature, not internal conduction, governs drive temperatures. The heat model lies 1.10--1.50 times above a surface-temperature lower bound at \SI{25}{\degreeCelsius}, but the Arrhenius credit above \SI{25}{\degreeCelsius}, currents above \SI{563}{A} and the charge direction are unverified. Under the pessimistic set (no temperature credit, $\times 1.10$; \cref{sec:safe}), \SI{30}{\degreeCelsius} inlet holds at \SI{55}{kW}; at \SI{100}{kW} and \SI{40}{\degreeCelsius} ambient the loop holds \SI{38.0}{\degreeCelsius} inlet, placing the outlet cell core at \SI{50.2}{\degreeCelsius} and \SI{51.0}{\degreeCelsius} in the weakest gap (\SI{1.0}{K} below the \SI{52}{\degreeCelsius} limit under this pessimistic stack, which is not a formal bound).
+
+\subsubsection{150\,kW drive}\label{sec:battery-p150}
+
+At \SI{150}{kW} drive (constant \SI{8.11}{kW} pack heat at \SI{32}{\degreeCelsius}, \SI{18}{L/min}, inlet held at \SI{30}{\degreeCelsius}, \cref{fig:bat-p150}), the immersed hottest core reaches \SI{42.4}{\degreeCelsius} after \SI{30}{min} (still rising; \SI{30.3}{\degreeCelsius} after a \SI{30}{s} pulse) with a \SI{5.1}{K} core spread and a \SI{41.7}{\degreeCelsius} oil outlet. That \SI{11.7}{K} bulk oil rise (\SI{15.3}{K} at steady state) exceeds the \SI{10}{K} battery coolant-rise limit (\cref{tab:bat-limits}), because \SI{8.11}{kW} at \SI{18}{L/min} exceeds the \SI{5.3}{kW} capacity for a \SI{10}{K} rise; in the coupled loop transient (\cref{sec:p150}) Arrhenius heating decay lowers the heat rate as the cells warm. The bottom cold plate at the same flow reaches \SI{47.6}{\degreeCelsius} with a \SI{10.7}{K} spread (outlet \SI{38.2}{\degreeCelsius}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{batt_sb2_p150_thermal.png}
+\caption{\SI{150}{kW} drive at $t=\SI{1800}{s}$, constant \SI{8.11}{kW} pack heat, \SI{18}{L/min} at \SI{30}{\degreeCelsius} (cells initially at \SI{30}{\degreeCelsius}), median weakest gap
+($f=0.937$, 5th percentile 0.921); (a) and (b) share one scale from \SI{36}{\degreeCelsius} (colder coolant saturates), (c) has its own scale: (a)~immersed gap; (b)~bottom cold plate; (c)~core maximum over
+the $4\times51$ pack, network flows and 2-D transient model (\cref{app:battery-cfd}).}\label{fig:bat-p150}
+\end{figure}
+
+\subsubsection{Fast charge, 4.8\,C}\label{sec:battery-fc}
+
+The 4.8\,C charge draws \SI{662}{A} through the string for \SI{10}{min}. On the constant-resistance high-heat bound the pack generates \SI{71.3}{kW} (\SI{356.5}{W} per cell; adiabatic rise \SI{60.7}{K}); \cref{eq:bat-heat} at \SI{30}{\degreeCelsius} gives \SI{33.3}{kW} (\SIrange{33.3}{37.4}{kW} across three heat-law forms fitted to the same seven discharge points). Both are extrapolations beyond the measured \SI{563}{A} and lack charge-direction measurements, so the three-dimensional conjugate transient CFD (one gap and two adjacent half cells, median weakest-gap flow $f=0.955$ at \SI{120}{L/min}; \cref{app:battery-cfd}) was run at \SI{71.3}{kW} and compared against a bottom cold plate at the same oil flow (\cref{tab:bat-fc,fig:bat-fc}).
+
+\begin{table}[H]\centering\footnotesize
+\caption{4.8\,C fast charge, state at $t=\SI{600}{s}$, \SI{71.3}{kW} constant-resistance pack heat, \SI{120}{L/min} AC-110, cells initially at
+the inlet temperature (\code{results/phase1/battery/cfd\_batt\_sb2.json}).}\label{tab:bat-fc}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & immersion, \SI{30}{\degreeCelsius} & immersion, \SI{20}{\degreeCelsius} & bottom cold plate, \SI{30}{\degreeCelsius}\\\midrule
+Hottest cell core [\si{\degreeCelsius}] & 63.9 & 54.0 & 88.1\\
+Coldest / mean core [\si{\degreeCelsius}] & 42.7 / 57.4 & 32.8 / 47.4 & 52.9 / 79.2\\
+Core spread [K] & 21.2 & 21.2 & 35.1\\
+Oil outlet [\si{\degreeCelsius}] & 47.8 & 37.9 & 36.8\\
+Heat into the oil [kW] (share) & 58.86 (82.5\,\%) & 58.78 (82.4\,\%) & 23.0 (32.2\,\%)\\
+Cooler pressure drop (gap or channels) [Pa] & 35 & 51 & 6926\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{batt_sb2_final_thermal.png}
+\caption{4.8\,C fast charge at $t=\SI{600}{s}$, \SI{71.3}{kW}, \SI{120}{L/min} at \SI{30}{\degreeCelsius}; (a) and (b) share one temperature scale, (c) uses its own scale:
+(a)~immersed gap (hottest core \SI{63.9}{\degreeCelsius}); (b)~bottom cold plate (\SI{88.1}{\degreeCelsius}); (c)~core
+maximum over the $4\times51$ pack from the network flows and the 2-D transient model (all starting at \SI{30}{\degreeCelsius} initial cell temperature: \SIrange{60.3}{61.1}{\degreeCelsius}
+at \SI{30}{\degreeCelsius} inlet, \SIrange{51.8}{52.7}{\degreeCelsius} at \SI{20}{\degreeCelsius} inlet, whereas the 3-D \SI{20}{\degreeCelsius} CFD starts pre-chilled at \SI{20}{\degreeCelsius}). Panel~(c) uses
+the nominal manifold without tolerances and the 2-D model, which reads about \SI{2.7}{K} below the 3-D CFD.}\label{fig:bat-fc}
+\end{figure}
+
+Because Stage~2 of the CFD solves frozen flow with constant properties and a uniform initial temperature $T=T_{\mathrm{in}}$, the energy equation is linear in the heat source ($T-T_{\mathrm{in}}\propto Q$; confirmed by the \SI{33.94}{K} core rise at \SI{30}{\degreeCelsius} inlet against \SI{34.01}{K} at \SI{20}{\degreeCelsius}). Because the high-heat bound is uncertain, the immersion result is best stated as a heat tolerance instead of a narrow temperature margin: at \SI{120}{L/min} and a \SI{30}{\degreeCelsius} inlet, the hottest core remains $\le\SI{65}{\degreeCelsius}$ up to $\approx\SI{73}{kW}$ of pack heat ($71.3\times 35/33.94\approx\SI{73.5}{kW}$, about $2.2\times$ the cell model). Scaling linearly to the cell model's \SIrange{33.3}{37.4}{kW} gives a core rise of \SIrange{15.9}{17.8}{K}, placing the hottest core at $\approx\SIrange{46}{48}{\degreeCelsius}$ (\SIrange{17}{19}{K} below \SI{65}{\degreeCelsius}, and below the \SI{52}{\degreeCelsius} continuous limit). The maximum allowable charger oil supply temperature scales with pack heat as
+\[
+T_{\mathrm{supply,max}}\approx 65 - 33.9\,\frac{Q}{\SI{71.3}{kW}}\quad[\si{\degreeCelsius}],
+\]
+so the requirement that the charger supply oil at $\le\SI{30}{\degreeCelsius}$ holds only on the \SI{71.3}{kW} constant-resistance basis. The CFD carries roughly $\pm\SIrange{2}{3}{K}$ numerical uncertainty: no mesh or time-step convergence study was performed at $\mathrm{Co}\approx 16$, raising outer correctors from 3 to 20 shifted the peak core by \SI{1.3}{K}, the 2-D model reads \SI{2.7}{K} lower, and buoyancy ($\mathrm{Ri}\approx 2.5$) is omitted. Margins of order \SI{1}{K} at \SI{71.3}{kW} are not resolved. The bottom cold plate crosses \SI{65}{\degreeCelsius} after about \SI{350}{s} (\SI{88.1}{\degreeCelsius} at \SI{600}{s}). Charge-direction measurements are needed before specifying the charger duty (\cref{sec:fc}).
+
+\subsubsection{Benchmark against a cold plate}\label{sec:battery-bench}
+
+Against a cooling supplier's CFD of a ``typical'' aluminium EV cold plate ($250\times500\times\SI{10}{mm}$, \SI{1}{kW}, 30/70 WEG at \SI{5}{L/min} and \SI{20}{\degreeCelsius}~\cite{boyd2022}), our immersion pack at its \SI{55}{kW} drive heat (\SI{1.42}{kW}) has the higher effectiveness, the lower resistance and the lower pumping power (\cref{tab:bat-bench,fig:bat-bench}), because \SI{21.6}{m^2} of wetted cell face replaces a \SI{0.25}{m^2} plate. At 1.4 times the plate's heat its surface rise (\SI{5.4}{K}) and spread (\SI{5.2}{K}) are about those of the plates (5.3--\SI{7.0}{K}, 4.1--\SI{5.4}{K}), and the spread is just over the \SI{5}{K} uniformity target~\cite{boyd2022} at \SI{10}{L/min}. At fast charge, almost all of the \SI{49.5}{W} cooling power is spent in the uniformity slots (the gaps alone take \SI{0.07}{W}). The comparison is indicative only: the reference is a generic plate simulation in a different coolant, and the fast-charge rows are instantaneous states from a transient.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Immersion against an industry-typical cold plate
+(\code{calc/phase1/battery/benchmark\_battery.py}). Effectiveness $\varepsilon=(T_{\mathrm{out}}-T_{\mathrm{in}})/(T_{\mathrm{surf,max}}-T_{\mathrm{in}})$; $R=(T_{\mathrm{surf,max}}-T_{\mathrm{in}})/Q$ (\cite{boyd2022} prints \SI{0.07}{K/W} inconsistently with its own temperatures; \SI{0.007}{K/W} is used).}\label{tab:bat-bench}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+Case & $Q$ [W] & $\varepsilon$ & $\Delta T_{\mathrm{surf,max}}$ [K] & $R$ [K/W] & spread [K] & $\Delta p\dot V$ [W] & core rise [K]\\\midrule
+Typical Al plate~\cite{boyd2022} & 1000 & 0.44 & 7.0 & $7.0\times10^{-3}$ & 5.4 & 0.19 & --\\
+Same, \SI{5}{mm} fin pitch~\cite{boyd2022} & 1000 & 0.58 & 5.3 & $5.3\times10^{-3}$ & 4.1 & 0.25 & --\\
+Immersion, drive \SI{55}{kW} & 1424 & 0.89 & 5.4 & $3.8\times10^{-3}$ & 5.2 (est.) & 0.045 & 5.7\\
+Immersion, 4.8\,C, \SI{600}{s} & 58\,860 & 0.73 & 24.2 & $4.1\times10^{-4}$ & -- & 49.5 & 33.9\\
+Our AC-110 cold plate, 4.8\,C, \SI{600}{s} & 22\,980 & 0.22 & 30.6 & $1.3\times10^{-3}$ & -- & 13.9 & 58.1\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\textwidth]{fig26_battery_benchmark.png}
+\caption{Effectiveness against cooling power: supplier plates~\cite{boyd2022}, our immersion design and our cold-plate
+CFD (\code{tools/phase1/battery/make\_batt\_benchmark\_fig.py}).}\label{fig:bat-bench}
+\end{figure}
+
+\subsubsection{Safety}\label{sec:battery-safety}
+
+AC-110 withstands more than \SI{60}{kV} over \SI{2}{mm} and has a flash point of \SI{193}{\degreeCelsius}~\cite{ampcool}.
+The chosen cell is LFP; a review table lists a thermal-runaway onset above \SI{200}{\degreeCelsius} for LFP and about
+\SI{210}{\degreeCelsius} for NMC~\cite{esen2026}, so we claim no onset margin from it. The maker states that the battery
+passed safety tests that exceed China's national standards~\cite{byd2026}.
+The relevant rules differ from the summary table of one review~\cite{das2026}: UN R100 requires a warning to occupants at
+least \SI{5}{min} before a hazardous situation reaches the cabin~\cite{unr100}; GB~38031-2020 required no fire or
+explosion within \SI{5}{min} of the thermal-runaway alarm~\cite{gb38031a}; GB~38031-2025 (new type approvals from July
+2026) requires no fire and no explosion after a single-cell runaway~\cite{gb38031b}; ISO~6469-3 governs isolation, and in
+a direct-contact pack the oil is part of that isolation path, so its resistivity and water uptake have to be
+monitored~\cite{iso6469}.
+
+We make \emph{no} claim of propagation resistance. The \SI{2}{mm} oil gap is the only separation between cells, and we have neither test data nor a calculation for AC-110 at this gap. In addition, AC-110 is a combustible hydrocarbon (flash point \SI{193}{\degreeCelsius}), so the $\approx\SI{40}{L}$ loop inventory represents an unassessed fire load during a runaway event, and vent gas or electrolyte entering the shared loop could reach the live \SI{650}{V} inverter copper (\cref{sec:materials}). Candidate measures, none sized, are a barrier sheet on one
+face per cell (note: insulating one face would roughly halve immersion area and double fast-charge core rise), keeping the pump running after a detected event, upward venting, and a detection signal from the battery
+management system. Loss of cooling components is treated in \cref{sec:materials}.

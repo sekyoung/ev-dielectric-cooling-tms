@@ -1,0 +1,63 @@
+% Other components. Sources: report/phase1/{motor,pump,cooling,small_parts}/*_notes.typ, report/phase2 notes and results.
+\subsection{모터}\label{sec:components}\label{sec:comp-motor}
+\paragraph{선정.} 구동 모터를 새로 설계하지 않고, 본래 오일 냉각 방식이며 650~V 버스에서 구동되는 기존 모터를 중심으로 루프를 설계한다. 대상은 헤어핀 권선의 매입형 영구자석 모터 BorgWarner(Remy) HVH250-090이다
+\cite{bw_hvh250_sheet,remy_hvh250_specs}(D64). 물--글리콜 방식의 고정자 재킷은 계산으로 기각하였다. i3급 나선 재킷($25\times11.5$~mm, 3.6~m)에 70~$^\circ$C의 AC-110 10~L/min을 흘리고 모터 발열이 5~kW이면 유동은 층류 또는 천이($h\approx43$~W\,m$^{-2}$K$^{-1}$)이며 난류 상한($h\le276$~W\,m$^{-2}$K$^{-1}$)에서도 고정자와 냉각유 사이에 202~K가 필요하다(\code{calc/phase1/motor/motor\_jacket\_check.py}). 따라서 오일은
+엔드 권선에 분사한다. 출력 밀도 면의 대안은 YASA P400~R \cite{yasa_p400r}이며 350--400~V 수랭 재킷 모터는 제외하였다.
+\paragraph{정격과 설계점.} Remy 자료, 직렬 고정자: 피크 약 310~Nm; 600--700~V에서 피크 약 150--180~kW,
+연속 115--140~kW(곡선에서 판독), 정격 피크 시간 60~s, 최소 오일 유량 8~L/min. 모터에는 1.2~mm 구멍 42개의 분사
+링(8~L/min에서 8.8~kPa; D80, D81)을 통해 8~L/min, 최대 10~L/min(DOE 부록~B)을 공급한다. 100~kW, 8133~rpm에서
+오일로의 방열은 9.99~kW($\eta=90.0$\,\%)이고 55와 150~kW에서는 4.38과 14.58~kW이다. 출구 온도는
+51--95~\si{\celsius}로 자체 설정한 대용 오일 출구 한계 \SI{100}{\celsius} [S12]와 비교한다. 권선 최고점과 자석 온도는 추정하지 않았고, 8~L/min에서의 분사 열전달과 피복 범위는 검증되지 않았으며 150~kW 점은 두 효율 지도를 모두 벗어난 외삽이다.
+\paragraph{모델.} 모터 손실은 \cref{sec:loads-motor}의 6항 효율 지도 맞춤식을 따른다(\cref{eq:motor-loss}; BorgWarner 지도 맞춤에 두 공개 지도의 기하 중간값인 1.344를 곱하고 모든 손실을 오일로 보냄; \cref{app:models-motor}).
+
+\subsection{펌프}\label{sec:comp-pumps}
+\paragraph{선정.} 상용 전동 펌프를 구매한다. 주 펌프 P1과 모터 분기 승압 펌프 P2는 모두 Concentric 200 Series e-OP로,
+습식 로터 브러시리스 용적식 펌프(동적 축 실 없음, 1.5~kg, $-30$ ~ $+120$~\si{\celsius})이다 \cite{concentric_200eop}
+(D62, D80). EMP OP80은 공개 데이터가 더 충실하지만 정격 하한이 0~\si{\celsius}이고 질량이 4.3~kg인 반면
+\cite{emp_op80} $-20$~\si{\celsius} 시동은 설계 케이스이다.
+P2를 두는 것은 인버터 유량 10~L/min을 분배해서는 모터에 8~L/min을 줄 수 없기 때문이며 DOE 유량 상한은 구성품별로
+적용된다. 게로터 누설 법칙(\cref{eq:pumpspeed})에 따르면 펌프가 정지하면 압력에 의한 역방향 누설이 가능하므로(전원이 없는 습식 로터 펌프는 역회전할 수 있다) P2 출구에는 1/2\,in 인라인 포핏 체크 밸브를, P1에는 급속 충전용 상시 열림 인라인 차단 밸브를 둔다(\cref{sec:arch-path,tab:small-parts}). 게로터의 틈새로는 1~mm 이물이
+통과하지 못하므로 흡입 스트레이너와 하류 필터로 펌프를 보호한다.
+\paragraph{정격과 설계점.} 데이터시트에는 사양점(Shell Spirax S6, 2~bar에서 10~L/min, 250--3500~rpm)과 95~\si{\celsius}의
+같은 오일에서 여섯 회전수의 유량--압력 상승 선도가 있다 \cite{concentric_200eop}. 행정 체적과 누설은 이 선도에
+맞춘다(\cref{app:models-pump}).
+P1은 42--59~kPa, 2882--2909~rpm, 30--35~W에서 10~L/min을 공급한다. P2는 55~kW, 25~$^\circ$C에서는 정지하고 그 밖에는
+45~kPa, 23.7~W 이하에서 5.5--8~L/min이다(\cref{sec:dp}). 3500~rpm에서 필요한 행정 체적은 맞춤값 3.55에 대해
+2.93~cm$^3$/rev이다. 선도 오일의 점도는 가정값(ATF급)이며 AC-110에서의 누설은 측정되지 않았다.
+\paragraph{모델.} 유량과 전기 동력은 \cref{sec:dp-pump}의 용적식 누설 모델과 Wilson 축 토크 모델(\cref{eq:pumpspeed,eq:pumptorque}, 실측한 자동차용 게로터 펌프 \cite{schumacher2024}에 맞춤, $\eta_\mathrm{mc}=0.80$; \cref{app:models-pump})을 사용한다.
+
+\subsection{방열: 라디에이터와 칠러}\label{sec:comp-hx}
+\paragraph{라디에이터.} 공개된 오일 냉각기 용량 선도가 있으므로 팬이 달린 HYDAC OK-ELD 4.5 오일--공기 냉각기(알루미늄
+바--플레이트, 22~kg, 5.2~L, 팬 0.30~kW) \cite{hydac}를 채택한다. 양산 EV 라디에이터는 물--글리콜용(평활 튜브,
+EPDM 실 엔드 탱크)이며 AC-110에서의 컨덕턴스는 검증되지 않은 내부 형상으로부터 추정할 수밖에 없다(D63). 이 냉각기는
+자동차용 코어를 대신하는 무겁고 보수적인 임시 선정품이다. 100~kW, 외기 40~\si{\celsius}, 모터 분기 8~L/min
+($UA=357$~W/K)에서 \cref{sec:loop-eq}의 카탈로그 계열 하한 컨덕턴스 법칙(\cref{eq:rad-model}; \cref{app:models-rad})으로
+7.33~kW를 방열한다. 4--5~cSt 오일에 대한 제조사 계산이 추가로 필요하다(B22).
+\paragraph{칠러.} Valeo 배터리 칠러 계열의 브레이징 판형 증발기(R-1234yf, 전자 팽창 밸브), 12~kW 물--글리콜급이다
+(D68, D81). Valeo는 오일 측 정격을 공개하지 않는다. 이 등급은 판 간극 0.60~mm로 보정되는데 이는 1~mm 입자 규칙에
+못 미치므로, 판 크기와 용량이 같은 1.0~mm 팩(77매, 길이 108~mm, 약 0.9~kg 증가)을 채택한다(D98). 최저 증발 온도는
+0~\si{\celsius}이다. 사이징점(100~kW, 40~\si{\celsius})에서 부하는 용량 8.66~kW에 대해 7.59~kW(여유 14.2\,\%),
+오일 측 압력 강하는 5.9~kPa, COP~2.5, 압축기 동력은 3.06~kW이며 150~kW, 40~\si{\celsius}에서 여유는 7\,\%이다. 용량은
+등급 보정에 의존하므로 이 여유는 그 불확도 안에 있다(B16). 열전달과 압축기 동력은 \cref{sec:loop-eq}의 Martin 판형
+유용도--NTU 모델과 제2법칙 COP 상관식을 따른다(\cref{eq:lch,eq:chiller-model}, \cref{app:models-chiller}). 냉매 루프는
+AC-110과 분리하고 실내 증발기와 공유하며 냉매 사이클 자체는 모델링하지 않는다.
+
+\subsection{소형 부품: 필터, 밸브, 탱크, 배관, 센서}\label{sec:comp-small}
+\Cref{tab:small-parts}에 부대 설비(balance-of-plant) 선정품을 정리하였다(D69, D70). 라디에이터 바이패스 V3는 왁스 소자식, 개폐식, 비례식 후보 중에서 선정하였다. 온도, 전유량 라디에이터 통과, 고장 안전의 관문을 모두 통과한 것은 개폐식 Rheinmetall 밸브뿐이다(가중 점수 4.20; 무작위 가중치 5000세트의 70\,\%에서 1위). 필터 F2는 소형 부품 중 압력 항이 가장 크다(100~kW, 40~\si{\celsius}에서 12.4~kPa; \cref{sec:dp}). 41.4~L(구동 회로 38.5~L에 급속 충전 스터브 2.4~L와 입구 필터 0.5~L)에 $-40$ ~ $100$~\si{\celsius}의 선형화 팽창률 9.4\,\%와 예비 1~L를 적용하면 공칭 5~L 탱크에 대해 4.9~L가 된다. \cref{sec:fluid}의 밀도 법칙을 정확히 계산하면 $V(100)/V(-40)-1=9.7$\,\%($\approx5.0$~L)이므로 추가 여유는 사실상 없다(구동 전용 충전량은 예비 1~L 포함 39.5~L, 스터브와 필터 포함 42.4~L; 제외한 차량 탑재 급속 충전 하드웨어는 \cref{app:history}에 보관). 충전기 측 급속 충전을 위해 차량에는 DN32 드라이브레이크 커플링 두 개, 10~\si{\micro\metre} 입구 필터, 릴리프, 절연·수분 센서(1.8~kg, 가정)를 싣는다. 실은 FKM 또는 HNBR(EPDM 불가)이며 개별 부품의 AC-110 적합성은 공급사의 확인을 아직 받지 못했다(B17). 데이터시트 압력 강하 이외의 부품 모델은 쓰지 않는다(\code{small\_parts.py}).
+\begin{table}[H]\centering\footnotesize
+\caption{구동 루프의 소형 부품. 압력 강하는 \code{refs/datasheets/}의 데이터시트 값.}\label{tab:small-parts}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+태그, 기능 & 선정품 & 정격 / 설계값\\\midrule
+V1 분배 밸브 & Rheinmetall 비례 냉각수 밸브 \cite{rheinmetall_pcv} & $\le60$~L/min, 60~L/min에서 $<350$~mbar, $-40$ ~ $90$~\si{\celsius}; 인버터 출구에 설치\\
+V3 라디에이터 바이패스 & 위치 피드백이 있는 Rheinmetall 3방향 전환 밸브 \cite{rheinmetall_valves} & $-40$ ~ $140$~\si{\celsius}, $K_v\approx3.35$; 무여자 = 라디에이터 통과; 워밍업에서만 여자\\
+V4 릴리프 & 직동식 카트리지, 저압 스프링 & 설정 1.7~bar(DOE 인버터 입구 한계 172~kPa)\\
+P2 체크 밸브 & Circle Seal 200-series \code{-4PP} Al (1/2\,in NPT) & 0.145~kg, $K_v=5.71$~m$^3$/h, 8~L/min에서 4.2~kPa(개방압 3.45~kPa 포함); P2 정지 시 역류 방지\\
+P1 차단 밸브 & Rheinmetall 2방향 인라인 CSV 776.65.8 NO & 0.50~kg(가정), $K_v=5.67$~m$^3$/h, 10~L/min에서 1.3~kPa; 충전기 급속 충전 중 닫힘\\
+V6 정비용 & 수동 공기 빼기 및 드레인 나사 & 국부 최고점과 배터리 최저점\\
+F1 흡입 스트레이너 & 거친 망(망 크기 미정) & $-20$~\si{\celsius}에서 $\le5$~kPa 필요; 14--23~L/min에서 재확인 필요\\
+F2 압력 필터 & HYDAC LF 30, 10~\si{\micro\metre}, 3~bar 바이패스 \cite{hydac_lf} & 10~L/min, 30~\si{\celsius}에서 13.1~kPa; $-20$~\si{\celsius}에서 62.3~kPa\\
+탱크 & 주문 제작 5~L, PA66-GF30 또는 Al, 제습 브리더, 레벨 스위치 & 배터리 귀환부에서 탈기, P1보다 위\\
+배관 & 내경 16~mm 오일 호스; 펌프 흡입 20~mm, $\le0.5$~m & 길이 6~m는 임시값; 압력 정격 $\ge3.5$~bar\\
+센서 & NTC 6개, 압력 센서 1개, F2 막힘 표시기, 레벨 스위치 & NTC는 배터리 입·출구, 인버터 입·출구, 모터 출구, 라디에이터 출구\\
+\bottomrule\end{tabularx}
+\end{table}

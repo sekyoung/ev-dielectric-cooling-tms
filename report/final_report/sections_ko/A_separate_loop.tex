@@ -1,0 +1,74 @@
+\section{분리형 루프 기준안}\label{app:separate}
+\subsection{배치}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{td_separate.png}
+\caption{\SI{100}{\kilo\watt}, \SI{40}{\celsius}의 분리형 루프 기준안(\code{make\_separate\_pid\_fig.py}, \code{separate\_model.json}에서 생성). 통합 P\&ID는 \cref{fig:pid}.}\label{fig:separate}
+\end{figure}
+\begin{itemize}
+ \item \textbf{구동 루프:} 탱크 1과 스트레이너 F1, 펌프, 필터 F2, 인버터, 모터 분사(\SI{1.2}{mm} 구멍 43개로 통합 링보다 하나 많음), 바이패스 밸브 V3, 라디에이터, 탱크 1; 릴리프 V4.
+ \item \textbf{배터리 루프:} 탱크 2와 F1, 펌프, F2, 배터리, 칠러, 탱크 2; 자체 릴리프 V4.
+ \item \textbf{냉매 루프}(R-1234yf): 압축기, 응축기, 팽창 밸브, 칠러; 과제 요구에 따라 AC-110과 분리.
+ \item \textbf{센서:} 구동 펌프 출구의 압력; 인버터 입구, 모터 출구, 배터리 입구, 배터리 출구의 온도; 각 탱크의 레벨 스위치와 각 F2의 막힘 표시기(통합 루프와 같이 가정).
+\end{itemize}
+
+\subsection{모델}
+구성품 모델, 열부하, 유압, 펌프, 칠러는 통합 루프의 것(\code{loop\_model.py})이다. 구동 루프는 인버터와 모터의 DOE 유량 상한과 분사 링의 \SI{13.8}{\kilo\pascal} 조건에 의해 \SI{10}{\litre\per\minute}로 고정된다. 분리형 설계의 링은 모든 케이스에서 \SI{13.8}{\kilo\pascal}를 만족하는 최소 개수의 \SI{1.2}{mm} 구멍을 갖는다. 통합 루프의 42개에 대해 43개이다(42개이면 오일이 가장 차가운 \SI{55}{\kilo\watt}, \SI{25}{\celsius}에서 \SI{13.87}{\kilo\pascal}에 이른다). 구동 열 $Q$ 전부가 라디에이터로 가므로 정상 상태에서 인버터 입구는 라디에이터 출구와 같다.
+\begin{equation}
+ T_\mathrm{inv,in} = T_\mathrm{amb} + \frac{Q\,e}{C\,(1-e)}, \qquad e = \exp(-UA/C), \label{eq:sepinv}
+\end{equation}
+여기서 $C$는 오일 열용량률, $UA$는 라디에이터 컨덕턴스(\SI{10}{\litre\per\minute}에서 \SI{384}{\watt\per\kelvin})이다. 배터리 루프는 \SI{12}{\kilo\watt}급 칠러를 통해 \SI{10}{\litre\per\minute}로 운전하기로 선택하였으며(배터리에는 DOE 유량 상한이 없고 펌프는 \SI{25.9}{\watt}만 소비하므로 \SI{18}{\litre\per\minute}와 같은 대유량이면 통합 루프의 배터리 온도 상승과 같아진다), 칠러는 증발 온도 $\ge$\SI{0}{\celsius}로 \SI{30}{\celsius} 출구에서 배터리 발열 전부를 처리해야 한다. 증발 온도가 COP를 결정한다. 한계: 인버터 입구 $\le$\SI{65}{\celsius}(본 설계 기준), 모터 출구 $\le$\SI{100}{\celsius}, 모터 입구 $\le$\SI{85}{\celsius}, $T_j \le$ \SI{150}{\celsius}, 칠러 용량.
+
+\subsection{결과}
+\begin{table}[H]\centering\small
+\caption{통합 대 분리형 루프(\code{separate\_model.json}). 보조 동력은 압축기와 펌프의 합이며 라디에이터 팬(\SI{0.30}{\kilo\watt}, 모든 항에 더해야 함)은 두 안에서 같다. \SI{150}{\kilo\watt} 행의 배터리 발열은 \SI{30}{\second} 펄스의 값(\SI{55}{\kilo\watt})이다.}\label{tab:sepcases}
+\begin{tabular}{lrrrrl}\toprule
+ & \multicolumn{2}{c}{통합} & \multicolumn{2}{c}{분리형} & \\
+케이스 & 보조 [W] & $T_j$ [°C] & 보조 [W] & $T_j$ / 인버터 입구 / 모터 출구 [°C] & 분리형 결과\\\midrule
+55\,kW, 25\,°C & 121 & 50 & 182 & 46 / 31 / 47 & 성립\\
+55\,kW, 40\,°C & 1349 & 48 & 338 & 62 / 46 / 62 & 성립\\
+100\,kW, 25\,°C & 845 & 75 & 508 & 75 / 39 / 75 & 성립\\
+100\,kW, 40\,°C & 3113 & 73 & 963 & 92 / 54 / 90 & 성립\\
+150\,kW, 25\,°C & 971 & 100 & 178 & 117 / 46 / 99 & 성립\\
+150\,kW, 40\,°C & 3318 & 100 & 336 & 136 / 62 / 114 & 불성립(모터 출구)\\\bottomrule
+\end{tabular}
+
+\end{table}
+통합 루프의 모든 케이스는 성립한다.
+\begin{table}[H]\centering\small
+\caption{서로 다른 장비의 부품, 질량, 충전량(라디에이터, 칠러, 급속 충전 세트는 공통이므로 제외; 합계는 반올림 전 값의 합). 분리형 배터리 루프에도 급속 충전 차단 밸브를 두면 차이는 부품 2개, 습중량 \SI{4.7}{\kilo\gram}(건중량 \SI{3.0}{\kilo\gram})이다.}\label{tab:sepmass}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+ & 통합 & 분리형\\\midrule
+유압 부품 & 10: 펌프 두 개, V1, V3, V4, P2 체크, P1 차단, F1, F2, 탱크 하나(계산 \SI{4.9}{\litre}, 공칭 \SI{5}{\litre}) & 11: 펌프 두 개, V3, V4, F1, F2 각 두 개, 탱크 두 개\\
+센서 & 9: NTC 여섯, 압력 하나, F2 막힘 표시기, 레벨 스위치 & 9: NTC 넷, 압력 하나, 막힘 표시기 두 개, 레벨 스위치 두 개\\
+제어 출력(위 부품에 내장) & 5: P1과 P2 회전수, V1, V3, P1 차단 & 3: 펌프 회전수 두 개, V3\\
+열 제어기(가정) & 1 & 1\\
+센서와 제어기를 포함한 부품 수 & 20 & 21\\
+부대 설비 질량 & \SI{9.7}{\kilo\gram} & \SI{12.2}{\kilo\gram}\\
+AC-110 충전량(회로에 탱크당 예비 \SI{1}{\litre}; 통합은 급속 충전 스터브와 필터 포함 \SI{42.4}{\litre}) & \SI{39.5}{\litre} (\SI{31.9}{\kilo\gram}) & \SI{41.5}{\litre} (\SI{33.5}{\kilo\gram})\\
+서로 다른 항목의 합계 & \SI{41.6}{\kilo\gram} & \SI{45.7}{\kilo\gram}\\
+호스 길이(질량 계산 가정; 유압 임시값 \SI{6}{\metre}, 경로 추정 \SI{9.2}{\metre}) & \SI{7}{\metre} & \SI{12}{\metre}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{서로 다른 부품의 비용}
+분리형 설계는 \cref{tab:sepcost}의 부품을 추가하고 분배 밸브 V1(USD 50--150, 추정; 견적으로만 판매되며 추가한 P2 체크와 P1 차단 밸브도 견적 전용이라 아직 가격을 매기지 않음)을 절약한다. 순차이는 분리형 루프가 약 USD 370--870(예비값) 더 비싸다. 이는 양산 가격이 아니라 단품 또는 정가이며 추정값은 견적으로 대체해야 한다(\cref{sec:cost}).
+\begin{table}[H]\centering\small
+\caption{분리형 루프가 추가하는 부품(W: 2026년 11월 30일의 웹 가격; E: 본 팀 추정).}\label{tab:sepcost}
+\begin{tabular}{llp{7cm}}\toprule
+부품 & USD & 근거\\\midrule
+HYDAC LF 30 필터 & 342--408 & W (motion.com)\\
+릴리프 카트리지 & 40--120 & E\\
+스트레이너 & 20--60 & E\\
+두 번째 탱크 & 50--150 & E\\
+오일 호스 5\,m & 50--125 & E, 미터당 USD 10--25\\
+AC-110 2\,L & 20--60 & E, 리터당 USD 10--30; 가격 미공개\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{해석}
+\begin{enumerate}
+ \item 두 설계가 모두 성립하는 경우, \SI{55}{\kilo\watt}, \SI{25}{\celsius}를 제외한 모든 점에서 분리형 루프의 보조 동력이 $1.7$ ~ $5.4$배 적다. 그 예외점에서는 통합 루프가 \SI{61}{\watt} 덜 필요하다(121 대 \SI{182}{\watt}, 1.5배). 통합 루프에서는 라디에이터 출구(사이징점 \SI{49}{\celsius})가 배터리 입구로 돌아오므로 칠러가 자기 유동을 \SI{14.9}{\celsius}까지 과냉해야 한다(증발 온도 \SI{5.1}{\celsius}, COP 2.5). 분리형 구동 루프에서는 라디에이터 출구가 인버터로 돌아가고(\SI{54}{\celsius}, \SI{65}{\celsius} 한계 이내) 배터리 칠러는 약 \SI{25}{\celsius}에서 증발한다. \SI{55}{\kilo\watt}, \SI{25}{\celsius}에서는 통합 루프의 값싼 라디에이터 부하에 압축기 일이 거의 들지 않는 반면 분리형 설계는 배터리 칠러와 두 펌프를 계속 가동한다. \SI{61}{\watt}의 차이는 \SI{0.30}{\kilo\watt} 라디에이터 팬의 약 5분의 1이다.
+ \item 통합 루프만이 \SI{40}{\celsius}의 \SI{150}{\kilo\watt}(\SI{30}{\second} 펄스의 배터리 발열, \SI{55}{\kilo\watt})를 처리한다. 라디에이터 하나를 지나는 \SI{10}{\litre\per\minute} 단일 구동 루프는 \SI{25}{\celsius}에서는 유지하지만(모터 출구 \SI{99}{\celsius}) \SI{40}{\celsius}에서는 유지하지 못한다. 통합 루프는 구동 열 경로에 칠러와 승압 유량을 더한다.
+ \item \SI{40}{\celsius}에서 통합 루프는 인버터를 \SIrange{14}{37}{\kelvin} 낮게 운전한다. \SI{25}{\celsius}에서는 \SI{4}{\kelvin} 높은 경우부터 \SI{17}{\kelvin} 낮은 경우까지 있다. P2 체크와 P1 차단 밸브를 포함하면 유압 부품 하나(분리형 배터리 루프도 급속 충전을 위해 펌프를 차단하면 두 개)와 습중량 \SI{4.2}{\kilo\gram}(건중량 \SI{2.5}{\kilo\gram})를 절약한다.
+ \item 혼합 손실은 \cref{app:flowpath}의 배치 M1을 검토하는 동기가 된다.
+\end{enumerate}

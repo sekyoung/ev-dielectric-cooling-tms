@@ -1,0 +1,19 @@
+#!/bin/bash
+# mesh + solve inside the OpenFOAM v2406 container (see run_podman.sh). Mesh first with ./Allrun mesh to inspect.
+# NP = MPI ranks (default 16; 6 on jinjuserver).
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+set -e
+NP=${NP:-16}
+sed -i "s/numberOfSubdomains [0-9]*;/numberOfSubdomains $NP;/" system/decomposeParDict system/*/decomposeParDict
+blockMesh > log.blockMesh 2>&1
+snappyHexMesh -overwrite > log.snappyHexMesh 2>&1
+topoSet > log.topoSet 2>&1
+splitMeshRegions -cellZonesOnly -overwrite > log.splitMeshRegions 2>&1
+rm -rf 0 && cp -r 0.orig 0
+checkMesh -region fluid > log.checkMesh.fluid 2>&1 || true
+checkMesh -region solid > log.checkMesh.solid 2>&1 || true
+[ "$1" = "mesh" ] && { echo MESH_DONE; exit 0; }
+decomposePar -allRegions -force > log.decomposePar 2>&1
+mpirun -np $NP --use-hwthread-cpus chtMultiRegionSimpleFoam -parallel > log.cht 2>&1
+echo DONE

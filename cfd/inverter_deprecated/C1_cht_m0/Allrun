@@ -1,0 +1,16 @@
+#!/bin/bash
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+set -e
+blockMesh > log.blockMesh 2>&1
+snappyHexMesh -overwrite > log.snappyHexMesh 2>&1
+topoSet > log.topoSet 2>&1
+createPatch -overwrite > log.createPatch 2>&1
+splitMeshRegions -cellZonesOnly -overwrite > log.splitMeshRegions 2>&1
+rm -rf 0 && cp -r 0.orig 0
+checkMesh -region fluid > log.checkMesh.fluid 2>&1 || true
+checkMesh -region pins > log.checkMesh.pins 2>&1 || true
+decomposePar -allRegions -force > log.decomposePar 2>&1
+for p in processor*; do cp constant/g $p/constant/; done
+mpirun -np 16 --use-hwthread-cpus chtMultiRegionSimpleFoam -parallel > log.cht_real 2>&1
+echo DONE_REAL

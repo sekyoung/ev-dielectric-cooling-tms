@@ -1,0 +1,108 @@
+\section{압력 강하와 펌프}\label{sec:dp}
+\subsection{압력 강하 항}\label{sec:dp-terms}
+\begin{itemize}
+\item 배터리: 본 매니폴드 회로망 모델의 매니폴드와 간극 값을 유량에 대해 보간(\cref{app:battery}).
+\item 인버터: CFD의 모듈 코어(10~L/min에서 정압 0.86~kPa)에 아직 설계하지 않은 매니폴드의 예비분 3.8~kPa를 더한다(개념 도면보다 훨씬 큰 유로에서만 만족할 수 있다, \cref{sec:inv-manifold}). 그 예비분 중 약 1.4~kPa는 슬롯 입구 가속에 소비된다(\cref{app:inv-dpdef}).
+\item 배관: 배터리 유량이 흐르는 내경 16~mm, 6~m(가정 [S14], 보수적), \cref{eq:pipe}.
+\item 필터 F2(HYDAC LF~30)와 스트레이너 F1은 데이터시트 값(\code{calc/phase1/small\_parts/}).
+\item 모터 분기: 분사 오리피스 $\Delta p=\tfrac12\rho\,[\dot V_m/(C_dA)]^2$($A=47.5$~mm$^2$(1.2~mm 구멍 42개), $C_d=0.6$)에 라디에이터($5~\mathrm{kPa}\cdot V_m/10$, HYDAC OK-ELD 4.5의 오일 측 곡선 \cite{hydac}을 65~$^\circ$C의 AC-110으로 환산)와 V1, V3의 밸브 포트를 더한다.
+\item 칠러 분기: 판 모델(Martin 상관식 \cite{martin1996})에 V1 포트를 더한다.
+\end{itemize}
+\begin{equation}\label{eq:pipe}
+\Delta p_\mathrm{pipe}=\left(f\frac{L}{d}+\sum K\right)\frac{\rho u^2}{2},\quad
+f=\begin{cases}64/\mathrm{Re} & \mathrm{Re}<2300\\ 0.316\,\mathrm{Re}^{-0.25} & \text{otherwise,}\end{cases}\quad \sum K=10 .
+\end{equation}
+P1의 양정은 배터리, 인버터, 배관, F2, F1과 두 분기 중 큰 쪽의 합이며 다른 분기에는 밸런싱 밸브를 둔다. $x=0$(40~$^\circ$C의 모든 케이스)에서는 V1이 P1을 모터 분기에서 격리하므로, 칠러 분기(7.0~kPa)가 아니라 모터 분기 강하(14.7~kPa)를 P1에 부과하는 것은 $+7.7$~kPa만큼 보수적이다. P2의 양정은 F1, 배터리, 배관, 모터 경로와 그 체크 밸브의 합이며 P1의 양정에는 차단 밸브도 포함된다.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{100~kW, 40~$^\circ$C의 압력 강하 [kPa](\code{loop\_model.json}). 괄호 안: 모터 분기의 분사,
+칠러 분기의 판. P1 차단 밸브는 P1 경로에, P2 체크 밸브는 P2 경로에 있다.}\label{tab:dp}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule 배터리 & 인버터 & 배관(18~L/min) & F2 & F1 & 모터 분기 & 칠러 분기 & P1 차단 & P2 체크 & P1 양정 & P2 양정 \\ \midrule
+0.77 & 4.66 & 23.4 & 12.4 & 0.51 & 14.7 (8.8) & 7.0 (5.9) & 1.26 & 4.24 & \textbf{57.7} & \textbf{43.6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{수계산 확인.}
+P1: $0.77+4.66+23.4+12.4+0.51+14.7+1.26=57.7$~kPa. P2: $0.51+0.77+23.4+14.7+4.24=43.6$~kPa. 18~L/min, 40.4~$^\circ$C의 배관:
+$u=1.49$~m/s, $\mathrm{Re}\approx2980$(천이 영역에 Blasius 식을 그대로 적용하는 것은 보수적), $f=0.0428$, $(0.0428\cdot6/0.016+10)\cdot\tfrac12\cdot807\cdot1.49^2=23.4$~kPa.
+8~L/min, 37.6~$^\circ$C의 분사: $u=1.33\times10^{-4}/(0.6\cdot4.75\times10^{-5})=4.68$~m/s,
+$\Delta p=\tfrac12\cdot808\cdot4.68^2=8.8$~kPa. 1.0~mm 칠러에서는 모터 분기가 P1의 양정을 결정한다.
+
+\subsection{펌프 모델과 운전점}\label{sec:dp-pump}
+Concentric~200 e-OP \cite{concentric_200eop}는 용적식 펌프로 모델링하며(D93) 행정 체적 $D=3.55$~cm$^3$/rev와 누설
+계수는 데이터시트의 유량--압력 상승 선도(여섯 회전수, 1000--3500~rpm, 0.6--5.0~bar, 95~\si{\celsius}의 Shell Spirax
+S6; RMSE 0.10~L/min, \cref{app:models-pump})에 맞춘다(D111). 데이터시트에는 그 오일의 점도가 없으므로 ATF급(40 /
+100~\si{\celsius}에서 35 / 7.0~cSt, 따라서 95~\si{\celsius}에서 7.7~cSt, 800~kg/m$^3$에서
+$\mu_\mathrm{ref}=6.2$~mPa\,s)으로 가정한다. 회전수는 유량에 누설을 더해 구하며
+\begin{equation}\label{eq:pumpspeed}
+n=\frac{\dot V+\dot V_\mathrm{slip}}{D},\qquad
+\dot V_\mathrm{slip}=K_s\frac{\Delta p}{\mu_\mathrm{ref}}\left(\frac{\mu_\mathrm{ref}}{\mu}\right)^{0.66},\qquad K_s=7.21\times10^{-13}~\mathrm m^3,
+\end{equation}
+$n$의 단위는 rev/s(아래에는 rpm으로 표기)이다. 축 토크 $T_\mathrm{sh}$는 실측한 자동차용 게로터 펌프에 맞춘 Wilson형
+손실 모델(Schumacher 등 \cite{schumacher2024}의 누설 지수와 토크 데이터)에서 $D_r=D/2\pi$로 구한다.
+\begin{equation}\label{eq:pumptorque}
+T_\mathrm{sh}=D_r\Delta p+C_v\mu\omega D_r+f_pC_0D_r\Delta p+f_cc_0\frac{D}{D_\mathrm{ref}},\qquad P_\mathrm{el}=\frac{T_\mathrm{sh}\omega}{\eta_{mc}},
+\end{equation}
+$C_v=1.51\times10^4$, $C_0=0.219$, $c_0=0.0244$~N\,m, $D_\mathrm{ref}=1.4$~cm$^3$/rev, $f_p=f_c=0.5$(마찰 데이터의 두
+판독값의 중간), $\eta_{mc}=0.80$(가정). 상세는 \cref{app:models}에 있다.
+
+\paragraph{계산 예, 사이징점의 P1.}
+모델은 오일을 30~$^\circ$C($\mu=9.07$~mPa\,s)에서 평가한다. $\Delta p=57.7$~kPa, $D=3.549$~cm$^3$/rev에서 $\dot V_\mathrm{slip}=0.31$~L/min,
+$n=(10+0.31)/(3.549\times10^{-3})=2906$~rpm이다. 토크 항은 $0.0326+0.0235+0.0036+0.0309=0.0906$~N\,m이므로
+$P_\mathrm{el}=0.0906\cdot304.3/0.80=34.5$~W이다. 실제 흡입 온도(배터리 출구 37.6~$^\circ$C)에서 평가하면 동력은 약
+2~W 낮고 회전수는 약 16~rpm 높다.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{펌프 운전점(기본 모델, 30~$^\circ$C 오일에서 평가; 실제 따뜻한 배터리 출구 흡입 온도 32.7--38.8~$^\circ$C에서 P1 회전수는 6--17~rpm 높고 동력은 0.7--2.0~W 낮다, \code{loop\_model.json}); 범위는 외기 25와 40~$^\circ$C에 걸친 것.}\label{tab:pumps}
+\begin{tabular}{@{}llllllll@{}}
+\toprule & \multicolumn{3}{c}{주 펌프 P1} & \multicolumn{4}{c}{승압 펌프 P2} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-8}
+케이스 & 양정 [kPa] & 회전수 [rpm] & $P_\mathrm{el}$ [W] & 유량 [L/min] & 양정 [kPa] & 회전수 [rpm] & $P_\mathrm{el}$ [W] \\ \midrule
+55~kW & 42--59 & 2882--2909 & 30--35 & 0 또는 8 & 0 또는 45 & 정지 또는 2323 & 0 또는 24 \\
+100~kW & 52--58 & 2897--2906 & 33--34 & 5.5--8 & 37--44 & 1607--2321 & 14--23 \\
+150~kW & 56--58 & 2904--2907 & 34--35 & 7--8 & 41--44 & 2036--2322 & 20--23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+\item 기본 모델에서 P1은 모든 케이스에서 약 2900~rpm($\le2909$~rpm)으로 운전하며 상한 3500~rpm까지 약 17~\%가 남는다. 루프 모델은 P1과 가동 중인 P2에 데이터시트 범위 250--3500~rpm을 강제한다. 모든 선정점이 이를 만족하며 P2는 55~kW, 25~$^\circ$C에서 정지한다. 비관 모델(\cref{sec:error})에서도 P1은 약 3000~rpm 이하에 머문다.
+30~$^\circ$C 오일의 100~kW / 25~$^\circ$C에서 2941~rpm(따뜻한 흡입 40.4~$^\circ$C에서 2972~rpm), 38.0~$^\circ$C 오일의
+100~kW / 40~$^\circ$C 유지 상태에서 2967~rpm(따뜻한 흡입 48.1~$^\circ$C에서 3000~rpm), 성립하지 않는
+150~kW / 30~$^\circ$C 목표에서 2964~rpm(따뜻한 상태 2976~rpm; \code{model\_conservatism.json})이다.
+\item 가장 큰 구동 양정(59~kPa)에서 3500~rpm으로 10~L/min을 내는 데 필요한 행정 체적은(누설은 크기에 비례해 환산) 맞춤값 3.55에 대해
+2.93~cm$^3$/rev이다(\cref{sec:cold}의 냉간 시동은 2.47; \code{calc/phase2/total\_design/open\_items\_model.py}).
+선도는 3500~rpm, 2~bar에서 11.0~L/min을 주어 회전수가 명시되지 않은 10~L/min 사양점보다 크다. 남은 가정은 선도 오일의
+점도이며 이 값이 두 배 달라지면 P1의 누설은 1.6배, 회전수는 약 50~rpm 달라진다. AC-110에서의 누설은 측정되지
+않았다. P1은 단일 고장점이기도 하다(\cref{tab:fail}).
+\item 주행 중 펌프 동력은 30--59~W로 40~$^\circ$C에서 압축기 동력의 2--5~\%이다. 압축기가 91~W만 소비하는 55~kW,
+25~$^\circ$C에서는 보조 동력의 약 4분의 1이다.
+\end{itemize}
+
+\subsection{칠러 판 간극과 1~mm 규칙}\label{sec:dp-gap}
+12~kW급은 판 간극 0.60~mm로 보정되는데 이는 DOE 로드맵의 1~mm 입자 규칙에 못 미친다. 본 설계는 사이징점의 용량이 같고
+(입구 40.4~$^\circ$C, 10~L/min, $T_\mathrm{evap}=0~^\circ$C에서 8.66~kW; D98) 판 크기가 같은 1.0~mm 팩을 사용한다. 같은
+부하에 대해 더 크지만 막힌 채널은 배터리의 유일한 능동 냉각을 고갈시키므로 크기를 줄이기 위해 그 위험을 감수하지는
+않는다.
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{사이징점에서 용량이 같은 칠러 판 팩(\code{open\_items\_model.py}; AC-110 $\Delta p$는 $T_\mathrm{in}=40.4~^\circ$C, $T_\mathrm{evap}=0~^\circ$C에서 평가; \cref{tab:dp}의 운전 $T_\mathrm{evap}=5.1~^\circ$C에서는 5.9~kPa; 15.8~L/min은 이전의 대유량 연구에서 남긴 상한 유량 확인점).}\label{tab:gap}
+\begin{tabular}{@{}cccccc@{}}
+\toprule 간극 [mm] & 판 수 & 팩 길이 [mm] & 10 / 15.8~L/min의 AC-110 $\Delta p$ [kPa] & WEG 정격 [kW] & 1~mm 규칙 \\ \midrule
+0.6 & 49 & 49 & 45.9 / 76.4 & 12.1 & 불만족 \\
+0.8 & 63 & 76 & 15.0 / 25.0 & 12.9 & 불만족 \\
+\textbf{1.0} & \textbf{77} & \textbf{108} & \textbf{6.4 / 10.8} & 13.4 & \textbf{만족} \\
+1.2 & 93 & 149 & 3.3 / 5.7 & 13.8 & 만족 \\
+\bottomrule
+\end{tabular}
+\end{table}
+0.6~mm 팩은 길이가 절반 이하(약 0.9~kg 가벼움)이며 등급 정격을 보정한 형상이다. 10~$\mu$m 필터 뒤에 위치한다. 루프에
+적용하면 40~$^\circ$C에서 P1의 양정이 86--91~kPa(P1 최대 2957~rpm, 한계 이내)로 오르고 보조 동력 변화는 2~\% 미만이다.
+AC-110에서의 공급사 정격(B16)과 F2 하류의 마모 이물이 적게 유지된다는 근거가 있을 때에만 재검토할 가치가 있다.
+
+\subsection{배관 경로 추정}\label{sec:dp-pipes}
+6~m의 임시값 [S14]를 배터리 전유량에 적용하면 23.4~kPa이다. 후륜구동 세단(후방에 구동 유닛, 탱크, 펌프, 바닥 아래에
+팩, 전방에 라디에이터와 칠러; 모든 위치는 가정, CAD 없음)에 대해 구간별로 추정하면 내경 16~mm 호스 9.2~m이며 각
+구간에 해당 유량을 적용하면 100~kW, 40~$^\circ$C에서 주 펌프 경로 11.9~kPa, 승압 경로 9.8~kPa이다. 따라서 임시값은
+양정에서 약 두 배 보수적이지만 경로상의 호스 길이는 질량 계산에 쓴 7~m를 넘는다. 두 항목 모두 차량 배치가 정해져야
+확정된다.

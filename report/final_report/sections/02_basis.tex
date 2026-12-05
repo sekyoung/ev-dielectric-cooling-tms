@@ -1,0 +1,96 @@
+\section{Design basis and limits}\label{sec:basis}
+\begin{table}[H]\centering\small
+\caption{Design basis.}\label{tab:basis}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.28\textwidth}}
+\toprule Item & Value & Source \\ \midrule
+Coolant & AmpCool AC-110, dielectric hydrocarbon (\cref{sec:fluid}) & TDS \cite{ampcool}, D44 \\
+Inverter (power module) & $\le10$~L/min, $\Delta p\le13.8$~kPa (2~psi), inlet $\le65~^\circ$C baseline ($\le85~^\circ$C DOE cap), $\le25$~psi, 1~mm particles; $T_j\le150~^\circ$C target ($175~^\circ$C device max) & DOE EDTT 2024 App.~A \cite{doe2024}; Osman \cite{osman2024} \\
+Motor & $\le10$~L/min, $\Delta p\le13.8$~kPa, inlet $\le85~^\circ$C, $\le25$~psi, 1~mm particles (own component); $\ge8$~L/min rating & DOE EDTT 2024 App.~B \cite{doe2024}, EETT 2017 \cite{doe2017}; Remy \cite{remy_hvh250_specs} \\
+Battery, chiller, radiator, loop total & no DOE flow limit & the roadmaps cap components only \\
+Battery thermal limits & inlet target 30~$^\circ$C (design choice, inside the literature cell window of about 15--35/40~$^\circ$C and well below the continuous limit); oil rise $\le10$~K; cell continuous $\le52~^\circ$C; design / fast-charge core $\le65~^\circ$C & team target; core limits are our design assumption based on the USABC operating-environment maxima (2020 \cite{usabc2020}, 2025 \cite{usabc2025}) \\
+Motor oil outlet & $\le100~^\circ$C & self-chosen surrogate limit [S12] (15~K above the 85~$^\circ$C inlet cap); no winding hot-spot or magnet temperature estimate is computed, and no manufacturer or oil limit is cited \\
+Ambient & 25 and 40~$^\circ$C & design basis (assumption; radiator air inlet at unpreheated $T_\mathrm{amb}$, i.e.\ parallel or upstream of the A/C condenser; hard packaging requirement, break-even $+5.8$~K, \cref{sec:error}) \\
+Drive cases & $P_\mathrm{ac}=55$~kW continuous (50.6~kW shaft); $P_\mathrm{ac}=100$~kW (90.0~kW shaft) and $P_\mathrm{ac}=150$~kW (135.4~kW shaft) peaks, applied at the inverter AC output rather than mechanical shaft power (\cref{tab:gear,sec:error} give the shaft-power sensitivity) & \cite{doe2017,doe2024}, D99 \\
+Drive layout & rear-wheel drive, one motor and one inverter & assumption [S35] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Power-basis caveat (inverter AC output vs.\ DOE mechanical shaft peak).}
+The DOE roadmaps define peak power as \emph{mechanical output power at the motor shaft} \cite{doe2017,doe2024}. Our baseline loop cases instead fix the inverter AC electrical output $P_\mathrm{ac}$ at 55, 100 and 150~kW, so the shaft delivers 50.6, 90.0 and 135.4~kW (\cref{sec:chain}). A dedicated shaft-power check (\cref{sec:error}) shows that at 100~kW shaft ($P_\mathrm{ac}=111.0$~kW, 40~$^\circ$C) the loop still closes at 30~$^\circ$C ($+7.1$~\% chiller margin, $W_\mathrm{aux}=3.66$~kW), whereas 150~kW shaft at 40~$^\circ$C ($P_\mathrm{ac}=166.1$~kW) is 0.11~kW short at 30~$^\circ$C and holds 30.5~$^\circ$C.
+
+\paragraph{Why the motor may have its own flow.}
+The 10~L/min limit appears twice in both roadmaps: in Appendix~A for the inverter and in Appendix~B for the motor
+(``Cooling system flow rate, max (lpm) 10''), each as a component guideline \cite{doe2024,doe2017}. Nothing limits the loop
+total. This is what allows the boost pump of \cref{sec:arch}.
+
+\subsection{Working fluid}\label{sec:fluid}
+The brief requires a dielectric coolant, and the main design immerses the battery and sprays the motor windings with the
+same fluid that reaches the inverter dies. We chose AmpCool AC-110, a single-phase synthetic hydrocarbon (D3), for four
+reasons: it is the fluid of NREL's dielectric power-module cooling work \cite{moreno2025}; it is offered for the immersion
+cooling of EV batteries, motors and inverters, which suits one shared loop; its data sheet gives temperature-dependent
+properties; and it contains no PFAS, has a global-warming potential of 0, a flash point of 193~$^\circ$C and a dielectric
+strength above 60~kV over 2~mm \cite{ampcool}. The lower-viscosity grade AC-122 of the same series (5.02 against 8.11~cSt at
+40~$^\circ$C, flash point 163~$^\circ$C) was kept as a sensitivity case.
+
+\begin{table}[H]\centering\small
+\caption{AC-110 properties used in all calculations, evaluated with \code{calc/fluids.py}; liquid at atmospheric pressure
+(assumed; the data sheet \cite{ampcool} states no pressure). WEG 50/50 for comparison: constant values at about
+65~$^\circ$C from Osman et al.\ \cite[Table~1]{osman2024}.}\label{tab:fluid}
+\begin{tabular}{lccccc}
+\toprule & \multicolumn{4}{c}{AC-110} & WEG 50/50 \\ \cmidrule(lr){2-5}
+Property & 25~$^\circ$C & 40~$^\circ$C & 65~$^\circ$C & 85~$^\circ$C & $\approx65~^\circ$C \\ \midrule
+Density $\rho$ [kg/m$^3$] & 814.9 & 806.8 & 793.7 & 783.6 & 1048 \\
+Specific heat $c_p$ [J/(kg\,K)] & 2155 & 2212 & 2307 & 2382 & 3519 \\
+Conductivity $k$ [W/(m\,K)] & 0.1368 & 0.1359 & 0.1345 & 0.1334 & 0.42 \\
+Dynamic viscosity $\mu$ [mPa\,s] & 10.86 & 6.54 & 3.36 & 2.23 & 1.20 \\
+Kinematic viscosity $\nu$ [cSt] & 13.33 & 8.11 & 4.23 & 2.84 & 1.15 \\
+Prandtl number [--] & 171 & 107 & 58 & 40 & 10.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The property laws are: $\rho=820/[1+0.00067\,(T-15.6)]$~kg/m$^3$ ($T$ in $^\circ$C); $c_p$ and $k$ piecewise linear through
+the data-sheet values at 0, 40 and 100~$^\circ$C (2060.8, 2212.1, 2439.0~J/(kg\,K); 0.1382, 0.1359, 0.1325~W/(m\,K));
+$\nu$ from the ASTM D341 (Walther) form $\log_{10}\log_{10}(\nu+0.7)=A-B\log_{10}T_\mathrm{K}$, fitted through 0 and
+40~$^\circ$C (41.10, 8.11~cSt) below 40~$^\circ$C and through 40 and 100~$^\circ$C (8.11, 2.22~cSt) above (D93). Values
+outside 0--100~$^\circ$C are extrapolated (154~cSt at $-20~^\circ$C). Two published values suggest that the model reads
+up to 12.5~\% low at 70~$^\circ$C [O26]; the pessimistic set therefore raises the viscosity by 12~\%, which covers all but about 2~\% of it.
+
+\begin{table}[H]\centering\small
+\caption{Other AC-110 data from the technical data sheet \cite{ampcool}.}\label{tab:fluid-other}
+\begin{tabularx}{\textwidth}{lX}
+\toprule Item & Value \\ \midrule
+Dielectric strength & $>60$~kV (ASTM D1816, 2~mm electrode gap) \\
+Volume resistivity, dielectric constant & $>10^{14}~\Omega$\,cm; 2.08 \\
+Pour point, flash point & $-57~^\circ$C; 193~$^\circ$C \\
+Environment & GWP 0, biodegradability $>95$~\% (28-day test basis), no sulfur, phosphates or PFAS \\
+Materials & maker's material-compatibility warranty; assessment per interface in \cref{sec:materials} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The usable temperature range is bounded below by the pour point and, in practice, by the cold-start viscosity
+(\cref{sec:cold}). Our sources give no film-temperature limit (requested, B13); we use a provisional wall limit of
+145--160~$^\circ$C [S36].
+
+\begin{table}[H]\centering\footnotesize
+\caption{Dielectric coolant candidates screened across Phase~1 and Phase~2 (properties at 1~atm for single-phase fluids and at saturation for two-phase candidates; full two-phase transport properties in \cref{tab:inv-fluids}).}\label{tab:fluid-cands}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule Candidate & Phase / $T$ range & $\nu$ (or $T_\mathrm{sat}$) & Dielectric & Safety, GWP, compatibility & Role / source \\ \midrule
+\textbf{AmpCool AC-110} & 1-ph, $-57$ to $\sim150~^\circ$C (provisional [S36]) & 8.11~cSt (40~$^\circ$C), 4.23~cSt (65~$^\circ$C) & $>60$~kV/2~mm; $>10^{14}~\Omega$\,cm & Flash 193~$^\circ$C, GWP~0, PFAS-free; FKM/HNBR (no EPDM) & \textbf{Selected} \cite{ampcool} \\
+AmpCool AC-122 & 1-ph, pour $<-50~^\circ$C & 5.02~cSt (40~$^\circ$C) & $>60$~kV/2~mm & Flash 163~$^\circ$C, GWP~0, PFAS-free; hydrocarbon & Sensitivity \cite{ampcool} \\
+R-1336mzz(Z) (Opteon SF33) & 2-ph, $T_\mathrm{sat}=63.8~^\circ$C at 2.74~bar & $h_{fg}=149$~kJ/kg & $10^8~\Omega$\,cm (no breakdown test on live Cu) & Non-flammable, GWP~2; HFO (fluorinated), incompatible with shared oil loop & Phase~1 2-ph finalist, rejected (\cref{app:inv-2ph}) \\
+R245fa & 2-ph, $T_\mathrm{sat}=65~^\circ$C at 5.32~bar & $h_{fg}=166$~kJ/kg & Dielectric HFC & Non-flammable, GWP~1030; exceeds DOE 25~psig cap & Phase~1 screening D, gated (\cref{app:inv-2ph}) \\
+Novec 649 & 2-ph, $T_\mathrm{sat}=49~^\circ$C at 1~atm & Low $h_{fg}$ & High dielectric & PFAS / fluoroketone; fails Zuber CHF (margin 0.73--0.86, Phase~1 screening D17) & Phase~1 screened, rejected (\cref{app:inv-2ph}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Comparison with water--glycol.}
+At 65~$^\circ$C AC-110 has 0.32 times the conductivity of WEG 50/50, 2.8 times its viscosity, 5.7 times its Prandtl number
+and 0.50 times its volumetric heat capacity $\rho c_p$ (\cref{tab:fluid}). For the same flow and surface it therefore
+transfers heat less well and warms twice as fast. In return it insulates electrically: the fluid may touch
+live copper, which allows the ceramic-free inverter package and the immersed battery (\cref{sec:inverter,sec:battery}).
+Water--glycol results from the literature cannot be carried over to this fluid without recalculation.

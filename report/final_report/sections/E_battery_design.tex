@@ -1,0 +1,515 @@
+% Appendix: battery cooling design and CFD (worker w4). Case generator: tools/phase1/battery/cfd_case_batt_sb2.py;
+% manifold: calc/phase1/battery/batt_manifold{,_sb2}.py; post: calc/phase1/battery/cfd_batt_sb2_post.py.
+\section{Battery cooling design and CFD in detail}\label{app:battery}
+
+Code paths are relative to the repository root and run with \code{.venv/bin/python}.
+
+\subsection{Cell screening}\label{app:battery-screen}
+
+{\raggedright\code{calc/phase1/battery/fastcharge\_cells.py} $\to$ \code{results/phase1/battery/fastcharge\_cells.json}. Cell inputs come
+from the team's cell workbook, checked against public data sheets and laboratory data
+\cite{sdi94,batemo_4680,batdesign_4680,inr21700,ncr21700,byd_c102f,batemo_c102f,batemo_blade2,byd2026,lge63,batemo_e63b,batdesign_therm}.
+The series and parallel counts, and the screening heat, are\par}
+\begin{equation}\label{eq:bat-sizing}\begin{gathered}
+N_s=\min\!\left[\mathrm{round}\frac{650}{V_{\mathrm{nom}}},\left\lfloor\frac{775}{V_{\max}}\right\rfloor\right],\quad
+N_p=\left\lceil\frac{\SI{61.2}{kWh}}{N_sV_{\mathrm{nom}}\,\mathrm{Cap}}\right\rceil,\\
+\dot Q_{\mathrm{cell}}=I_{\mathrm{cell}}^2\,(1.25\,\mathrm{DCIR}),\ \ I_{\mathrm{cell}}=4.8\,\mathrm{h^{-1}}\,\mathrm{Cap},
+\end{gathered}\end{equation}
+with $V$ in volts and \SI{61.2}{kWh} the pack energy floor. The factor 1.25 on the \SI{25}{\degreeCelsius}
+beginning-of-life resistance is an assumed allowance for polarisation over the charge window. The core rise is the steady
+one-dimensional bound ($q'''t^2/8k_\perp$ for a slab, $q'''D^2/16k_\perp$ for a cylinder).
+
+\begin{table}[H]\centering\footnotesize
+\caption{Screening of candidate cells (constant-resistance heat basis).}\label{tab:bat-screen}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & SDI \SI{94}{Ah} & Tesla 4680 & Tesla 21700 & BYD C102F & BYD Blade 2.0 & LGES E63\\\midrule
+Format & prismatic & cylindrical & cylindrical & blade & short blade & pouch\\
+Dimensions [mm] & 173/125/45 & \O46/80 & \O21/70 & 945/90.5/13.9 & 429/126/20 & 300/110/15\\
+Capacity [Ah] / $V_{\mathrm{nom}}$ [V] & 94 / 3.68 & 23 / 3.70 & 4.9 / 3.65 & 140 / 3.24 & 138 / 3.25 & 61 / 3.70\\
+Window [V] & 2.70--4.15 & 2.50--4.20 & 2.50--4.20 & 2.00--3.80 & 2.50--3.65 & 2.50--4.20\\
+DCIR [m$\Omega$] & 0.99 & 5.50 & 14.0 & 1.35$^\dagger$ & 0.65$^\dagger$ & 1.25\\
+$c_p$ [J/(kg K)] & 945 & 975 & 910 & 1450 & 1420 & 1132\\
+$k_\parallel/k_\perp$ [W/(m K)] & 22/1.15 & 25/0.85 & 25/0.75 & 19.3/1.10 & 21/1.15 & 22/1.00\\
+Max. charge rate [C] & 1.5 & 2.5 & 2.0 & 1.5 & 8 (5.8 avg.) & 1.5\\
+Runaway onset$^\dagger$ [\si{\degreeCelsius}] & 210 & 210 & 175 & 270 & 270 & 210\\\midrule
+Configuration & 177S1P & 176S5P & 178S20P & 201S1P & 200S1P & 176S2P\\
+Energy [kWh] / cell mass [kg] & 61.2 / 368 & 74.9 / 312 & 63.7 / 246 & 91.2 / 511 & 89.7 / 496 & 79.5 / 310\\
+Peak power [kW] (need 153.1) & 122.5 & 262.1 & 191.0 & 182.3 & 1435 (594$^\ast$) & 158.9\\
+Heat per cell / pack at 4.8\,C [W / kW] & 252 / 44.6 & 84 / 73.7 & 9.7 / 34.5 & 762 / 153 & 357 / 71.3 & 134 / 47.2\\
+10-min adiabatic rise [K] & 76.9 & 145 & 92.5 & 124 & 60.7 & 80.7\\
+1-D core rise [K] & 57.0 & 98.1 & 14.7 & 14.1 & 14.3 & 7.6\\
+Mean removal to stay $\le$52 / 65\,\si{\degreeCelsius} [kW] & 31.8/24.3 & 62.6/56.0 & 26.3/21.4 & 126/110 & 45.5/30.2 & 34.3/26.7\\
+Flow for \SI{5}{K} oil rise at that duty [L/min] & 216/165 & 424/380 & 178/145 & 855/746 & 308/205 & 233/181\\\midrule
+Meets 4.8\,C / fits 2~mm gap concept & no / yes & no / no & no / no & no / yes & yes / yes & no / yes\\
+\bottomrule\end{tabular}}\\[2pt]
+{\footnotesize $^\ast$\,Measured Batemo peak power~\cite{batemo_blade2} (the 1435\,kW figure is an unphysical constant-$R$ upper bound $V^2/4R$ and is not used). Data sources per cell:
+SDI~\cite{sdi94}; 4680~\cite{batdesign_4680,batemo_4680}; 21700~\cite{ncr21700,inr21700}; C102F~\cite{byd_c102f,batemo_c102f};
+Blade~2.0~\cite{batemo_blade2,byd2026}; E63~\cite{lge63,batemo_e63b}. $^\dagger$\,Team-survey values that we could not
+verify in the cited sources (both BYD resistances and the whole runaway-onset row).}
+\end{table}
+
+At \SI{10}{L/min} every candidate would give an oil rise of \SIrange{73}{427}{K} at the required removal rate, so fast
+charge needs its own flow path whatever the cell. Candidates were ranked: Blade~2.0 (selected), E63, the two cylindrical
+Tesla cells, C102F, SDI.
+
+\subsection{Manifold network and optimisation}\label{app:battery-manifold}
+
+\subsubsection{Network model}
+Each of the $N_r$ rows has $n$ gaps, a square supply header along the bottom and a square return header along the top;
+square main headers feed the rows. Gap branch resistance is the series of the gap and its inlet slot,
+\begin{align}
+\Delta p_{\mathrm{gap}}&=\frac{12\mu L\,q}{W g^3},\label{eq:bat-gap}\\
+\Delta p_{\mathrm{slot}}&=\frac{\rho}{2}\left(\frac{v}{C_d}\right)^2+\frac{(fRe)\,\mu\,t\,v}{2D_h^2},\quad v=\frac{q}{bs},\quad D_h=\frac{2bs}{b+s},\label{eq:bat-slot}
+\end{align}
+with $W=\SI{429}{mm}$, $L=\SI{126}{mm}$, slot sides $b,s$, plate thickness $t=\SI{1}{mm}$, $C_d=0.61$ and
+$fRe(\alpha)=96(1-1.3553\alpha+1.9467\alpha^2-1.7012\alpha^3+0.9564\alpha^4-0.2537\alpha^5)$ for the aspect ratio
+$\alpha=\min(b,s)/\max(b,s)$~\cite{shah1978}. Along a header the static pressure at successive branch nodes changes by
+friction and momentum exchange~\cite{bajura1976}:
+\begin{equation}\label{eq:bat-header}
+p^{s}_{i}-p^{s}_{i-1}=k_d\frac{\rho}{2}\left(V_{i-1}^2-V_i^2\right)-\Delta p_f(V_i),
+\end{equation}
+in the supply header; in the return header each branch costs a loss $k_c\,\rho(V_{i+1}^2-V_i^2)/2$ plus friction in
+the flow direction. $k_d=1.0$, $k_c=2.0$ (assumed). Header friction uses the Darcy factor $f_{\mathrm{lam}}=56.91/Re$ for a square
+duct~\cite{shah1978} and $f_{\mathrm{turb}}=0.316\,Re^{-0.25}$, blended as
+\begin{equation}\label{eq:bat-blend}
+f=(1-w)f_{\mathrm{lam}}+wf_{\mathrm{turb}},\qquad w=\left[1+e^{-(Re-2300)/250}\right]^{-1},
+\end{equation}
+($Re$ floored at 100 in $f_{\mathrm{turb}}$). A hard switch at $Re=2300$ is an 85\,\% jump in friction on which the root
+finder stalls; the blend is a numerical device, not a transitional correlation. At \SI{120}{L/min} the blend, pure
+laminar and hard-switch versions give $f_{\min}=0.9674$, 0.9698, 0.9664 and $\Delta p=24\,735$, \num{24280},
+\SI{24728}{Pa}; at \SI{10}{L/min} they are identical. Row-to-main tees add $2K\,\rho V_r^2/2$ per row with $K=1$ (order of
+magnitude after~\cite{idelchik1994}). Unknowns are the branch flows and the inlet pressure of each level; equations are
+equality of branch and header pressure differences and flow conservation (\code{scipy.optimize.root}, method
+\code{hybr}). In symbols, each level solves for $q_i$ and $p_{\mathrm{in}}$
+\begin{equation}\label{eq:bat-node}
+p_{\mathrm{in}}+p^{s}_{i}-p^{r}_{i}=\Delta p_{\mathrm{br},i}(q_i),\qquad\textstyle\sum_i q_i=Q,
+\end{equation}
+with the supply node $p^{s}_{0}=0$, the return pressure zero at the outlet node (node 0 for U type, node $n-1$ for Z type),
+$\Delta p_{\mathrm{br}}=$ \cref{eq:bat-gap} plus \cref{eq:bat-slot} for a gap and the row characteristic plus tees for a
+row; $V_i$ is the header velocity from continuity. The header segment length is the gap pitch $p_g=\SI{22}{mm}$ in a row and
+the row pitch $p_r=\SI{456}{mm}$ in the main headers. For the pack level the row characteristic $\Delta p(Q)$ is a cubic fitted to five row solutions at
+0.6--1.4 times the nominal row flow. Fluid: AC-110 at \SI{32}{\degreeCelsius} (\cref{sec:battery-manifold}).
+
+\subsubsection{Design grid, constraints and choice}
+\code{calc/phase1/battery/batt\_manifold\_sb2.py} $\to$ \code{results/phase1/battery/batt\_manifold\_sb2.json}.
+\begin{itemize}
+\item Layouts $N_r\times n$: $3\times68$, $4\times51$, $5\times41$, $6\times34$; row and pack manifolds each U or Z type;
+row header side 15, 20, 25, 30~mm; main header side 25--50~mm in 5~mm steps (not smaller than the row header); slot
+$b\times s$: none, $1.5\times1.0$, $1.0\times2.0$, $1.5\times\{1.5,2.0,2.5,3.0\}$, $2.0\times\{1.5,2.0,2.5,3.0,4.0\}$~mm.
+With the main header not smaller than the row header this is $4\times4\times23\times12=\num{4416}$ combinations (4
+layouts, 4 type pairs, 23 header pairs, 12 slots), of which \num{4339} solved at both 10 and \SI{120}{L/min} (the
+others failed in the root finder and were dropped). Header coolant volume:
+$V_h=2N_rn\,p_ga^2+2N_rp_rA^2$ ($a$, $A$: row and main header sides).
+\item Worst-case check: the weakest gap is given $g-\SI{0.2}{mm}$ and slot width $b-\SI{0.05}{mm}$ at its local pressure
+difference; its flow fraction is $f_{\mathrm{wc}}$, from
+$\Delta p_{\mathrm{br}}(q;\,g-\SI{0.2}{mm},\,b-\SI{0.05}{mm})=\Delta p_{\mathrm{br}}(f_{\min}\bar q;\,g,\,b)$ with
+$\bar q=Q/(N_rn)$.
+\item Feasible (\num{1297}): $f_{\mathrm{wc},10}\ge0.868$ and $\Delta p_{10}\le\SI{1}{kPa}$ at \SI{10}{L/min};
+$f_{\mathrm{wc},120}\ge0.900$ at \SI{120}{L/min}. The value $0.868=\Delta T_{\mathrm{rise}}/(\Delta T_{\mathrm{rise}}+0.5)$
+with $\Delta T_{\mathrm{rise}}=\SI{3.29}{K}$. This is the selection-time basis (\SI{969}{W} at
+\SI{10}{L/min}). At the current \SI{55}{\kilo\watt} heat of \SI{1.42}{kW} the rise at \SI{10}{L/min} is \SI{4.8}{K} and the
+same rule needs $f_{\mathrm{wc},10}\ge0.906$: the selected design (0.897) gives a worst-case excess of \SI{0.55}{K}, slightly
+over the \SI{0.5}{K} criterion (at the loop battery flow of \SI{18}{L/min}, rise \SI{2.7}{K} and Monte Carlo $f_{\mathrm{wc}}=0.923$, \SI{0.22}{K}); the design is kept.
+\item Pareto front (24 designs), two objectives, both minimised: $V_h$ and $\Delta p_{120}$ (feasible designs sorted by
+$V_h$, one kept if it lowers $\Delta p_{120}$ by more than \SI{1}{Pa}). $f_{\mathrm{wc}}$ is a feasibility limit, not an
+objective.
+\item Choice rule: $N_r\in\{4,5\}$ (exact 200 cells), U-type pack, $f_{\mathrm{wc},10}\ge0.878$,
+$f_{\mathrm{wc},120}\ge0.91$, pump power at \SI{120}{L/min} (50\,\% efficiency) $\le\SI{100}{W}$, minimum header volume.
+\end{itemize}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Packaging of 200 cells (row pitch \SI{456}{mm}, gap pitch \SI{22}{mm}).}\label{tab:bat-pack}
+\begin{tabular}{@{}lcccl@{}}\toprule
+$N_r\times n$ & cells per row & footprint [m] & area [m$^2$] & remark\\\midrule
+$3\times68$ & 67, 67, 66 & $1.50\times1.37$ & 2.06 & uneven rows\\
+$4\times51$ & $4\times50$ & $1.12\times1.82$ & 2.04 & selected: fits a skateboard floor, equal modules\\
+$5\times41$ & $5\times40$ & $0.90\times2.28$ & 2.05 & needs long wheelbase\\
+$6\times34$ & $4\times33$, $2\times34$ & $0.75\times2.74$ & 2.06 & too long, uneven\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Reference points of the grid. Z/U: row type / pack type.}\label{tab:bat-pareto}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}\toprule
+Design & layout, type & $a/A$ [mm] & slot [mm] & header [L] & $f_{\min}$($f_{\mathrm{wc}}$) 10 & $\Delta p_{10}$ [Pa] & $f_{\min}$($f_{\mathrm{wc}}$) 120 & $\Delta p_{120}$ [kPa]\\\midrule
+Best without slot (fails) & $6\times34$ Z/U & 30/50 & none & 21.76 & 0.446 (0.325) & 16 & 0.377 (0.275) & 0.59\\
+Tight slot & $4\times51$ Z/U & 15/30 & $1.5\times1.0$ & 5.30 & 0.937 (0.902) & 650 & 0.967 (0.934) & 58.3\\
+Minimum volume & $3\times68$ Z/U & 15/25 & $1.5\times1.0$ & 3.73 & 0.905 (0.871) & 812 & 0.946 (0.914) & 68.1\\
+Opposite-corner ports & $4\times51$ Z/Z & 20/35 & $2.0\times1.5$ & 8.06 & 0.938 (0.907) & 190 & 0.928 (0.904) & 15.6\\
+Low $\Delta p$ & $3\times68$ Z/U & 25/40 & $2.0\times2.0$ & 9.99 & 0.905 (0.871) & 113 & 0.943 (0.918) & 9.0\\
+\textbf{Selected} & $4\times51$ Z/U & 20/35 & $1.5\times1.5$ & 8.06 & 0.935 (0.897) & 269 & 0.967 (0.935) & 24.7\\
+\bottomrule\end{tabular}}
+\end{table}
+
+Going from the $1.5\times1.0$ to the $1.5\times1.5$~mm slot cuts $\Delta p_{120}$ by 58\,\% (the slot loss grows as $q^2$;
+at \SI{120}{L/min} it supplies about \SI{24}{kPa} of the \SI{24.7}{kPa}). At \SI{80}{L/min} the selected design gives
+\SI{11.2}{kPa} (\SI{29.8}{W}) and $f_{\mathrm{wc}}=0.935$. The Z/Z variant is the alternative if opposite-corner ports are
+acceptable.
+
+\paragraph{Changes for dual-mode operation.} The earlier optimisation (\code{batt\_manifold.py}, SDI pack) had the drive
+case only (\SI{10}{L/min}, $f_{\mathrm{wc}}\ge0.898$ for a \SI{4.41}{K} rise, minimum $V_h$). For the selected cell,
+\code{batt\_manifold\_sb2.py} adds the \SI{120}{L/min} fast-charge constraint, replaces the friction switch by
+\cref{eq:bat-blend}, extends the grid to taller slots and larger headers, and moves the drive floor to 0.868 (rise
+\SI{3.29}{K}). A drive-only optimum would use $1.5\times\SI{1.0}{mm}$ slots, which cost \SI{58.3}{kPa} at fast charge.
+
+\Needspace{12\baselineskip}
+\paragraph{Chosen geometry.}\Cref{tab:bat-geomdata} summarises the selected manifold dimensions.
+\begin{table}[H]\centering\footnotesize
+\caption{Selected manifold geometry (flows and pressure drops in \cref{tab:bat-manifold}).}\label{tab:bat-geomdata}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule
+Item & Value\\\midrule
+Layout & $4\times51$ gaps ($4\times50$ cells), Z-type rows in a U-type pack, floor $1.12\times\SI{1.82}{m}$\\
+Cell, gap & $429\times126\times\SI{20}{mm}$; plain $g=\SI{2}{mm}$, pitch \SI{22}{mm}, flow upward over \SI{126}{mm}\\
+Inlet slot & one per gap, $b\times s=1.5\times\SI{1.5}{mm}$, plate $t=\SI{1}{mm}$, tolerance $\pm\SI{0.03}{mm}$\\
+Row headers (supply, return) & square $a=\SI{20}{mm}$, \SI{1.12}{m} long\\
+Main headers & square $A=\SI{35}{mm}$, row pitch \SI{456}{mm}, ports at one end\\
+Header oil & $V_h=\SI{8.06}{L}$ (\SI{6.54}{kg})\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Final decision matrix (U-type against Z-type pack).} The U-type pack was decided on the earlier SDI pack
+($4\times45$, $a=\SI{15}{mm}$, slots $1.5\times\SI{1.0}{mm}$; D1: Z rows in a U pack, $A=\SI{30}{mm}$; D2: Z rows in a Z
+pack, $A=\SI{25}{mm}$; \code{batt\_manifold\_costmfg.py} $\to$ \code{results/phase1/battery/batt\_manifold\_costmfg.json}).
+Score per criterion: value/best or best/value; weights assumed. The tolerance at \SI{95}{\percent} yield comes from 100
+trials per step (seed 21; gap $\pm\SI{0.2}{mm}$, slot width and length each $\pm0.01$--\SI{0.05}{mm}, uniform; yield: share
+with $f_{\min}\ge0.898$); the allowed slot deposit is where the median $f_{\min}$ reaches 0.898
+(\code{batt\_manifold\_ageing.py}); the Z pack carries \SI{0.8}{m} of extra \SI{16}{mm} return pipe. The $4\times51$ design
+itself follows from the choice rule above, not from a new weighted matrix.
+\begin{table}[H]\centering\footnotesize
+\caption{Decision matrix, D1 (U pack) against D2 (Z pack). Each weight changed by $\times0.5$ and $\times1.5$: D1 wins all
+14 variants (margin 0.10--0.13).}\label{tab:bat-matrix}
+\begin{tabular}{@{}lccc@{}}\toprule
+Criterion (better) & weight & D1 & D2\\\midrule
+$f_{\min}$, new (higher) & 0.15 & 0.948 & 0.937\\
+Allowed random slot deposit [mm] (higher) & 0.25 & 0.033 & 0.027\\
+Battery $\Delta p$ [Pa] (lower) & 0.10 & 865 & 892\\
+Coolant inventory, headers $+$ pipe [L] (lower) & 0.10 & 5.25 & 4.97\\
+Main-header aluminium [kg] (lower) & 0.10 & 0.82 & 0.69\\
+Slot tolerance at \SI{95}{\percent} yield [mm] (higher) & 0.15 & 0.030 & 0.022\\
+Assembly: one-end ports 1.0, opposite corners 0.7 (assumed) & 0.15 & 1.0 & 0.7\\\midrule
+Weighted score (sum of weights 1.0) & & \textbf{0.979} & 0.862\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Monte Carlo}
+200 trials, seed 2026, uniform distributions: $k_d\in[0.5,1.0]$, $k_c\in[1.0,2.6]$, $C_d\in[0.5,0.7]$, tee $K\in[0.5,1.5]$,
+each gap $\SI{2}{mm}\pm\SI{0.2}{mm}$, each slot width $b\pm\SI{0.03}{mm}$ or $\pm\SI{0.05}{mm}$. Cell-to-cell heat spread
+was not sampled. All 200 trials solved at both flows; outputs per trial are the weakest-gap fraction
+$f_{\min}$ and $\Delta p$. The CFD cases take the median (p50) $f_{\min}$ at their own flow.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Monte Carlo of the selected manifold (p5 / p50 / p95). Yield: share of trials with $f_{\min}\ge0.868$ (drive) and
+$\ge0.900$ (fast charge).}\label{tab:bat-mc}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Slot tolerance & yield drive / FC & $f_{\min}$, 10~L/min & $\Delta p_{10}$ [Pa] & $f_{\min}$, 120~L/min & $\Delta p_{120}$ [kPa]\\\midrule
+$\pm\SI{0.03}{mm}$ & 100 / 100\,\% & 0.901/0.920/0.935 & 235/275/332 & 0.940/0.955/0.967 & 19.8/25.7/33.8\\
+$\pm\SI{0.05}{mm}$ & 100 / 100\,\% & 0.889/0.908/0.924 & 235/275/332 & 0.928/0.944/0.954 & 19.8/25.7/33.9\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Results carried over from the superseded SDI baseline}\label{app:battery-carry}
+
+The first pack (Samsung SDI \SI{94}{Ah}, 177S1P) was dropped for the reasons in \cref{app:battery-screen}. These findings
+do not depend on the cell (SDI pack at \SI{55}{kW}, \SI{1.30}{kW}, \SI{10}{L/min}, \SI{30}{\degreeCelsius}):
+\begin{table}[H]\centering\footnotesize
+\caption{Design decisions carried over.}\label{tab:bat-carry}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}\toprule
+Decision & Rejected & Deciding result\\\midrule
+Immersion in AC-110 & bottom cold plate (AC-110) & core \SI{7.26}{K} against \SI{9.38}{K} above inlet; about 9 times less coolant-side $\Delta p$\\
+Plain \SI{2}{mm} gap & \SI{4}{mm} gap, straight or wavy fins~\cite{zhao2026}, rippled walls~\cite{suresh2024} & best shape gains \SI{0.22}{K} (face), \SI{0.01}{K} (core) at $Re\approx1$; wavy-fin clearance breaks the \SI{1}{mm} particle rule\\
+\SI{2}{mm} rather than \SI{1}{mm} & \SI{1}{mm} gap & \SI{0.3}{K} gain, but $\pm\SI{0.2}{mm}$ tolerance changes a gap's flow by $-49$ / $+73$\,\%\\
+One slot per gap & large slow headers only & worst gap 0.74 of mean flow even with \SI{20}{L} of headers\\
+Z rows in a U pack & Z rows in a Z pack & uniformity, fouling life and slot tolerance (matrix score 0.98 against 0.86)\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Two-dimensional transient model of the fast charge}\label{app:battery-fd}
+
+Function \code{transient\_2d\_gap} in \code{batt\_manifold\_sb2.py}. Domain: cell half thickness (\SI{10}{mm}, 10 nodes,
+$k_\perp$) by flow height (\SI{126}{mm}, 14 nodes, $k_\parallel$), mid-plane and both ends adiabatic, uniform source from
+\SI{356.5}{W} per cell, initial temperature \SI{30}{\degreeCelsius} (also for the \SI{20}{\degreeCelsius} inlet cases),
+\SI{600}{s}, explicit time stepping (stability number 0.4, at least 600 steps). Face boundary: convection with
+$Nu=\left[8.235^3+\left(1.490\,Gz^{1/3}\right)^3\right]^{1/3}$, $Gz^{-1}=L/(D_h Re\,Pr)$, AC-110 at
+\SI{32}{\degreeCelsius}; the oil temperature is marched up the gap quasi-statically (no oil heat capacity), one effectiveness
+step per height segment, with half the gap flow per half cell, at $f=0.955$ of the mean gap flow of 204 gaps. The cold
+plate reference is a 25-node 1-D conduction along the height ($k_\parallel$) with an assumed $h_{\mathrm{eff}}=
+\SI{500}{W/(m^2.K)}$ at the bottom including the pad.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Fast-charge sweep, state at \SI{600}{s} (\code{batt\_manifold\_sb2.json}, key \code{transient\_2d\_fastcharge}).
+$Ri=Gr/Re^2$; $Q_{\mathrm{oil}}$ is the heat into the oil at the end.}\label{tab:bat-fd}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccccccc@{}}\toprule
+flow [L/min] & $T_{\mathrm{in}}$ [\si{\degreeCelsius}] & gap [mm] & $Re$ & $h$ [W/(m$^2$\,K)] & $Ri$ & $\Delta p_{\mathrm{gap}}$ [Pa] & $\bar T$ [\si{\degreeCelsius}] & $T_{\mathrm{face,max}}$ [\si{\degreeCelsius}] & $T_{\mathrm{core,max}}$ [\si{\degreeCelsius}] & $T_{\mathrm{out}}$ [\si{\degreeCelsius}] & $Q_{\mathrm{oil}}$ [kW]\\\midrule
+120 & 30 & 2.0 & 4.16 & 290.4 & 2.51 & 35.1 & 55.0 & 53.2 & 61.2 & 47.1 & 56.6\\
+120 & 30 & 1.5 & 4.16 & 384.0 & 0.80 & 83.3 & 53.4 & 52.0 & 60.0 & 47.5 & 58.0\\
+120 & 30 & 1.0 & 4.16 & 571.3 & 0.16 & 281 & 51.7 & 50.7 & 58.7 & 47.9 & 59.2\\
+80 & 20 & 2.0 & 2.77 & 287.2 & 5.70 & 23.4 & 50.3 & 50.7 & 57.9 & 45.6 & 56.5\\
+120 & 20 & 2.0 & 4.16 & 290.4 & 2.51 & 35.1 & 46.1 & 44.4 & 52.8 & 37.9 & 59.3\\
+160 & 20 & 2.0 & 5.54 & 293.4 & 1.40 & 46.8 & 43.9 & 40.9 & 50.1 & 33.7 & 60.5\\
+\midrule
+\multicolumn{12}{@{}l}{Bottom cold plate, \SI{30}{\degreeCelsius}: bottom \SI{57.6}{\degreeCelsius}, top
+\SI{87.4}{\degreeCelsius}, mean \SI{78.5}{\degreeCelsius}; steady 1-D rise along the height $q'''L^2/2k_\parallel=\SI{124.7}{K}$.}\\
+\bottomrule\end{tabular}}
+\end{table}
+
+\subsection{CFD set-ups}\label{app:battery-cfd}
+
+\subsubsection{Common settings and run commands}
+OpenFOAM v2406 (ESI), container \code{docker.io/opencfd/openfoam-default:2406}; laminar throughout; gravity set to zero
+(see below). Cases are generated by \code{tools/phase1/battery/cfd\_case\_batt\_sb2.py}, run with the generated
+\code{Allrun} (parallel, \code{scotch} decomposition) and reduced by
+\code{calc/phase1/battery/cfd\_batt\_sb2\_post.py} $\to$ \code{results/phase1/battery/cfd\_batt\_sb2.json}:
+{\footnotesize
+\begin{verbatim}
+.venv/bin/python tools/phase1/battery/cfd_case_batt_sb2.py all        # gap, plate, 2-D row
+.venv/bin/python tools/phase1/battery/cfd_case_batt_sb2.py gap_fc_T20 # 20 C inlet
+cfd/battery/batt_sb2_gap_fc/run_podman.sh                             # one per case
+.venv/bin/python calc/phase1/battery/cfd_batt_sb2_post.py
+\end{verbatim}}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Material properties. Fluid: AmpCool AC-110~\cite{ampcool}, constant, as written in the case files. The fluid
+property function was refined after these cases were generated; regenerating today gives $\mu=\SI{8.46}{mPa.s}$ at
+\SI{32}{\degreeCelsius} (0.6\,\% lower) and \SI{12.19}{mPa.s} at \SI{22}{\degreeCelsius} (1.5\,\% lower).}\label{tab:bat-props}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Material & $\rho$ [kg/m$^3$] & $c_p$ [J/(kg K)] & $k$ [W/(m K)] & $\mu$ [mPa s] ($Pr$)\\\midrule
+AC-110 at \SI{32}{\degreeCelsius} (\SI{30}{\degreeCelsius} inlet cases) & 811.09 & 2181.8 & 0.13636 & 8.515 (136.2)\\
+AC-110 at \SI{22}{\degreeCelsius} (\SI{20}{\degreeCelsius} inlet case) & 816.50 & 2144.0 & 0.13694 & 12.38 (193.8)\\
+Aluminium (can, plate) & 2700 & 900 & 238 & --\\
+Pad (TIM, assumed) & 2500 & 1000 & 3 & --\\
+Cell core, gap cases (stretched, see text) & 536.83 & 1420 & 4.914 (isotropic) & --\\
+Cell core, plate case & 2294.0 & 1420 & 21 (isotropic) & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Immersed gap, conjugate transient (\code{batt\_sb2\_gap\_fc}, \code{\_T20})}
+\emph{Geometry.} $x$: flow direction, 0--\SI{126}{mm}. $z$: along the \SI{429}{mm} cell length, a slice of \SI{2.5}{mm}
+between two symmetry planes (an end-free slice of the gap). $y$: across the gap: cell core A, can A (\SI{0.5}{mm}), oil
+(\SI{2}{mm}), can B (\SI{0.5}{mm}), core B. Each core runs to the cell mid-plane (\SI{10}{mm} half thickness) and the
+\SI{0.5}{mm} can is modelled outside that half thickness (note: because the core density \SI{2294}{kg/m^3} already reflects the full \SI{2.48}{kg} cell mass, adding two \SI{0.5}{mm} Al cans outside the \SI{20}{mm} core makes the simulated cell \SI{21}{mm} thick and adds $+3.7$\,\% heat capacity, lowering the \SI{600}{s} core temperature slightly by roughly \SIrange{0.1}{0.3}{K}).
+
+\emph{Anisotropic core.} The thickness coordinate of the cores is stretched by $a=\sqrt{k_\parallel/k_\perp}=4.2733$
+(half thickness \SI{42.73}{mm} in the model), with isotropic $k=\sqrt{k_\parallel k_\perp}=\SI{4.914}{W/(m.K)}$ and
+density $\rho/a$; total heat capacity and total source are then unchanged and conduction in $x$ and $y$ is exact for
+an orthotropic slab because $\partial T/\partial z=0$ on the \SI{2.5}{mm} symmetry slice, without using an anisotropic solid model across coupled interfaces.
+
+\emph{Mesh.} Single structured \code{blockMesh} block split by \code{topoSet} and \code{splitMeshRegions}: $126\times110
+\times5=\num{69300}$ hexahedra (\SI{1}{mm} in $x$, \SI{0.5}{mm} in $z$, \SI{0.1}{mm} across cans and gap, i.e. 20 cells in
+the oil), 40 cells per core graded geometrically from \SI{0.1}{mm} physical thickness at the can (end-to-end ratio 5.00).
+Cells per region: oil \num{12600}, cans \num{3150} each, cores \num{25200} each. \code{checkMesh}: non-orthogonality 0,
+maximum aspect ratio 10. No mesh-independence study was run for these cases; their check is the independent 2-D model below.
+
+\emph{Heat source.} \code{scalarSemiImplicitSource} (\code{volumeMode absolute}) of \SI{1.03876}{W} in each core region:
+$q'''=\SI{356.49}{W}/(429\times126\times\SI{20}{mm^3})=\SI{3.298e5}{W/m^3}$ over the half cell in the slice
+(\SI{2.0775}{W} per slice in total).
+
+\begin{table}[H]\centering\footnotesize
+\caption{Boundary conditions, gap cases. Patches: \code{inlet} ($x=0$), \code{outlet} ($x=L$), \code{midA}, \code{midB}
+(cell mid-planes, type wall), \code{symZ0}, \code{symZ1} (symmetry), and the mapped region interfaces
+\code{*\_to\_*}.}\label{tab:bat-bc-gap}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}\toprule
+Region, field & Patch & Condition\\\midrule
+oil, $U$ & inlet & \code{flowRateInletVelocity}, \SI{5.4561e-8}{m^3/s} $=0.955\,(\SI{120}{L/min}/204)(2.5/429)$\\
+ & outlet & \code{inletOutlet}, value 0\\
+ & all walls and interfaces & \code{noSlip}\\
+oil, $p_{\mathrm{rgh}}$ & outlet / others & \code{fixedValue} \SI{1e5}{Pa} / \code{fixedFluxPressure}\\
+all, $p$ & all & \code{calculated}, initial \SI{1e5}{Pa}\\
+oil, $T$ & inlet / outlet & \code{fixedValue} $T_{\mathrm{in}}$ (303.15 or \SI{293.15}{K}) / \code{inletOutlet} $T_{\mathrm{in}}$\\
+all, $T$ & interfaces & \code{compressible::turbulentTemperatureCoupledBaffleMixed} (\code{fluidThermo} or \code{solidThermo})\\
+solids, $T$ & \code{midA}, \code{midB}, ends & \code{zeroGradient} (adiabatic)\\
+all & \code{symZ0}, \code{symZ1} & symmetry (constraint types)\\
+all, $T$ & initial & uniform $T_{\mathrm{in}}$\\
+$g$ & -- & $(0\,0\,0)$\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Two-stage solution.} A fully coupled transient with Boussinesq buoyancy diverged at $t\approx\SI{18}{s}$. Therefore:
+(1) steady isothermal flow, \code{chtMultiRegionSimpleFoam}, 200 iterations with the core sources switched off
+(fluid enthalpy relaxation 0); $U$, $\phi$, $p$ and $p_{\mathrm{rgh}}$ are copied into the initial time of stage 2.
+(2) \SI{600}{s} transient energy solution with \code{chtMultiRegionFoam}, PIMPLE with \code{frozenFlow true},
+20 outer correctors, fixed $\Delta t=\SI{1}{s}$, \code{Euler} time scheme, and first-order \code{Gauss upwind} enthalpy convection (peak advective Courant number in the oil gap is $\approx 16$, and $\approx 130$--250 in the cold-plate channel; no time-step or numerical-diffusion study). Energy audit at \SI{600}{s} (method in \cref{app:battery-p150}): oil plus storage fall short of the
+generated heat by \SI{0.6}{\percent} in both gap cases and \SI{1.1}{\percent} in the plate case (core storage only). Runs
+with 3 outer correctors, used until 2026-12-04, missed \SI{7.3}{\percent}, \SI{7.4}{\percent} and \SI{2.7}{\percent} and
+gave a gap core maximum \SI{1.3}{K} lower; they are superseded
+(\code{cfd\_batt\_sb2.json}: \code{energy} per case and \code{superseded\_3\_correctors}).
+Omitting buoyancy removes an assisting upward wall flow ($Ri\approx2.5$), so we expect the temperatures to be on the high
+side; this was not verified by a converged buoyant case.
+
+\emph{Schemes.} Gradients \code{Gauss linear}; Laplacians \code{Gauss linear corrected}, no non-orthogonal correctors.
+Stage 1 convection: \code{bounded Gauss linearUpwind} for $U$, \code{bounded Gauss upwind} for $h$ and $K$. Stage 2:
+\code{Gauss upwind} for $\phi U$, $\phi h$, $\phi K$.
+
+\emph{Linear solvers.} Solids $h$: PCG/DIC, $10^{-12}$. Oil, stage 1: $\rho$ PCG/DIC $10^{-8}$; $p_{\mathrm{rgh}}$ GAMG
+(Gauss--Seidel) $10^{-7}$, relTol 0.01; $U$ smoothSolver (symmetric Gauss--Seidel) $10^{-12}$, relTol 0.05; $h$
+PBiCGStab/DILU $10^{-12}$; relaxation $\rho$ 1, $p_{\mathrm{rgh}}$ 0.7, $U$ 0.7. Stage 2: $\rho$ and $p_{\mathrm{rgh}}$
+$10^{-8}$, $U$ $10^{-10}$, $h$ $10^{-12}$.
+
+\emph{Data reduction.} Logged every 10 steps and read at \SI{600}{s}: core maximum, minimum and volume average (core~A);
+maximum and area average on the can~A/core~A interface; flux-weighted outlet temperature and mass flow; inlet and outlet
+area-averaged pressure. Heat into the oil is $\dot m c_p(T_{\mathrm{out}}-T_{\mathrm{in}})$; its ratio to the
+\SI{2.0775}{W} generated is the capture fraction, scaled to the pack with \SI{71.30}{kW}; the remainder is stored. The
+effective coefficient $h=q''/[(\bar T_{\mathrm{face}}-T_{\mathrm{in}})-\tfrac12\Delta T_{\mathrm{oil}}]$ is
+\SI{311}{W/(m^2.K)} with $q''$ taken from the generated heat and \SI{256}{W/(m^2.K)} with the flux actually reaching the
+oil. Results are in \cref{tab:bat-fc}; pressure drops \SI{35.0}{Pa} (\SI{30}{\degreeCelsius}) and \SI{50.9}{Pa}
+(\SI{20}{\degreeCelsius}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{batt_sb2_sameop_gap_fc.png}
+\caption{Immersed-gap case at \SI{600}{s}, \SI{30}{\degreeCelsius} inlet: mesh details and temperature rise in the
+$x$--$y$ and $y$--$z$ sections.}\label{fig:bat-cfd-gap}
+\end{figure}
+
+\subsubsection{Bottom cold plate (\code{batt\_sb2\_plate\_fc})}
+\emph{Geometry.} $x$: channel direction, 0--\SI{429}{mm} (cell length). $y$: height: Al plate 0--4~mm containing two oil
+channels at $y=1$--3~mm and $z=1$--4~mm and 6--9~mm; pad 4--5~mm; can bottom 5--5.5~mm; cell core 5.5--131.5~mm
+(\SI{126}{mm}). $z$: half the cell thickness, 0--\SI{10}{mm}, symmetry on both planes. No can side walls; the core is
+isotropic with $k=\SI{21}{W/(m.K)}$ (heat flows mainly along the height).
+
+\emph{Mesh.} $143\times72\times20=\num{205920}$ hexahedra (\SI{3}{mm} in $x$, \SI{0.5}{mm} in $z$; 22 cells over the lower
+\SI{5.5}{mm}, 50 over the core). Regions: oil \num{13728}, plate \num{32032}, pad \num{11440}, can \num{5720}, core
+\num{143000}. \code{checkMesh}: non-orthogonality 0, maximum aspect ratio 12.
+
+\emph{Boundary conditions.} \code{inlet}/\code{outlet} at $x=0$ and $x=L$ (channels): inlet \code{flowRateInletVelocity}
+\SI{4.775e-6}{m^3/s} $=0.955\,(\SI{120}{L/min}/200)/2$ per half cell, both channels together, $T=\SI{303.15}{K}$; outlet
+$p_{\mathrm{rgh}}=\SI{1e5}{Pa}$, \code{inletOutlet}; walls \code{noSlip}, \code{fixedFluxPressure}; interfaces coupled as
+above; \code{bottom} and \code{top} walls and solid end faces \code{zeroGradient}; initial \SI{303.15}{K}; $g=0$.
+
+\emph{Source and solution.} \SI{178.25}{W} in the core (half cell). Stage 1: \code{chtMultiRegionSimpleFoam}, 400
+iterations; stage 2: \SI{600}{s} frozen flow as above. Convection \code{linearUpwind} for $U$ and $h$ (bounded in stage 1),
+\code{upwind} for $K$; $U$ tolerance $10^{-10}$ (relTol 0.01), $p_{\mathrm{rgh}}$ $10^{-7}$ (relTol 0.01), $h$
+$10^{-12}$; relaxation $p_{\mathrm{rgh}}$ 0.7, $U$ 0.7, $h$ 1. Data reduction as for the gap, with core, can and pad
+maxima. Result: pressure drop \SI{6926}{Pa}, can maximum \SI{61.2}{\degreeCelsius}, pad maximum
+\SI{60.6}{\degreeCelsius}, further values in \cref{tab:bat-fc}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{batt_sb2_sameop_plate_fc.png}
+\caption{Cold-plate case at \SI{600}{s}: mesh details and temperature rise.}\label{fig:bat-cfd-plate}
+\end{figure}
+
+\subsubsection{150\,kW drive (\code{batt\_sb2\_gap\_p150}, \code{batt\_sb2\_plate\_p150})}\label{app:battery-p150}
+\emph{Operating point.} \SI{150}{kW} drive; the pack delivers $P_{\mathrm{dc}}=\SI{151.6}{kW}$ (drive plus inverter loss)
+at \SI{261.1}{A}. The full discharge heat of the component-model pack law (\code{component\_models.py},
+\code{Pack().heat} at a cell temperature of \SI{32}{\degreeCelsius}) is \SI{8111.0}{W}, \SI{40.56}{W} per cell, held
+constant (the CFD source terms correspond to \SI{8111.8}{W}, \SI{0.01}{\percent} higher) (\cref{tab:loads}). The battery flow is the \SI{18}{L/min} of the loop optimum at this load, the oil inlet is held
+at \SI{30}{\degreeCelsius}, and everything starts at \SI{30}{\degreeCelsius}. AC-110 at \SI{30}{\degreeCelsius}:
+$\rho=\SI{812.16}{kg/m^3}$, $c_p=\SI{2174.3}{J/(kg.K)}$, $k=\SI{0.13648}{W/(m.K)}$, $\mu=\SI{9.067}{mPa.s}$,
+$Pr=144.4$; solids as in \cref{tab:bat-props}. Pack $\dot mc_p=\SI{529.8}{W/K}$ (steady oil rise \SI{15.3}{K}).
+
+\emph{Flow share.} The network of \cref{app:battery-manifold} at \SI{18}{L/min} and these properties gives nominal gap
+flows $f=0.952$--1.089 and \SI{727}{Pa}. The Monte Carlo (200 trials, seed 2026, same distributions) gives
+$f_{\min}$ 0.921 / 0.937 / 0.950 (5th / 50th / 95th percentile) and \SI{617}{} / \SI{748}{} / \SI{932}{Pa}. Both CFD cases
+use the median, $f=0.937$.
+
+\emph{Cases.} Geometry, mesh, patches, boundary-condition types, schemes, solvers and two-stage method are those of the two
+fast-charge cases above, except:
+\begin{itemize}
+\item gap: inlet \SI{8.030e-9}{m^3/s} $=0.937\,(\SI{18}{L/min}/204)(2.5/429)$; source \SI{0.11818}{W} in each core region
+(\SI{0.23636}{W} per slice, $q'''=\SI{3.752e4}{W/m^3}$);
+\item plate: inlet \SI{7.0275e-7}{m^3/s} $=0.937\,(\SI{18}{L/min}/200)/2$ per half cell; source \SI{20.280}{W} in the core;
+\item inlet and initial temperature \SI{303.15}{K}; stage 2 runs to \SI{1800}{s} (same $\Delta t$ and 20 outer correctors).
+\end{itemize}
+{\footnotesize
+\begin{verbatim}
+.venv/bin/python calc/phase1/battery/batt_p150.py           # inputs, network, 2-D model
+.venv/bin/python tools/phase1/battery/cfd_case_batt_sb2.py p150
+NP=4 cfd/battery/batt_sb2_gap_p150/run_podman.sh            # about 8 min
+NP=4 cfd/battery/batt_sb2_plate_p150/run_podman.sh          # about 20 min
+.venv/bin/python calc/phase1/battery/batt_p150.py           # adds the CFD results
+.venv/bin/python tools/phase1/battery/make_batt_sb2_figs.py p150
+\end{verbatim}}
+
+\emph{Data reduction.} As for the fast-charge cases, read at \SI{1800}{s} and \SI{30}{s}
+(\code{results/phase1/battery/batt\_p150.json}). Energy audit on the slice: generated $Qt$ against
+$\int\dot mc_p(T_{\mathrm{out}}-T_{\mathrm{in}})\,\mathrm dt$ (trapezoidal, \SI{10}{s} log) plus the heat stored from the
+mean temperatures. Panel (c) of \cref{fig:bat-p150} interpolates the 2-D transient model (\cref{app:battery-fd}, same heat,
+flow and properties) over the nominal gap flows of the network.
+
+\begin{table}[H]\centering\footnotesize
+\caption{\SI{150}{kW} drive at $t=\SI{1800}{s}$.}\label{tab:bat-p150}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & immersed gap & bottom cold plate\\\midrule
+Core maximum / minimum / mean [\si{\degreeCelsius}] & 42.4 / 37.3 / 41.0 & 47.6 / 36.9 / 44.7\\
+Core spread [K] & 5.1 & 10.7\\
+Can-face (gap) or can / pad (plate) maximum [\si{\degreeCelsius}] & 41.8 & 42.5 / 42.4\\
+Oil outlet [\si{\degreeCelsius}] & 41.7 & 38.2\\
+Pressure drop (gap or channels) [Pa] & 5.5 & 1076\\
+Heat into the oil [kW] (share of \SI{8.11}{kW}) & 5.71 (70\,\%) & 4.05 (50\,\%)\\
+Energy audit, (oil + stored)/generated $-1$ & $-2.0$\,\% & $-1.3$\,\%$^{a}$\\
+Core maximum at \SI{30}{s} [\si{\degreeCelsius}] & 30.34 & 30.35\\\bottomrule
+\multicolumn{3}{@{}l}{$^{a}$ core storage only; plate, pad, can and oil storage were not logged (of order \SI{1}{\percent}).}
+\end{tabular}
+\end{table}
+
+\emph{Checks and limits.} Solid--oil coupling: with 3 outer correctors the energy balance of the gap case did not close
+(that run was not archived, so no figure is quoted); 20 correctors (the archived run in \code{batt\_p150.json}) give $-2.0$\,\% and \SI{42.44}{\degreeCelsius}. The 2-D model gives a core maximum of \SI{42.5}{\degreeCelsius} at $f=0.937$,
+\SI{42.6}{\degreeCelsius} at the 5th-percentile $f=0.921$, \SIrange{41.5}{42.5}{\degreeCelsius} over the nominal pack and
+\SI{30.3}{\degreeCelsius} at \SI{30}{s}. The cores are still warming at \SI{1800}{s}: carried to \SI{7200}{s} (\code{batt\_p150.json}) the 2-D gap
+model reaches \SI{45.9}{\degreeCelsius}; the 1-D plate model, which omits the coolant rise, goes from
+\SI{44.7}{\degreeCelsius} at \SI{1800}{s} to \SI{51.9}{\degreeCelsius} at its top. The inlet is held fixed, whereas in the
+loop transient at \SI{40}{\degreeCelsius} ambient it drifts to \SI{32.6}{\degreeCelsius} within \SI{30}{min}
+(\cref{sec:p150}), which would add up to about \SI{2.6}{K}. No mesh or time-step study was made.
+
+\subsubsection{Two-dimensional row manifold (\code{batt\_sb2\_row2d\_fc})}
+\emph{Purpose.} Validation of the header part of the network (friction, momentum terms, interaction of 51 branches). The
+slot law is imposed in the CFD and is therefore \emph{not} validated; its uncertainty is carried by $C_d$ in the Monte
+Carlo.
+
+\emph{Geometry.} Planar slice: 51 gaps of \SI{2}{mm} at \SI{22}{mm} pitch, \SI{126}{mm} high, between planar supply
+(bottom) and return (top) headers of height $a_2=\SI{5}{mm}$; Z type (inlet at the left end of the supply, outlet at the
+right end of the return). Depth \SI{1}{mm}, one cell, \code{empty} front and back.
+
+\emph{Mesh.} \num{106488} hexahedra: 8 cells across each gap (\SI{0.25}{mm}), \SI{1}{mm} spanwise between gaps; 25 cells over
+each header height (\SI{0.2}{mm}); along the gap 20 cells in each \SI{5}{mm} end section and 46 in the middle.
+\code{checkMesh}: non-orthogonality 0, maximum aspect ratio 10.1.
+
+\emph{Slot model.} The lowest $L_p=\SI{2}{mm}$ of each gap is a \code{DarcyForchheimer} porous zone (same coefficients in
+all directions), $S=-(\nu d+|U|f/2)U$ with, to reproduce \cref{eq:bat-slot} for a slot of area $A_s=bs$ at gap velocity
+$u$: $f=(gW/A_sC_d)^2/L_p=\SI{1.954e8}{m^{-1}}$ and $d=(fRe/2)\,t\,gW/(D_h^2A_sL_p)=\SI{2.412e9}{m^{-2}}$
+($fRe=56.91$, $C_d=0.61$).
+
+\emph{Fluid and boundaries.} Isothermal AC-110, $\nu=\SI{1.0498e-5}{m^2/s}$, $\rho=\SI{811.1}{kg/m^3}$. Inlet
+\code{flowRateInletVelocity} \SI{1.1655e-6}{m^3/s} (one row's quarter of \SI{120}{L/min} per \SI{1}{mm} of the
+\SI{429}{mm} depth; header Reynolds number 222 in this planar model), $p$ \code{zeroGradient}; outlet $p=0$,
+$U$ \code{inletOutlet}; walls \code{noSlip}, $p$ \code{zeroGradient}.
+
+\emph{Solver.} \code{simpleFoam}, SIMPLEC (\code{consistent yes}), \code{bounded Gauss linearUpwind} for $U$; $p$ GAMG
+$10^{-9}$ (relTol 0.01), $U$ $10^{-12}$ (relTol 0.05); relaxation 0.9; residual targets $p$ $10^{-7}$, $U$ $10^{-9}$;
+converged in 323 iterations.
+
+\emph{Data reduction and result.} A line sample at mid-height of the gaps; flow of gap $i$ is the mean $U_y$ of its sample
+points times $g$ (averaging avoids double counting points on cell faces), $f_i=q_i/\bar q$. Pressure drop is the
+area-averaged inlet pressure times $\rho$ (read at the last write step, iteration 300; residuals converged at iteration 323). The model is \code{batt\_manifold.py} in planar mode
+(header $fRe=96$ on $D_h=2a_2$, no tees), with a band over $k_d\in\{0.5,1.0\}$, $k_c\in\{1.0,2.6\}$.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Network model against 2-D CFD, \SI{120}{L/min}.}\label{tab:bat-val}
+\begin{tabular}{@{}lcc@{}}\toprule
+Quantity & CFD & network\\\midrule
+$f_{\min}$ / $f_{\max}$ & 0.9976 / 1.0056 & 0.9978 / 1.0049\\
+Largest $|\Delta f|$ (rms) & \multicolumn{2}{c}{0.0008 (0.0003); all 51 gaps inside the coefficient band}\\
+Pressure drop [kPa] & 19.75 & 21.90 ($+10.9$\,\%)\\
+Mass closure & \multicolumn{2}{c}{$-1.2\times10^{-6}$}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{batt_sb2_row2d.png}
+\caption{(a) Gap flow fractions of the 2-D row, CFD against the network; (b) transient core, can and outlet temperatures of
+the 3-D fast-charge cases against the 52 and \SI{65}{\degreeCelsius} values.}\label{fig:bat-row2d}
+\end{figure}
+
+The planar slice keeps a shallow mid-row flow minimum (gap~24), whereas the 3-D network at \SI{120}{L/min}, with header
+Reynolds numbers in the transition range, puts the minimum at gap~1; both spreads are small because the slots dominate.
+The agreement shows that the header equations are consistent with a resolved laminar flow; however, the $+10.9$\,\% total pressure-drop overshoot of the network (21.90 against 19.75\,kPa) remains unexplained despite matching the gap flow fractions to 0.08\,\%, and this planar check says nothing about transitional or three-dimensional header losses.
+
+\subsubsection{Cross-checks between the models}
+At \SI{600}{s} with a \SI{30}{\degreeCelsius} inlet (both starting at \SI{30}{\degreeCelsius}), the 3-D gap CFD and the 2-D transient model give core maxima of 63.9 and \SI{61.2}{\degreeCelsius}
+(\SI{2.7}{K}) and oil heat of 58.86 and \SI{56.6}{kW}; the cold-plate CFD and the 1-D model give 88.1 and
+\SI{87.4}{\degreeCelsius}. At \SI{20}{\degreeCelsius} inlet the two models are \emph{not} on the same initial condition: the 3-D CFD starts cells pre-chilled at \SI{20}{\degreeCelsius} (\SI{54.01}{\degreeCelsius} at \SI{600}{s}) whereas the 2-D model starts at \SI{30}{\degreeCelsius} (\SI{52.8}{\degreeCelsius}), so their \SI{1.2}{K} difference is the \SI{2.7}{K} 3-D-vs-2-D offset partly cancelled by a $\sim\SI{1.5}{K}$ initial-condition residual; starting the 3-D CFD from post-drive \SI{30}{\degreeCelsius} cells would give $\approx\SI{55.5}{\degreeCelsius}$. No battery CFD or model here has been compared with measured
+temperatures of the Blade~2.0 under immersion; that remains the main open validation.

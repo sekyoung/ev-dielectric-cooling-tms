@@ -1,0 +1,38 @@
+\section{유로 대안: 직렬, 병렬, 혼합}\label{app:flowpath}
+같은 부품, 열부하, 구성품 모델, 제약 조건, 목적 함수(압축기와 펌프를 합한 보조 동력 최소)로 네 가지 배치를 비교하며 배터리 입구는 \SI{30}{\celsius}로 유지한다(\code{flowpath\_model.py}; \cref{tab:fpdef}).
+\begin{table}[H]\centering\small
+\caption{유로 배치. P1: 주 펌프; P2: 승압 펌프; V1: 분배 밸브.}\label{tab:fpdef}
+\begin{tabularx}{\linewidth}{lX}\toprule
+배치 & 유로\\\midrule
+M0(설계안, 혼합) & P1, 인버터, 분배: 분율 $x$는 모터 분기(배터리 출구의 P2와 합류)와 라디에이터로, $1-x$는 칠러로; 합류, 배터리, P1\\
+S(직렬) & P1, 칠러, 배터리, 인버터, 모터, 라디에이터, P1; \SI{10}{\litre\per\minute}의 단일 유동\\
+P(병렬) & P1, 칠러, 이어서 배터리, 인버터, 모터를 병렬(모두 \SI{30}{\celsius} 공급), 라디에이터, P1\\
+M1(혼합, 라디에이터를 흡입으로) & M0와 같되 라디에이터 출구가 배터리 입구가 아니라 펌프 흡입으로 돌아감; 배터리는 칠러 출구 오일만 받음\\\bottomrule
+\end{tabularx}
+\end{table}
+배터리 냉각유 온도 상승이 \SI{10}{\kelvin} 이하라는 제약을 추가한다. 이는 본 설계가 가정한 균일성 기준이며(과제에는 없음) M0는 최대 \SI{8.8}{\kelvin}이다. \SI{15}{\kelvin}로 둔 계산은 민감도를 보여 준다(\code{flowpath\_model\_dT15.json}).
+\begin{table}[H]\centering\footnotesize
+\caption{배치별 보조 동력 또는 불성립 이유(\code{flowpath\_model.json}). 굵은 글씨: 행에서 가장 낮은 실현 가능 값.}\label{tab:fpres}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+케이스 & M0 & S & P\textsuperscript{*} & M1\\\midrule
+55\,kW, 25\,°C & 121\,W & 불성립: 분사 13.9\,kPa & 270\,W (24\,L/min, 149\,kPa) & \textbf{107\,W}\\
+55\,kW, 40\,°C & 1349\,W & 불성립: 분사 13.9\,kPa & 1918\,W & \textbf{463\,W}\\
+100\,kW, 25\,°C & \textbf{845\,W} & 불성립: 배터리 상승 13.7\,K & 릴리프 초과(33\,L/min에서 242\,kPa) & 불성립: 배터리 상승\\
+100\,kW, 40\,°C & \textbf{3113\,W} & 불성립: 배터리 상승 13.7\,K & 릴리프 초과(243\,kPa) & 불성립: 배터리 상승\\
+150\,kW, 25\,°C & 971\,W & 449\,W & 1207\,W & \textbf{287\,W} ($T_j$ 112\,°C)\\
+150\,kW, 40\,°C & 3318\,W & 1868\,W & 4321\,W & \textbf{1137\,W} ($T_j$ 120\,°C)\\\bottomrule
+\end{tabularx}
+
+{\footnotesize \textsuperscript{*}동력으로 표시한 P의 결과는 릴리프 압력 이내이지만 선정 펌프는 \SI{24}{\litre\per\minute}에 약 \SI{7000}{rpm}이 필요하여 상한 \SI{3500}{rpm}를 넘는다. 따라서 P는 선정 펌프로 실현할 수 없으며 그 값은 굵은 글씨 판정에서 제외한다.}
+\end{table}
+\SI{15}{\kelvin} 한계에서는 S와 M1도 \SI{100}{\kilo\watt}를 성립시킨다. \SI{40}{\celsius}에서 S는 \SI{1619}{\watt}(상승 \SI{13.7}{\kelvin}), M1은 \SI{1469}{\watt}(\SI{14.4}{\kelvin})이 필요하다.
+
+\begin{itemize}
+ \item 직렬은 배터리에서 불성립한다. \SI{10}{\litre\per\minute}의 단일 유량에서 배터리 발열 \SI{4.05}{\kilo\watt}가 냉각유를 \SI{13.7}{\kelvin} 올린다. \SI{55}{\kilo\watt}에서는 차가운 오일의 분사 링이 한계를 약간 넘는다(13.9 대 \SI{13.8}{\kilo\pascal}). S가 성립하는 경우(\SI{150}{\kilo\watt})의 보조 동력은 M0의 약 절반이다.
+ \item 병렬은 열적으로 가장 좋지만(\SI{100}{\kilo\watt}에서 $T_j = \SI{65}{\celsius}$, 모든 부품에 \SI{30}{\celsius} 공급) 칠러, 라디에이터, 필터에 \SIrange{24}{33}{\litre\per\minute}가 흐른다. 릴리프 압력 이내인 경우 M0의 1.2 ~ 2.2배의 보조 동력이 필요하고 \SI{100}{\kilo\watt}에서는 \SI{170}{\kilo\pascal} 릴리프를 넘으며 모든 케이스에서 더 큰 펌프 용량이 필요하다.
+ \item 혼합 M0는 선정 부품으로 모든 케이스를 성립시키면서 배터리 온도 상승이 \SI{10}{\kelvin} 미만인 유일한 배치이다(기본 모델; \SI{150}{\kilo\watt}는 \SI{30}{\second} 펄스의 배터리 발열 \SI{55}{\kilo\watt} 적용). 그 비용은 혼합 손실이다. 라디에이터 출구 오일(사이징점 \SI{49}{\celsius})이 배터리 입구로 돌아오므로 칠러가 과냉해야 한다.
+ \item 혼합 M1은 이 손실을 없애며 성립하는 경우 보조 동력이 1.1 ~ 3.4배 적다(\SI{55}{\kilo\watt}, \SI{40}{\celsius}에서 2.9배). 배터리 유량은 인버터의 \SI{10}{\litre\per\minute}를 넘을 수 없어 \SI{100}{\kilo\watt}에서 배터리 온도 상승이 \SI{14.4}{\kelvin}이다. 인버터도 더 뜨겁게 운전한다(최대 \SI{120}{\celsius}, 여전히 \SI{150}{\celsius} 미만).
+\end{itemize}
+\SI{10}{\kelvin} 상한은 기본 모델의 기준이다. \cref{sec:error}의 비관 세트에서는 M0 자체가 \SI{10.1}{\kelvin}(\SI{100}{\kilo\watt}, \SI{40}{\celsius})와 \SI{10.4}{\kelvin}(\SI{100}{\kilo\watt}, \SI{25}{\celsius})에 이르므로 그 세트에서는 M0와 M1의 우열이 확정되지 않는다.
+
+\textbf{결정.} M0를 유지한다. 약 \SI{14}{\kelvin}의 배터리 냉각유 온도 상승을 허용한다면 M1이 후보이며 사이징점에서 보조 동력이 대략 절반이 될 것이다.

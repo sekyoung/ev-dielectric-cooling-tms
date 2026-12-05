@@ -1,0 +1,8 @@
+FoamFile { version 2.0; format ascii; class dictionary; object figSolid; }
+type surfaces; libs (sampling); region solid; writeControl writeTime; surfaceFormat vtk;
+formatOptions { vtk { format ascii; legacy true; precision 7; } }
+fields (T U); interpolationScheme cell;
+surfaces {
+    channel_xz { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0.0003125 0); normal (0 1 0); } interpolate false; triangulate false; }
+    fins_xy_mid { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.002); normal (0 0 1); } interpolate false; triangulate false; }
+}

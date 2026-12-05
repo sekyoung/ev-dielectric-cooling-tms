@@ -1,0 +1,47 @@
+/home/window_fedora_sek/thermoproject/calc/phase2/component_remodel/family_priors.py:382: OptimizeWarning: Covariance of the parameters could not be estimated
+  p, _ = curve_fit(HEAT, I, q, p0=[3e-4 * 140 / Qah, 0.05, 50 * Qah / 140], sigma=np.maximum(0.05 * q, 0.2), maxfev=40000,
+A. VISCOSITY  Walther 40/100 C -> 0 C on the AmpCool family:
+   AC-110: data   41.10 pred   43.10 cSt   +4.9 %
+   AC-120: data  109.40 pred  109.36 cSt   -0.0 %
+   AC-122: data   18.99 pred   19.08 cSt   +0.5 %
+   AC-130: data  288.00 pred  290.83 cSt   +1.0 %
+   AC-140: data  794.61 pred  813.19 cSt   +2.3 %
+   SpectraSyn 6 (ExxonMobil sheet): -40 C data   7800 pred  16344 cSt +109.5 %
+   SpectraSyn 2 (third-party listing, unconfirmed): -40 C data    252 pred    252 cSt  -0.0 %
+   AC-110 fit 40/100 (current fluids.py) -30C  422.5  -20C  169.8  -10C   80.3  0C   43.1
+   AC-110 fit 0/40                       -30C  368.1  -20C  153.8  -10C   74.9  0C   41.1
+   AC-110 fit 0/40/100 least squares     -30C  387.8  -20C  159.1  -10C   76.4  0C   41.5
+   k, c_p middle-point deviation from linear 0-100 C: k -0.01, +0.01, -0.06, -0.05, -0.03 %; c_p +0.00, -0.00, +0.26, +0.00 %
+B. GEROTOR  Schumacher slip [L/min] at 30/60/90/110 C: [0.282, 0.556, 1.036, 1.28] (speed CV [0.05, 0.04, 0.04, 0.03]); slip ~ mu^-a: a = 0.65 (nu100 8), 0.66 (nu100 10), 0.66 (nu100 12)
+   Wilson torque: C_v 1.510e+04, C_0/(D dp) 0.219, rms 14.5 %, loss share 0.31
+   EMP eta_v at max flow: OP40 0.96, OP80 0.78, OP3530 scavenge 0.95, OP3530 feeder 0.94
+   Concentric spec: model eta_v 0.90 (D 3.17) vs same-gap family 0.981 (D 2.91 cm3/rev)
+   normal          model a=1: n  3563 eta_v 0.88 | family a=0.66: n  3395 eta_v 0.93 | family a, same-gap slip: n  3480 eta_v 0.99 | eta_hm 0.53-0.26
+   turbo           model a=1: n  7371 eta_v 0.85 | family a=0.66: n  6937 eta_v 0.91 | family a, same-gap slip: n  6988 eta_v 0.98 | eta_hm 0.57-0.42
+   cold            model a=1: n  2011 eta_v 0.97 | family a=0.66: n  2049 eta_v 0.95 | family a, same-gap slip: n  2147 eta_v 0.99 | eta_hm 0.24-0.21
+   spec_AC110_40C  model a=1: n  4760 eta_v 0.66 | family a=0.66: n  4107 eta_v 0.77 | family a, same-gap slip: n  3616 eta_v 0.95 | eta_hm 0.70-0.57
+C. CENTRIFUGAL eP80 in AC-110 (HI 9.6.7):  25C: 4000rpm B 3.94 C_H 0.968 C_eta 0.825, 5900rpm B 3.57 C_H 0.975 C_eta 0.846; 40C: 4000rpm B 3.07 C_H 0.983 C_eta 0.875, 5900rpm B 2.79 C_H 0.987 C_eta 0.893; 60C: 4000rpm B 2.35 C_H 0.993 C_eta 0.919, 5900rpm B 2.13 C_H 0.995 C_eta 0.933
+D. RADIATOR  203 points on 6 sizes; m = 0.68 (phi 0.6, rms 3.2 %), 0.76 (phi 0.8, rms 1.6 %), 0.91 (phi 1.0, rms 1.8 %)
+   OK-ELD 4.5 8lpm_turb_nut30 test oil  7.17 kW, Cr=0 UA  370 | UA test   522  AC-110   803 (oil x2.43, oil share 0.38)  loop-basis UA_eff   497 vs loop model   264 W/K
+   OK-ELD 4.5 8lpm_turb_nut20 test oil  7.17 kW, Cr=0 UA  370 | UA test   522  AC-110   750 (oil x2.05, oil share 0.42)  loop-basis UA_eff   475 vs loop model   264 W/K
+   OK-ELD 4.5 8lpm_lam     test oil  7.17 kW, Cr=0 UA  370 | UA test   522  AC-110   540 (oil x1.06, oil share 0.58)  loop-basis UA_eff   376 vs loop model   264 W/K
+   OK-ELD 4.5 10lpm_turb_nut30 test oil  8.35 kW, Cr=0 UA  391 | UA test   575  AC-110   853 (oil x2.43, oil share 0.34)  loop-basis UA_eff   505 vs loop model   300 W/K
+   OK-ELD 4.5 10lpm_turb_nut20 test oil  8.35 kW, Cr=0 UA  391 | UA test   575  AC-110   802 (oil x2.05, oil share 0.38)  loop-basis UA_eff   486 vs loop model   300 W/K
+   OK-ELD 4.5 10lpm_lam    test oil  8.35 kW, Cr=0 UA  391 | UA test   575  AC-110   593 (oil x1.06, oil share 0.54)  loop-basis UA_eff   396 vs loop model   300 W/K
+E. CHILLER full_10lpm_50C_Te5: q'' 35.3 kW/m2, Cooper h 4514 W/m2K (default 3000); capacity ratio vs default h 2000: 0.902, h 3000: 1.000, h 4514: 1.074, h 5000: 1.090, h 3160: 1.011
+E. CHILLER full_10lpm_50C_Te0: q'' 39.1 kW/m2, Cooper h 4554 W/m2K (default 3000); capacity ratio vs default h 2000: 0.902, h 3000: 1.000, h 4554: 1.076, h 5000: 1.089, h 3187: 1.013
+E. CHILLER sizing_6lpm_50.4C_Te5: q'' 23.7 kW/m2, Cooper h 3456 W/m2K (default 3000); capacity ratio vs default h 2000: 0.938, h 3000: 1.000, h 3456: 1.017, h 5000: 1.050, h 2419: 0.970
+F. CELL BYD-Blade-2-0    7 heat points to 563 A (4.0 C); asinh fit max  1.6 %; hold-out x1.33: asinh [-2.9] %, I2R [39.4] %, uI+RI2 [16.7] %
+F. CELL BYD-Blade-C102F  7 heat points to 313 A (2.2 C); asinh fit max  6.1 %; hold-out x1.50: asinh [1.4, 1.5, -0.7] %, I2R [23.9, 26.4, 30.0] %, uI+RI2 [13.9, 15.9, 18.5] %
+F. CELL LG-E63B          2 heat points to 62 A (1.0 C); asinh fit max 20.9 %
+F. CELL Tesla-4680       6 heat points to 45 A (2.0 C); asinh fit max 33.5 %; hold-out x1.30: asinh [-14.6, -18.6] %, I2R [-14.6, -18.6] %, uI+RI2 [-11.1, -14.7] %
+G. INVERTER  Wolfspeed E_on+E_off 600 -> 800 V exponent K_V: CAB400M12XM3 2.30,2.29,2.27,2.24,2.21,2.19,2.16; EAB450M12XM3 1.35,1.33,1.31,1.29,1.27,1.24,1.22; CAB525F12XM3 1.36,1.31,1.29,1.26,1.24,1.23,1.21; CAB760M12HM3 1.43,1.40,1.37,1.35,1.34,1.33
+   R_DS(on) max/typ at 25 C: CAB400M12XM3 1.30, EAB450M12XM3 1.42, CAB525F12XM3 1.31, CAB760M12HM3 1.30; Infineon 1.345
+   55kW: model 1.3 (K_V 1.30): Q 388 W, T_j 82.5 C | family min (K_V 1.21): Q 386 W, T_j 82.5 C | family max (K_V 2.30): Q 410 W, T_j 83.5 C
+   100kW: model 1.3 (K_V 1.30): Q 886 W, T_j 104.0 C | family min (K_V 1.21): Q 882 W, T_j 103.9 C | family max (K_V 2.30): Q 929 W, T_j 105.9 C
+   150kW: model 1.3 (K_V 1.30): Q 1758 W, T_j 140.8 C | family min (K_V 1.21): Q 1752 W, T_j 140.5 C | family max (K_V 2.30): Q 1836 W, T_j 144.0 C
+   averaging 55kW: cond 15.5 vs 15.5 W, sw 43.5 vs 43.5 W per switch; dead time 0.5 us 1.77 W
+   averaging 100kW: cond 56.5 vs 56.9 W, sw 80.9 vs 80.9 W per switch; dead time 0.5 us 3.22 W
+   averaging 150kW: cond 153.5 vs 155.3 W, sw 124.2 vs 124.2 W per switch; dead time 0.5 us 4.84 W
+   loop what-if, radiator 386 (V/10)^0.32 W/K: cont 25: Q_ch 1.74 -> 0.70 kW, W_aux 272 -> 116 W; cont 40: Q_ch 4.38 -> 4.10 kW, W_aux 1495 -> 1355 W; peak 25: Q_ch 5.97 -> 4.07 kW, W_aux 1348 -> 774 W; peak 40: Q_ch 8.37 -> 7.42 kW, W_aux 3753 -> 3011 W
+-> results/phase2/component_remodel/family_priors.json

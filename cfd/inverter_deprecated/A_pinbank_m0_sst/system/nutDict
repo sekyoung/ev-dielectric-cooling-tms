@@ -1,0 +1,28 @@
+FoamFile { version 2.0; format ascii; class dictionary; object nutDict; }
+functions {
+  readF { type readFields; libs (fieldFunctionObjects); fields (nut); }
+  bankMax { type volFieldValue; libs (fieldFunctionObjects); regionType cellZone; name bank; operation max; fields (nut); writeFields false; log true; }
+  bankAvg { type volFieldValue; libs (fieldFunctionObjects); regionType cellZone; name bank; operation volAverage; fields (nut); writeFields false; log true; }
+
+  nutX0.001 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name px0.001;
+    sampledSurfaceDict { type plane; planeType pointAndNormal; pointAndNormalDict { point (0.001 0.000875 0.003); normal (1 0 0); } }
+    operation areaAverage; fields (nut); writeFields false; log true; }
+  nutX0.002 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name px0.002;
+    sampledSurfaceDict { type plane; planeType pointAndNormal; pointAndNormalDict { point (0.002 0.000875 0.003); normal (1 0 0); } }
+    operation areaAverage; fields (nut); writeFields false; log true; }
+  nutX0.0058 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name px0.0058;
+    sampledSurfaceDict { type plane; planeType pointAndNormal; pointAndNormalDict { point (0.0058 0.000875 0.003); normal (1 0 0); } }
+    operation areaAverage; fields (nut); writeFields false; log true; }
+  nutX0.0096 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name px0.0096;
+    sampledSurfaceDict { type plane; planeType pointAndNormal; pointAndNormalDict { point (0.0096 0.000875 0.003); normal (1 0 0); } }
+    operation areaAverage; fields (nut); writeFields false; log true; }
+  nutX0.0134 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name px0.0134;
+    sampledSurfaceDict { type plane; planeType pointAndNormal; pointAndNormalDict { point (0.0134 0.000875 0.003); normal (1 0 0); } }
+    operation areaAverage; fields (nut); writeFields false; log true; }
+  nutX0.0172 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name px0.0172;
+    sampledSurfaceDict { type plane; planeType pointAndNormal; pointAndNormalDict { point (0.0172 0.000875 0.003); normal (1 0 0); } }
+    operation areaAverage; fields (nut); writeFields false; log true; }
+  nutX0.020 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType sampledSurface; name px0.020;
+    sampledSurfaceDict { type plane; planeType pointAndNormal; pointAndNormalDict { point (0.020 0.000875 0.003); normal (1 0 0); } }
+    operation areaAverage; fields (nut); writeFields false; log true; }
+}

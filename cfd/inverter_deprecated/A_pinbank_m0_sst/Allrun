@@ -1,0 +1,6 @@
+#!/bin/bash
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+for p in processor*; do for f in 0.orig/*; do [ -e $p/0/$(basename $f) ] || cp $f $p/0/; done; done
+mpirun -np 16 --use-hwthread-cpus simpleFoam -parallel > log.simpleFoam 2>&1
+echo DONE

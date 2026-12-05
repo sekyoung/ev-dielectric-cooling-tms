@@ -1,0 +1,64 @@
+% Other components. Sources: report/phase1/{motor,pump,cooling,small_parts}/*_notes.typ, report/phase2 notes and results.
+\subsection{Motor}\label{sec:components}\label{sec:comp-motor}
+\paragraph{Selection.} Instead of designing a traction motor we size the loop around an existing one that is natively
+oil-cooled and runs on the 650~V bus: the BorgWarner (Remy) HVH250-090, a hairpin-wound interior-permanent-magnet machine
+\cite{bw_hvh250_sheet,remy_hvh250_specs} (D64). A water--glycol-type stator jacket was rejected by calculation: for an i3-class spiral jacket ($25\times11.5$~mm, 3.6~m) carrying 10~L/min of AC-110 at 70~$^\circ$C with 5~kW of motor heat, the flow is laminar or transitional ($h\approx43$~W\,m$^{-2}$K$^{-1}$) and even the turbulent upper bound ($h\le276$~W\,m$^{-2}$K$^{-1}$) needs 202~K between stator and coolant (\code{calc/phase1/motor/motor\_jacket\_check.py}). The oil is therefore
+sprayed onto the end windings. The YASA P400~R \cite{yasa_p400r} is the power-density alternative; 350--400~V
+water-jacketed motors were excluded.
+\paragraph{Rating and design point.} Remy sheet, series stator: about 310~Nm peak; about 150--180~kW peak and
+115--140~kW continuous at 600--700~V (read from the curves), rated peak time 60~s, minimum oil flow 8~L/min. We give the
+motor 8~L/min, at most 10~L/min (DOE Appendix~B), through a spray ring of 42 holes of 1.2~mm (8.8~kPa at 8~L/min; D80,
+D81). At 100~kW and 8133~rpm it rejects 9.99~kW to the oil ($\eta=90.0$\,\%); at 55 and 150~kW, 4.38 and 14.58~kW. The
+outlet is 51--95~\si{\celsius} against our self-chosen \SI{100}{\celsius} surrogate oil-outlet limit [S12]; winding hot-spot and magnet temperatures are not estimated, spray heat transfer and coverage at 8~L/min are unvalidated, and the 150~kW points extrapolate beyond both efficiency maps.
+\paragraph{Model.} Motor loss follows the six-term map fit of \cref{sec:loads-motor} (\cref{eq:motor-loss}; BorgWarner-map fit times 1.344, the geometric midpoint of the two public maps, with all loss routed to the oil; \cref{app:models-motor}).
+
+\subsection{Pumps}\label{sec:comp-pumps}
+\paragraph{Selection.} We buy commercial electric pumps. Both the main pump P1 and the motor-branch boost pump P2 are the
+Concentric 200 Series e-OP, a wet-rotor brushless positive-displacement pump (no dynamic shaft seal, 1.5~kg,
+$-30$ to $+120$~\si{\celsius}) \cite{concentric_200eop} (D62, D80). The EMP OP80 has fuller public data but is rated only
+down to 0~\si{\celsius} and weighs 4.3~kg \cite{emp_op80}, while the $-20$~\si{\celsius} start is a design case.
+P2 exists because the split of the 10~L/min inverter flow cannot give the motor its 8~L/min; the DOE flow cap applies per
+component. Because the gerotor slip law (\cref{eq:pumpspeed}) allows pressure-driven reverse leakage when a pump is stopped (and an unpowered wet-rotor pump can windmill), the P2 outlet carries a 1/2\,in inline poppet check valve and P1 carries a normally-open inline isolation valve for fast charging (\cref{sec:arch-path,tab:small-parts}). Gear-type clearances
+cannot pass 1~mm debris; the pumps are protected by a suction strainer and a downstream filter.
+\paragraph{Rating and design points.} The data sheet gives a specification point (10~L/min at 2~bar, Shell Spirax S6,
+250--3500~rpm) and a chart of flow against pressure rise at six speeds in the same oil at 95~\si{\celsius}
+\cite{concentric_200eop}; displacement and slip are fitted to that chart (\cref{app:models-pump}).
+P1 delivers 10~L/min at 42--59~kPa, 2882--2909~rpm and 30--35~W; P2, off at 55~kW and 25~$^\circ$C, otherwise 5.5--8~L/min at up to 45~kPa and 23.7~W
+(\cref{sec:dp}). The displacement needed at 3500~rpm is 2.93~cm$^3$/rev against 3.55 fitted; the viscosity of the chart oil
+is assumed (ATF class), and slip in AC-110 has not been measured.
+\paragraph{Model.} Flow and electrical power use the positive-displacement slip and Wilson shaft-torque model of \cref{sec:dp-pump} (\cref{eq:pumpspeed,eq:pumptorque}, fitted to a measured automotive gerotor pump \cite{schumacher2024} with $\eta_\mathrm{mc}=0.80$; \cref{app:models-pump}).
+
+\subsection{Heat rejection: radiator and chiller}\label{sec:comp-hx}
+\paragraph{Radiator.} We keep the HYDAC OK-ELD 4.5 oil--air cooler with fan (aluminium bar-and-plate, 22~kg, 5.2~L,
+0.30~kW fan) \cite{hydac} because it has a published oil-cooler capacity chart; production EV radiators are built for
+water--glycol (smooth tubes, EPDM-sealed end tanks) and their AC-110 conductance could only be estimated from unverified
+internal geometry (D63). It is a heavy, conservative placeholder for an automotive core. In the motor branch at 100~kW,
+40~\si{\celsius} ambient and 8~L/min ($UA=357$~W/K) it rejects 7.33~kW, using the lower-bound catalogue-family conductance law of \cref{sec:loop-eq} (\cref{eq:rad-model}; \cref{app:models-rad}). A manufacturer calculation in a 4--5~cSt oil is still needed (B22).
+\paragraph{Chiller.} A brazed-plate evaporator of the Valeo battery-chiller family (R-1234yf, electronic expansion
+valve), 12~kW water--glycol class (D68, D81). Valeo publishes no oil-side rating. The class calibrates to a 0.60~mm
+plate gap, below the 1~mm particle rule, so we adopt a 1.0~mm pack of the same plate size and capacity: 77 plates,
+108~mm long, about 0.9~kg heavier (D98). The minimum evaporating temperature is 0~\si{\celsius}. At the sizing point
+(100~kW, 40~\si{\celsius}) the duty is 7.59~kW against a capacity of 8.66~kW (14.2\,\% margin), with 5.9~kPa on the oil
+side, COP~2.5 and 3.06~kW compressor power; at 150~kW and 40~\si{\celsius} the margin is 7\,\%. The capacity rests on a
+class calibration, so these margins are within its uncertainty (B16). Heat transfer and compressor power follow the Martin plate effectiveness--NTU model and second-law COP correlation of \cref{sec:loop-eq} (\cref{eq:lch,eq:chiller-model}, \cref{app:models-chiller}). The refrigerant loop stays separate from the AC-110 and
+is shared with the cabin evaporator; the refrigerant cycle itself is not modelled.
+
+\subsection{Small parts: filters, valves, tank, lines, sensors}\label{sec:comp-small}
+\Cref{tab:small-parts} lists the balance-of-plant picks (D69, D70). The radiator bypass V3 was selected from wax-element, on/off and proportional candidates: only the on/off Rheinmetall valve passes the temperature, full-radiator and fail-safe gates (weighted score 4.20; wins 70\,\% of 5000 random weight sets). The filter F2 is the largest small-part pressure term (12.4~kPa at 100~kW, 40~\si{\celsius}; \cref{sec:dp}). Using the linearised 9.4\,\% expansion over $-40$ to $100$~\si{\celsius} on 41.4~L (38.5~L drive circuit plus 2.4~L fast-charge stubs and 0.5~L inlet filter) plus 1~L reserve gave 4.9~L for the 5~L nominal tank; evaluating the exact density law of \cref{sec:fluid} gives $V(100)/V(-40)-1=9.7$\,\% ($\approx5.0$~L), leaving virtually zero extra margin (drive-only inventory is 39.5~L including the 1~L reserve, or 42.4~L with stubs and filter; dropped on-board fast-charge hardware is archived in \cref{app:history}). For charger-side fast charging, the vehicle carries two DN32 dry-break couplings, a 10~\si{\micro\metre} inlet filter, a relief and a dielectric/moisture sensor (1.8~kg, assumed). Seals are FKM or HNBR (no EPDM); AC-110 compatibility of the individual parts is not yet confirmed by the suppliers (B17). No part model beyond the datasheet pressure drops is used (\code{small\_parts.py}).
+\begin{table}[H]\centering\footnotesize
+\caption{Small parts of the drive loop. Pressure drops from the datasheets in \code{refs/datasheets/}.}\label{tab:small-parts}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Tag, function & Pick & Rating / design value\\\midrule
+V1 split valve & Rheinmetall proportional coolant valve \cite{rheinmetall_pcv} & $\le60$~L/min, $<350$~mbar at 60~L/min, $-40$ to $90$~\si{\celsius}; sits at the inverter outlet\\
+V3 radiator bypass & Rheinmetall 3-way switching valve with position feedback \cite{rheinmetall_valves} & $-40$ to $140$~\si{\celsius}, $K_v\approx3.35$; de-energised = through the radiator; energised only in warm-up\\
+V4 relief & direct-acting cartridge, low-pressure spring & set 1.7~bar (DOE inverter inlet limit 172~kPa)\\
+P2 check valve & Circle Seal 200-series \code{-4PP} Al (1/2\,in NPT) & 0.145~kg, $K_v=5.71$~m$^3$/h, 4.2~kPa at 8~L/min (incl.\ 3.45~kPa crack); prevents P2 back-flow when stopped\\
+P1 isolation valve & Rheinmetall 2-way inline CSV 776.65.8 NO & 0.50~kg (assumed), $K_v=5.67$~m$^3$/h, 1.3~kPa at 10~L/min; closes during charger fast charge\\
+V6 service & manual bleed and drain screws & at local high points and the battery low point\\
+F1 suction strainer & coarse mesh (mesh size open) & $\le5$~kPa at $-20$~\si{\celsius} required; to be rechecked at 14--23~L/min\\
+F2 pressure filter & HYDAC LF 30, 10~\si{\micro\metre}, 3~bar bypass \cite{hydac_lf} & 13.1~kPa at 10~L/min, 30~\si{\celsius}; 62.3~kPa at $-20$~\si{\celsius}\\
+Tank & custom 5~L, PA66-GF30 or Al, desiccant breather, level switch & deaeration in the battery return, above P1\\
+Lines & 16~mm ID oil hose; pump suction 20~mm, $\le0.5$~m & 6~m length is a placeholder; pressure rating $\ge3.5$~bar\\
+Sensors & 6 NTC, 1 pressure sensor, F2 clogging indicator, level switch & NTC at battery in/out, inverter in/out, motor outlet and radiator outlet\\
+\bottomrule\end{tabularx}
+\end{table}

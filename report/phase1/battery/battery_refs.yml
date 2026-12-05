@@ -1,0 +1,374 @@
+# References of report/phase1/battery/battery_notes.typ (Hayagriva format, rendered by Typst's bibliography, IEEE style).
+# Papers in refs/ are named in the 'note' field; web sources without a recorded URL are given by title only.
+
+doe2017:
+  type: report
+  title: Electrical and Electronics Technical Team Roadmap
+  author: U.S. DRIVE
+  organization: U.S. Department of Energy
+  date: 2017-10
+  note: "App. A (comparison basis: 100 kW, Δp ≤ 2 psi, ≤ 10 L/min, 1 mm particles); refs/USDRIVE_2017_EETT-Roadmap.pdf"
+
+doe2024:
+  type: report
+  title: Electric Drive Technical Team Roadmap
+  author: U.S. DRIVE
+  organization: U.S. Department of Energy
+  date: 2024
+  note: refs/USDRIVE_2024_EDTT-Roadmap.pdf
+
+usabc2025:
+  type: report
+  title: USABC Goals for Advanced Batteries for Light Duty Electric Vehicles
+  author: USABC (USCAR)
+  date: 2025-10-06
+  note: "Appendix A, EV performance targets; refs/USABC_2025_EV-performance-targets.pdf"
+
+sdi94:
+  type: report
+  title: Introduction of Samsung SDI's 94Ah cells
+  author: Samsung SDI
+  date: 2015
+  url: https://files.gwl.eu/inc/_doc/attach/StoItem/7213/Samsung_SDI_94Ah_Datasheet.pdf
+  note: "pp. 3–6 (2.70–4.15 V, 2.0–2.1 kg, 0.75–0.99 mΩ DCIR); refs/datasheets/Samsung_SDI_94Ah_Datasheet.pdf"
+
+bmw2017:
+  type: web
+  title: "The new 2017 BMW i3 (94 Ah): more range paired to high-level dynamic performance"
+  author: BMW Group
+  date: 2016
+  url: https://newsroom.bmwgroup.com/americas/the-new-2017-bmw-i3-94-ah-more-range-paired-to-high-level-dynamic-performance
+
+realoem:
+  type: web
+  title: Cooler for high-voltage battery, BMW i3 I01 94Ah Rex (2017), diagram 61_3167
+  author: RealOEM (BMW parts catalogue)
+  url: https://www.realoem.com/bmw/enUS/showparts?diagId=61_3167&id=1Z81-EUR-10-2017-I01-BMW_i-i3_94Ah_Rex
+  note: accessed 2026-11-21 (screenshot by the user)
+
+ampcool:
+  type: report
+  title: AmpCool AC-100 Series Dielectric Coolants, technical data sheet
+  author: AmpCool
+  date: 2026-05-05
+  note: refs/datasheets/AmpCool_AC-1XX_TDS_2026-06.pdf
+
+zhao2026:
+  type: article
+  title: Structural optimization of a fin-enhanced immersion cooling battery thermal management system for high-rate lithium-ion battery packs
+  author: ["Zhao, Luyao", "Wu, Xiang", "Wang, Jiafeng", "Wei, Qingyu", "Zheng, Minxue", "Tao, Shangqing", "Chen, Mingyi"]
+  date: 2026
+  page-range: "133389"
+  parent:
+    type: periodical
+    title: Applied Thermal Engineering
+    volume: 307
+  note: refs/Zhao_2026_ATE_corrugated-fin-immersion-battery-optimisation.pdf
+
+suresh2024:
+  type: article
+  title: Thermal management of multi-chip electronic module with wavy fin heat sink-assisted immersion cooling
+  author: ["Suresh, Pratheek", "Naga Vasista, Kasavajhula", "Kushwaha, Shailesh", "Balaji, Chakravarthy"]
+  serial-number:
+    doi: 10.1088/1742-6596/2766/1/012182
+  date: 2024
+  page-range: "012182"
+  parent:
+    type: periodical
+    title: "Journal of Physics: Conference Series"
+    volume: 2766
+  note: refs/Suresh_2024_JPCS_wavy-fin-immersion-multichip.pdf
+
+dhamo2026:
+  type: article
+  title: Experimental investigation of single-phase static immersion cooling using AC-110 dielectric fluid for lithium-ion battery modules
+  author: ["Dhamodharan, Palanisamy", "Barathraj, Rukmani Kannan", "Sathishkumar, Anbalagan", "Choi, Gyu Sang", "Kim, Sung Chul"]
+  date: 2026
+  page-range: "131529"
+  parent:
+    type: periodical
+    title: Applied Thermal Engineering
+    volume: 300
+  note: refs/Dhamodharan_2026_ATE_AC-110-static-immersion-battery.pdf
+
+rallabandi2024:
+  type: article
+  title: "Advancements in battery cooling techniques for enhanced performance and safety in electric vehicles: a comprehensive review"
+  author: ["Rallabandi, Sivakrishnamraju", "Issac Selvaraj, Rajay Vedaraj"]
+  date: 2024
+  page-range: "2301404"
+  serial-number:
+    doi: 10.1002/ente.202301404
+  parent:
+    type: periodical
+    title: Energy Technology
+    volume: 12
+  note: refs/Rallabandi_2024_EnergyTech_battery-cooling-review.pdf
+
+khalaf2025:
+  type: article
+  title: "Recent update progress for the battery thermal management of electric vehicles: challenges and solutions"
+  author: ["Khalaf, Fatima Abbas", "Tarish, Ali Lateef"]
+  date: 2025
+  page-range: 12135–12156
+  serial-number:
+    doi: 10.1007/s10973-025-14524-x
+  parent:
+    type: periodical
+    title: Journal of Thermal Analysis and Calorimetry
+    volume: 150
+  note: refs/Khalaf_2025_JTAC_BTMS-review-OEM-strategies.pdf
+
+priyadi2025:
+  type: article
+  title: "Systematic review of battery cooling technologies in electric vehicles: methods, challenges, and recent innovations"
+  author: ["Priyadi, Muhammad Untung Zaenal", "Gamayel, Adhes", "Chandrasa, Ganesha Tri", "Priandana, Eka Rakhman", "Nugraha, Heri", "Haq, Imaduddin", "Kurniawan, Panca"]
+  date: 2025
+  page-range: 434–458
+  serial-number:
+    doi: 10.31603/mesi.14070
+  parent:
+    type: periodical
+    title: Mechanical Engineering for Society and Industry
+    volume: 5
+    issue: 2
+  note: refs/Priyadi_2025_MESI_battery-cooling-systematic-review.pdf
+
+das2026:
+  type: article
+  title: "Advances in thermal management optimization for small electric vehicles using lithium-ion batteries: a comprehensive review"
+  author: ["Das, Kaushik", "Rawat, Sandeep", "Saini, Devender Kumar"]
+  date: 2026
+  page-range: 118–139
+  serial-number:
+    doi: 10.1093/ce/zkaf065
+  parent:
+    type: periodical
+    title: Clean Energy
+    volume: 10
+  note: refs/Das_2026_CleanEnergy_small-EV-BTMS-review.pdf
+
+esen2026:
+  type: article
+  title: "Integrated thermal management strategies for electric vehicles: a system-level review of battery cooling, heat pump technologies, PCM integration, and cold-climate performance"
+  author: ["Esen, Dilek Özlem", "Shabaneh, Sief Addeen Yacoub A."]
+  date: 2026
+  page-range: 4891–4924
+  serial-number:
+    doi: 10.1007/s10973-026-15364-z
+  parent:
+    type: periodical
+    title: Journal of Thermal Analysis and Calorimetry
+    volume: 151
+  note: refs/Esen_2026_JTAC_integrated-TMS-heat-pump-cold-climate-review.pdf
+
+white:
+  type: book
+  title: Fluid Mechanics
+  author: White, Frank M.
+  publisher: McGraw-Hill
+  note: "Ch. 4 (exact viscous solutions) and Ch. 6 (viscous flow in ducts: non-circular ducts, minor losses, flow meters)"
+
+shah1978:
+  type: book
+  title: Laminar Flow Forced Convection in Ducts
+  author: ["Shah, R. K.", "London, A. L."]
+  publisher: Academic Press
+  date: 1978
+
+idelchik1994:
+  type: book
+  title: Handbook of Hydraulic Resistance
+  author: Idelchik, I. E.
+  edition: 3
+  publisher: Begell House
+  date: 1994
+
+miller1990:
+  type: book
+  title: Internal Flow Systems
+  author: Miller, D. S.
+  edition: 2
+  publisher: BHRA
+  date: 1990
+
+bajura1976:
+  type: article
+  title: Flow distribution manifolds
+  author: ["Bajura, R. A.", "Jones, E. H."]
+  date: 1976
+  page-range: 654–665
+  parent:
+    type: periodical
+    title: Journal of Fluids Engineering
+    volume: 98
+
+bassiouny1984a:
+  type: article
+  title: "Flow distribution and pressure drop in plate heat exchangers—I: U-type arrangement"
+  author: ["Bassiouny, M. K.", "Martin, H."]
+  date: 1984
+  page-range: 693–700
+  parent:
+    type: periodical
+    title: Chemical Engineering Science
+    volume: 39
+
+bassiouny1984b:
+  type: article
+  title: "Flow distribution and pressure drop in plate heat exchangers—II: Z-type arrangement"
+  author: ["Bassiouny, M. K.", "Martin, H."]
+  date: 1984
+  page-range: 701–704
+  parent:
+    type: periodical
+    title: Chemical Engineering Science
+    volume: 39
+
+wang2011:
+  type: article
+  title: Theory of flow distribution in manifolds
+  author: Wang, Junye
+  date: 2011
+  page-range: 1331–1345
+  parent:
+    type: periodical
+    title: Chemical Engineering Journal
+    volume: 168
+
+unr100:
+  type: report
+  title: "UN Regulation No. 100: uniform provisions concerning the approval of vehicles with regard to specific requirements for the electric power train"
+  author: UNECE
+  note: "03/04 series; summarised from UNECE GRSP documents and globalautoregs.com, accessed 2026-11-21"
+
+gb38031a:
+  type: report
+  title: "GB 38031-2020: Electric vehicles traction battery safety requirements"
+  author: SAMR / SAC (China)
+  date: 2020
+  note: "as summarised by TÜV SÜD, accessed 2026-11-21"
+
+gb38031b:
+  type: report
+  title: "GB 38031-2025: Electric vehicles traction battery safety requirements"
+  author: SAMR / SAC (China)
+  date: 2025
+  note: "as summarised in an AVL white paper and on batterydesign.net, accessed 2026-11-21"
+
+iso6469:
+  type: report
+  title: "ISO 6469-3:2018 Electrically propelled road vehicles — Safety specifications — Part 3: Electrical safety"
+  author: ISO
+  date: 2018
+  note: "table of contents via the iteh.ai preview, accessed 2026-11-21; clause figures not verified from the full text"
+
+wang2025:
+  type: article
+  title: Multi-objective topology optimization of cold plates for enhanced battery thermal management in electric vehicles
+  author: ["Wang, Y.", "Yu, M.", "Fan, H.", "Chung, J. D."]
+  date: 2025
+  page-range: "105794"
+  parent:
+    type: periodical
+    title: Case Studies in Thermal Engineering
+    volume: 66
+  note: refs/Wang_2025_CSTE_topology-optimised-battery-cold-plate.pdf
+
+usabc2020:
+  type: report
+  title: USABC Goals for Advanced Batteries for EVs, CY 2020 commercialization
+  author: USABC (USCAR)
+  date: 2020
+  note: "operating environment −30 to +52 °C (the 2025 targets raise it to +65 °C); refs/USABC_2020_EV-battery-goals.pdf"
+
+lge63:
+  type: report
+  title: "Product Specification: Rechargeable Lithium Ion Battery E63 (Rev. 1)"
+  author: LG Chem
+  date: 2018-02-26
+  note: "4.20/2.50 V reference cycle, 4.30–4.45 V over-voltage and 2.00 V under-voltage limits; refs/datasheets/LGChem_E63_Datasheet.pdf"
+
+inr21700:
+  type: report
+  title: "Specification of Product: INR21700-50E (Version 0.2)"
+  author: Samsung SDI
+  date: 2017-12-19
+  url: https://batteryservice.bg/wp-content/uploads/2018/12/INR21700-50E.pdf
+  note: "21700 high-energy 5000 mAh reference (4.20/2.50 V); refs/datasheets/Samsung_INR21700-50E_Datasheet.pdf"
+
+ncr21700:
+  type: web
+  title: "Panasonic NCR21700A 5000 mAh 15 A Cell Specification"
+  author: KinStar Battery
+  url: http://www.kinstarbattery.com/Product/32/321
+  note: "5000 mAh, 3.6 V nom, 4.20/2.50 V cutoffs, 69 g; refs/datasheets/Panasonic_NCR21700A_KinStar.html"
+
+batemo_blade2:
+  type: web
+  title: "Batemo Cell Explorer: BYD Blade 2.0 (141 Ah, 1002 A)"
+  author: Batemo GmbH
+  url: https://www.batemo.com/products/batemo-cell-explorer/byd-blade-2-0/
+  note: "lab-measured 430×126×20.5 mm, 2.50 kg, 140.88 Ah, 3.24 V mean, 183 Wh/kg, 409 Wh/L, 1182 W/kg peak; refs/datasheets/Batemo_CellExplorer_BYD-Blade-2-0.html"
+
+batemo_c102f:
+  type: web
+  title: "Batemo Cell Explorer: BYD Blade C102F (140 Ah, 537 A)"
+  author: Batemo GmbH
+  url: https://www.batemo.com/products/batemo-cell-explorer/byd-blade-c102f/
+  note: "lab-measured 945×90.5×13.9 mm, 2536.3 g, 140.19 Ah, 3.24 V mean, 179 Wh/kg, 381 Wh/L, 604 W/kg peak; refs/datasheets/Batemo_CellExplorer_BYD-Blade-C102F.html"
+
+batemo_e63b:
+  type: web
+  title: "Batemo Cell Explorer: LG Chem E63B (61.1 Ah, 237 A)"
+  author: Batemo GmbH
+  url: https://www.batemo.com/products/batemo-cell-explorer/lg-chem-e63b/
+  note: "lab-measured 61.08 Ah, 3.69 V mean, 887.8 g, 254 Wh/kg; refs/datasheets/Batemo_CellExplorer_LG-E63B.html"
+
+batemo_4680:
+  type: web
+  title: "Batemo Cell Explorer: Tesla Model Y 4680 (22.5 Ah, 88.7 A)"
+  author: Batemo GmbH
+  url: https://www.batemo.com/products/batemo-cell-explorer/unknown-manufacturer-tesla-model-y-4680/
+  note: "lab-measured 22.5 Ah, 233 Wh/kg, 835 W/kg peak; refs/datasheets/Batemo_CellExplorer_Tesla-4680.html"
+
+byd_c102f:
+  type: web
+  title: "Batteries of the BYD Dolphin in detail (C102F Blade cell)"
+  author: PushEVs
+  date: 2022-05-18
+  url: https://pushevs.com/2022/05/18/batteries-of-the-byd-dolphin-in-detail/
+  note: "C102F cell/pack summary; 3.80/2.00 V absolute cutoffs and 3.0 mΩ DCIR noted from C102F spec sheet summaries; refs/datasheets/BYD_C102F_PushEVs.html"
+
+byd2026:
+  type: web
+  title: BYD Unveils 2nd Generation Blade Battery and FLASH Charging Technology
+  author: BYD Co. Ltd.
+  date: 2026-03-05
+  url: https://www.byd.com/za/news-list/byd-unveils-2nd-generation-blade-battery-and-flash-charging-technologyw
+  note: "10–70% SOC in 5 min, 10–97% SOC in 9 min (-30 °C 20–97% in 12 min); refs/datasheets/BYD_Blade2_2026-03_Launch.html"
+
+batdesign_4680:
+  type: web
+  title: "Tesla 4680 & 21700 Cylindrical Cell Engineering Benchmarks"
+  author: Battery Design
+  url: https://www.batterydesign.net/tesla-4680-cathode-porosity/
+  note: "refs/datasheets/BatteryDesign_Tesla-4680.html and refs/datasheets/BatteryDesign_21700-Cylindrical.html"
+
+batdesign_therm:
+  type: web
+  title: "Specific Heat Capacity and Active-Layer Thermal Conductivity of Lithium-Ion Cells"
+  author: Battery Design
+  url: https://www.batterydesign.net/specific-heat-capacity-of-lithium-ion-cells/
+  note: "NMC cp ≈ 960–1040 J/(kg·K), in-plane 15–160 W/(m·K), through-plane 0.2–8 W/(m·K); refs/datasheets/BatteryDesign_Specific-Heat-Capacity.html and refs/datasheets/BatteryDesign_Thermal-Conductivity.html"
+
+boyd2022:
+  type: article
+  title: Thermal Characterization of Battery Cold Plates
+  author: ["Goswami, Avijit", "Guggari, Shrishail"]
+  date: 2022-05
+  parent:
+    type: periodical
+    title: Electronics Cooling (Boyd technical article)
+  url: https://www.electronics-cooling.com/wp-content/uploads/2022/05/Boyd-Thermal-Characterization-of-Battery-Liquid-Cold-Plates-0522.pdf
+  note: "Supplier CFD of a typical Al EV cold plate; metrics eps, R, dT_max, P (pp. 3-8); stated R 0.07 C/W is a typo for 0.007; refs/Boyd_2022_ElectronicsCooling_battery-cold-plate-characterization.pdf"

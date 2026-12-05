@@ -1,0 +1,513 @@
+% Appendix: battery cooling design and CFD (worker w4). Case generator: tools/phase1/battery/cfd_case_batt_sb2.py;
+% manifold: calc/phase1/battery/batt_manifold{,_sb2}.py; post: calc/phase1/battery/cfd_batt_sb2_post.py.
+\section{배터리 냉각 설계와 CFD 상세}\label{app:battery}
+
+코드 경로는 저장소 루트 기준이며 \code{.venv/bin/python}으로 실행한다.
+
+\subsection{셀 선별}\label{app:battery-screen}
+
+{\raggedright\code{calc/phase1/battery/fastcharge\_cells.py} $\to$ \code{results/phase1/battery/fastcharge\_cells.json}. 셀 입력값은
+팀의 셀 정리표에서 가져와 공개 데이터시트와 실험실 데이터
+\cite{sdi94,batemo_4680,batdesign_4680,inr21700,ncr21700,byd_c102f,batemo_c102f,batemo_blade2,byd2026,lge63,batemo_e63b,batdesign_therm}로
+확인하였다. 직렬과 병렬 수, 선별용 발열은 다음과 같다.\par}
+\begin{equation}\label{eq:bat-sizing}\begin{gathered}
+N_s=\min\!\left[\mathrm{round}\frac{650}{V_{\mathrm{nom}}},\left\lfloor\frac{775}{V_{\max}}\right\rfloor\right],\quad
+N_p=\left\lceil\frac{\SI{61.2}{kWh}}{N_sV_{\mathrm{nom}}\,\mathrm{Cap}}\right\rceil,\\
+\dot Q_{\mathrm{cell}}=I_{\mathrm{cell}}^2\,(1.25\,\mathrm{DCIR}),\ \ I_{\mathrm{cell}}=4.8\,\mathrm{h^{-1}}\,\mathrm{Cap},
+\end{gathered}\end{equation}
+여기서 $V$의 단위는 볼트이고 \SI{61.2}{kWh}는 팩 에너지 하한이다. \SI{25}{\degreeCelsius} 초기 수명(beginning-of-life) 저항에 곱한 계수
+1.25는 충전 구간의 분극에 대한 가정 여유분이다. 내부 온도 상승은 정상 1차원
+상한이다(판상은 $q'''t^2/8k_\perp$, 원통형은 $q'''D^2/16k_\perp$).
+
+\begin{table}[H]\centering\footnotesize
+\caption{후보 셀 선별(일정 저항 발열 기준).}\label{tab:bat-screen}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & SDI \SI{94}{Ah} & Tesla 4680 & Tesla 21700 & BYD C102F & BYD Blade 2.0 & LGES E63\\\midrule
+형식 & 각형 & 원통형 & 원통형 & 블레이드 & 단블레이드 & 파우치\\
+치수 [mm] & 173/125/45 & \O46/80 & \O21/70 & 945/90.5/13.9 & 429/126/20 & 300/110/15\\
+용량 [Ah] / $V_{\mathrm{nom}}$ [V] & 94 / 3.68 & 23 / 3.70 & 4.9 / 3.65 & 140 / 3.24 & 138 / 3.25 & 61 / 3.70\\
+전압 범위 [V] & 2.70--4.15 & 2.50--4.20 & 2.50--4.20 & 2.00--3.80 & 2.50--3.65 & 2.50--4.20\\
+DCIR [m$\Omega$] & 0.99 & 5.50 & 14.0 & 1.35$^\dagger$ & 0.65$^\dagger$ & 1.25\\
+$c_p$ [J/(kg K)] & 945 & 975 & 910 & 1450 & 1420 & 1132\\
+$k_\parallel/k_\perp$ [W/(m K)] & 22/1.15 & 25/0.85 & 25/0.75 & 19.3/1.10 & 21/1.15 & 22/1.00\\
+최대 충전율 [C] & 1.5 & 2.5 & 2.0 & 1.5 & 8 (평균 5.8) & 1.5\\
+열폭주 개시$^\dagger$ [\si{\degreeCelsius}] & 210 & 210 & 175 & 270 & 270 & 210\\\midrule
+구성 & 177S1P & 176S5P & 178S20P & 201S1P & 200S1P & 176S2P\\
+에너지 [kWh] / 셀 질량 [kg] & 61.2 / 368 & 74.9 / 312 & 63.7 / 246 & 91.2 / 511 & 89.7 / 496 & 79.5 / 310\\
+최대 출력 [kW] (필요 153.1) & 122.5 & 262.1 & 191.0 & 182.3 & 1435 (594$^\ast$) & 158.9\\
+4.8\,C 발열, 셀 / 팩 [W / kW] & 252 / 44.6 & 84 / 73.7 & 9.7 / 34.5 & 762 / 153 & 357 / 71.3 & 134 / 47.2\\
+10분 단열 온도 상승 [K] & 76.9 & 145 & 92.5 & 124 & 60.7 & 80.7\\
+1-D 내부 온도 상승 [K] & 57.0 & 98.1 & 14.7 & 14.1 & 14.3 & 7.6\\
+$\le$52 / 65\,\si{\degreeCelsius} 유지를 위한 평균 제거열 [kW] & 31.8/24.3 & 62.6/56.0 & 26.3/21.4 & 126/110 & 45.5/30.2 & 34.3/26.7\\
+그 부하에서 오일 상승 \SI{5}{K}의 유량 [L/min] & 216/165 & 424/380 & 178/145 & 855/746 & 308/205 & 233/181\\\midrule
+4.8\,C 충족 / 2~mm 간극 개념에 적합 & 아니오 / 예 & 아니오 / 아니오 & 아니오 / 아니오 & 아니오 / 예 & 예 / 예 & 아니오 / 예\\
+\bottomrule\end{tabular}}\\[2pt]
+{\footnotesize $^\ast$\,Batemo 측정 최대 출력~\cite{batemo_blade2}(1435\,kW는 일정 $R$의 비물리적 상한 $V^2/4R$이며 사용하지 않는다). 셀별 데이터 출처:
+SDI~\cite{sdi94}; 4680~\cite{batdesign_4680,batemo_4680}; 21700~\cite{ncr21700,inr21700}; C102F~\cite{byd_c102f,batemo_c102f};
+Blade~2.0~\cite{batemo_blade2,byd2026}; E63~\cite{lge63,batemo_e63b}. $^\dagger$\,인용 출처에서 확인하지 못한 팀 조사값(BYD의 저항 두 값과
+열폭주 개시 행 전체).}
+\end{table}
+
+\SI{10}{L/min}에서는 모든 후보가 필요 제거열에서 오일 온도 상승 \SIrange{73}{427}{K}를 보이므로, 셀 종류와 무관하게 급속 충전에는
+전용 유로가 필요하다. 후보 순위는 Blade~2.0(선정), E63, Tesla 원통형 셀 두 종, C102F, SDI 순이다.
+
+\subsection{매니폴드 네트워크와 최적화}\label{app:battery-manifold}
+
+\subsubsection{네트워크 모델}
+$N_r$개 열은 각각 $n$개의 간극, 하단의 정사각형 공급 헤더, 상단의 정사각형 회수 헤더를 가지며
+정사각형 주 헤더가 각 열에 공급한다. 간극 분기 저항은 간극과 그 입구 슬롯의 직렬 저항이다.
+\begin{align}
+\Delta p_{\mathrm{gap}}&=\frac{12\mu L\,q}{W g^3},\label{eq:bat-gap}\\
+\Delta p_{\mathrm{slot}}&=\frac{\rho}{2}\left(\frac{v}{C_d}\right)^2+\frac{(fRe)\,\mu\,t\,v}{2D_h^2},\quad v=\frac{q}{bs},\quad D_h=\frac{2bs}{b+s},\label{eq:bat-slot}
+\end{align}
+여기서 $W=\SI{429}{mm}$, $L=\SI{126}{mm}$, 슬롯 변 $b,s$, 판 두께 $t=\SI{1}{mm}$, $C_d=0.61$이며 종횡비
+$\alpha=\min(b,s)/\max(b,s)$에 대해
+$fRe(\alpha)=96(1-1.3553\alpha+1.9467\alpha^2-1.7012\alpha^3+0.9564\alpha^4-0.2537\alpha^5)$~\cite{shah1978}이다. 헤더를 따라 연속한 분기 절점의 정압은
+마찰과 운동량 교환에 의해 변한다~\cite{bajura1976}.
+\begin{equation}\label{eq:bat-header}
+p^{s}_{i}-p^{s}_{i-1}=k_d\frac{\rho}{2}\left(V_{i-1}^2-V_i^2\right)-\Delta p_f(V_i),
+\end{equation}
+위 식은 공급 헤더의 것이며 회수 헤더에서는 분기마다 손실 $k_c\,\rho(V_{i+1}^2-V_i^2)/2$와 유동 방향의 마찰이
+더해진다. $k_d=1.0$, $k_c=2.0$(가정)이다. 헤더 마찰은 정사각 덕트의 Darcy 계수
+$f_{\mathrm{lam}}=56.91/Re$~\cite{shah1978}와 $f_{\mathrm{turb}}=0.316\,Re^{-0.25}$를 다음과 같이 혼합하여 사용한다.
+\begin{equation}\label{eq:bat-blend}
+f=(1-w)f_{\mathrm{lam}}+wf_{\mathrm{turb}},\qquad w=\left[1+e^{-(Re-2300)/250}\right]^{-1},
+\end{equation}
+($f_{\mathrm{turb}}$에서 $Re$의 하한은 100). $Re=2300$에서의 급격한 전환은 마찰을 85\,\% 도약시켜 근 탐색이
+정체하므로, 이 혼합은 수치적 장치이며 천이 상관식이 아니다. \SI{120}{L/min}에서 혼합, 순수
+층류, 급전환 방식은 $f_{\min}=0.9674$, 0.9698, 0.9664와 $\Delta p=24\,735$, \num{24280},
+\SI{24728}{Pa}를 주며 \SI{10}{L/min}에서는 동일하다. 열--주 헤더 T 분기는 $K=1$로 열마다 $2K\,\rho V_r^2/2$를 더한다(크기 수준은
+~\cite{idelchik1994} 참조). 미지수는 분기 유량과 각 수준의 입구 압력이며 방정식은 분기와 헤더의 압력 차 일치와
+유량 보존이다(\code{scipy.optimize.root}, method
+\code{hybr}). 기호로 쓰면 각 수준에서 $q_i$와 $p_{\mathrm{in}}$을 다음 식으로 푼다.
+\begin{equation}\label{eq:bat-node}
+p_{\mathrm{in}}+p^{s}_{i}-p^{r}_{i}=\Delta p_{\mathrm{br},i}(q_i),\qquad\textstyle\sum_i q_i=Q,
+\end{equation}
+공급 절점 $p^{s}_{0}=0$, 회수 압력은 출구 절점에서 0(U형은 절점 0, Z형은 절점 $n-1$)이며
+$\Delta p_{\mathrm{br}}=$ 간극의 경우 \cref{eq:bat-gap}와 \cref{eq:bat-slot}의 합, 열의 경우 열 특성에 T 분기를 더한
+값이다. $V_i$는 연속식에서 구한 헤더 속도이다. 헤더 구간 길이는 열 안에서 간극 피치 $p_g=\SI{22}{mm}$, 주 헤더에서
+열 피치 $p_r=\SI{456}{mm}$이다. 팩 수준의 열 특성 $\Delta p(Q)$는 공칭 열 유량의 0.6--1.4배에서 푼 열 해 다섯 개에 맞춘
+3차식이다. 유체는 \SI{32}{\degreeCelsius}의 AC-110이다(\cref{sec:battery-manifold}).
+
+\subsubsection{설계 격자, 제약 조건, 선택}
+\code{calc/phase1/battery/batt\_manifold\_sb2.py} $\to$ \code{results/phase1/battery/batt\_manifold\_sb2.json}.
+\begin{itemize}
+\item 배치 $N_r\times n$: $3\times68$, $4\times51$, $5\times41$, $6\times34$; 열 매니폴드와 팩 매니폴드는 각각 U형 또는 Z형;
+열 헤더 변 15, 20, 25, 30~mm; 주 헤더 변 25--50~mm를 5~mm 간격(열 헤더보다 작지 않음); 슬롯
+$b\times s$: 없음, $1.5\times1.0$, $1.0\times2.0$, $1.5\times\{1.5,2.0,2.5,3.0\}$, $2.0\times\{1.5,2.0,2.5,3.0,4.0\}$~mm.
+주 헤더가 열 헤더보다 작지 않으므로 조합은 $4\times4\times23\times12=\num{4416}$개(배치
+4, 형식 쌍 4, 헤더 쌍 23, 슬롯 12)이며 이 중 \num{4339}개가 10과 \SI{120}{L/min} 모두에서 풀렸다(나머지는
+근 탐색에 실패하여 제외). 헤더 냉각유 체적:
+$V_h=2N_rn\,p_ga^2+2N_rp_rA^2$($a$, $A$: 열 헤더와 주 헤더의 변).
+\item 최악 조건 점검: 가장 약한 간극에 그 위치의 압력 차에서 $g-\SI{0.2}{mm}$와 슬롯 폭
+$b-\SI{0.05}{mm}$를 부여하며 그 유량 분율이 $f_{\mathrm{wc}}$이다. 다음 식에서 구한다.
+$\Delta p_{\mathrm{br}}(q;\,g-\SI{0.2}{mm},\,b-\SI{0.05}{mm})=\Delta p_{\mathrm{br}}(f_{\min}\bar q;\,g,\,b)$,
+$\bar q=Q/(N_rn)$.
+\item 실현 가능(\num{1297}개): \SI{10}{L/min}에서 $f_{\mathrm{wc},10}\ge0.868$이고 $\Delta p_{10}\le\SI{1}{kPa}$;
+\SI{120}{L/min}에서 $f_{\mathrm{wc},120}\ge0.900$. 값 $0.868=\Delta T_{\mathrm{rise}}/(\Delta T_{\mathrm{rise}}+0.5)$,
+$\Delta T_{\mathrm{rise}}=\SI{3.29}{K}$이다. 이는 선정 당시의 기준(\SI{10}{L/min}에서
+\SI{969}{W})이다. 현재의 \SI{55}{\kilo\watt} 발열 \SI{1.42}{kW}에서는 \SI{10}{L/min}의 온도 상승이 \SI{4.8}{K}이고
+같은 규칙은 $f_{\mathrm{wc},10}\ge0.906$을 요구한다. 선정 설계(0.897)의 최악 초과 온도는 \SI{0.55}{K}로 \SI{0.5}{K} 기준을
+약간 넘는다(루프 배터리 유량 \SI{18}{L/min}에서는 상승 \SI{2.7}{K}, Monte Carlo $f_{\mathrm{wc}}=0.923$, \SI{0.22}{K}). 설계는 유지한다.
+\item 파레토 전선(설계 24개), 두 목적 함수 모두 최소화: $V_h$와 $\Delta p_{120}$(실현 가능 설계를 $V_h$로 정렬하고
+$\Delta p_{120}$를 \SI{1}{Pa}보다 크게 낮추면 유지). $f_{\mathrm{wc}}$는 실현 가능 한계이며 목적 함수가
+아니다.
+\item 선택 규칙: $N_r\in\{4,5\}$(정확히 200셀), U형 팩, $f_{\mathrm{wc},10}\ge0.878$,
+$f_{\mathrm{wc},120}\ge0.91$, \SI{120}{L/min}의 펌프 동력(효율 50\,\%) $\le\SI{100}{W}$, 헤더 체적 최소.
+\end{itemize}
+
+\begin{table}[H]\centering\footnotesize
+\caption{셀 200개의 패키징(열 피치 \SI{456}{mm}, 간극 피치 \SI{22}{mm}).}\label{tab:bat-pack}
+\begin{tabular}{@{}lcccl@{}}\toprule
+$N_r\times n$ & 열당 셀 수 & 점유 면적 [m] & 면적 [m$^2$] & 비고\\\midrule
+$3\times68$ & 67, 67, 66 & $1.50\times1.37$ & 2.06 & 열 길이 불균일\\
+$4\times51$ & $4\times50$ & $1.12\times1.82$ & 2.04 & 선정: 스케이트보드형 바닥에 적합, 동일 모듈\\
+$5\times41$ & $5\times40$ & $0.90\times2.28$ & 2.05 & 긴 축간거리 필요\\
+$6\times34$ & $4\times33$, $2\times34$ & $0.75\times2.74$ & 2.06 & 너무 길고 불균일\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\caption{설계 격자의 기준점. Z/U: 열 형식 / 팩 형식.}\label{tab:bat-pareto}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}\toprule
+설계 & 배치, 형식 & $a/A$ [mm] & 슬롯 [mm] & 헤더 [L] & $f_{\min}$($f_{\mathrm{wc}}$) 10 & $\Delta p_{10}$ [Pa] & $f_{\min}$($f_{\mathrm{wc}}$) 120 & $\Delta p_{120}$ [kPa]\\\midrule
+슬롯 없는 최선안(불합격) & $6\times34$ Z/U & 30/50 & 없음 & 21.76 & 0.446 (0.325) & 16 & 0.377 (0.275) & 0.59\\
+좁은 슬롯 & $4\times51$ Z/U & 15/30 & $1.5\times1.0$ & 5.30 & 0.937 (0.902) & 650 & 0.967 (0.934) & 58.3\\
+최소 체적 & $3\times68$ Z/U & 15/25 & $1.5\times1.0$ & 3.73 & 0.905 (0.871) & 812 & 0.946 (0.914) & 68.1\\
+대각 포트 & $4\times51$ Z/Z & 20/35 & $2.0\times1.5$ & 8.06 & 0.938 (0.907) & 190 & 0.928 (0.904) & 15.6\\
+낮은 $\Delta p$ & $3\times68$ Z/U & 25/40 & $2.0\times2.0$ & 9.99 & 0.905 (0.871) & 113 & 0.943 (0.918) & 9.0\\
+\textbf{선정} & $4\times51$ Z/U & 20/35 & $1.5\times1.5$ & 8.06 & 0.935 (0.897) & 269 & 0.967 (0.935) & 24.7\\
+\bottomrule\end{tabular}}
+\end{table}
+
+슬롯을 $1.5\times1.0$에서 $1.5\times1.5$~mm로 바꾸면 $\Delta p_{120}$가 58\,\% 줄어든다(슬롯 손실은 $q^2$에 비례하며
+\SI{120}{L/min}에서 \SI{24.7}{kPa} 중 약 \SI{24}{kPa}를 차지한다). 선정 설계는 \SI{80}{L/min}에서
+\SI{11.2}{kPa}(\SI{29.8}{W}), $f_{\mathrm{wc}}=0.935$이다. 대각 포트가 허용된다면 Z/Z 변형이 대안이다.
+
+\paragraph{이중 모드 운전을 위한 변경.} 이전 최적화(\code{batt\_manifold.py}, SDI 팩)는 주행 케이스만 다루었다(
+\SI{10}{L/min}, \SI{4.41}{K} 상승에 대해 $f_{\mathrm{wc}}\ge0.898$, $V_h$ 최소). 선정 셀에 대해
+\code{batt\_manifold\_sb2.py}는 \SI{120}{L/min} 급속 충전 제약을 추가하고 마찰 급전환을
+\cref{eq:bat-blend}로 바꾸며 격자를 더 높은 슬롯과 큰 헤더로 확장하고 주행 하한을 0.868(상승
+\SI{3.29}{K})로 옮긴다. 주행만 고려한 최적안은 $1.5\times\SI{1.0}{mm}$ 슬롯을 쓰며 급속 충전에서 \SI{58.3}{kPa}가 든다.
+
+\Needspace{12\baselineskip}
+\paragraph{선정 형상.}\Cref{tab:bat-geomdata}는 선정 매니폴드 치수를 요약한 것이다.
+\begin{table}[H]\centering\footnotesize
+\caption{선정 매니폴드 형상(유량과 압력 강하는 \cref{tab:bat-manifold}).}\label{tab:bat-geomdata}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule
+항목 & 값\\\midrule
+배치 & $4\times51$ 간극($4\times50$ 셀), U형 팩 안의 Z형 열, 바닥 $1.12\times\SI{1.82}{m}$\\
+셀, 간극 & $429\times126\times\SI{20}{mm}$; 평판 간극 $g=\SI{2}{mm}$, 피치 \SI{22}{mm}, 유동은 \SI{126}{mm}를 상향\\
+입구 슬롯 & 간극당 하나, $b\times s=1.5\times\SI{1.5}{mm}$, 판 $t=\SI{1}{mm}$, 공차 $\pm\SI{0.03}{mm}$\\
+열 헤더(공급, 회수) & 정사각 $a=\SI{20}{mm}$, 길이 \SI{1.12}{m}\\
+주 헤더 & 정사각 $A=\SI{35}{mm}$, 열 피치 \SI{456}{mm}, 포트는 한쪽 끝\\
+헤더 오일 & $V_h=\SI{8.06}{L}$ (\SI{6.54}{kg})\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{최종 의사 결정 행렬(U형 대 Z형 팩).} U형 팩은 이전 SDI 팩에서 결정하였다
+($4\times45$, $a=\SI{15}{mm}$, 슬롯 $1.5\times\SI{1.0}{mm}$; D1: U형 팩의 Z형 열, $A=\SI{30}{mm}$; D2: Z형 팩의
+Z형 열, $A=\SI{25}{mm}$; \code{batt\_manifold\_costmfg.py} $\to$ \code{results/phase1/battery/batt\_manifold\_costmfg.json}).
+기준별 점수는 값/최고값 또는 최고값/값이며 가중치는 가정이다. 수율 \SI{95}{\percent}의 공차는 단계마다 100회
+시행(시드 21; 간극 $\pm\SI{0.2}{mm}$, 슬롯 폭과 길이 각각 $\pm0.01$--\SI{0.05}{mm}, 균일 분포; 수율은
+$f_{\min}\ge0.898$인 비율)에서 구하였고, 허용 슬롯 퇴적은 $f_{\min}$의 중앙값이 0.898에 도달하는 값이다
+(\code{batt\_manifold\_ageing.py}). Z형 팩은 \SI{0.8}{m}의 추가 \SI{16}{mm} 회수관을 갖는다. $4\times51$ 설계
+자체는 새 가중 행렬이 아니라 위의 선택 규칙에서 나온다.
+\begin{table}[H]\centering\footnotesize
+\caption{의사 결정 행렬, D1(U형 팩) 대 D2(Z형 팩). 각 가중치를 $\times0.5$와 $\times1.5$로 바꾼 14개 변형 모두에서
+D1이 우세하다(차이 0.10--0.13).}\label{tab:bat-matrix}
+\begin{tabular}{@{}lccc@{}}\toprule
+기준(우수 방향) & 가중치 & D1 & D2\\\midrule
+$f_{\min}$, 신품(높을수록) & 0.15 & 0.948 & 0.937\\
+허용 무작위 슬롯 퇴적 [mm] (높을수록) & 0.25 & 0.033 & 0.027\\
+배터리 $\Delta p$ [Pa] (낮을수록) & 0.10 & 865 & 892\\
+냉각유 보유량, 헤더 $+$ 배관 [L] (낮을수록) & 0.10 & 5.25 & 4.97\\
+주 헤더 알루미늄 [kg] (낮을수록) & 0.10 & 0.82 & 0.69\\
+수율 \SI{95}{\percent}의 슬롯 공차 [mm] (높을수록) & 0.15 & 0.030 & 0.022\\
+조립: 한쪽 끝 포트 1.0, 대각 0.7 (가정) & 0.15 & 1.0 & 0.7\\\midrule
+가중 점수(가중치 합 1.0) & & \textbf{0.979} & 0.862\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Monte Carlo}
+200회 시행, 시드 2026, 균일 분포: $k_d\in[0.5,1.0]$, $k_c\in[1.0,2.6]$, $C_d\in[0.5,0.7]$, T 분기 $K\in[0.5,1.5]$,
+각 간극 $\SI{2}{mm}\pm\SI{0.2}{mm}$, 각 슬롯 폭 $b\pm\SI{0.03}{mm}$ 또는 $\pm\SI{0.05}{mm}$. 셀 간 발열 편차는
+표본에 넣지 않았다. 200회 모두 두 유량에서 풀렸으며 시행별 출력은 최약 간극 분율
+$f_{\min}$과 $\Delta p$이다. CFD 케이스는 각 유량의 중앙값(p50) $f_{\min}$을 사용한다.
+
+\begin{table}[H]\centering\footnotesize
+\caption{선정 매니폴드의 Monte Carlo(p5 / p50 / p95). 수율: $f_{\min}\ge0.868$(주행)과
+$\ge0.900$(급속 충전)인 시행의 비율.}\label{tab:bat-mc}
+\begin{tabular}{@{}lccccc@{}}\toprule
+슬롯 공차 & 수율 주행 / 급속 & $f_{\min}$, 10~L/min & $\Delta p_{10}$ [Pa] & $f_{\min}$, 120~L/min & $\Delta p_{120}$ [kPa]\\\midrule
+$\pm\SI{0.03}{mm}$ & 100 / 100\,\% & 0.901/0.920/0.935 & 235/275/332 & 0.940/0.955/0.967 & 19.8/25.7/33.8\\
+$\pm\SI{0.05}{mm}$ & 100 / 100\,\% & 0.889/0.908/0.924 & 235/275/332 & 0.928/0.944/0.954 & 19.8/25.7/33.9\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{폐기한 SDI 기준 설계에서 이어받은 결과}\label{app:battery-carry}
+
+첫 번째 팩(Samsung SDI \SI{94}{Ah}, 177S1P)은 \cref{app:battery-screen}의 이유로 폐기하였다. 다음 결과는
+셀에 의존하지 않는다(SDI 팩, \SI{55}{kW}, \SI{1.30}{kW}, \SI{10}{L/min}, \SI{30}{\degreeCelsius}).
+\begin{table}[H]\centering\footnotesize
+\caption{이어받은 설계 결정.}\label{tab:bat-carry}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}\toprule
+결정 & 기각안 & 판정 근거\\\midrule
+AC-110 액침 & 하부 콜드 플레이트(AC-110) & 입구 대비 내부 온도 \SI{7.26}{K} 대 \SI{9.38}{K}; 냉각유 측 $\Delta p$ 약 9분의 1\\
+평판 \SI{2}{mm} 간극 & \SI{4}{mm} 간극, 직선 또는 파형 휜~\cite{zhao2026}, 물결 벽~\cite{suresh2024} & $Re\approx1$에서 최선 형상의 이득 \SI{0.22}{K}(표면), \SI{0.01}{K}(내부); 파형 휜의 틈은 \SI{1}{mm} 입자 규칙 위반\\
+\SI{1}{mm}가 아닌 \SI{2}{mm} & \SI{1}{mm} 간극 & \SI{0.3}{K} 이득이나 $\pm\SI{0.2}{mm}$ 공차가 간극 유량을 $-49$ / $+73$\,\% 변화시킴\\
+간극당 슬롯 하나 & 크고 느린 헤더만 사용 & 헤더 \SI{20}{L}로도 최약 간극이 평균 유량의 0.74\\
+U형 팩의 Z형 열 & Z형 팩의 Z형 열 & 균일성, 오염 수명, 슬롯 공차(행렬 점수 0.98 대 0.86)\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{급속 충전의 2차원 과도 모델}\label{app:battery-fd}
+
+\code{batt\_manifold\_sb2.py}의 함수 \code{transient\_2d\_gap}. 해석 영역: 셀 두께의 절반(\SI{10}{mm}, 절점 10개,
+$k_\perp$)과 유동 방향 높이(\SI{126}{mm}, 절점 14개, $k_\parallel$), 중앙면과 양 끝은 단열, 셀당
+\SI{356.5}{W}의 균일 발열, 초기 온도 \SI{30}{\degreeCelsius}(\SI{20}{\degreeCelsius} 입구 케이스에도 적용),
+\SI{600}{s}, 양해법 시간 진행(안정성 수 0.4, 최소 600 단계). 표면 경계: 대류
+$Nu=\left[8.235^3+\left(1.490\,Gz^{1/3}\right)^3\right]^{1/3}$, $Gz^{-1}=L/(D_h Re\,Pr)$, AC-110은
+\SI{32}{\degreeCelsius} 물성. 오일 온도는 간극을 따라 준정상으로 전진 계산하며(오일 열용량 없음), 높이 구간마다
+유용도 단계 하나를 적용한다. 셀 절반당 간극 유량의 절반을, 204개 간극 평균 유량의 $f=0.955$배로 둔다. 콜드
+플레이트 기준안은 높이 방향 25절점 1-D 전도($k_\parallel$)이며 하단에는 패드를 포함하여 가정한
+$h_{\mathrm{eff}}=
+\SI{500}{W/(m^2.K)}$를 둔다.
+
+\begin{table}[H]\centering\footnotesize
+\caption{급속 충전 스윕, \SI{600}{s}의 상태(\code{batt\_manifold\_sb2.json}, 키 \code{transient\_2d\_fastcharge}).
+$Ri=Gr/Re^2$; $Q_{\mathrm{oil}}$은 종료 시점에 오일로 들어가는 열.}\label{tab:bat-fd}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccccccc@{}}\toprule
+유량 [L/min] & $T_{\mathrm{in}}$ [\si{\degreeCelsius}] & 간극 [mm] & $Re$ & $h$ [W/(m$^2$\,K)] & $Ri$ & $\Delta p_{\mathrm{gap}}$ [Pa] & $\bar T$ [\si{\degreeCelsius}] & $T_{\mathrm{face,max}}$ [\si{\degreeCelsius}] & $T_{\mathrm{core,max}}$ [\si{\degreeCelsius}] & $T_{\mathrm{out}}$ [\si{\degreeCelsius}] & $Q_{\mathrm{oil}}$ [kW]\\\midrule
+120 & 30 & 2.0 & 4.16 & 290.4 & 2.51 & 35.1 & 55.0 & 53.2 & 61.2 & 47.1 & 56.6\\
+120 & 30 & 1.5 & 4.16 & 384.0 & 0.80 & 83.3 & 53.4 & 52.0 & 60.0 & 47.5 & 58.0\\
+120 & 30 & 1.0 & 4.16 & 571.3 & 0.16 & 281 & 51.7 & 50.7 & 58.7 & 47.9 & 59.2\\
+80 & 20 & 2.0 & 2.77 & 287.2 & 5.70 & 23.4 & 50.3 & 50.7 & 57.9 & 45.6 & 56.5\\
+120 & 20 & 2.0 & 4.16 & 290.4 & 2.51 & 35.1 & 46.1 & 44.4 & 52.8 & 37.9 & 59.3\\
+160 & 20 & 2.0 & 5.54 & 293.4 & 1.40 & 46.8 & 43.9 & 40.9 & 50.1 & 33.7 & 60.5\\
+\midrule
+\multicolumn{12}{@{}l}{하부 콜드 플레이트, \SI{30}{\degreeCelsius}: 하단 \SI{57.6}{\degreeCelsius}, 상단
+\SI{87.4}{\degreeCelsius}, 평균 \SI{78.5}{\degreeCelsius}; 높이 방향 정상 1-D 상승 $q'''L^2/2k_\parallel=\SI{124.7}{K}$.}\\
+\bottomrule\end{tabular}}
+\end{table}
+
+\subsection{CFD 설정}\label{app:battery-cfd}
+
+\subsubsection{공통 설정과 실행 명령}
+OpenFOAM v2406(ESI), 컨테이너 \code{docker.io/opencfd/openfoam-default:2406}; 전부 층류; 중력은 0
+(아래 참조). 케이스는 \code{tools/phase1/battery/cfd\_case\_batt\_sb2.py}가 생성하고 생성된
+\code{Allrun}(병렬, \code{scotch} 분할)으로 실행하며
+\code{calc/phase1/battery/cfd\_batt\_sb2\_post.py} $\to$ \code{results/phase1/battery/cfd\_batt\_sb2.json}으로 후처리한다.
+{\footnotesize
+\begin{verbatim}
+.venv/bin/python tools/phase1/battery/cfd_case_batt_sb2.py all        # gap, plate, 2-D row
+.venv/bin/python tools/phase1/battery/cfd_case_batt_sb2.py gap_fc_T20 # 20 C inlet
+cfd/battery/batt_sb2_gap_fc/run_podman.sh                             # one per case
+.venv/bin/python calc/phase1/battery/cfd_batt_sb2_post.py
+\end{verbatim}}
+
+\begin{table}[H]\centering\footnotesize
+\caption{재료 물성. 유체: AmpCool AC-110~\cite{ampcool}, 일정, 케이스 파일에 기록한 값. 이 케이스들을 생성한 뒤
+유체 물성 함수를 개선하였으며 지금 다시 생성하면 \SI{32}{\degreeCelsius}에서 $\mu=\SI{8.46}{mPa.s}$
+(0.6\,\% 낮음), \SI{22}{\degreeCelsius}에서 \SI{12.19}{mPa.s}(1.5\,\% 낮음)가 된다.}\label{tab:bat-props}
+\begin{tabular}{@{}lcccc@{}}\toprule
+재료 & $\rho$ [kg/m$^3$] & $c_p$ [J/(kg K)] & $k$ [W/(m K)] & $\mu$ [mPa s] ($Pr$)\\\midrule
+AC-110, \SI{32}{\degreeCelsius} (\SI{30}{\degreeCelsius} 입구 케이스) & 811.09 & 2181.8 & 0.13636 & 8.515 (136.2)\\
+AC-110, \SI{22}{\degreeCelsius} (\SI{20}{\degreeCelsius} 입구 케이스) & 816.50 & 2144.0 & 0.13694 & 12.38 (193.8)\\
+알루미늄(캔, 판) & 2700 & 900 & 238 & --\\
+패드(TIM, 가정) & 2500 & 1000 & 3 & --\\
+셀 내부, 간극 케이스(좌표 신장, 본문 참조) & 536.83 & 1420 & 4.914 (등방) & --\\
+셀 내부, 판 케이스 & 2294.0 & 1420 & 21 (등방) & --\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{액침 간극, 복합 과도 해석(\code{batt\_sb2\_gap\_fc}, \code{\_T20})}
+\emph{형상.} $x$: 유동 방향, 0--\SI{126}{mm}. $z$: \SI{429}{mm} 셀 길이 방향이며 두 대칭면 사이의 \SI{2.5}{mm}
+슬라이스(끝단 효과가 없는 간극 단면). $y$: 간극 횡방향: 셀 내부 A, 캔 A(\SI{0.5}{mm}), 오일
+(\SI{2}{mm}), 캔 B(\SI{0.5}{mm}), 내부 B. 각 내부는 셀 중앙면까지(두께 절반 \SI{10}{mm})이며 \SI{0.5}{mm} 캔은
+그 두께 절반의 바깥에 모델링한다(주: 내부 밀도 \SI{2294}{kg/m^3}에 이미 셀 전체 질량 \SI{2.48}{kg}이 반영되어 있으므로, \SI{20}{mm} 내부 바깥에 \SI{0.5}{mm} Al 캔 두 장을 더하면 해석 셀의 두께가 \SI{21}{mm}가 되고 열용량이 $+3.7$\,\% 늘어 \SI{600}{s}의 내부 온도가 대략 \SIrange{0.1}{0.3}{K} 약간 낮아진다).
+
+\emph{비등방 내부.} 내부의 두께 좌표를 $a=\sqrt{k_\parallel/k_\perp}=4.2733$배로 신장하고
+(모델의 두께 절반 \SI{42.73}{mm}), 등방 $k=\sqrt{k_\parallel k_\perp}=\SI{4.914}{W/(m.K)}$와
+밀도 $\rho/a$를 쓴다. 그러면 총 열용량과 총 발열은 변하지 않고, \SI{2.5}{mm} 대칭 슬라이스에서
+$\partial T/\partial z=0$이므로 직교 이방성 판의 $x$와 $y$ 방향 전도가 정확하며 연성 계면에서 비등방 고체 모델을 쓰지 않아도 된다.
+
+\emph{격자.} 단일 구조 \code{blockMesh} 블록을 \code{topoSet}과 \code{splitMeshRegions}로 분할: $126\times110
+\times5=\num{69300}$개 육면체($x$ 방향 \SI{1}{mm}, $z$ 방향 \SI{0.5}{mm}, 캔과 간극 횡방향 \SI{0.1}{mm}, 즉 오일에
+20셀), 내부마다 40셀을 캔 쪽의 물리 두께 \SI{0.1}{mm}부터 등비 분할(양 끝 비 5.00).
+영역별 셀: 오일 \num{12600}, 캔 각 \num{3150}, 내부 각 \num{25200}. \code{checkMesh}: 비직교성 0,
+최대 종횡비 10. 이 케이스들에는 격자 독립성 연구를 수행하지 않았으며 점검 수단은 아래의 독립적인 2-D 모델이다.
+
+\emph{열원.} 각 내부 영역에 \SI{1.03876}{W}의 \code{scalarSemiImplicitSource}(\code{volumeMode absolute}):
+슬라이스 안의 셀 절반에 대해 $q'''=\SI{356.49}{W}/(429\times126\times\SI{20}{mm^3})=\SI{3.298e5}{W/m^3}$
+(슬라이스당 총 \SI{2.0775}{W}).
+
+\begin{table}[H]\centering\footnotesize
+\caption{경계 조건, 간극 케이스. 패치: \code{inlet}($x=0$), \code{outlet}($x=L$), \code{midA}, \code{midB}
+(셀 중앙면, 벽 형식), \code{symZ0}, \code{symZ1}(대칭), 대응하는 영역 계면
+\code{*\_to\_*}.}\label{tab:bat-bc-gap}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}\toprule
+영역, 장 & 패치 & 조건\\\midrule
+오일, $U$ & inlet & \code{flowRateInletVelocity}, \SI{5.4561e-8}{m^3/s} $=0.955\,(\SI{120}{L/min}/204)(2.5/429)$\\
+ & outlet & \code{inletOutlet}, 값 0\\
+ & 모든 벽과 계면 & \code{noSlip}\\
+오일, $p_{\mathrm{rgh}}$ & outlet / 그 외 & \code{fixedValue} \SI{1e5}{Pa} / \code{fixedFluxPressure}\\
+전체, $p$ & 전체 & \code{calculated}, 초기값 \SI{1e5}{Pa}\\
+오일, $T$ & inlet / outlet & \code{fixedValue} $T_{\mathrm{in}}$ (303.15 또는 \SI{293.15}{K}) / \code{inletOutlet} $T_{\mathrm{in}}$\\
+전체, $T$ & 계면 & \code{compressible::turbulentTemperatureCoupledBaffleMixed} (\code{fluidThermo} 또는 \code{solidThermo})\\
+고체, $T$ & \code{midA}, \code{midB}, 끝면 & \code{zeroGradient}(단열)\\
+전체 & \code{symZ0}, \code{symZ1} & symmetry(구속 형식)\\
+전체, $T$ & 초기 & 균일 $T_{\mathrm{in}}$\\
+$g$ & -- & $(0\,0\,0)$\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{2단계 해법.} Boussinesq 부력을 넣은 완전 연성 과도 해석은 $t\approx\SI{18}{s}$에서 발산하였다. 따라서
+(1) 내부 열원을 끈 정상 등온 유동을 \code{chtMultiRegionSimpleFoam}으로 200회 반복하여 풀고
+(유체 엔탈피 완화 계수 0), $U$, $\phi$, $p$, $p_{\mathrm{rgh}}$를 2단계의 초기 시각에 복사한다.
+(2) \SI{600}{s}의 과도 에너지 해를 \code{chtMultiRegionFoam}으로 구하며 \code{frozenFlow true}의 PIMPLE,
+외부 보정 20회, 고정 $\Delta t=\SI{1}{s}$, \code{Euler} 시간 기법, 1차 \code{Gauss upwind} 엔탈피 대류를 쓴다(오일 간극의 최대 이류 Courant 수는 $\approx 16$, 콜드 플레이트 채널은 $\approx 130$--250; 시간 간격이나 수치 확산 연구는 없음). \SI{600}{s}의 에너지 감사(방법은 \cref{app:battery-p150}): 오일과 축열의 합이
+발생열에 비해 두 간극 케이스에서 \SI{0.6}{\percent}, 판 케이스(내부 축열만)에서 \SI{1.1}{\percent} 모자란다. 2026-12-04까지 쓴
+외부 보정 3회의 해석은 \SI{7.3}{\percent}, \SI{7.4}{\percent}, \SI{2.7}{\percent}가 누락되었고
+간극 내부 최고 온도가 \SI{1.3}{K} 낮았으며 이 결과는 폐기하였다
+(\code{cfd\_batt\_sb2.json}: 케이스별 \code{energy}와 \code{superseded\_3\_correctors}).
+부력을 생략하면 벽면의 상향 보조 유동($Ri\approx2.5$)이 빠지므로 온도는 높은 쪽일 것으로 예상하지만
+부력을 넣어 수렴한 케이스로 확인하지는 않았다.
+
+\emph{기법.} 구배 \code{Gauss linear}; 라플라시안 \code{Gauss linear corrected}, 비직교 보정 없음.
+1단계 대류: $U$는 \code{bounded Gauss linearUpwind}, $h$와 $K$는 \code{bounded Gauss upwind}. 2단계:
+$\phi U$, $\phi h$, $\phi K$에 \code{Gauss upwind}.
+
+\emph{선형 솔버.} 고체 $h$: PCG/DIC, $10^{-12}$. 오일 1단계: $\rho$ PCG/DIC $10^{-8}$; $p_{\mathrm{rgh}}$ GAMG
+(Gauss--Seidel) $10^{-7}$, relTol 0.01; $U$ smoothSolver(대칭 Gauss--Seidel) $10^{-12}$, relTol 0.05; $h$
+PBiCGStab/DILU $10^{-12}$; 완화 계수 $\rho$ 1, $p_{\mathrm{rgh}}$ 0.7, $U$ 0.7. 2단계: $\rho$와 $p_{\mathrm{rgh}}$
+$10^{-8}$, $U$ $10^{-10}$, $h$ $10^{-12}$.
+
+\emph{데이터 처리.} 10 단계마다 기록하고 \SI{600}{s}에서 읽는다: 내부 최고, 최저, 체적 평균(내부~A);
+캔~A/내부~A 계면의 최고와 면적 평균; 유량 가중 출구 온도와 질량 유량; 입구와 출구의 면적 평균
+압력. 오일로 가는 열은 $\dot m c_p(T_{\mathrm{out}}-T_{\mathrm{in}})$이며 발생열
+\SI{2.0775}{W}에 대한 비가 흡수 분율이고 \SI{71.30}{kW}로 팩에 환산한다. 나머지는 축열이다. 유효 계수
+$h=q''/[(\bar T_{\mathrm{face}}-T_{\mathrm{in}})-\tfrac12\Delta T_{\mathrm{oil}}]$는 $q''$를 발생열에서 취하면
+\SI{311}{W/(m^2.K)}, 실제로 오일에 도달하는 열유속을 쓰면
+\SI{256}{W/(m^2.K)}이다. 결과는 \cref{tab:bat-fc}에 있으며 압력 강하는 \SI{35.0}{Pa}(\SI{30}{\degreeCelsius})와 \SI{50.9}{Pa}
+(\SI{20}{\degreeCelsius})이다.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{batt_sb2_sameop_gap_fc.png}
+\caption{\SI{600}{s}, \SI{30}{\degreeCelsius} 입구의 액침 간극 케이스: 격자 상세와
+$x$--$y$ 및 $y$--$z$ 단면의 온도 상승.}\label{fig:bat-cfd-gap}
+\end{figure}
+
+\subsubsection{하부 콜드 플레이트(\code{batt\_sb2\_plate\_fc})}
+\emph{형상.} $x$: 채널 방향, 0--\SI{429}{mm}(셀 길이). $y$: 높이: Al 판 0--4~mm 안에 $y=1$--3~mm, $z=1$--4~mm와
+6--9~mm의 오일 채널 두 개; 패드 4--5~mm; 캔 바닥 5--5.5~mm; 셀 내부 5.5--131.5~mm
+(\SI{126}{mm}). $z$: 셀 두께의 절반, 0--\SI{10}{mm}, 양 면 대칭. 캔 측벽은 없으며 내부는
+등방 $k=\SI{21}{W/(m.K)}$이다(열은 주로 높이 방향으로 흐른다).
+
+\emph{격자.} $143\times72\times20=\num{205920}$개 육면체($x$ 방향 \SI{3}{mm}, $z$ 방향 \SI{0.5}{mm}; 아래
+\SI{5.5}{mm}에 22셀, 내부에 50셀). 영역: 오일 \num{13728}, 판 \num{32032}, 패드 \num{11440}, 캔 \num{5720}, 내부
+\num{143000}. \code{checkMesh}: 비직교성 0, 최대 종횡비 12.
+
+\emph{경계 조건.} $x=0$과 $x=L$의 \code{inlet}/\code{outlet}(채널): 입구 \code{flowRateInletVelocity}
+셀 절반당 두 채널 합계 \SI{4.775e-6}{m^3/s} $=0.955\,(\SI{120}{L/min}/200)/2$, $T=\SI{303.15}{K}$; 출구
+$p_{\mathrm{rgh}}=\SI{1e5}{Pa}$, \code{inletOutlet}; 벽 \code{noSlip}, \code{fixedFluxPressure}; 계면은 위와 같이
+연성; \code{bottom}과 \code{top} 벽 및 고체 끝면 \code{zeroGradient}; 초기 \SI{303.15}{K}; $g=0$.
+
+\emph{열원과 해법.} 내부에 \SI{178.25}{W}(셀 절반). 1단계: \code{chtMultiRegionSimpleFoam}, 400회
+반복; 2단계: 위와 같은 \SI{600}{s} 고정 유동. 대류는 $U$와 $h$에 \code{linearUpwind}(1단계는 bounded),
+$K$에 \code{upwind}; $U$ 허용오차 $10^{-10}$(relTol 0.01), $p_{\mathrm{rgh}}$ $10^{-7}$(relTol 0.01), $h$
+$10^{-12}$; 완화 계수 $p_{\mathrm{rgh}}$ 0.7, $U$ 0.7, $h$ 1. 데이터 처리는 간극과 같으며 내부, 캔, 패드의
+최고값을 더한다. 결과: 압력 강하 \SI{6926}{Pa}, 캔 최고 \SI{61.2}{\degreeCelsius}, 패드 최고
+\SI{60.6}{\degreeCelsius}, 그 밖의 값은 \cref{tab:bat-fc}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{batt_sb2_sameop_plate_fc.png}
+\caption{\SI{600}{s}의 콜드 플레이트 케이스: 격자 상세와 온도 상승.}\label{fig:bat-cfd-plate}
+\end{figure}
+
+\subsubsection{150\,kW 주행(\code{batt\_sb2\_gap\_p150}, \code{batt\_sb2\_plate\_p150})}\label{app:battery-p150}
+\emph{운전점.} \SI{150}{kW} 주행; 팩은 \SI{261.1}{A}에서 $P_{\mathrm{dc}}=\SI{151.6}{kW}$(구동 출력과 인버터 손실의 합)를
+공급한다. 구성품 모델 팩 법칙(\code{component\_models.py},
+\code{Pack().heat}, 셀 온도 \SI{32}{\degreeCelsius})의 전체 방전 발열은 \SI{8111.0}{W}, 셀당 \SI{40.56}{W}이며 일정하게
+유지한다(CFD 열원 항은 \SI{8111.8}{W}로 \SI{0.01}{\percent} 높다)(\cref{tab:loads}). 배터리 유량은 이 부하의 루프 최적값
+\SI{18}{L/min}, 오일 입구는 \SI{30}{\degreeCelsius}로 고정하고 모든 것이 \SI{30}{\degreeCelsius}에서 시작한다. \SI{30}{\degreeCelsius}의 AC-110:
+$\rho=\SI{812.16}{kg/m^3}$, $c_p=\SI{2174.3}{J/(kg.K)}$, $k=\SI{0.13648}{W/(m.K)}$, $\mu=\SI{9.067}{mPa.s}$,
+$Pr=144.4$; 고체는 \cref{tab:bat-props}와 같다. 팩 $\dot mc_p=\SI{529.8}{W/K}$(정상 오일 상승 \SI{15.3}{K}).
+
+\emph{유량 분배.} \cref{app:battery-manifold}의 네트워크를 \SI{18}{L/min}과 이 물성으로 풀면 공칭 간극
+유량 $f=0.952$--1.089와 \SI{727}{Pa}를 얻는다. Monte Carlo(200회, 시드 2026, 같은 분포)는
+$f_{\min}$ 0.921 / 0.937 / 0.950(5 / 50 / 95 백분위수)과 \SI{617}{} / \SI{748}{} / \SI{932}{Pa}를 준다. 두 CFD 케이스는
+중앙값 $f=0.937$을 사용한다.
+
+\emph{케이스.} 형상, 격자, 패치, 경계 조건 형식, 기법, 솔버, 2단계 방법은 위의 급속 충전 두 케이스와 같으며
+다음만 다르다.
+\begin{itemize}
+\item 간극: 입구 \SI{8.030e-9}{m^3/s} $=0.937\,(\SI{18}{L/min}/204)(2.5/429)$; 각 내부 영역의 열원 \SI{0.11818}{W}
+(슬라이스당 \SI{0.23636}{W}, $q'''=\SI{3.752e4}{W/m^3}$);
+\item 판: 셀 절반당 입구 \SI{7.0275e-7}{m^3/s} $=0.937\,(\SI{18}{L/min}/200)/2$; 내부 열원 \SI{20.280}{W};
+\item 입구와 초기 온도 \SI{303.15}{K}; 2단계는 \SI{1800}{s}까지(같은 $\Delta t$와 외부 보정 20회).
+\end{itemize}
+{\footnotesize
+\begin{verbatim}
+.venv/bin/python calc/phase1/battery/batt_p150.py           # inputs, network, 2-D model
+.venv/bin/python tools/phase1/battery/cfd_case_batt_sb2.py p150
+NP=4 cfd/battery/batt_sb2_gap_p150/run_podman.sh            # about 8 min
+NP=4 cfd/battery/batt_sb2_plate_p150/run_podman.sh          # about 20 min
+.venv/bin/python calc/phase1/battery/batt_p150.py           # adds the CFD results
+.venv/bin/python tools/phase1/battery/make_batt_sb2_figs.py p150
+\end{verbatim}}
+
+\emph{데이터 처리.} 급속 충전 케이스와 같으며 \SI{1800}{s}와 \SI{30}{s}에서 읽는다
+(\code{results/phase1/battery/batt\_p150.json}). 슬라이스의 에너지 감사: 발생열 $Qt$ 대
+$\int\dot mc_p(T_{\mathrm{out}}-T_{\mathrm{in}})\,\mathrm dt$(사다리꼴 적분, \SI{10}{s} 간격 기록)와 평균 온도로부터 구한
+축열의 합. \cref{fig:bat-p150}의 패널 (c)는 2-D 과도 모델(\cref{app:battery-fd}, 같은 발열,
+유량, 물성)을 네트워크의 공칭 간극 유량에 걸쳐 보간한 것이다.
+
+\begin{table}[H]\centering\footnotesize
+\caption{$t=\SI{1800}{s}$의 \SI{150}{kW} 주행.}\label{tab:bat-p150}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & 액침 간극 & 하부 콜드 플레이트\\\midrule
+내부 최고 / 최저 / 평균 [\si{\degreeCelsius}] & 42.4 / 37.3 / 41.0 & 47.6 / 36.9 / 44.7\\
+내부 온도 편차 [K] & 5.1 & 10.7\\
+캔 표면(간극) 또는 캔 / 패드(판) 최고 [\si{\degreeCelsius}] & 41.8 & 42.5 / 42.4\\
+오일 출구 [\si{\degreeCelsius}] & 41.7 & 38.2\\
+압력 강하(간극 또는 채널) [Pa] & 5.5 & 1076\\
+오일로 가는 열 [kW] (\SI{8.11}{kW} 중 비율) & 5.71 (70\,\%) & 4.05 (50\,\%)\\
+에너지 감사, (오일 + 축열)/발생 $-1$ & $-2.0$\,\% & $-1.3$\,\%$^{a}$\\
+\SI{30}{s}의 내부 최고 [\si{\degreeCelsius}] & 30.34 & 30.35\\\bottomrule
+\multicolumn{3}{@{}l}{$^{a}$ 내부 축열만; 판, 패드, 캔, 오일의 축열은 기록하지 않았다(\SI{1}{\percent} 수준).}
+\end{tabular}
+\end{table}
+
+\emph{점검과 한계.} 고체--오일 연성: 외부 보정 3회에서는 간극 케이스의 에너지 수지가 성립하지 않았다
+(해당 실행은 보관하지 않아 수치를 인용하지 않는다). 보정 20회(\code{batt\_p150.json}의 보관 실행)는 $-2.0$\,\%와 \SI{42.44}{\degreeCelsius}를 준다. 2-D 모델의 내부 최고 온도는 $f=0.937$에서 \SI{42.5}{\degreeCelsius},
+5 백분위수 $f=0.921$에서 \SI{42.6}{\degreeCelsius}, 공칭 팩 전체에서 \SIrange{41.5}{42.5}{\degreeCelsius},
+\SI{30}{s}에서 \SI{30.3}{\degreeCelsius}이다. \SI{1800}{s}에도 내부는 계속 가열 중이다. \SI{7200}{s}까지 연장하면(\code{batt\_p150.json}) 2-D 간극
+모델은 \SI{45.9}{\degreeCelsius}에 이르고, 냉각유 온도 상승을 생략한 1-D 판 모델의 상단은
+\SI{1800}{s}의 \SI{44.7}{\degreeCelsius}에서 \SI{51.9}{\degreeCelsius}까지 오른다. 입구는 고정하였으나, \SI{40}{\degreeCelsius} 외기의
+루프 과도 해석에서는 \SI{30}{min} 안에 \SI{32.6}{\degreeCelsius}까지 상승하며
+(\cref{sec:p150}), 이는 최대 약 \SI{2.6}{K}를 더할 것이다. 격자나 시간 간격 연구는 수행하지 않았다.
+
+\subsubsection{2차원 열 매니폴드(\code{batt\_sb2\_row2d\_fc})}
+\emph{목적.} 네트워크의 헤더 부분(마찰, 운동량 항, 51개 분기의 상호작용)의 검증이다.
+슬롯 법칙은 CFD에 강제로 부여하므로 검증 대상이 \emph{아니며}, 그 불확도는 Monte Carlo의 $C_d$가
+담당한다.
+
+\emph{형상.} 평면 슬라이스: \SI{22}{mm} 피치, 높이 \SI{126}{mm}의 \SI{2}{mm} 간극 51개가 높이 $a_2=\SI{5}{mm}$의
+평면 공급 헤더(하단)와 회수 헤더(상단) 사이에 있음; Z형(공급 좌단에 입구, 회수 우단에
+출구). 깊이 \SI{1}{mm}, 셀 하나, 앞뒤 \code{empty}.
+
+\emph{격자.} \num{106488}개 육면체: 각 간극 횡방향 8셀(\SI{0.25}{mm}), 간극 사이는 폭 방향 \SI{1}{mm}; 각
+헤더 높이에 25셀(\SI{0.2}{mm}); 간극 길이 방향은 \SI{5}{mm} 끝 구간마다 20셀, 중간 46셀.
+\code{checkMesh}: 비직교성 0, 최대 종횡비 10.1.
+
+\emph{슬롯 모델.} 각 간극의 최하부 $L_p=\SI{2}{mm}$는 \code{DarcyForchheimer} 다공 영역(모든 방향 동일
+계수)이며 $S=-(\nu d+|U|f/2)U$이다. 간극 속도 $u$에서 면적 $A_s=bs$인 슬롯의 \cref{eq:bat-slot}를 재현하도록
+$f=(gW/A_sC_d)^2/L_p=\SI{1.954e8}{m^{-1}}$, $d=(fRe/2)\,t\,gW/(D_h^2A_sL_p)=\SI{2.412e9}{m^{-2}}$
+($fRe=56.91$, $C_d=0.61$)로 둔다.
+
+\emph{유체와 경계.} 등온 AC-110, $\nu=\SI{1.0498e-5}{m^2/s}$, $\rho=\SI{811.1}{kg/m^3}$. 입구
+\code{flowRateInletVelocity} \SI{1.1655e-6}{m^3/s}(\SI{120}{L/min}의 한 열 몫인 4분의 1을 \SI{429}{mm} 깊이의 \SI{1}{mm}당
+환산; 이 평면 모델의 헤더 Reynolds 수 222), $p$ \code{zeroGradient}; 출구 $p=0$,
+$U$ \code{inletOutlet}; 벽 \code{noSlip}, $p$ \code{zeroGradient}.
+
+\emph{솔버.} \code{simpleFoam}, SIMPLEC(\code{consistent yes}), $U$는 \code{bounded Gauss linearUpwind}; $p$ GAMG
+$10^{-9}$(relTol 0.01), $U$ $10^{-12}$(relTol 0.05); 완화 계수 0.9; 잔차 목표 $p$ $10^{-7}$, $U$ $10^{-9}$;
+323회 반복에서 수렴.
+
+\emph{데이터 처리와 결과.} 간극 중간 높이의 선 표본; 간극 $i$의 유량은 표본점의 평균 $U_y$에
+$g$를 곱한 값(평균은 셀 면 위 점의 중복 계산을 피함), $f_i=q_i/\bar q$. 압력 강하는
+면적 평균 입구 압력에 $\rho$를 곱한 값이다(마지막 기록 단계인 반복 300에서 읽음; 잔차는 반복 323에서 수렴). 비교 모델은 평면 모드의 \code{batt\_manifold.py}
+($D_h=2a_2$에 헤더 $fRe=96$, T 분기 없음)이며 $k_d\in\{0.5,1.0\}$, $k_c\in\{1.0,2.6\}$의 대역을 둔다.
+
+\begin{table}[H]\centering\footnotesize
+\caption{네트워크 모델 대 2-D CFD, \SI{120}{L/min}.}\label{tab:bat-val}
+\begin{tabular}{@{}lcc@{}}\toprule
+물리량 & CFD & 네트워크\\\midrule
+$f_{\min}$ / $f_{\max}$ & 0.9976 / 1.0056 & 0.9978 / 1.0049\\
+최대 $|\Delta f|$ (rms) & \multicolumn{2}{c}{0.0008 (0.0003); 51개 간극 모두 계수 대역 안}\\
+압력 강하 [kPa] & 19.75 & 21.90 ($+10.9$\,\%)\\
+질량 보존 오차 & \multicolumn{2}{c}{$-1.2\times10^{-6}$}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{batt_sb2_row2d.png}
+\caption{(a) 2-D 열의 간극 유량 분율, CFD 대 네트워크; (b) 3-D 급속 충전 케이스의 과도 내부, 캔, 출구 온도와
+52 및 \SI{65}{\degreeCelsius} 값의 비교.}\label{fig:bat-row2d}
+\end{figure}
+
+평면 슬라이스는 열 중앙(간극~24)에 얕은 유량 최소를 유지하는 반면, 헤더 Reynolds 수가 천이 영역에 있는
+\SI{120}{L/min}의 3-D 네트워크는 최소를 간극~1에 둔다. 슬롯이 지배하므로 두 편차는 모두 작다.
+이 일치는 헤더 방정식이 해상된 층류 유동과 정합함을 보여 준다. 그러나 간극 유량 분율이 0.08\,\% 이내로 일치함에도 네트워크의 전체 압력 강하가 $+10.9$\,\% 과대한 것(21.90 대 19.75\,kPa)은 설명되지 않았으며 이 평면 점검은 천이 또는 3차원 헤더 손실에 대해서는 아무것도 말해 주지 않는다.
+
+\subsubsection{모델 간 교차 점검}
+\SI{30}{\degreeCelsius} 입구의 \SI{600}{s}에서(둘 다 \SI{30}{\degreeCelsius}에서 시작) 3-D 간극 CFD와 2-D 과도 모델의 내부 최고는 63.9와 \SI{61.2}{\degreeCelsius}
+(\SI{2.7}{K}), 오일 열은 58.86과 \SI{56.6}{kW}이며 콜드 플레이트 CFD와 1-D 모델은 88.1과
+\SI{87.4}{\degreeCelsius}이다. \SI{20}{\degreeCelsius} 입구에서는 두 모델의 초기 조건이 \emph{같지 않다}. 3-D CFD는 \SI{20}{\degreeCelsius}로 예냉한 셀에서 시작하고(\SI{600}{s}에 \SI{54.01}{\degreeCelsius}) 2-D 모델은 \SI{30}{\degreeCelsius}에서 시작하므로(\SI{52.8}{\degreeCelsius}), \SI{1.2}{K} 차이는 \SI{2.7}{K}의 3-D 대 2-D 편차가 $\sim\SI{1.5}{K}$의 초기 조건 잔여분에 일부 상쇄된 것이다. 3-D CFD를 주행 후의 \SI{30}{\degreeCelsius} 셀에서 시작하면 $\approx\SI{55.5}{\degreeCelsius}$가 될 것이다. 여기의 어떤 배터리 CFD나 모델도 액침 상태 Blade~2.0의 측정 온도와 비교하지 않았으며 이것이 남은 주요 검증 과제이다.

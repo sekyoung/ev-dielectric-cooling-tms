@@ -1,0 +1,44 @@
+FoamFile { version 2.0; format ascii; class dictionary; object snappyHexMeshDict; }
+castellatedMesh true; snap true; addLayers false;
+geometry {
+  pin0 { type searchableCylinder; point1 (0.0045 0.017 -0.001); point2 (0.0045 0.017 0.005); radius 0.001; }
+  pin1 { type searchableCylinder; point1 (0.0045 0.02 -0.001); point2 (0.0045 0.02 0.005); radius 0.001; }
+  pin2 { type searchableCylinder; point1 (0.0045 0.023 -0.001); point2 (0.0045 0.023 0.005); radius 0.001; }
+  pin3 { type searchableCylinder; point1 (0.0045 0.026 -0.001); point2 (0.0045 0.026 0.005); radius 0.001; }
+  pin4 { type searchableCylinder; point1 (0.0045 0.029 -0.001); point2 (0.0045 0.029 0.005); radius 0.001; }
+  pin5 { type searchableCylinder; point1 (0.0045 0.032 -0.001); point2 (0.0045 0.032 0.005); radius 0.001; }
+  pin6 { type searchableCylinder; point1 (0.00190192379 0.0185 -0.001); point2 (0.00190192379 0.0185 0.005); radius 0.001; }
+  pin7 { type searchableCylinder; point1 (0.00190192379 0.0215 -0.001); point2 (0.00190192379 0.0215 0.005); radius 0.001; }
+  pin8 { type searchableCylinder; point1 (0.00190192379 0.0245 -0.001); point2 (0.00190192379 0.0245 0.005); radius 0.001; }
+  pin9 { type searchableCylinder; point1 (0.00190192379 0.0275 -0.001); point2 (0.00190192379 0.0275 0.005); radius 0.001; }
+  pin10 { type searchableCylinder; point1 (0.00190192379 0.0305 -0.001); point2 (0.00190192379 0.0305 0.005); radius 0.001; }
+  pin11 { type searchableCylinder; point1 (0.0095 0.017 -0.001); point2 (0.0095 0.017 0.005); radius 0.001; }
+  pin12 { type searchableCylinder; point1 (0.0095 0.02 -0.001); point2 (0.0095 0.02 0.005); radius 0.001; }
+  pin13 { type searchableCylinder; point1 (0.0095 0.023 -0.001); point2 (0.0095 0.023 0.005); radius 0.001; }
+  pin14 { type searchableCylinder; point1 (0.0095 0.026 -0.001); point2 (0.0095 0.026 0.005); radius 0.001; }
+  pin15 { type searchableCylinder; point1 (0.0095 0.029 -0.001); point2 (0.0095 0.029 0.005); radius 0.001; }
+  pin16 { type searchableCylinder; point1 (0.0095 0.032 -0.001); point2 (0.0095 0.032 0.005); radius 0.001; }
+  pin17 { type searchableCylinder; point1 (0.0120980762 0.0185 -0.001); point2 (0.0120980762 0.0185 0.005); radius 0.001; }
+  pin18 { type searchableCylinder; point1 (0.0120980762 0.0215 -0.001); point2 (0.0120980762 0.0215 0.005); radius 0.001; }
+  pin19 { type searchableCylinder; point1 (0.0120980762 0.0245 -0.001); point2 (0.0120980762 0.0245 0.005); radius 0.001; }
+  pin20 { type searchableCylinder; point1 (0.0120980762 0.0275 -0.001); point2 (0.0120980762 0.0275 0.005); radius 0.001; }
+  pin21 { type searchableCylinder; point1 (0.0120980762 0.0305 -0.001); point2 (0.0120980762 0.0305 0.005); radius 0.001; }
+  jetZone { type searchableBox; min (0.0055 0.016 -1); max (0.0085 0.035 1); }
+}
+castellatedMeshControls {
+  maxLocalCells 8000000; maxGlobalCells 30000000; minRefinementCells 0; maxLoadUnbalance 0.10;
+  nCellsBetweenLevels 3; features ();
+  refinementSurfaces { "pin.*" { level (1 1); patchInfo { type wall; inGroups (pins); } } }
+  resolveFeatureAngle 30;
+  refinementRegions { jetZone { mode inside; levels ((1e15 1)); } }
+  locationInMesh (0.0070123 0.0182637 0.0020149);
+  allowFreeStandingZoneFaces true;
+}
+snapControls { nSmoothPatch 3; tolerance 2.0; nSolveIter 60; nRelaxIter 5; nFeatureSnapIter 10;
+  implicitFeatureSnap true; explicitFeatureSnap false; multiRegionFeatureSnap false; }
+addLayersControls { relativeSizes true; layers { } expansionRatio 1.3; finalLayerThickness 0.4; minThickness 0.05;
+  nGrow 0; featureAngle 180; nRelaxIter 5; nSmoothSurfaceNormals 1; nSmoothNormals 3; nSmoothThickness 10;
+  maxFaceThicknessRatio 0.5; maxThicknessToMedialRatio 0.3; minMedialAxisAngle 90; nBufferCellsNoExtrude 0; nLayerIter 50; }
+meshQualityControls { #includeEtc "caseDicts/meshQualityDict"
+  nSmoothScale 4; errorReduction 0.75; relaxed { maxNonOrtho 75; } }
+mergeTolerance 1e-6;

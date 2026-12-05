@@ -1,0 +1,35 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application chtMultiRegionFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 600;
+deltaT 1.0; adjustTimeStep no; writeControl runTime; writeInterval 600; purgeWrite 1;
+writeFormat binary; writePrecision 8; timeFormat general; runTimeModifiable true;
+functions {
+  outletT { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation weightedAverage; fields (T); writeFields false; weightField phi; writeControl timeStep; writeInterval 10; log true; }
+  outletPhi { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation sum; fields (phi); writeFields false; writeControl timeStep; writeInterval 10; log true; }
+  inletP { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name inlet; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 10; log true; }
+  outletP { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 10; log true; }
+  coreTmax { type volFieldValue; libs (fieldFunctionObjects); region core; operation max; fields (T); writeFields false; writeControl timeStep; writeInterval 10; log true; }
+  coreTmin { type volFieldValue; libs (fieldFunctionObjects); region core; operation min; fields (T); writeFields false; writeControl timeStep; writeInterval 10; log true; }
+  coreTavg { type volFieldValue; libs (fieldFunctionObjects); region core; operation volAverage; fields (T); writeFields false; writeControl timeStep; writeInterval 10; log true; }
+  canTmax { type volFieldValue; libs (fieldFunctionObjects); region can; operation max; fields (T); writeFields false; writeControl timeStep; writeInterval 10; log true; }
+  timTmax { type volFieldValue; libs (fieldFunctionObjects); region tim; operation max; fields (T); writeFields false; writeControl timeStep; writeInterval 10; log true; }
+  sec_fluid { type surfaces; libs (sampling); region fluid; writeControl writeTime; surfaceFormat vtk;
+    formatOptions { vtk { format ascii; legacy true; } } fields (T); interpolationScheme cell;
+    surfaces { zch { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.0025); normal (0 0 1); } interpolate false; }
+               x90 { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0.38721 0 0); normal (1 0 0); } interpolate false; } } }
+  sec_plate { type surfaces; libs (sampling); region plate; writeControl writeTime; surfaceFormat vtk;
+    formatOptions { vtk { format ascii; legacy true; } } fields (T); interpolationScheme cell;
+    surfaces { zch { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.0025); normal (0 0 1); } interpolate false; }
+               x90 { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0.38721 0 0); normal (1 0 0); } interpolate false; } } }
+  sec_tim { type surfaces; libs (sampling); region tim; writeControl writeTime; surfaceFormat vtk;
+    formatOptions { vtk { format ascii; legacy true; } } fields (T); interpolationScheme cell;
+    surfaces { zch { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.0025); normal (0 0 1); } interpolate false; }
+               x90 { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0.38721 0 0); normal (1 0 0); } interpolate false; } } }
+  sec_can { type surfaces; libs (sampling); region can; writeControl writeTime; surfaceFormat vtk;
+    formatOptions { vtk { format ascii; legacy true; } } fields (T); interpolationScheme cell;
+    surfaces { zch { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.0025); normal (0 0 1); } interpolate false; }
+               x90 { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0.38721 0 0); normal (1 0 0); } interpolate false; } } }
+  sec_core { type surfaces; libs (sampling); region core; writeControl writeTime; surfaceFormat vtk;
+    formatOptions { vtk { format ascii; legacy true; } } fields (T); interpolationScheme cell;
+    surfaces { zch { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.0025); normal (0 0 1); } interpolate false; }
+               x90 { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0.38721 0 0); normal (1 0 0); } interpolate false; } } }
+}

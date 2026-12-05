@@ -1,0 +1,19 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions (
+  { name allFluid; type cellSet; action new; source zoneToCell; zones (solid); }
+  { name allFluid; type cellSet; action invert; }
+  { name fluidCells; type cellSet; action new; source regionToCell; set allFluid; nErode 0;
+    insidePoints ((0.00659102083 0.00440439583 0.00184264583)); }
+  { name pockets; type cellSet; action new; source cellToCell; sets (allFluid); }
+  { name pockets; type cellSet; action subtract; source cellToCell; sets (fluidCells); }
+  { name fluid; type cellZoneSet; action new; source setToCellZone; set fluidCells; }
+  { name solid; type cellZoneSet; action add; source setToCellZone; set pockets; }
+  { name h1; type faceSet; action new; source patchToFace; patch bottom; }
+  { name h1; type faceSet; action subset; source boxToFace; boxes ((0.0045 -2.60416667e-05 -0.00302604167) (0.0095 0.00252604167 -0.00297395833)); }
+  { name h2; type faceSet; action new; source patchToFace; patch bottom; }
+  { name h2; type faceSet; action subset; source boxToFace; boxes ((0.0045 0.00501395833 -0.00302604167) (0.0095 0.0100660417 -0.00297395833)); }
+  { name h3; type faceSet; action new; source patchToFace; patch bottom; }
+  { name h3; type faceSet; action subset; source boxToFace; boxes ((0.0205 -2.60416667e-05 -0.00302604167) (0.0255 0.00252604167 -0.00297395833)); }
+  { name h4; type faceSet; action new; source patchToFace; patch bottom; }
+  { name h4; type faceSet; action subset; source boxToFace; boxes ((0.0205 0.00501395833 -0.00302604167) (0.0255 0.0100660417 -0.00297395833)); }
+);

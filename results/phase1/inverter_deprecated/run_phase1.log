@@ -1,0 +1,60 @@
+# Phase 1 comparison at equal heat-sink pumping power W = 0.25 W/module (AC-110, 65 C, 113 W/die)
+
+## Best feasible design per candidate (W_ref = 0.25 W/module)
+| cand | geometry [mm] | Q [L/min/mod] | dp [kPa] | W [W/mod] | R''cond | R''conv | R''j-f (brief) | Tj,max [C] | dT dies [K] |
+|---|---|---|---|---|---|---|---|---|---|
+| A | d=0.75, ST=1.75, SL=1.5155, Hf=6.0 | 3.33 | 2.59 | 0.144 | 5.45 | 8.46 | 15.0 | 132.8 | 3.3 |
+| B | dj=2.5, H=2.5 | 3.33 | 2.19 | 0.121 | 5.45 | 26.40 | 32.6 | 212.3 | 0.0 |
+| C1 | dj=2.5, d=0.75, ST=1.75, SL=1.5155, Hf=6.0, r0=2.5 | 3.33 | 2.24 | 0.124 | 5.45 | 14.14 | 20.3 | 156.8 | 0.0 |
+| C2 | n_in=1, ws=1.0, d=0.75, ST=1.75, SL=1.5155, Hf=6.0 | 3.33 | 0.75 | 0.041 | 5.45 | 12.80 | 19.0 | 150.8 | 0.0 |
+| D | d=2.0, ST=3.0, SL=2.5981, Hf=6.0, x_out=0.3 | 0.67 | 6.44 | 0.072 | 5.45 | 3.18 | 8.6 | 104.0 | 0.0 |
+
+Sensitivity W=0.05: ranking by Tj,max = ['A', 'C2', 'C1', 'B']  A:139C, C2:151C, C1:162C, B:230C
+
+Sensitivity W=0.77 (DOE dp x flow cap): ranking by Tj,max = ['A', 'C2', 'C1', 'B']  A:133C, C2:151C, C1:157C, B:212C
+
+Sensitivity T_in=40C: ranking by Tj,max = ['A', 'C2', 'C1', 'B']  A:107C, C2:125C, C1:131C, B:198C
+
+Sensitivity T_in=85C: ranking by Tj,max = ['A', 'C2', 'C1', 'B']  A:154C, C2:171C, C1:177C, B:226C
+
+Sensitivity Q_die=172W: ranking by Tj,max = ['A', 'C2', 'C1', 'B']  A:167C, C2:192C, C1:201C, B:288C
+
+Sensitivity AC-122: ranking by Tj,max = ['A', 'C2', 'C1', 'B']  A:135C, C2:152C, C1:158C, B:208C
+
+Sensitivity filter: gap>=0.5mm: ranking by Tj,max = ['A', 'C2', 'C1', 'B']  A:121C, C2:124C, C1:128C, B:212C
+
+## Same geometries at equal flow = 3.33 L/min/module
+| cand | geometry [mm] | Q [L/min/mod] | dp [kPa] | W [W/mod] | R''cond | R''conv | R''j-f (brief) | Tj,max [C] | dT dies [K] |
+|---|---|---|---|---|---|---|---|---|---|
+| A | d=0.75, ST=1.75, SL=1.5155, Hf=6.0 | 3.33 | 2.59 | 0.144 | 5.45 | 8.46 | 15.0 | 132.8 | 3.3 |
+| B | dj=2.5, H=2.5 | 3.33 | 2.19 | 0.121 | 5.45 | 26.40 | 32.6 | 212.3 | 0.0 |
+| C1 | dj=2.5, d=0.75, ST=1.75, SL=1.5155, Hf=6.0, r0=2.5 | 3.33 | 2.24 | 0.124 | 5.45 | 14.14 | 20.3 | 156.8 | 0.0 |
+| C2 | n_in=1, ws=1.0, d=0.75, ST=1.75, SL=1.5155, Hf=6.0 | 3.33 | 0.75 | 0.041 | 5.45 | 12.80 | 19.0 | 150.8 | 0.0 |
+
+## Decision matrix (1-5, weighted)
+| criterion | weight | A | B | C1 | C2 | D |
+|---|---|---|---|---|---|---|
+| Tjmax | 0.25 | 4.37 | 1.00 | 2.45 | 2.94 | 5.00 |
+| uniformity | 0.10 | 3.67 | 5.00 | 5.00 | 5.00 | 5.00 |
+| dp | 0.10 | 3.96 | 4.13 | 4.11 | 4.70 | 2.42 |
+| clogging | 0.15 | 2.00 | 5.00 | 3.00 | 2.00 | 2.00 |
+| manufacturing | 0.15 | 4.00 | 5.00 | 3.00 | 2.00 | 1.00 |
+| insulation | 0.10 | 4.00 | 4.00 | 4.00 | 4.00 | 3.00 |
+| cost | 0.15 | 4.00 | 5.00 | 3.00 | 2.00 | 1.00 |
+| **total** | 1.00 | **3.76** | **0.00** | **3.27** | **3.00** | **2.89** |
+(total = 0 when T_j,max > 175 C)
+
+Random-weight (Dirichlet, n=5000) win share: {'A': '68%', 'B': '0%', 'C1': '26%', 'C2': '4%', 'D': '2%'}
+Scenario baseline: A 3.76, C1 3.27, C2 3.00, D 2.89, B 0.00
+Scenario thermal-first: A 3.91, D 3.44, C1 3.19, C2 3.15, B 0.00
+Scenario reliability-first: A 3.52, C1 3.33, C2 2.91, D 2.59, B 0.00
+Scenario cost-first: A 3.84, C1 3.23, C2 2.76, D 2.24, B 0.00
+
+Ceramic-free C1: t_s=1.0mm R''=17.35 Tj=143.4; t_s=1.5mm R''=17.61 Tj=144.6; t_s=2.0mm R''=17.96 Tj=146.2; t_s=3.0mm R''=18.68 Tj=149.4
+
+Ceramic-free C2: t_s=1.0mm R''=16.01 Tj=137.3; t_s=1.5mm R''=16.27 Tj=138.5; t_s=2.0mm R''=16.62 Tj=140.1; t_s=3.0mm R''=17.34 Tj=143.4
+
+Ceramic-free A: t_s=1.0mm R''=12.04 Tj=119.4; t_s=1.5mm R''=12.3 Tj=120.6; t_s=2.0mm R''=12.65 Tj=122.2; t_s=3.0mm R''=13.37 Tj=125.4
+
+Winner (baseline weights): A. Wrote results/phase1.json
+exit 0

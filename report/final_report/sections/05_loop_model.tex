@@ -1,0 +1,81 @@
+\section{Loop model and flow split}\label{sec:loop}
+\subsection{Equations}\label{sec:loop-eq}
+The loop is solved as a steady chain of heat balances with $C(\dot V)=\rho c_p\dot V$, AC-110 properties taken at the local
+temperature. In flow order, for a battery inlet $T_\mathrm{bat,in}$:
+\begin{align}
+T_\mathrm{inv,in}&=T_\mathrm{bat,in}+Q_\mathrm{batt}/C(V_\mathrm{bat}) &&\text{battery}\label{eq:lbat}\\
+T_\mathrm{inv,out}&=T_\mathrm{inv,in}+Q_\mathrm{inv}/C(V) &&\text{inverter}\label{eq:linv}\\
+T_\mathrm{m,in}&=\left(xV\,T_\mathrm{inv,out}+V_b\,T_\mathrm{inv,in}\right)/V_m &&\text{motor inlet mixing}\label{eq:lmix}\\
+T_\mathrm{m,out}&=T_\mathrm{m,in}+Q_\mathrm{mot}/C(V_m) &&\text{motor}\label{eq:lmot}\\
+T_\mathrm{rad,out}&=T_\mathrm{amb}+(T_\mathrm{m,out}-T_\mathrm{amb})\,e^{-UA/C(V_m)} &&\text{radiator}\label{eq:rad-model}\\
+T_\mathrm{ch,out}&=\left(V_\mathrm{bat}T_\mathrm{bat,in}-V_mT_\mathrm{rad,out}\right)/V_c &&\text{merge}\label{eq:lmerge}\\
+Q_\mathrm{ch}&=C(V_c)\,(T_\mathrm{inv,out}-T_\mathrm{ch,out})\le Q_\mathrm{max}(T_\mathrm{evap}=0~^\circ\mathrm C) &&\text{chiller}\label{eq:lch}\\
+\mathrm{COP}&=0.445\,\frac{T_\mathrm{evap}}{T_\mathrm{amb}+15~\mathrm K-T_\mathrm{evap}},\qquad W_\mathrm{comp}=\frac{Q_\mathrm{ch}}{\mathrm{COP}}&&\text{compressor}\label{eq:chiller-model}
+\end{align}
+Temperatures in \cref{eq:chiller-model} are in kelvin. \Cref{eq:rad-model} uses an effective $UA$ evaluated at the catalogue air flow (for the HYDAC fan $C_\mathrm{air}\approx735$~W/K against $C_\mathrm{oil}=237$~W/K, so $C_r\approx0.32$--$0.54$ rather than $\approx0$), with
+$UA=384\,(V_m/10~\mathrm{L\,min^{-1}})^{0.329}$~W/K from a lower-bound fit to the HYDAC OK-ELD cooler family \cite{hydac} (D92), and assumes unpreheated ambient air at $T_\mathrm{amb}$ (a parallel or upstream front-end air path, without A/C condenser preheat; \cref{sec:error,sec:conclusion}). $Q_\mathrm{max}$ comes from the plate model of the chiller, and $T_\mathrm{evap}$ is the evaporating
+temperature at which it delivers exactly $Q_\mathrm{ch}$. Note that \cref{eq:lmix,eq:lmerge} mix streams by volumetric flow rather than capacity rate $C=\rho c_p\dot V$: by the \cref{sec:fluid} property laws, $\rho c_p$ varies by $\approx7$~\% across 15--80~$^\circ$C (and by 3.7~\% between the 14.9 and 48.8~$^\circ$C merge streams), so the volumetric merge places the battery inlet $\approx0.3$~K too low (non-conservative for chiller duty). In addition, $C(V_m)$ is evaluated at the motor inlet for both motor and radiator, and pump electrical heating ($\sim30$--59~W) is omitted from the thermal balance. The 0.2--0.3~\% heat-balance residual reported below reflects the differing node temperatures at which $C$ is evaluated in each component and does not reveal the volumetric-merge error.
+
+\paragraph{Constraints.}
+Motor outlet $\le100~^\circ$C; motor inlet $\le85~^\circ$C; $8\le V_m\le10$~L/min; spray $\Delta p\le13.8$~kPa; inverter
+inlet $\le65~^\circ$C; $T_j\le150~^\circ$C (D97; it changes no selected point); chiller capacity; pump outlet $\le170$~kPa (relief V4); speed of P1 and of a running P2 within the data-sheet range
+250--3500~rpm (P2 may be off).
+
+\paragraph{Search.}
+$x=0$--0.99 and $V_b=0$--10~L/min in steps of 0.5~L/min; the objective is the least auxiliary power (compressor and both pumps).
+
+\subsection{Worked example: sizing point, 100~kW and 40~$^\circ$C}\label{sec:loop-worked}
+The optimum is $x=0$ and $V_b=8.0$~L/min: all inverter flow goes through the chiller and the motor runs on boost oil.
+The capacity rates are 532~W/K for 18~L/min at 35~$^\circ$C, 297~W/K for 10~L/min and 237~W/K for 8~L/min near 40~$^\circ$C.
+\begin{table}[H]\centering\small
+\caption{Sizing point step by step (\code{loop\_model.json}, \code{best.peak\_40}); heat loads from \cref{sec:loads}.}\label{tab:worked}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}X}
+\toprule Step & Value \\ \midrule
+Battery, \cref{eq:lbat} & $T_\mathrm{inv,in}=30+4046/532=37.6~^\circ$C \\
+Inverter, \cref{eq:linv} & $T_\mathrm{inv,out}=37.6+844/297=40.4~^\circ$C \\
+Motor, 8~L/min of boost oil, \cref{eq:lmot} & $T_\mathrm{m,in}=37.6~^\circ$C, $T_\mathrm{m,out}=37.6+9994/237=79.7~^\circ$C ($\le100$) \\
+Radiator, \cref{eq:rad-model} & $UA=384\cdot0.8^{0.329}=357$~W/K, NTU $=1.51$, $\epsilon=0.78$; $T_\mathrm{rad,out}=40+39.7\cdot0.222=48.8~^\circ$C; $Q_\mathrm{rad}=7.33$~kW \\
+Chiller outlet for 30~$^\circ$C, \cref{eq:lmerge} & $T_\mathrm{ch,out}=(18\cdot30-8\cdot48.8)/10=14.9~^\circ$C \\
+Chiller duty, \cref{eq:lch} & $Q_\mathrm{ch}=297.6\cdot(40.4-14.9)=7.59$~kW \\
+Capacity at 0~$^\circ$C (77 plates, 1.0~mm gap, NTU 1.32, $\epsilon$ 0.73) & $Q_\mathrm{max}=8.66$~kW, margin 14.2~\% \\
+Compressor, \cref{eq:chiller-model} & $T_\mathrm{evap}=5.1~^\circ$C, COP $=0.445\cdot278.3/(328.15-278.3)=2.48$, $W_\mathrm{comp}=3.06$~kW \\
+Heat balance & $Q_\mathrm{rad}+Q_\mathrm{ch}=14.92$~kW against 14.88~kW of load ($+0.23$~\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{All cases}\label{sec:loop-cases}
+\begin{table}[H]\centering\scriptsize
+\caption{All drive cases with the default models (indexed by inverter AC output $P_\mathrm{ac}$; shaft powers 50.6, 90.0 and 135.4~kW); every case closes. The heat balance is within 0.3~\%.
+Flows are motor / chiller / battery. The 150~kW rows carry the battery heat of the 30~s pulse (55~kW). Auxiliary power $W_\mathrm{aux}$ covers compressor and pumps (excludes the constant 0.30~kW radiator fan\protect\footnotemark). $T_j$ is the scaling-law value (\cref{eq:inv-tj}); at the sizing point conjugate CFD gives 75.4~$^\circ$C (\cref{app:inv-loopcheck}). At 55~kW, 25~$^\circ$C the 0.73~kW chiller duty at $T_\mathrm{evap}=23.6~^\circ$C ($\mathrm{COP}\approx8.0$, 16~K lift) lies below a typical e-compressor's minimum turndown and extrapolates constant $\eta_\mathrm{II}$; in hardware the compressor would cycle or run radiator-only.}\label{tab:cases}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule Case & $x$/$V_b$ & Flows & $T_m$ in$\to$out & $Q_\mathrm{rad}$ & $Q_\mathrm{ch}$/$Q_\mathrm{max}$ & $T_\mathrm{evap}$ & $W_\mathrm{comp}$ & $W_\mathrm{aux}$ & $T_j$ \\
+ & & [L/min] & [$^\circ$C] & [kW] & [kW] & [$^\circ$C] & [W] & [W] & [$^\circ$C] \\ \midrule
+55~kW, 25~$^\circ$C & 0.80/0 & 8/2/10 & 36.1$\to$54.6 & 5.45 & 0.73/2.07 & 23.6 & 91 & 121 & 50.3 \\
+55~kW, 40~$^\circ$C & 0/8.0 & 8/10/18 & 32.7$\to$51.2 & 2.06 & 4.12/7.24 & 14.8 & 1290 & 1349 & 48.0 \\
+100~kW, 25~$^\circ$C & 0.25/5.5 & 8/7.5/15.5 & 39.7$\to$81.7 & 10.49 & 4.43/7.34 & 16.8 & 798 & 845 & 74.7 \\
+\textbf{100~kW, 40~$^\circ$C} & 0/8.0 & 8/10/18 & 37.6$\to$79.7 & 7.33 & 7.59/8.66 & 5.1 & 3055 & 3113 & 73.4 \\
+150~kW, 25~$^\circ$C & 0.10/7.0 & 8/9/17 & 33.5$\to$95.2 & 12.93 & 4.69/7.62 & 14.9 & 917 & 971 & 99.9 \\
+150~kW, 40~$^\circ$C & 0/8.0 & 8/10/18 & 32.7$\to$94.4 & 10.02 & 7.62/8.14 & 2.5 & 3260 & 3318 & 99.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\footnotetext{Totals including the fan, in the row order of \cref{tab:cases}: 421, 1649, 1145, 3413, 1271 and 3618~W. At 55~kW and 25~$^\circ$C the fan is 2.5 times the listed auxiliary power.}
+
+\subsection{Discussion}\label{sec:loop-disc}
+\begin{itemize}
+\item With the default models every case closes at 25 and 40~$^\circ$C, including 150~kW held steady with the battery heat of the 30~s pulse (55~kW; about 7~\%
+chiller margin at 40~$^\circ$C). With the full battery heat, 150~kW is not a steady state at 40~$^\circ$C (chiller at
+capacity after 5.5~min, battery inlet 32.6~$^\circ$C at 30~min; \cref{sec:p150}). Under the safe-use rule (\cref{sec:error}), with every model pessimistic, 55~kW and 100~kW
+at 25~$^\circ$C still hold the 30~$^\circ$C battery inlet; 100~kW at 40~$^\circ$C holds every thermal hard limit within 1~K under this pessimistic stack, which is not a formal bound (\cref{sec:error}), but not the 30~$^\circ$C target
+(battery inlet 38.0~$^\circ$C, hottest cell core 51.0~$^\circ$C, motor outlet 99.17~$^\circ$C, 0.8~K below its self-chosen surrogate limit and comparable to the unmodelled biases of \cref{sec:error}; battery coolant rise 10.1~K, above the 10~K default-model cap of \cref{app:flowpath}); 150~kW has no pessimistic steady state and is safe only as a time-limited event (\cref{sec:p150}).
+\item $T_j\le100~^\circ$C in every case by the scaling law (73.4~$^\circ$C at the sizing point, against 75.4~$^\circ$C from conjugate CFD), about 50~K below the 150~$^\circ$C target.
+\item Role of the split: the motor is fed with cool battery oil by P2. At 40~$^\circ$C the optimum then sends all
+inverter flow through the chiller ($x=0$); at 25~$^\circ$C, where the radiator is cheap, 10--80~\% of the inverter flow goes
+to the motor branch and the boost pump runs less (off at 55~kW). The radiator takes 33--88~\% of the heat because the motor outlet
+(51--95~$^\circ$C) is well above ambient.
+\item Cost of the 8~L/min motor flow: at 55~kW and 40~$^\circ$C, the cool motor inlet leaves only 51~$^\circ$C at
+the radiator inlet, so the radiator rejects 2.06~kW and the compressor draws 1290~W. Without the 8~L/min motor-flow floor
+the motor would run at 2.4~L/min and the compressor at 526~W (\code{loop\_model.json}). We keep the rating condition of the motor.
+\end{itemize}
