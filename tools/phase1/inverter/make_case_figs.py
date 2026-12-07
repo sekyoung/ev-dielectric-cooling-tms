@@ -13,7 +13,8 @@ Planes per family (domain bounds from system/blockMeshDict, offsets of 0.5 % kee
   G_*    : y = W/2 (x-z along the flow) and x = L/2 (y-z cross-section)
   other  : y mid and x mid (generic)
 Field data must still be on disk (decomposed): local cases in cfd/<case>, desktop cases in ~/thermocfd/<case> on
-the desktop (use --desktop; the samples are copied back). Runs reconstructPar -latestTime first (serial, one core).
+the desktop (use --desktop; the samples are copied back).
+(12-05: desktop ~/thermocfd archived to jinjuserver:/data/thermocfd_desktop; rsync the case back first.) Runs reconstructPar -latestTime first (serial, one core).
 Output: report/phase1/inverter/figs/cfd_cases/<case>_<plane>.png
 Usage: .venv/bin/python tools/phase1/inverter/make_case_figs.py <case> [--desktop] [--zoom a0,a1,b0,b1 (mm, mesh panel)] [--plot-only]
 """

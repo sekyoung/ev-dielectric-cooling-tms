@@ -10,6 +10,7 @@ n=\frac{v}{3.6\,r}\,\frac{60}{2\pi}\,G ,
 with $v$ in km/h and $r$ in m. $G=9.07$ (selected from the published BorgWarner eGearDrive 31-03 ratio range 6.54--9.07, a single-speed reducer sold with HVH motors; to be confirmed against the OEM datasheet) and $r=0.355$~m (tyre class of the Hyundai
 Ioniq~5 RWD, dynamic radius estimated from 235/55R19 and 255/45R20) give 67.8~rpm per km/h. The case speeds are assumptions
 (D79): 55~kW at 90~km/h, i.e.\ 6099~rpm; 100 and 150~kW at 120~km/h, i.e.\ 8133~rpm.
+The powers are rating points, not road loads: 55~kW is the DOE continuous power \cite{doe2017} and 100 and 150~kW are the DOE peak powers \cite{doe2017,doe2024}, which the 2024 roadmap defines as peak power for 30~s \cite{doe2024}. The 55~kW case is therefore not a level-road cruise but a sustained high load (for example a long grade, or a continuous-rating test) at an assumed speed; the speeds only fix the motor speed and hence the iron loss.
 
 \begin{table}[H]\centering\small
 \caption{Effect of the gear ratio on the motor loss at 120~km/h, default motor model, holding \emph{mechanical shaft power} fixed at 100 and 150~kW
@@ -32,7 +33,7 @@ The loss law of the HVH250-090 model, fitted to digitised efficiency maps \cite{
 \begin{equation}\label{eq:motor-loss}
 P_\mathrm{loss}=c_0+k_cT^2+k_h\omega+k_e\omega^2+k_w\omega^3+k_\mathrm{Fe}T\omega^2 ,
 \end{equation}
-with the torque $T$ in N\,m. The default coefficients are the BorgWarner-map fit times 1.344 (D78; fitted on the loss since
+with the torque $T$ in N\,m (here $T$ is torque, not temperature) and the angular speed $\omega$ in rad/s. The six terms are a constant loss $c_0$, copper loss $k_cT^2$, hysteresis $k_h\omega$ and eddy-current $k_e\omega^2$ no-load iron loss, windage $k_w\omega^3$, and a load-dependent iron loss $k_\mathrm{Fe}T\omega^2$; the fit is non-negative least squares on the loss (\cref{app:models-motor}). The default coefficients are the BorgWarner-map fit times 1.344 (D78; fitted on the loss since
 D103): $c_0=151$~W, $k_c=0.0481$~W/(N\,m)$^2$, $k_h=k_e=0$, $k_w=2.52\times10^{-6}$~W\,s$^3$,
 $k_\mathrm{Fe}=1.011\times10^{-4}$~W\,s$^2$/(N\,m). The inverter AC output $P_\mathrm{ac}$ is the motor input, and
 $P_\mathrm{mech}=P_\mathrm{ac}-P_\mathrm{loss}(P_\mathrm{mech}/\omega,\omega)$ is solved iteratively. All motor loss is
@@ -45,16 +46,16 @@ $P_\mathrm{loss}=9.99$~kW and $\eta=90.0$~\% (prototype assumption: 5.00~kW at $
 
 \subsection{Inverter loss and junction temperature}\label{sec:loads-inv}
 The inverter has six switches, each represented by three of our 18 dies with the data of the Infineon FS03MR12A6MA1B module
-\cite{infineon_hpd_sic}; sinusoidal PWM with $f_\mathrm{sw}=10$~kHz, $m=0.9$ and $\cos\phi=0.9$ (assumed). Per switch,
+\cite{infineon_hpd_sic}; sinusoidal pulse-width modulation (PWM) with switching frequency $f_\mathrm{sw}=10$~kHz (D79), modulation index $m=0.9$ (ratio of the phase-voltage amplitude to $V_\mathrm{dc}/2$) and power factor $\cos\phi=0.9$, all three assumed. Per switch,
 \begin{align}
 \hat I&=\frac{\sqrt2\,P_\mathrm{ac}}{3V_\mathrm{ph}\cos\phi},\qquad V_\mathrm{ph}=\frac{mV_\mathrm{dc}}{2\sqrt2},\label{eq:ipk}\\
 P_\mathrm{sw,tot}&=\underbrace{\frac{R_\mathrm{DS(on)}(T_j,\hat I/2)\,\hat I^2}{4}}_\text{conduction}
 +\underbrace{f_\mathrm{sw}\!\left(\frac{a\hat I}{\pi}+\frac{b\hat I^2}{4}\right)\!\left(\frac{V_\mathrm{dc}}{600}\right)^{1.3}}_\text{switching}
 +\underbrace{f_\mathrm{sw}E_\mathrm{rec}\frac{\hat I/\pi}{400}\frac{V_\mathrm{dc}}{600}}_\text{recovery}.\label{eq:pswitch}
 \end{align}
-Conduction assumes synchronous rectification; $a=86.07~\mu$J/A and $b=21.84$~nJ/A$^2$ fit $E_\mathrm{on}+E_\mathrm{off}=aI+bI^2$ on the 150~$^\circ$C data-sheet chart, and $E_\mathrm{rec}=4.7$~mJ at 400~A (\cref{app:models-inv}).
+Each switch carries one half-wave of the sinusoidal phase current $i=\hat I\sin\theta$. Conduction assumes synchronous rectification (the MOSFET channel, not its body diode, carries the reverse current), so the switch conducts over a half cycle and its cycle mean of $i^2$ is $\hat I^2/4$; $R_\mathrm{DS(on)}$ is read at the representative current $\hat I/2$. The switching energy is averaged the same way: the cycle mean of $|i|$ is $\hat I/\pi$ and of $i^2$ is $\hat I^2/4$. The data-sheet energies are measured at 600~V and 400~A, hence those reference values; the voltage exponent 1.3 is assumed (four Wolfspeed SiC modules give 1.21--1.43, \cref{app:models-family}), and the recovery energy is scaled linearly in current and voltage (assumed). $a=86.07~\mu$J/A and $b=21.84$~nJ/A$^2$ fit $E_\mathrm{on}+E_\mathrm{off}=aI+bI^2$ on the 150~$^\circ$C data-sheet chart, and $E_\mathrm{rec}=4.7$~mJ at 400~A (\cref{app:models-inv}).
 The junction temperature scales the module CFD point of the \code{jetc} cooler (152.5~$^\circ$C at 65~$^\circ$C inlet and
-113.4~W per die) with exponents carried over from our Phase~1 correlation and 3-D finite-difference sensitivity study of the pin cooler (\code{sens\_AE\_fd.json}):
+113.4~W per die) with exponents carried over from our Phase~1 correlation and 3-D finite-difference sensitivity study of the pin cooler (\code{sens\_AE\_fd.json}); they have not been refitted to the \code{jetc} points, and \cref{app:inv-loopcheck} measures the resulting error against two \code{jetc} CFD runs at loop conditions:
 \begin{equation}\label{eq:inv-tj}
 T_j=65+87.5\left(\frac{Q_\mathrm{die}}{113.4}\right)^{0.968}+1.053\,(T_\mathrm{in}-65)\qquad[^\circ\mathrm C,\ \mathrm W],
 \end{equation}
@@ -69,23 +70,21 @@ terms $a\hat I/\pi$ and $b\hat I^2/4$), and recovery 10.3~W, i.e.\ 140.6~W per s
 \textbf{$Q_\mathrm{inv}=0.844$~kW} (843.8~W, $\eta=99.16$~\%, 46.9~W per die).
 
 \subsection{Battery heat}\label{sec:loads-batt}
-The pack delivers $P_\mathrm{dc}=P_\mathrm{ac}+Q_\mathrm{inv}$. With the pack open-circuit voltage and the steady
-voltage-drop resistance $R$ ($R_0+R_1=1.69$~m$\Omega$ per cell at 25~$^\circ$C),
+The battery model has two separately fitted parts (\cref{app:models-batt}). \emph{Stage~1} is the heat law \cref{eq:bat-heat}, fitted to the energy each measured discharge delivers short of the slow C/10 run (the shortfall is heat). \emph{Stage~2} is a voltage model, open-circuit voltage minus an ohmic resistance $R_0$ and one resistance--capacitance pair $R_1C_1$ (polarisation), fitted to the delivered energy, runtime and surface temperature; it is used only to find the current. The pack delivers $P_\mathrm{dc}=P_\mathrm{ac}+Q_\mathrm{inv}$. With the pack open-circuit voltage $V_\mathrm{ocv}$ and Stage~2's steady voltage-drop resistance $R$ ($R_0+R_1=1.69$~m$\Omega$ per cell at 25~$^\circ$C), the current follows from $P_\mathrm{dc}=I(V_\mathrm{ocv}-IR)$:
 \begin{equation}\label{eq:current}
 I=\frac{V_\mathrm{ocv}-\sqrt{V_\mathrm{ocv}^2-4RP_\mathrm{dc}}}{2R}.
 \end{equation}
-The heat per cell is an ohmic plus a Butler--Volmer overpotential term, fitted to the energy shortfall of the 13 discharges
-published by Batemo for the BYD Blade 2.0 \cite{batemo_blade2} (7 of 7 points used within 4~\%):
+The heat per cell is an ohmic term plus a Butler--Volmer overpotential term (the extra voltage needed to drive the electrode reaction, which grows like $\mathrm{asinh}$ of the current), fitted to the energy shortfall of the Batemo discharges of the BYD Blade 2.0 \cite{batemo_blade2}: of the 13 published constant-power discharges, the seven of 70--563~A ($P\le1.7$~kW per cell) that deliver about the full charge give a heat value, and all seven are matched within 4~\% (the others stop at the voltage cut-off, so their shortfall is not heat):
 \begin{equation}\label{eq:bat-heat}
 q=\left(R_hI^2+bI\,\mathrm{asinh}\frac{I}{I_0}\right)\exp\!\left[\frac{E_a}{R_g}\left(\frac1T-\frac1{298.15}\right)\right],
 \end{equation}
-$R_h=0.0726$~m$\Omega$, $b=77.3$~mV, $I_0=59.6$~A, $E_a=20.4$~kJ/mol, $R_g$ the gas constant. The cell temperature is taken
-as the battery inlet plus 2~K, 32~$^\circ$C (assumption; factor 0.828).
+$R_h=0.0726$~m$\Omega$, $b=77.3$~mV, $I_0=59.6$~A, $E_a=20.4$~kJ/mol, $R_g$ the gas constant, $T$ the cell temperature in kelvin. The Arrhenius factor (resistance falls as the cell warms) uses $E_a$ from the measured $-20$/25~$^\circ$C resistance ratio of \cite{wu2021}; being a resistance ratio, the same factor also scales $R$ in \cref{eq:current}. The cell temperature is taken
+as the battery inlet plus 2~K, 32~$^\circ$C (assumption; factor 0.828). This is below the pack-mean cell temperature that the model's own thermal path gives at the sizing point, $30+7.6/2+4.05~\mathrm{kW}/(3.18~\mathrm{kW/K})\approx35~^\circ$C (\cref{app:models-batt}), so the Arrhenius credit taken is the smaller one.
 
 \paragraph{Worked example.}
-$P_\mathrm{dc}=100.84$~kW, $V_\mathrm{ocv}=200\cdot3.269=653.8$~V, $R=200\cdot1.69~\mathrm{m}\Omega\cdot0.828=0.280~\Omega$,
+$P_\mathrm{dc}=100.84$~kW, $V_\mathrm{ocv}=200\cdot3.269=653.8$~V (3.269~V is the 50~\% state-of-charge value of the assumed generic LFP open-circuit-voltage table, 3.27~V, plus the fitted offset $-1.3$~mV; \code{OCV\_LFP} in \code{component\_models.py}), $R=200\cdot1.69~\mathrm{m}\Omega\cdot0.828=0.280~\Omega$,
 so $I=166.1$~A and the terminal voltage is 607~V. Per cell $q=(2.00+22.41)\cdot0.828=20.2$~W, hence
-\textbf{$Q_\mathrm{batt}=4.05$~kW}. Thermodynamic consistency requires $Q_\mathrm{irr}=I(V_\mathrm{ocv}-V_\mathrm{term})$ (up to the small entropic term of LFP), whereas Stage~2's effective voltage-drop resistance ($R_0+R_1=1.69$~m$\Omega$, fitted across all 13 discharges including high-power cutoffs, energy NRMSE 5.6~\%, max error 42.9~Wh; \cref{tab:fit-scores}) implies $I(V_\mathrm{ocv}-V_\mathrm{term})=7.73$~kW (\code{open\_items\_model.json}, \code{stage2\_voltage\_loss}). Both values cannot be physical at once: Stage~1 is the direct energy-balance measurement, so Stage~2's voltage drop at 166~A is a fit artefact that over-estimates current by $\approx4$~\% (166.1 against $\approx160$~A); this is conservative for current only, and its voltage loss is not used as heat because it contradicts the measured energy balance (\cref{sec:chain,app:models-batt}).
+\textbf{$Q_\mathrm{batt}=4.05$~kW}. Thermodynamic consistency requires the irreversible heat $Q_\mathrm{irr}=I(V_\mathrm{ocv}-V_\mathrm{term})$ (up to the small reversible, entropic heat of LFP), whereas Stage~2's effective voltage-drop resistance ($R_0+R_1=1.69$~m$\Omega$, fitted across all 13 discharges including high-power cutoffs, energy normalised root-mean-square error (NRMSE) 5.6~\%, max error 42.9~Wh; \cref{tab:fit-scores}) implies $I(V_\mathrm{ocv}-V_\mathrm{term})=7.73$~kW (\code{open\_items\_model.json}, \code{stage2\_voltage\_loss}). Both values cannot be physical at once: Stage~1 is the direct energy-balance measurement, so Stage~2's voltage drop at 166~A is a fit artefact that over-estimates current by $\approx4$~\% (166.1 against $\approx160$~A); this is conservative for current only, and its voltage loss is not used as heat because it contradicts the measured energy balance (\cref{sec:chain,app:models-batt}).
 
 \subsection{High-voltage wiring heat (not in the loop model)}\label{sec:loads-hv}
 We estimated the harness heat with an assumed harness: DC pack to inverter $2\times3$~m of 50~mm$^2$ copper; AC inverter to
@@ -112,7 +111,7 @@ contactors and fuse rated for 662~A over 10~min. This is open.
 
 \subsection{Heat loads of all cases}\label{sec:loads-all}
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Heat loads by inverter AC output $P_\mathrm{ac}$ (shaft powers 50.6, 90.0 and 135.4~kW; in brackets the prototype totals). $^\dagger$Outside both efficiency maps (extrapolated).}\label{tab:loads}
+\caption{Heat loads by inverter AC output $P_\mathrm{ac}$ (shaft powers 50.6, 90.0 and 135.4~kW; in brackets the prototype totals). $^\dagger$Outside both efficiency maps (extrapolated). The first 150~kW row is the design case of the first seconds of a 30~s peak, with the battery heat still that of the 55~kW state before it; \cref{sec:p150-steady} explains why.}\label{tab:loads}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xccccc@{}}
 \toprule Case & Motor & Motor $\eta$ / heat & Inverter $\eta$ / heat & Battery & Total \\
  & [rpm] & [\%] / [kW] & [\%] / [kW] & [kW] & [kW] \\ \midrule

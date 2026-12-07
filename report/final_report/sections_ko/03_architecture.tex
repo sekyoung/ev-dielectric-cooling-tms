@@ -2,7 +2,7 @@
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\textwidth]{td_loop.png}
 \caption{사이징점 100~kW, 40~$^\circ$C에서의 통합 AC-110 루프
-(\code{tools/phase2/total\_design/make\_td\_loop\_fig.py}). 전체 상세는 \cref{fig:pid}.}\label{fig:loop}
+(\code{tools/phase2/total\_design/make\_td\_loop\_fig.py}). 칠러의 ``$Q$ 7.59/8.66~kW''는 열량 / 용량이며, 온도는 $^\circ$C이다. $x=0$에서는 V1의 모터 포트에 유동이 없으므로 모터는 P2의 8~L/min만 받는다. 전체 상세는 \cref{fig:pid}.}\label{fig:loop}
 \end{figure}
 
 \subsection{구동 모드의 유로}\label{sec:arch-path}
@@ -28,6 +28,7 @@ $\rightarrow$ 라디에이터 HYDAC OK-ELD 4.5 $\rightarrow$ 합류.
 \item 혼합 M1(라디에이터 귀환을 펌프 흡입으로 연결)은 혼합 손실이 없어 10~K 상한에서 성립하는 케이스의 보조 동력을 1.1--3.4배 줄이지만 배터리 유량이 10~L/min으로 제한되고 그 케이스에서 배터리 온도 상승이 최대 9.6~K이다. 상한을 15~K로 하면 100~kW도 성립하며(40~$^\circ$C에서 3113 대비 1469~W) 이때 온도 상승은 14.4~K이다.
 \item 혼합 M0(선정)은 선정 하드웨어로 모든 구동 케이스가 성립하면서(기본 모델; 150~kW는 30~s 펄스의 배터리 발열 55~kW 적용) 배터리 오일 온도 상승을 $\le8.8$~K로 유지하는 유일한 토폴로지이며 그 대가로 칠러 혼합 손실이 생긴다.
 \end{itemize}
+10~K 상한은 출처가 있는 한계가 아니라 우리의 가정이다. 30~$^\circ$C 입구에서 배터리 출구를 \cref{tab:basis}의 셀 범위 상단인 40~$^\circ$C 이하로 유지한다. 따라서 M1 대신 M0를 고른 것은 이 상한에 대한 판단이다. 15~K로 하면 M1은 사이징점에서 보조 동력이 절반 미만이면 되며, 열린 선택지로 남아 있다(\cref{app:open}).
 
 \paragraph{냉매 루프.}
 과제 요구에 따라 냉매 루프(R-1234yf: 압축기, 응축기, 팽창 밸브, 칠러)는 AC-110 루프와 분리하며 두 유체는 칠러
@@ -53,7 +54,7 @@ $\rightarrow$ 라디에이터 HYDAC OK-ELD 4.5 $\rightarrow$ 합류.
 \caption{계산 결과를 반영한 전체 배관 계장도(P\&ID)
 (\code{tools/phase2/total\_design/make\_td\_pid\_fig.py}; 수치는 \code{results/phase2/total\_design/loop\_model.json}).
 위: 사이징점(100~kW, 40~$^\circ$C)의 모든 구성품과 소형 부품, 절점 온도, 유량, 열부하, 압력 강하, 펌프 운전점,
-냉매 루프와 제약 조건 검사. 아래: 전체 케이스.}\label{fig:pid}
+냉매 루프와 제약 조건 검사. 아래: 전체 케이스. V2와 V5 태그는 폐기한 차량 탑재 급속 충전 부품(Track~1)의 것이어서 번호가 건너뛴다. V6 공기 빼기/배유 나사와 급속 충전 커플링은 그리지 않았다. P1 양정은 두 분기 압력 강하 중 큰 값을 쓴다(\cref{sec:dp}). V4 주석은 P1 출구 게이지 압력으로, P1 양정보다 0.5~kPa(스트레이너 F1) 낮다. ECU, BMS: \cref{tab:terms-abbrev}.}\label{fig:pid}
 \end{figure}
 \end{landscape}
 
@@ -63,8 +64,11 @@ $\rightarrow$ 라디에이터 HYDAC OK-ELD 4.5 $\rightarrow$ 합류.
 
 \paragraph{정상 제어.}
 \begin{itemize}
-\item 배터리 입구 30~$^\circ$C: 칠러 팽창 밸브(증발 온도)와 V1의 분배율 $x$.
+\item 배터리 입구 30~$^\circ$C(T1): 압축기 회전수(증발 온도)와 V1의 분배율 $x$. 칠러 팽창 밸브는 냉매 과열도를 유지한다.
+\item 주 유량 10~L/min: P1 회전수. PT 온도의 점도로 유량을 환산하고 PT 압력으로 170~kPa 릴리프 아래에 묶는다(냉시동은 이 한계에서 운전).
 \item 모터 유량 8~L/min: 승압 펌프 P2의 회전수.
+\item 배분: 분배율 $x$는 외기와 T2 측정값으로 라디에이터 모델에서 피드포워드로 정한다(\cref{sec:comp-sensors}). 그러면 P2가 $V_b=8~\mathrm{L/min}-xV$를 공급하고, T1 피드백은 압축기에 작용한다. V1 위치에서 $x$로의 대응에는 유량 측정이 없으며, 외기 측정값의 출처(차량 신호)는 아직 정하지 않았다.
+\item 라디에이터 팬: 주행 중 작동(\cref{tab:modes}).
 \item 워밍업: 모터 출구가 약 50~$^\circ$C에 이를 때까지 V3가 라디에이터를 우회시킨다.
 \end{itemize}
 \paragraph{고장 안전.}
@@ -75,6 +79,7 @@ $\rightarrow$ 라디에이터 HYDAC OK-ELD 4.5 $\rightarrow$ 합류.
 \item 급속 충전은 구동 펌프가 정지하고 충전기 커플링이 체결되며 충전 유로의 유동이 확인된 뒤에만 시작한다.
 차량 측의 절연·수분 센서가 충전기에서 돌아오는 AC-110을 검사한다(D73).
 \end{itemize}
+아직 설계하지 않은 것(미해결): 급속 충전 커플링의 유압 연결, 즉 어떤 밸브가 충전기 유량을 합류부, 칠러와 라디에이터 분기, 대기 개방 탱크에서 차단하는지(지금까지 기록은 충전기가 탱크 압력으로 돌려보낸다는 것만 정했다, D75); 그리고 자체 릴리프 밸브나 압력 센서가 없는 P2의 과압 한계.
 단일 부품 고장은 \cref{sec:materials}에서 계산한다.
 
 \bigskip

@@ -77,3 +77,15 @@ Rebuild any case with its generator (`generator` in `case_meta.json`, or the tab
 lattice away from the dies · `q…` = flow or heat flux as in the paper's own unit.
 
 The remote machines (`~/thermocfd/` on jinjuserver and desktop) stay flat: same case names, no topic folders.
+
+**12-05:** the desktop's `~/thermocfd/` (33 GB, full decomposed fields + figure VTK slices of the Phase 1 cases) was moved to
+`jinjuserver:/data/thermocfd_desktop/` (1 TB drive, checksum-verified) and deleted locally. The figure scripts that read
+`~/thermocfd/<case>` (`tools/phase1/inverter/make_case_figs.py`, `make_iso_fig.py`, `make_stack_fig.py`) need the case
+copied back first: `rsync -a <user>@<host>:/data/thermocfd_desktop/<case> ~/thermocfd/`. New desktop dispatches
+recreate `~/thermocfd/` as before.
+
+**12-05:** the untracked (git-ignored) part of this desktop's `cfd/` (6.2 GB: meshes, decomposed/time-step fields,
+figure VTKs) was moved to `jinjuserver:/data/thermoproject/cfd_desktop/` with the same `<topic>/<case>/` layout
+(checksum-verified, 12 377 files) and removed locally with `git clean -fdX cfd`. Restore a case with
+`rsync -a <user>@<host>:/data/thermoproject/cfd_desktop/<topic>/<case>/ cfd/<topic>/<case>/`; tracked set-up,
+logs and postProcessing stayed in place.

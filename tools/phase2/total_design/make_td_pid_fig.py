@@ -1,7 +1,7 @@
 """Full P&ID of the integrated AC-110 thermal management loop. Every number is read dynamically from
 results/phase2/total_design/loop_model.json and results/phase2/component_remodel/component_models.json.
 Top: sizing point (100 kW, 40 C ambient) with all components, valves (incl. P2 check valve CV and P1 isolation
-valve ISO), instrumentation (T1-T6, PT, dP, L/M), Thermal Control Unit (ECU) with dashed actuator signal lines,
+valve ISO), instrumentation (T1, T2, PT, dP, L; D112), Thermal Control Unit (ECU) with dashed actuator signal lines,
 and the separate R-1234yf refrigerant loop. Bottom: all steady-state drive cases.
 Writes figs/phase2/total_design/fig27_td_loop_pid.png (+ .pdf). Needs xelatex and pdftoppm.
 Run: .venv/bin/python tools/phase2/total_design/make_td_pid_fig.py
@@ -192,37 +192,25 @@ TEX = r"""\documentclass[border=6pt]{standalone}
 % T1: battery inlet
 \node[sns] (t1) at (1.55,6.25) {T1};
 \draw[ctrl, line width=0.65pt] (t1.west) -| (0.0,5.4);
-% T2: battery outlet
-\node[sns] (t2) at (2.75,1.15) {T2};
-\draw[ctrl, line width=0.65pt] (t2.south) -- (2.75,0.0);
-% L/M: tank level + moisture/dielectric
-\node[sns] (lm) at (4.45,1.45) {L/M};
+% L: tank level switch (moisture is checked at the charger interface, D73/D112)
+\node[sns] (lm) at (4.45,1.45) {L};
 \draw[ctrl, line width=0.65pt] (lm.south) -- (tank.north);
-\node[tl, text=ctrl, anchor=south] at (lm.north) {level / moist.};
-% PT: pressure after P1
-\node[sns] (pt) at (10.25,1.15) {PT};
-\draw[ctrl, line width=0.65pt] (pt.south) -- (10.25,0.0);
-% dP: F2 differential pressure
+\node[tl, text=ctrl, anchor=south] at (lm.north) {level};
+% PT: pressure + temperature after P1 (= battery outlet = inverter inlet, D112)
+\node[sns] (pt) at (8.95,1.55) {PT};
+\draw[ctrl, line width=0.65pt] (pt.south) -- (8.95,0.0);
+% dP: F2 clogging indicator
 \node[sns] (dpf) at (11.55,1.35) {$\Delta$P};
 \draw[ctrl, line width=0.65pt] (dpf.west) -| ($(f2.west)+(-0.22,0)$);
 \draw[ctrl, line width=0.65pt] (dpf.east) -| ($(f2.east)+(0.22,0)$);
-% T3: inverter inlet
-\node[sns] (t3) at (12.6,1.15) {T3};
-\draw[ctrl, line width=0.65pt] (t3.south) -- (12.6,0.0);
-% T4: inverter outlet
-\node[sns] (t4) at (17.25,1.15) {T4};
-\draw[ctrl, line width=0.65pt] (t4.south) -- (17.25,0.0);
-% T5: motor outlet
-\node[sns] (t5) at (23.75,4.95) {T5};
+% T2: motor outlet
+\node[sns] (t5) at (23.75,4.95) {T2};
 \draw[ctrl, line width=0.65pt] (t5.south) -- (23.75,3.8);
-% T6: radiator outlet
-\node[sns] (t6) at (30.55,4.95) {T6};
-\draw[ctrl, line width=0.65pt] (t6.south) -- (30.55,3.8);
 
 % ---------- Thermal Control Unit (ECU) & dashed actuator signals
 \node[ecu, minimum width=46mm] (ecu) at (13.65,-2.65) {%
   \textbf{Thermal Control Unit (ECU)}\\
-  Inputs: T1--T6, PT, $\Delta$P, L/M\\
+  Inputs: T1, T2, PT, $\Delta$P, L\\
   Outputs: P1, P2, ISO, V1, V3, Fan, Comp./EXV};
 
 % Signal lines (dashed teal) to P1, ISO, P2, V1, V3, Fan, Compressor, EXV
@@ -243,7 +231,7 @@ TEX = r"""\documentclass[border=6pt]{standalone}
 \textbf{Auxiliary power:} <<Waux>>\,W (comp.\ <<Wc>> + P1 <<W1>> + P2 <<W2>>).\\
 \textbf{$\Delta p$ [kPa]:} battery <<dpb>>, piping <<dppipe>>, F1 <<dpf1>>, F2 <<dpf2>>, P1 iso <<dpiso>>, inv.\ <<dpi>>, motor branch <<dpmb>>, chiller branch <<dpcb>> (P1 head = <<dptot>>\,kPa); P2 check <<dpchk>> (P2 head <<dpboost>>\,kPa).\\
 \textbf{Checks:} $T_{m,\mathrm{out}}\!\le\!100$\dC{} <<c_mout>>;\; $T_{m,\mathrm{in}}\!\le\!85$\dC{} <<c_min>>;\; $V_m\in[8,10]$\,L/min <<c_mflow>>;\; spray $\Delta p\!\le\!13.8$\,kPa <<c_mdp>>;\; $T_{i,\mathrm{in}}\!\le\!65$\dC{} <<c_inv>>;\; $Q_\mathrm{ch}\!\le\!Q_\mathrm{ch,max}$ <<c_cap>>;\; $p_\mathrm{P1}\!\le\!170$\,kPa <<c_rel>>;\; $T_j\!\le\!150$\dC{} \checkmark.\\
-\textbf{Instrumentation:} T1--T6 temperature; PT discharge pressure; $\Delta$P filter differential pressure; L/M tank level \& dielectric moisture. Fast charge couples externally to battery ports (P1 isolated by ISO, P2 stopped).};
+\textbf{Instrumentation (D112):} T1 battery inlet, T2 motor outlet; PT P1 discharge pressure and temperature; $\Delta$P F2 clogging indicator; L tank level. Module, winding and cell temperatures come from the inverter, motor and BMS sensors; moisture is checked at the charger interface. Fast charge couples externally to battery ports (P1 isolated by ISO, P2 stopped).};
 
 % ---------- all-case operating-point table (>= 7.5 pt at landscape text width)
 \node[anchor=north west, font=\fontsize{10.5}{12.6}\selectfont] at (-1.7,-6.75) {%

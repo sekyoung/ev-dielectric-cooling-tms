@@ -23,7 +23,7 @@ R''_{j\text{-}f}=\frac{(T_{j,\max}-T_{f,\mathrm{in}})A_\mathrm{die}}{Q_\mathrm{d
 \end{equation}
 where $\Delta T_\mathrm{coolant}$ is the local coolant temperature rise to the hottest die (smaller than the full-module rise for parallel slot feeding), and $\Rjf=R''_{j\text{-}f}/A_\mathrm{die}$ in K/W as defined in the brief. Pins, jets and lattices act only on
 $R''_\mathrm{conv}$ (through the heat-transfer coefficient and the wetted area, and, for jets, by placing the high
-coefficient under the die). The flow rate sets the caloric term. A dielectric coolant also allows the package term to be changed: the Si$_3$N$_4$ layer can be omitted because the fluid insulates \cite{moreno2022tpel}.
+coefficient under the die). The flow rate sets the caloric term, the coolant's own temperature rise $Q/(\dot m c_p)$. A dielectric coolant also allows the package term to be changed: the Si$_3$N$_4$ layer can be omitted because the fluid insulates \cite{moreno2022tpel}.
 The ceramic is the largest conduction term (\cref{tab:inv-stack} in \cref{app:inv-select}). In the three-dimensional finite-difference (FD) conduction solution of our module, replacing
 the DBC by a 3\,mm copper spreader lowers $T_{j,\max}$ of the pin cooler from 155.3 to 144.8\,\si{\celsius}, and the
 jet and slot candidates B and C2 gain about 9--11\,K. Package E is therefore used under every finalist. Its copper is
@@ -37,13 +37,13 @@ We evaluated the four families of the brief and two additions (geometries and de
 \item \textbf{B}, impinging jet: one round jet per die on a flat surface;
 \item \textbf{C}, jet\,+\,pillars: round jets on pins (C1, motivated by NREL's jet-impingement microfinned inverter cooler \cite{waye2014}), slot manifold over pins (C2), a three-jet-per-die hybrid
 micro-channel after Sung and Mudawar \cite{sung2008single} (``Sung-type''), and jets feeding a gyroid (\code{jetc});
-\item \textbf{D}, two-phase: flow boiling in pin channels (D, A2-Z, M2-Z) and subcooled hybrid jet boiling (E7),
+\item \textbf{D}, two-phase: flow boiling in pin channels (D, A2-Z, M2-Z) and subcooled hybrid jet boiling (E7), where A2 is the pin channel A run with boiling, M2 a manifold two-phase plate (inlet slot over each die column), E7 subcooled jet boiling on 4\,mm pins over 6\,mm copper, and the suffix -Z (-N) the fluid R-1336mzz(Z) (Novec~649),
 each in a separate refrigerant circuit at its own saturation state;
 \item \textbf{E}, the ceramic-free package above, and \textbf{F}, an additively manufactured copper gyroid
 (a triply periodic minimal surface lattice) after Kemerli et al.\ \cite{kemerli2025}.
 \end{itemize}
 The single-phase candidates share one basis: 100\,kW peak at 650\,V with an assumed inverter efficiency of 98\,\%
-(2.04\,kW; superseded in Phase 2 by datasheet losses), three modules of six $5\times5$\,mm SiC dies at 113\,W per die,
+(2.04\,kW, the value Osman et al.\ use \cite{osman2024}; DOE asks for $>97$\,\%; superseded in Phase 2 by datasheet losses, 47\,W instead of 113\,W per die, so this basis is about 2.4 times conservative in heat; the loop-point margins of all three feasible designs are in \cref{tab:inv-final3}), three modules of six $5\times5$\,mm SiC dies at 113\,W per die,
 a $30\times34$\,mm module footprint, AC-110 at an inlet of 65\,\si{\celsius} (properties at that temperature:
 $\rho=793.7$\,kg\,m$^{-3}$, $c_p=2307$\,J\,kg$^{-1}$K$^{-1}$, $k=0.1345$\,W\,m$^{-1}$K$^{-1}$, $\mu=3.36$\,mPa\,s,
 $\mathrm{Pr}=57.6$ \cite{ampcool}), and the U.S.\ DRIVE limits of 10\,L/min per inverter, 13.8\,kPa and 1\,mm
@@ -59,16 +59,16 @@ where we compare the hydraulic power $\Delta p\,\dot V$ ($\eta_\mathrm{pump}$ be
 As a worked example, one module at 3.33\,L/min has $\dot m=0.044$\,kg/s and, with $6\times113=678$\,W, a coolant rise
 of 6.7\,K.
 
-First-stage textbook correlations (\cref{app:inv-select}, \cref{tab:inv-corr}) ranked A\,+\,E first, eliminated plain jet B ($T_j=241\,\si{\celsius}$) and two-phase options (separate refrigerant loop and pressure/CHF limits), and revealed a 12--18\,K discrepancy against conjugate CFD for the pin channel itself, larger than the margin between finalists. All finalists were therefore compared with one laminar conjugate CFD method (OpenFOAM v2406 \cite{openfoam2406}) on the same dies, package, fluid, mesh rules and pressure-drop definition (\cref{app:inv-cfd}).
+First-stage textbook correlations (\cref{app:inv-select}, \cref{tab:inv-corr}) ranked A\,+\,E first, eliminated plain jet B ($T_j=241\,\si{\celsius}$) and two-phase options (separate refrigerant loop and pressure/CHF limits), and revealed a 12--18\,K discrepancy against conjugate CFD for the pin channel itself, larger than the margin between finalists. All finalists were therefore compared with one laminar (slot and pin Reynolds numbers of a few hundred at most, \cref{app:inv-cfd}) conjugate CFD method (solid conduction and fluid convection solved together) (OpenFOAM v2406 \cite{openfoam2406}) on the same dies, package, fluid, mesh rules and pressure-drop definition (\cref{app:inv-cfd}).
 
 \subsubsection{CFD comparison of the finalists}\label{sec:inv-cfdcomp}
 The three finalists are \code{jetc}, A\,+\,E and the Sung-type hybrid; the end-fed gyroid (\code{par}) is shown for
 reference. \Cref{tab:inv-eqflow} gives the equal-flow comparison, \cref{tab:inv-common} the common bases.
 
 \begin{table}[H]\centering\small
-\caption{Module CFD at 3.33\,L/min per module (standard mesh, AC-110 at 65\,\si{\celsius}, $6\times113$\,W).
-$T_j=T_\mathrm{Cu,max}+3.63$\,K; $\Delta T_\mathrm{die}$ is the spread of die-mean temperatures; $\Rjf$ per die from
-\cref{eq:inv-metrics}; $\Delta p$ is the static core pressure drop; $W_\mathrm{hyd}$ per module.
+\caption{Module CFD at 3.33\,L/min per module (standard mesh \code{c16}, fine mesh \code{c24}, \cref{tab:terms-methods}; AC-110 at 65\,\si{\celsius}, $6\times113$\,W).
+The CFD domain ends at the copper, so $T_j=T_\mathrm{Cu,max}+3.63$\,K, the one-dimensional die and sinter step $(0.60+0.20)$\,mm$^2$K/W$\times113$\,W$/25$\,mm$^2$ (\cref{fig:inv-pkg}, \cref{app:inv-cfd}); $\Delta T_\mathrm{die}$ is the spread of die-mean temperatures; $\Rjf$ per die from
+\cref{eq:inv-metrics}; $\Delta p$ is the static core pressure drop (the slot jet's dynamic head, $\approx1.4$\,kPa for \code{jetc}, is counted only in the total drop, \cref{app:inv-dpdef}); $W_\mathrm{hyd}$ per module.
 Source: \code{results/phase1/inverter/cfd\_module.json}.}\label{tab:inv-eqflow}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
 Design & $T_{j,\max}$ [\si{\celsius}] & $\Delta T_\mathrm{die}$ [K] & $\Rjf$ [K/W] & $\Delta p$ [kPa] & $W_\mathrm{hyd}$ [W]\\\midrule
@@ -110,7 +110,7 @@ flow; it is estimated by a one-dimensional network of an assumed manifold (\cref
 Thermal metrics are mapped linearly to scores from 1 to 5 ($T_j$: 125\,\si{\celsius}\,$\to5$,
 175\,\si{\celsius}\,$\to1$; die spread: 0\,K\,$\to5$, 10\,K\,$\to1$; $\Delta p$: 0\,$\to5$, 10\,kPa\,$\to1$).
 Clogging, manufacturability (including joining), electrical insulation and cost are our engineering judgement, not
-measurements. A boiling-safety criterion (weight 0.15) allows the two-phase options to be scored on the same sheet.
+measurements. The weights are the Phase~1 base weights ($T_j$ 0.25, die spread 0.10, $\Delta p$ 0.10, clogging 0.15, manufacturing 0.15, insulation 0.10, cost 0.15; our engineering judgement, no external source) scaled by 0.85 to make room for a boiling-safety criterion (weight 0.15) that lets the two-phase options be scored on the same sheet. Boiling safety, the equal $\Delta p$ and insulation score the same for all three finalists (0.32 of the weight), so they only shift every total equally. The ``wins'' rows use 5000 Dirichlet(1) weight sets (\cref{tab:terms-methods}).
 
 \begin{table}[H]\centering\footnotesize
 \caption{Weighted evaluation of the finalists at the common $\Delta p$ of 3\,kPa (standard mesh, static core
@@ -135,7 +135,7 @@ Wins, thermal criteria only (feasible only) & & 0\,\% & 100\,\% & --\\\bottomrul
 \end{table}
 
 \paragraph{Selected design.}
-At the DOE 10\,L/min inverter flow cap (the only DOE-compliant basis in \cref{tab:inv-common}), all three feasible designs (A\,+\,E, \code{par}, and \code{jetc}) keep a large margin ($>70$\,K) to the 150\,\si{\celsius} junction target at the integrated-loop sizing point (100\,kW, 40\,\si{\celsius}; \cref{tab:inv-final3}; for \code{jetc} about 50\,K at steady 150\,kW, $T_j\approx100$\,\si{\celsius}, and 38\,K in the full-heat 150\,kW transient, 111.5\,\si{\celsius}, \cref{sec:p150}), so the choice among them matters little thermally for this system. Although the weighted matrix ranks machined pin-fin A\,+\,E first on judgement-based manufacturing and cost scores (3.19 vs.\ 2.90 at 3.33\,L/min; 3.27 vs.\ 3.02 at 3\,kPa, 73\,\% of 5000 random weightings), we select \code{jetc} (F-2 gyroid, porosity graded 0.5 at root to 0.8 at cover, 4\,mm tall, one $1\times5$\,mm slot per die, 3\,mm copper package~E; \cref{fig:inv-jetc,fig:inv-iso,fig:inv-pkg}) for its higher engineering potential: a graded, tunable lattice with additive-manufacturing design freedom, the lowest static core pressure drop (0.86\,kPa fine mesh), and room for further geometric optimisation. The choice does not rest on a thermal lead over all finalists: at the cap it is 2.7\,K (\code{c16}) and 4.4\,K (\code{c24}) cooler than A\,+\,E but warmer than \code{par}, and the 7--10\,K lead over A\,+\,E appears only on common-$\Delta p$ or equal-hydraulic-power bases above the 10\,L/min cap (and narrows or disappears once the $\approx1.4$\,kPa slot-inlet dynamic head is included; \cref{app:inv-dpdef}). A\,+\,E remains the lower-risk machined fallback.
+At the DOE 10\,L/min inverter flow cap (the only DOE-compliant basis in \cref{tab:inv-common}), all three feasible designs (A\,+\,E, \code{par}, and \code{jetc}) keep a large margin ($>70$\,K) to the 150\,\si{\celsius} junction target at the integrated-loop sizing point (100\,kW, 40\,\si{\celsius}; \cref{tab:inv-final3}; for \code{jetc} about 50\,K at steady 150\,kW, $T_j\approx100$\,\si{\celsius}, and 38\,K in the full-heat 150\,kW transient, 111.5\,\si{\celsius}, \cref{sec:p150}), so the choice among them matters little thermally for this system. Although the weighted matrix ranks machined pin-fin A\,+\,E first on judgement-based manufacturing and cost scores (3.19 vs.\ 2.90 at 3.33\,L/min; 3.27 vs.\ 3.02 at 3\,kPa, 73\,\% of 5000 random weightings), we select \code{jetc} (F-2 gyroid, porosity graded 0.5 at root to 0.8 at cover, 4\,mm tall, one $1\times5$\,mm slot per die, 3\,mm copper package~E; \cref{fig:inv-jetc,fig:inv-iso,fig:inv-pkg}) for its higher engineering potential: a graded, tunable lattice with additive-manufacturing design freedom, the lowest static core pressure drop (0.86\,kPa fine mesh), and room for further geometric optimisation. This is a team judgement that overrides the matrix ranking (D108): development potential is not a weighted criterion, and its pressure-drop part carries little weight because lattice $\Delta p$ from our CFD is uncertain by up to a factor of 3--4 (\cref{app:inv-cfd}). The full matrix at the DOE-compliant 3.33\,L/min basis, criterion by criterion, is \cref{tab:inv-final333}; \code{par} was not scored in either matrix. The choice does not rest on a thermal lead over all finalists: at the cap it is 2.7\,K (\code{c16}) and 4.4\,K (\code{c24}) cooler than A\,+\,E but warmer than \code{par}, and the 7--10\,K lead over A\,+\,E appears only on common-$\Delta p$ or equal-hydraulic-power bases above the 10\,L/min cap (and narrows or disappears once the slot-inlet head is included, 1.4\,kPa gross and 1.1\,kPa net after outlet recovery; \cref{app:inv-dpdef}). A\,+\,E remains the lower-risk machined fallback.
 
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
 \caption{Feasible inverter coolers at the DOE-compliant 3.33\,L/min per module basis (10\,L/min total; AC-110 at 65\,\si{\celsius}, 113\,W/die, constant $\mu$). Values give standard (\code{c16}) / fine (\code{c24}) mesh from \code{cfd\_module.json} and \code{inv\_basis\_check.json} (\code{par}: standard mesh only); matrix score is at 3.33\,L/min standard mesh (\code{cfd\_finalists.json}). Margin to 150\,\si{\celsius} shows the Phase~2 sizing-point loop margin (100\,kW / 40\,\si{\celsius}, 37.6\,\si{\celsius} inlet, 47\,W/die; A\,+\,E (fine mesh) and \code{par} (standard mesh) scaled by $R''_{j\text{-}f}$, \code{inv\_basis\_check.json} \code{sizing\_point}) alongside $150-T_j$ at the constant-$\mu$ 65\,\si{\celsius} CFD reference point.}\label{tab:inv-final3}
@@ -150,10 +150,10 @@ A\,+\,E (baseline) & 162.7 / 156.9 & 1.35 / 1.38 & $+74$ / $-6.9$ & 3.19 & Prove
 
 \noindent Remaining risks:
 \begin{enumerate}\itemsep0pt
-\item \textbf{Manifold} not designed: with the concept bores it distributes poorly and exceeds the 3.8\,kPa reserve; larger cover passages (\cref{sec:inv-manifold}) and a 3-D check are required.
-\item \textbf{CFD accuracy}: fine-mesh CFD under-predicts $R''$ by 8--17\,\% against measured pin/fin tests (\cref{tab:inv-val}, optimistic bias), two-mesh refinement (\code{c16}$\to$\code{c24}) still shifts $T_\mathrm{Cu,max}$ by 7.5\,K, and $\Delta p$ uncertainty is $\pm30$\,\% (up to 3--4$\times$ for lattices/manifolds). Combining mesh and validation errors gives an absolute $T_j$ accuracy of about $\pm6$\,K at the sizing point and $\pm10$--15\,K at the 65\,\si{\celsius} / 113\,W anchor (\cref{sec:error}).
-\item \textbf{Wall temperature of AC-110}: no supplier film-temperature limit is published (flash point 193\,\si{\celsius}); against our provisional 145--160\,\si{\celsius} limit, the 65\,\si{\celsius}-inlet anchor (copper 149--156\,\si{\celsius} $\pm10$--15\,K) sits at the limit, whereas loop operating points (copper $\approx96$\,\si{\celsius}, $\approx123$\,\si{\celsius} pessimistic) stay well below it.
-\item \textbf{Manufacturing and insulation}: printed-copper powder removal from a 1.02\,mm passage is unverified (relying on the 10\,\si{\micro\metre} loop filter), and live-copper insulation requires clean, dry AC-110 (\cref{sec:materials}).
+\item \textbf{Manifold} not designed: with the concept bores it distributes poorly and exceeds the 3.8\,kPa reserve (the DOE 13.8\,kPa per component minus the 10\,kPa allotted to the core in Phase~1); larger cover passages (\cref{sec:inv-manifold}) and a 3-D check are required.
+\item \textbf{CFD accuracy}: fine-mesh CFD under-predicts $R''$ by 8--17\,\% against measured pin/fin tests (\cref{tab:inv-val}, optimistic bias), two-mesh refinement (\code{c16}$\to$\code{c24}) still shifts $T_\mathrm{Cu,max}$ by 7.5\,K, and $\Delta p$ uncertainty is $\pm30$\,\% (up to 3--4$\times$ for lattices/manifolds). Combining mesh and validation errors gives an absolute $T_j$ accuracy of about $\pm6$\,K at the sizing point and $\pm10$--15\,K at the 65\,\si{\celsius} / 113\,W anchor (derivation in \cref{app:inv-tjacc}; \cref{sec:error}).
+\item \textbf{Wall temperature of AC-110}: no supplier film-temperature limit is published (flash point 193\,\si{\celsius}); against our provisional 145--160\,\si{\celsius} limit, the 65\,\si{\celsius}-inlet anchor (copper 149--156\,\si{\celsius} $\pm10$--15\,K) sits at the limit, whereas loop operating points (copper $\approx96$\,\si{\celsius} at 150\,kW, $\approx123$\,\si{\celsius} with pessimistic models) stay well below it.
+\item \textbf{Manufacturing and insulation}: printed-copper powder removal from a 1.02\,mm passage (the largest sphere that passes the lattice at its densest, 0.5-porosity root, \cref{app:inv-geom}) is unverified (relying on the 10\,\si{\micro\metre} loop filter), and live-copper insulation requires clean, dry AC-110 (\cref{sec:materials}). In a half-bridge module the high-side and low-side dies sit at different potentials; the CFD models one continuous spreader, and the electrical split of package E into separately insulated copper islands (and its thermal effect) is not yet designed.
 \end{enumerate}
 
 \begin{figure}[H]\centering
@@ -165,7 +165,7 @@ module is the CFD geometry; manifold body and headers are a concept only.}\label
 \begin{figure}[H]\centering
 \includegraphics[width=0.62\textwidth]{cfd_cases/mod_jetc_q3.33_iso.png}
 \caption{Isometric view of the graded gyroid of a quarter of one \code{jetc} module ($15\times17\times4$\,mm, standard \code{c16} mesh; CFD solid--fluid interface coloured by wall
-temperature; $z$ stretched for visibility), at the CFD reference point (\SI{113}{W} per die, \SI{65}{\celsius} inlet,
+temperature; $z$ stretched for visibility; drawn with the dies at $z=0$ at the bottom, upside down relative to \cref{fig:inv-jetc}). The wetted wall is about 20\,K cooler than the die-side copper maximum (156.4\,\si{\celsius}) because of conduction through the 3\,mm copper (\cref{app:inv-select}); $T_j$ adds 3.6\,K more. Conditions: the CFD reference point (\SI{113}{W} per die, \SI{65}{\celsius} inlet,
 \SI{3.33}{L/min}; set-up in \cref{app:inv-cfd}). The denser root (porosity 0.5) sits on the dies, the open top (0.8)
 under the cover.}\label{fig:inv-iso}
 \end{figure}
@@ -183,7 +183,7 @@ dimensions: inlet and outlet risers of 7\,mm bore at 24\,mm module pitch with bo
 $4\times4.5$\,mm under the two slot columns, three slots in series along each finger, outlet fingers of $3\times4.5$\,mm.
 Each slot follows the static core drop of the module CFD (fine mesh, fitted within 1\,\%) plus a slot-entry term
 $(1+0.5)\,\rho u^2/2$; junctions follow the Bajura--Jones dynamic-head convention (\cref{app:sys-invman}) with baseline
-$k_s=1.0$ (dividing) and $k_c=2.0$ (combining) on $\tfrac{1}{2}\rho\,\Delta V^2$. The
+$k_s=1.0$ (dividing) and $k_c=2.0$ (combining) on $\tfrac{1}{2}\rho(V_1^2-V_2^2)$ (header velocities before and after the branch), the ideal momentum-balance values; the range varied below is our bracket around them, not a separately measured set. The
 worst slot's junction temperature follows from the flow exponent of the same CFD sweep,
 $T_j-T_\mathrm{in}\propto q^{-0.33}$. Mass conservation is checked in the code.\par\fussy
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -201,7 +201,7 @@ concept, opposite ports (Z) & 4.33 & 47 & 17.2 & 84.9 (+11.6) & 121.4 (+21.7)\\\
 \end{tabular}
 \end{table}
 \noindent Varying the junction coefficients across their physical range ($k_s=0.5$--$1.0$, $k_c=1.0$--$2.6$) on the
-concept layout moves max/min between 1.59 and 2.71 and manifold $\Delta p$ between 10.5 and 17.8\,kPa (baseline 2.18, 13.8\,kPa). The concept passages are therefore too small: their manifold takes more than three times the reserve (14.8\,kPa port to port, above the 13.8\,kPa component limit). Enlarging to a 12\,mm riser and 6\,mm fingers fits the 24\,mm module pitch (7.9\,mm die clearance, 21\,mm O-ring boss OD) at 5.9\,kPa total (4.8\,kPa manifold, max/min 1.31, $+1.6$/$+2.9$\,K worst die). A 16\,mm riser and 8\,mm fingers meet the 3.8\,kPa reserve (3.5\,kPa manifold, 4.5\,kPa total, $+0.8$/$+1.5$\,K worst die, 5.9\,mm die clearance) and fit brazed (20\,mm boss OD), but their 25\,mm O-ring boss exceeds a 24\,mm side-by-side pitch. The junction limit holds in every variant.
+concept layout moves max/min between 1.59 and 2.71 and manifold $\Delta p$ between 10.5 and 17.8\,kPa (baseline 2.18, 13.8\,kPa). The concept passages are therefore too small: their manifold takes more than three times the reserve (14.8\,kPa port to port, above the 13.8\,kPa component limit). Enlarging to a 12\,mm riser and 6\,mm fingers fits the 24\,mm module pitch (7.9\,mm die clearance, 21\,mm O-ring boss OD) at 5.9\,kPa total (4.8\,kPa manifold, max/min 1.31, $+1.6$/$+2.9$\,K worst die). A 16\,mm riser and 8\,mm fingers meet the 3.8\,kPa reserve (3.5\,kPa manifold, 4.5\,kPa total, $+0.8$/$+1.5$\,K worst die, 5.9\,mm die clearance) and fit brazed (20\,mm boss OD), but their 25\,mm O-ring boss exceeds a 24\,mm side-by-side pitch. The junction limit holds in every variant. No variant is selected yet: the loop keeps the 3.8\,kPa reserve, which the brazed 16/8 variant meets; the O-ring 12/6 variant would add 1.0\,kPa to the P1 head. The loop also keeps the 65\,\si{\celsius} CFD core drop (0.86\,kPa), whereas this network, at the 37.6\,\si{\celsius} sizing-point inlet, gives a core drop of 1.0--1.1\,kPa (total minus manifold in \cref{tab:inv-manifold}); the difference is not in the loop pressure budget.
 
 \subsubsection{Benchmark against production inverters}\label{sec:inv-bench}
 Using NREL's area-specific resistance $R''_{j\text{-}f}$ and whole-exchanger hydraulic power $\Delta p\,\dot V$ \cite{moreno2022jep,moreno2025} (adding the full 3.8\,kPa manifold budget to our CFD core: 0.78\,W for \code{jetc}, 0.86\,W for A\,+\,E at 10\,L/min), \code{jetc} achieves $R''_{j\text{-}f}=19.4$\,mm$^2$K/W, which is 0.16--0.39 times legacy WEG production inverters (mainly by eliminating ceramic and TIM) and comparable within CFD uncertainty to modern SiC hardware (\cref{tab:inv-bench,fig:inv-bench}; back-calculation caveats in \cref{app:inv-select}).
@@ -210,7 +210,7 @@ Using NREL's area-specific resistance $R''_{j\text{-}f}$ and whole-exchanger hyd
 \caption{Our design points (CFD, fine mesh) against production and research inverters.
 Source: \code{results/phase1/inverter/benchmark\_inverter.json}.}\label{tab:inv-bench}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xlrr>{\raggedright\arraybackslash}p{3.6cm}@{}}\toprule
-Design & Coolant, $T_\mathrm{in}$ & $R''_{j\text{-}f}$ [mm$^2$K/W] & PP [W] & Evidence\\\midrule
+Design & Coolant, $T_\mathrm{in}$ & $R''_{j\text{-}f}$ [mm$^2$K/W] & $\Delta p\,\dot V$ [W] & Evidence\\\midrule
 \textbf{\code{jetc}, F-2\,+\,E} (10\,L/min) & AC-110, 65\,\si{\celsius} & 19.4 & 0.78 & our CFD\\
 A\,+\,E (10\,L/min) & AC-110, 65\,\si{\celsius} & 20.3 & 0.86 & our CFD\\
 Nissan LEAF 2012 & WEG, 65\,\si{\celsius} & $\approx$124 & 0.9 & NREL test and CFD \cite{moreno2022jep}\\

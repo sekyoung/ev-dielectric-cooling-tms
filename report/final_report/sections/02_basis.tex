@@ -4,13 +4,13 @@
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.28\textwidth}}
 \toprule Item & Value & Source \\ \midrule
 Coolant & AmpCool AC-110, dielectric hydrocarbon (\cref{sec:fluid}) & TDS \cite{ampcool}, D44 \\
-Inverter (power module) & $\le10$~L/min, $\Delta p\le13.8$~kPa (2~psi), inlet $\le65~^\circ$C baseline ($\le85~^\circ$C DOE cap), $\le25$~psi, 1~mm particles; $T_j\le150~^\circ$C target ($175~^\circ$C device max) & DOE EDTT 2024 App.~A \cite{doe2024}; Osman \cite{osman2024} \\
+Inverter (power module) & $\le10$~L/min, $\Delta p\le13.8$~kPa (2~psi), inlet $\le65~^\circ$C baseline ($\le85~^\circ$C DOE cap; 65~$^\circ$C is the inlet of Osman et al.\ and of NREL's inverter tests, kept so that our resistances compare with theirs, \cref{sec:inv-bench}), inlet pressure $\le25$~psi (172~kPa, applied as gauge pressure at the P1 outlet: relief V4, 1.7~bar), 1~mm particles (every flow-critical passage $\ge1$~mm wide, so 1~mm debris cannot block it); $T_j\le150~^\circ$C target ($175~^\circ$C device max) & DOE EDTT 2024 App.~A \cite{doe2024}; Osman \cite{osman2024} \\
 Motor & $\le10$~L/min, $\Delta p\le13.8$~kPa, inlet $\le85~^\circ$C, $\le25$~psi, 1~mm particles (own component); $\ge8$~L/min rating & DOE EDTT 2024 App.~B \cite{doe2024}, EETT 2017 \cite{doe2017}; Remy \cite{remy_hvh250_specs} \\
 Battery, chiller, radiator, loop total & no DOE flow limit & the roadmaps cap components only \\
-Battery thermal limits & inlet target 30~$^\circ$C (design choice, inside the literature cell window of about 15--35/40~$^\circ$C and well below the continuous limit); oil rise $\le10$~K; cell continuous $\le52~^\circ$C; design / fast-charge core $\le65~^\circ$C & team target; core limits are our design assumption based on the USABC operating-environment maxima (2020 \cite{usabc2020}, 2025 \cite{usabc2025}) \\
+Battery thermal limits & inlet target 30~$^\circ$C (design choice, inside the literature cell window of about 15--35/40~$^\circ$C and well below the continuous limit); oil rise $\le10$~K (keeps the outlet $\le40~^\circ$C, the top of that window; no value in the brief); cell continuous $\le52~^\circ$C; design / fast-charge core $\le65~^\circ$C & team target; core limits are our design assumption based on the USABC operating-environment maxima (2020 \cite{usabc2020}, 2025 \cite{usabc2025}) \\
 Motor oil outlet & $\le100~^\circ$C & self-chosen surrogate limit [S12] (15~K above the 85~$^\circ$C inlet cap); no winding hot-spot or magnet temperature estimate is computed, and no manufacturer or oil limit is cited \\
-Ambient & 25 and 40~$^\circ$C & design basis (assumption; radiator air inlet at unpreheated $T_\mathrm{amb}$, i.e.\ parallel or upstream of the A/C condenser; hard packaging requirement, break-even $+5.8$~K, \cref{sec:error}) \\
-Drive cases & $P_\mathrm{ac}=55$~kW continuous (50.6~kW shaft); $P_\mathrm{ac}=100$~kW (90.0~kW shaft) and $P_\mathrm{ac}=150$~kW (135.4~kW shaft) peaks, applied at the inverter AC output rather than mechanical shaft power (\cref{tab:gear,sec:error} give the shaft-power sensitivity) & \cite{doe2017,doe2024}, D99 \\
+Ambient & 25 and 40~$^\circ$C & design basis (assumption; radiator air inlet at unpreheated $T_\mathrm{amb}$, i.e.\ parallel or upstream of the A/C condenser; hard packaging requirement: the 30~$^\circ$C inlet is lost if condenser heat preheats the radiator air by more than 5.8~K, \cref{sec:error}) \\
+Drive cases & $P_\mathrm{ac}=55$~kW continuous (50.6~kW shaft); $P_\mathrm{ac}=100$~kW (90.0~kW shaft) and $P_\mathrm{ac}=150$~kW (135.4~kW shaft) peaks, applied at the inverter AC output rather than mechanical shaft power (\cref{tab:gear,sec:error} give the shaft-power sensitivity); 150~kW is a 30~s peak (paragraph below) & \cite{doe2017,doe2024}, D99 \\
 Drive layout & rear-wheel drive, one motor and one inverter & assumption [S35] \\
 \bottomrule
 \end{tabularx}
@@ -18,6 +18,9 @@ Drive layout & rear-wheel drive, one motor and one inverter & assumption [S35] \
 
 \paragraph{Power-basis caveat (inverter AC output vs.\ DOE mechanical shaft peak).}
 The DOE roadmaps define peak power as \emph{mechanical output power at the motor shaft} \cite{doe2017,doe2024}. Our baseline loop cases instead fix the inverter AC electrical output $P_\mathrm{ac}$ at 55, 100 and 150~kW, so the shaft delivers 50.6, 90.0 and 135.4~kW (\cref{sec:chain}). A dedicated shaft-power check (\cref{sec:error}) shows that at 100~kW shaft ($P_\mathrm{ac}=111.0$~kW, 40~$^\circ$C) the loop still closes at 30~$^\circ$C ($+7.1$~\% chiller margin, $W_\mathrm{aux}=3.66$~kW), whereas 150~kW shaft at 40~$^\circ$C ($P_\mathrm{ac}=166.1$~kW) is 0.11~kW short at 30~$^\circ$C and holds 30.5~$^\circ$C.
+
+\paragraph{What the 150~kW case represents.}
+The DOE peak is a 30~s pulse \cite{doe2024}. Our ``150~kW'' loop rows hold the motor and the inverter at 150~kW until they reach steady state, which is longer than the pulse (and than the motor's 60~s rated peak time), so they bound the drive-side temperatures. The battery in the same rows keeps the 1.42~kW heat of the preceding 55~kW state, because a 30~s pulse at the full 8.11~kW pack heat stores only $(8.11-1.42)~\mathrm{kW}\times30~\mathrm{s}\approx0.20$~MJ in the 704.3~kJ/K pack, about 0.3~K (the 3-D model gives a hottest core of 30.3~$^\circ$C after 30~s, \cref{sec:battery-p150}). These rows are therefore a bound built from two time scales, not a physical steady state of the whole loop; 150~kW held with the full battery heat is computed as a transient in \cref{sec:p150}, where it is not a steady state at 40~$^\circ$C.
 
 \paragraph{Why the motor may have its own flow.}
 The 10~L/min limit appears twice in both roadmaps: in Appendix~A for the inverter and in Appendix~B for the motor
@@ -31,7 +34,7 @@ reasons: it is the fluid of NREL's dielectric power-module cooling work \cite{mo
 cooling of EV batteries, motors and inverters, which suits one shared loop; its data sheet gives temperature-dependent
 properties; and it contains no PFAS, has a global-warming potential of 0, a flash point of 193~$^\circ$C and a dielectric
 strength above 60~kV over 2~mm \cite{ampcool}. The lower-viscosity grade AC-122 of the same series (5.02 against 8.11~cSt at
-40~$^\circ$C, flash point 163~$^\circ$C) was kept as a sensitivity case.
+40~$^\circ$C, flash point 163~$^\circ$C) was kept as a sensitivity case; it was checked only in the Phase~1 cooler screening (\cref{app:inv-select}), not in the Phase~2 loop.
 
 \begin{table}[H]\centering\small
 \caption{AC-110 properties used in all calculations, evaluated with \code{calc/fluids.py}; liquid at atmospheric pressure
@@ -52,10 +55,10 @@ Prandtl number [--] & 171 & 107 & 58 & 40 & 10.1 \\
 
 The property laws are: $\rho=820/[1+0.00067\,(T-15.6)]$~kg/m$^3$ ($T$ in $^\circ$C); $c_p$ and $k$ piecewise linear through
 the data-sheet values at 0, 40 and 100~$^\circ$C (2060.8, 2212.1, 2439.0~J/(kg\,K); 0.1382, 0.1359, 0.1325~W/(m\,K));
-$\nu$ from the ASTM D341 (Walther) form $\log_{10}\log_{10}(\nu+0.7)=A-B\log_{10}T_\mathrm{K}$, fitted through 0 and
-40~$^\circ$C (41.10, 8.11~cSt) below 40~$^\circ$C and through 40 and 100~$^\circ$C (8.11, 2.22~cSt) above (D93). Values
-outside 0--100~$^\circ$C are extrapolated (154~cSt at $-20~^\circ$C). Two published values suggest that the model reads
-up to 12.5~\% low at 70~$^\circ$C [O26]; the pessimistic set therefore raises the viscosity by 12~\%, which covers all but about 2~\% of it.
+$\nu$ from the ASTM D341 (Walther) form $\log_{10}\log_{10}(\nu+0.7)=A-B\log_{10}T_\mathrm{K}$ ($\nu$ in cSt, $T_\mathrm{K}$ in K), fitted through 0 and
+40~$^\circ$C (41.10, 8.11~cSt; $A=9.8325$, $B=3.9495$) below 40~$^\circ$C and through 40 and 100~$^\circ$C (8.11, 2.22~cSt; $A=10.0596$, $B=4.0405$) above (D93); the data sheet gives viscosity only at these three temperatures. Values
+outside 0--100~$^\circ$C are extrapolated (154~cSt at $-20~^\circ$C). At 70~$^\circ$C it is up to 12.5~\% below two published values [O26] (ours $=0.875\times$ the higher one, i.e.\ that value is $1.143\times$ ours), but neither is a measurement: one is an
+interpolation of the same datasheet \cite{kemerli2025}, the other is unverified; as a hedge the pessimistic set raises the viscosity by 12~\% ($\times1.12$), which covers all but about 2~\% ($1.143/1.12=1.02$) of it.
 
 \begin{table}[H]\centering\small
 \caption{Other AC-110 data from the technical data sheet \cite{ampcool}.}\label{tab:fluid-other}
@@ -71,8 +74,8 @@ Materials & maker's material-compatibility warranty; assessment per interface in
 \end{table}
 
 The usable temperature range is bounded below by the pour point and, in practice, by the cold-start viscosity
-(\cref{sec:cold}). Our sources give no film-temperature limit (requested, B13); we use a provisional wall limit of
-145--160~$^\circ$C [S36].
+(\cref{sec:cold}). Our sources give no film-temperature limit (requested from the maker, B13). The film temperature is that of the oil layer touching a hot wall; oxidation and coking start there, above the bulk temperature. No AC-110 or comparable dielectric-coolant data sheet we could read states one. We use a provisional wall limit of
+145--160~$^\circ$C [S36], an engineering judgement (D95): 30--50~K below the 193~$^\circ$C flash point, because hydrocarbon oxidation rates roughly double per 10~K and light synthetic hydrocarbon (PAO) fractions evaporate quickly above about 150~$^\circ$C; it needs supplier confirmation.
 
 \begin{table}[H]\centering\footnotesize
 \caption{Dielectric coolant candidates screened across Phase~1 and Phase~2 (properties at 1~atm for single-phase fluids and at saturation for two-phase candidates; full two-phase transport properties in \cref{tab:inv-fluids}).}\label{tab:fluid-cands}
@@ -83,7 +86,7 @@ The usable temperature range is bounded below by the pour point and, in practice
 AmpCool AC-122 & 1-ph, pour $<-50~^\circ$C & 5.02~cSt (40~$^\circ$C) & $>60$~kV/2~mm & Flash 163~$^\circ$C, GWP~0, PFAS-free; hydrocarbon & Sensitivity \cite{ampcool} \\
 R-1336mzz(Z) (Opteon SF33) & 2-ph, $T_\mathrm{sat}=63.8~^\circ$C at 2.74~bar & $h_{fg}=149$~kJ/kg & $10^8~\Omega$\,cm (no breakdown test on live Cu) & Non-flammable, GWP~2; HFO (fluorinated), incompatible with shared oil loop & Phase~1 2-ph finalist, rejected (\cref{app:inv-2ph}) \\
 R245fa & 2-ph, $T_\mathrm{sat}=65~^\circ$C at 5.32~bar & $h_{fg}=166$~kJ/kg & Dielectric HFC & Non-flammable, GWP~1030; exceeds DOE 25~psig cap & Phase~1 screening D, gated (\cref{app:inv-2ph}) \\
-Novec 649 & 2-ph, $T_\mathrm{sat}=49~^\circ$C at 1~atm & Low $h_{fg}$ & High dielectric & PFAS / fluoroketone; fails Zuber CHF (margin 0.73--0.86, Phase~1 screening D17) & Phase~1 screened, rejected (\cref{app:inv-2ph}) \\
+Novec 649 & 2-ph, $T_\mathrm{sat}=49~^\circ$C at 1~atm & Low $h_{fg}$ & High dielectric & PFAS / fluoroketone; fails Zuber CHF ($q''_\mathrm{CHF}/q''_\mathrm{die}=0.73$--0.86 $<1$, i.e.\ burnout; Phase~1 screening D17) & Phase~1 screened, rejected (\cref{app:inv-2ph}) \\
 \bottomrule
 \end{tabularx}
 \end{table}

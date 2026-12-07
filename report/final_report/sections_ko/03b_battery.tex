@@ -10,7 +10,7 @@
 (\code{results/phase2/total\_design/loop\_model.json}). 4.8\,C 급속 충전은 차량이 아니라 충전기의 열교환기와 펌프로
 냉각한다(\cref{sec:fc}).
 
-루프와 구동 과도 해석은 셀 발열 모델(\cref{sec:loads-batt})을 사용한다. 반면 급속 충전 CFD는 팩의 발열 허용치를 구하기 위해 \SI{71.3}{kW}의 일정 저항 고발열 상한을 사용한다(\cref{sec:battery-fc}; 기준의 변천은 \cref{app:history}).
+루프와 구동 과도 해석은 셀 발열 모델(\cref{sec:loads-batt})을 사용한다. 반면 급속 충전 CFD는 팩의 발열 허용치를 구하기 위해 \SI{71.3}{kW}의 일정 저항 고발열 상한을 사용한다(\cref{sec:battery-fc}; 기준의 변천은 \cref{app:history}). 이 상한은 셀당 $R=1.25\times\SI{0.65}{m\ohm}$일 때 \SI{662}{A}의 $I^2R$(셀당 \SI{356.5}{W})이다. \SI{0.65}{m\ohm}은 팀 조사 값으로, 어떤 출처에서도 확인하지 못했다. CFD는 셀 모델이 생기기 전에 이 값으로 완료되었고, 우리는 이를 의도적인 상한으로 유지한다(셀 모델의 \SI{33.3}{kW}의 약 2.1배).
 
 \subsubsection{셀과 팩 선정}\label{sec:battery-cell}
 
@@ -41,7 +41,7 @@
 
 \subsubsection{온도 한계}\label{sec:battery-limits}
 
-USABC는 셀과 시스템의 작동 환경 온도 범위(2020년 $-30$ ~ $+52$~\si{\celsius}~\cite{usabc2020}, 2025년 $-30$ ~ $+65$~\si{\celsius}~\cite{usabc2025})를 규정할 뿐 셀 코어 한계를 규정하지 않는다. 그 상한을 본 설계의 셀 한계(\cref{tab:bat-limits})로 삼는 것은 설계 가정이다.
+USABC는 셀과 시스템의 작동 환경 온도 범위(2020년 $-30$--$+52$~\si{\celsius}~\cite{usabc2020}, 2025년 $-30$--$+65$~\si{\celsius}~\cite{usabc2025})를 규정할 뿐 셀 코어 한계를 규정하지 않는다. 그 상한을 본 설계의 셀 한계(\cref{tab:bat-limits})로 삼는 것은 설계 가정이다.
 
 \begin{table}[H]\centering\small
 \caption{본 연구에서 사용하는 배터리 온도 한계.}\label{tab:bat-limits}
@@ -60,7 +60,7 @@ USABC는 셀과 시스템의 작동 환경 온도 범위(2020년 $-30$ ~ $+52$~\
 \SI{126}{mm}의 셀 높이를 한쪽 끝까지 올라가는 대신 셀 두께 \SI{20}{mm}의 절반만 통과하면 되기 때문이다. 또한 열 패드 없이
 배터리를 공용 절연 루프에 넣을 수 있다. 리튬 이온 모듈의 단상 AC-110 침지 냉각은 실험으로도 입증되었다~\cite{dhamo2026}.
 
-간극은 \SI{2}{mm}의 평활 채널이다. 구동 유량에서 막 저항은 온도 상승의 작은 부분이다.
+간극은 \SI{2}{mm}의 평활 채널이다. 오일은 \SI{429}{mm} 면 폭 전체에 걸쳐 \SI{126}{mm} 셀 높이를 따라 위로 흐른다. 모든 모델은 각 간극의 단일 입구 슬롯이 이 폭을 균일하게 공급한다고 가정하며, 슬롯에서 나온 분류가 폭 방향으로 어떻게 퍼지는지는 모델링하거나 검증하지 않았다. 구동 유량에서 막 저항은 온도 상승의 작은 부분이다.
 \SI{10}{L/min}($\mathrm{Re}=0.36$, $D_h=2g=\SI{4}{mm}$, \SI{32}{\degreeCelsius}의 AC-110)에서 완전 발달 층류
 (균일 열유속 $Nu=8.235$~\cite{shah1978})는 $h=\SI{281}{W/(m^2.K)}$이며 벽--오일 온도 단차는 \SI{100}{kW}까지 \SI{0.8}{K} 미만이다(\SI{150}{kW}에서 약 \SI{1.3}{K}). 따라서 셀 온도는 오일의 열용량률 $\dot m c_p$와 간극 간 균등 분배가 지배한다. 표면 촉진(핀이나 파형 벽)의 이득은 면에서 최대 \SI{0.22}{K}, 코어에서 \SI{0.01}{K}에 그친다(\cref{app:battery-carry}). 간극을 \SI{1.5}{mm}와 \SI{1.0}{mm}로 좁혀도 급속 충전 코어 온도는 \SI{1.2}{K}와 \SI{2.5}{K}만 낮아지는 반면(\cref{tab:bat-fd}) 압력 강하는 커지고 팽창(swelling) 여유는 줄며 \SI{1}{mm}에서는 DOE의 \SI{1}{mm} 입자 지침~\cite{doe2017}에 대한 여유가 없어진다. 이에 \SI{2}{mm}를 유지한다.
 
@@ -68,8 +68,8 @@ USABC는 셀과 시스템의 작동 환경 온도 범위(2020년 $-30$ ~ $+52$~\
 
 간극 하나의 유동 저항은 매우 작아(평균 유량 \SI{10}{L/min}에서 \SI{3.06}{Pa}) 헤더를 따라 생기는 수 파스칼의 압력 차이만으로도
 오일이 재분배된다. 따라서 각 분기의 운동량 회복~\cite{bajura1976}을 고려한 2단 저항 회로망(주 헤더, 열 헤더, 분기당 슬롯 하나와
-간극 하나, 귀환 헤더)으로 매니폴드 전체를 풀고, \SI{10}{L/min} 구동과 \SI{120}{L/min} 급속 충전의 두 요구를 동시에 만족하는 설계를
-격자 탐색하였다(\cref{app:battery-manifold}). 해석한 설계 \num{4339}개 중 \num{1297}개가 두 요구를 모두 만족한다. 입구 슬롯이
+간극 하나, 귀환 헤더)으로 매니폴드 전체를 풀고, \SI{10}{L/min} 구동과 \SI{120}{L/min} 급속 충전(가정한 충전기 측 유량, 검토한 80--\SI{120}{L/min} 범위의 상단)의 두 요구를 동시에 만족하는 설계를
+격자 탐색하였다(\cref{app:battery-manifold}). 해석한 설계 \num{4339}개 중 \num{1297}개가 두 요구를 모두 만족한다: \SI{10}{L/min}에서 최악 간극 유량 분율 $f_\mathrm{wc}\ge0.868$과 팩 $\Delta p\le\SI{1}{kPa}$, \SI{120}{L/min}에서 $f_\mathrm{wc}\ge0.900$(0.868은 선정 시점의 발열에서 가장 약한 간극이 평균 간극의 오일 상승보다 최대 \SI{0.5}{K}만 높게 하는 값, $f\ge\Delta T/(\Delta T+\SI{0.5}{K})$). 입구 슬롯이
 없으면 가장 좋은 설계도 \SI{10}{L/min}에서 최악 간극의 유량이 평균의 0.45에 그치므로 간극마다 유량 제한부가
 필요하다.
 
@@ -99,7 +99,7 @@ $f_{\min}$, Monte Carlo p5 / p50 / p95 ($\pm\SI{0.03}{mm}$ 슬롯) & 0.901 / 0.9
 \end{figure}
 
 Monte Carlo 시행 200회는 모두 두 요구를 만족하며 슬롯 공차를 $\pm\SI{0.05}{mm}$로 완화해도 마찬가지이다. 확률 변수는
-슬롯 폭, 간극 폭, 불확실한 손실 계수 네 개이다. 파울링은 이 해석에 포함되지 않는다. 이전 팩에서는 약 \SI{0.03}{mm}의
+슬롯 폭, 간극 폭, 불확실한 손실 계수 네 개(헤더 분류·합류 계수, 슬롯 유출 계수, 열 T 손실; \cref{app:battery-manifold})이다. 파울링은 이 해석에 포함되지 않는다. 이전 팩에서는 약 \SI{0.03}{mm}의
 불균일한 슬롯 침적물이 \SI{0.5}{K}의 균일성 예산을 모두 소진하였으므로 오일의 미세 여과가 요구 조건이
 된다(\cref{sec:materials}).
 
@@ -107,9 +107,9 @@ Monte Carlo 시행 200회는 모두 두 요구를 만족하며 슬롯 공차를 
 
 \subsubsection{루프에서의 발열과 셀--오일 열 경로}\label{sec:battery-heat}
 
-루프와 구동 과도 해석의 팩 발열은 Batemo의 방전 에너지 수지에 맞춘 옴 저항과 Butler--Volmer 과전압 모델에서 구한다(\cref{sec:loads-batt}, \cref{eq:bat-heat}; 70--\SI{563}{A}에서 최대 오차 3.8\,\%; 전체 유도는 \cref{app:models-batt}). \SI{100}{kW}($I=\SI{166.1}{A}$, 셀 \SI{32}{\degreeCelsius})에서 팩당 \SI{4.05}{kW}이다.
+루프와 구동 과도 해석의 팩 발열은 Batemo 방전 13건 중 충전량을 거의 다 내보내는 7건(정출력 $\le\SI{1.7}{kW}$)의 에너지 수지에 맞춘 옴 저항과 Butler--Volmer 과전압 모델(셀 모델의 Stage~1, \cref{tab:terms-abbrev})에서 구한다(\cref{sec:loads-batt}, \cref{eq:bat-heat}; 70--\SI{563}{A}에서 최대 오차 3.8\,\%; 전체 유도는 \cref{app:models-batt}). \SI{100}{kW}($I=\SI{166.1}{A}$, 셀 \SI{32}{\degreeCelsius})에서 팩당 \SI{4.05}{kW}이다.
 
-셀--오일 경로에 대해 과도 모델은 층류 막 저항(균일 벽온 $Nu=7.54$~\cite{shah1978}, \SI{35}{\degreeCelsius}의 AC-110, $h=\SI{257}{W/(m^2.K)}$)과 반셀 전도를 결합한다. 팩당 막의 컨덕턴스는 $UA=\SI{5.55}{kW/K}$, 셀 평균까지 \SI{3.18}{kW/K}, 코어까지 \SI{2.62}{kW/K}이다. 따라서 \SI{100}{kW}에서 코어는 국부 오일 온도보다 \SI{1.5}{K}만 높고(시상수 \SI{221}{s}) 구동 시 온도는 내부 전도가 아니라 오일 온도가 지배한다. 발열 모델은 \SI{25}{\degreeCelsius}에서 표면 온도 기반 하한의 1.10--1.50배에 있으나, \SI{25}{\degreeCelsius} 초과의 Arrhenius 감소분, \SI{563}{A}를 넘는 전류, 충전 방향은 검증되지 않았다. 비관 모델(온도 감소분 없음, $\times 1.10$; \cref{sec:safe})에서 \SI{30}{\degreeCelsius} 입구는 \SI{55}{kW}에서 유지된다. \SI{100}{kW}, 외기 \SI{40}{\degreeCelsius}에서 루프가 유지할 수 있는 입구 온도는 \SI{38.0}{\degreeCelsius}이며 이때 출구 측 셀 코어는 \SI{50.2}{\degreeCelsius}, 최약 간극에서는 \SI{51.0}{\degreeCelsius}이다(공식적인 상한이 아닌 이 비관적 중첩 조건에서 \SI{52}{\degreeCelsius} 한계보다 \SI{1.0}{K} 낮음).
+셀--오일 경로에 대해 과도 모델은 층류 막 저항(균일 벽온 $Nu=7.54$~\cite{shah1978}, \SI{35}{\degreeCelsius}의 AC-110, $h=\SI{257}{W/(m^2.K)}$; 실제 셀 면은 균일 온도와 균일 열유속 사이에 있으며, 두 값 중 작은 값, 즉 \cref{sec:battery-gap}의 $Nu=8.235$보다 9\,\% 낮은 값을 보수적으로 쓴다)과 반셀 전도를 결합한다. 팩당 막의 컨덕턴스는 $UA=\SI{5.55}{kW/K}$, 셀 평균까지 \SI{3.18}{kW/K}, 코어까지 \SI{2.62}{kW/K}이다. 반두께 $L=\SI{10}{mm}$의 평판에 열이 균일하면 코어는 표면보다 $q'''L^2/(2k_\perp)$, 평균은 $q'''L^2/(3k_\perp)$ 높으므로 $A=\SI{21.6}{m^2}$, $k_\perp=\SI{1.15}{W/(m.K)}$로 $1/UA_\mathrm{mean}=1/(hA)+L/(3k_\perp A)$, $1/UA_\mathrm{core}=1/(hA)+L/(2k_\perp A)$이다. 따라서 \SI{100}{kW}에서 코어는 국부 오일 온도보다 \SI{1.5}{K}만 높고(시상수 \SI{221}{s}) 구동 시 온도는 내부 전도가 아니라 오일 온도가 지배한다. 발열 모델은 \SI{25}{\degreeCelsius}에서 표면 온도 기반 하한의 1.10--1.50배에 있으나(하한 $q\ge mc\,\Delta T_s/t$는 Batemo의 측정 표면 상승 $\Delta T_s$와 운전 시간 $t$로 구한다. 표면이 셀 평균보다 차갑고 공기로 잃는 열을 무시하므로 하한이다; \cref{app:models-batt}), \SI{25}{\degreeCelsius} 초과의 Arrhenius 감소분, \SI{563}{A}를 넘는 전류, 충전 방향은 검증되지 않았다. 비관 모델(온도 감소분 없음, $\times 1.10$; \cref{sec:safe})에서 \SI{30}{\degreeCelsius} 입구는 \SI{55}{kW}에서 유지된다. \SI{100}{kW}, 외기 \SI{40}{\degreeCelsius}에서 루프가 유지할 수 있는 입구 온도는 \SI{38.0}{\degreeCelsius}이며 이때 출구 측 셀 코어는 \SI{50.2}{\degreeCelsius}, 최약 간극에서는 \SI{51.0}{\degreeCelsius}이다(공식적인 상한이 아닌 이 비관적 중첩 조건에서 \SI{52}{\degreeCelsius} 한계보다 \SI{1.0}{K} 낮음).
 
 \subsubsection{150\,kW 구동}\label{sec:battery-p150}
 
@@ -149,11 +149,11 @@ Monte Carlo 시행 200회는 모두 두 요구를 만족하며 슬롯 공차를 
 공차를 제외한 공칭 매니폴드와 3-D CFD보다 약 \SI{2.7}{K} 낮게 나오는 2-D 모델을 사용한다.}\label{fig:bat-fc}
 \end{figure}
 
-CFD의 2단계는 일정 물성과 균일 초기 온도 $T=T_{\mathrm{in}}$에서 동결 유동을 풀기 때문에 에너지 방정식은 열원에 대해 선형이다($T-T_{\mathrm{in}}\propto Q$; 입구 \SI{30}{\degreeCelsius}의 코어 상승 \SI{33.94}{K}와 \SI{20}{\degreeCelsius}의 \SI{34.01}{K}로 확인). 고발열 상한이 불확실하므로 침지 결과는 좁은 온도 여유보다 발열 허용치로 제시하는 것이 타당하다. \SI{120}{L/min}, 입구 \SI{30}{\degreeCelsius}에서 가장 뜨거운 코어는 팩 발열 $\approx\SI{73}{kW}$까지 $\le\SI{65}{\degreeCelsius}$를 유지한다($71.3\times 35/33.94\approx\SI{73.5}{kW}$, 셀 모델의 약 $2.2\times$). 셀 모델의 \SIrange{33.3}{37.4}{kW}로 선형 환산하면 코어 상승은 \SIrange{15.9}{17.8}{K}, 최고 코어 온도는 $\approx\SIrange{46}{48}{\degreeCelsius}$이다(\SI{65}{\degreeCelsius}보다 \SIrange{17}{19}{K} 낮고 연속 한계 \SI{52}{\degreeCelsius}보다도 낮음). 충전기 오일의 최대 허용 공급 온도는 팩 발열에 따라
+2단계 CFD의 에너지 단계(\cref{app:battery-cfd})는 일정 물성과 균일 초기 온도 $T=T_{\mathrm{in}}$에서 동결 유동을 풀기 때문에 에너지 방정식은 열원에 대해 선형이다($T-T_{\mathrm{in}}\propto Q$; 입구 \SI{30}{\degreeCelsius}의 코어 상승 \SI{33.94}{K}와 \SI{20}{\degreeCelsius}의 \SI{34.01}{K}로 확인). 고발열 상한이 불확실하므로 침지 결과는 좁은 온도 여유보다 발열 허용치로 제시하는 것이 타당하다. \SI{120}{L/min}, 입구 \SI{30}{\degreeCelsius}에서 가장 뜨거운 코어는 팩 발열 $\approx\SI{73}{kW}$까지 $\le\SI{65}{\degreeCelsius}$를 유지한다($71.3\times 35/33.94\approx\SI{73.5}{kW}$, 셀 모델의 약 $2.2\times$). 셀 모델의 \SIrange{33.3}{37.4}{kW}로 선형 환산하면 코어 상승은 \SIrange{15.9}{17.8}{K}, 최고 코어 온도는 $\approx\SIrange{46}{48}{\degreeCelsius}$이다(\SI{65}{\degreeCelsius}보다 \SIrange{17}{19}{K} 낮고 연속 한계 \SI{52}{\degreeCelsius}보다도 낮음). 충전기 오일의 최대 허용 공급 온도는 팩 발열에 따라
 \[
 T_{\mathrm{supply,max}}\approx 65 - 33.9\,\frac{Q}{\SI{71.3}{kW}}\quad[\si{\degreeCelsius}],
 \]
-로 변하므로, 충전기가 $\le\SI{30}{\degreeCelsius}$의 오일을 공급해야 한다는 요구는 \SI{71.3}{kW} 일정 저항 기준에서만 성립한다. CFD의 수치 불확도는 대략 $\pm\SIrange{2}{3}{K}$이다. $\mathrm{Co}\approx 16$에서 격자와 시간 간격의 수렴성 연구를 하지 않았고, 외부 보정 반복(outer corrector)을 3에서 20으로 늘리면 최고 코어 온도가 \SI{1.3}{K} 이동하였으며 2-D 모델은 \SI{2.7}{K} 낮게 나오고, 부력($\mathrm{Ri}\approx 2.5$)은 생략하였다. \SI{71.3}{kW}에서 \SI{1}{K} 수준의 여유는 분해되지 않는다. 바닥 냉각판은 약 \SI{350}{s} 후 \SI{65}{\degreeCelsius}를 넘는다(\SI{600}{s}에 \SI{88.1}{\degreeCelsius}). 충전기 부하를 확정하기 전에 충전 방향의 측정이 필요하다(\cref{sec:fc}).
+로 변하므로, 충전기가 $\le\SI{30}{\degreeCelsius}$의 오일을 공급해야 한다는 요구는 \SI{71.3}{kW} 일정 저항 기준에서만 성립한다. CFD의 수치 불확도는 대략 $\pm\SIrange{2}{3}{K}$이다. 최대 쿠랑 수 $\mathrm{Co}\approx 16$(오일이 시간 간격마다 최대 16개 격자를 지남)에서 격자와 시간 간격의 수렴성 연구를 하지 않았고, 외부 보정 반복(outer corrector, 시간 간격당 연성 반복)을 3에서 20으로 늘리면 최고 코어 온도가 \SI{1.3}{K} 이동하였으며, 2-D 모델은 \SI{2.7}{K} 낮게 나온다. 부력은 $\mathrm{Ri}=\mathrm{Gr}/\mathrm{Re}^2\approx 2.5$로 무시할 수 없지만 생략하였다. 부력을 연성한 계산은 발산하였다. 한 간극 안에서 부력은 위쪽 벽면 유동을 돕기 때문에 생략하면 온도를 과대 예측할 것으로 보지만 검증하지 않았고, 간극 간 유량 분배에 대한 영향은 알 수 없으며, $\pm$2--3~K 추정에는 이것이 포함되지 않는다. \SI{71.3}{kW}에서 \SI{1}{K} 수준의 여유는 분해되지 않는다. 바닥 냉각판은 약 \SI{350}{s} 후 \SI{65}{\degreeCelsius}를 넘는다(\SI{600}{s}에 \SI{88.1}{\degreeCelsius}). 충전기 부하를 확정하기 전에 충전 방향의 측정이 필요하다(\cref{sec:fc}).
 
 \subsubsection{냉각판과의 비교}\label{sec:battery-bench}
 
@@ -161,7 +161,7 @@ T_{\mathrm{supply,max}}\approx 65 - 33.9\,\frac{Q}{\SI{71.3}{kW}}\quad[\si{\degr
 
 \begin{table}[H]\centering\footnotesize
 \caption{침지와 업계 전형 냉각판의 비교
-(\code{calc/phase1/battery/benchmark\_battery.py}). 유용도 $\varepsilon=(T_{\mathrm{out}}-T_{\mathrm{in}})/(T_{\mathrm{surf,max}}-T_{\mathrm{in}})$; $R=(T_{\mathrm{surf,max}}-T_{\mathrm{in}})/Q$ (\cite{boyd2022}에 인쇄된 \SI{0.07}{K/W}는 그 문헌의 온도 값과 맞지 않아 \SI{0.007}{K/W}를 사용).}\label{tab:bat-bench}
+(\code{calc/phase1/battery/benchmark\_battery.py}). 침지 행의 $\Delta p\dot V$는 팩 매니폴드를 포함하고(\cref{tab:bat-manifold}), 냉각판 행은 판 채널만 센다. 유용도 $\varepsilon=(T_{\mathrm{out}}-T_{\mathrm{in}})/(T_{\mathrm{surf,max}}-T_{\mathrm{in}})$; $R=(T_{\mathrm{surf,max}}-T_{\mathrm{in}})/Q$ (\cite{boyd2022}에 인쇄된 \SI{0.07}{K/W}는 그 문헌의 온도 값과 맞지 않아 \SI{0.007}{K/W}를 사용).}\label{tab:bat-bench}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccccccc@{}}\toprule
 케이스 & $Q$ [W] & $\varepsilon$ & $\Delta T_{\mathrm{surf,max}}$ [K] & $R$ [K/W] & 편차 [K] & $\Delta p\dot V$ [W] & 코어 상승 [K]\\\midrule

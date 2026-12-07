@@ -369,3 +369,5 @@
 2026-12-04T02:06:05Z [manual] end battery/batt_sb2_gap_fc_T20: rc=0 DONE Time = 600
 2026-12-04T02:06:05Z [manual] start battery/batt_sb2_plate_fc (worker D rerun, nOuterCorrectors 20, NP=6, outside pool)
 2026-12-04T02:12:59Z [manual] end battery/batt_sb2_plate_fc: rc=0 DONE Time = 600
+2026-12-05T07:02:42Z [manual] desktop ~/thermocfd (33 GB, 46 Phase 1 case dirs + queue scripts) moved to jinjuserver:/data/thermocfd_desktop (rsync, checksum dry-run clean, 41837 files both sides) and deleted locally. jinjuserver ~/thermocfd untouched.
+2026-12-05T07:13:27Z [manual] git-ignored files of desktop cfd/ (6.2 GB, 12377 files: meshes, fields, fig VTKs) moved to jinjuserver:/data/thermoproject/cfd_desktop (same layout, checksum clean) and removed locally (git clean -fdX cfd).

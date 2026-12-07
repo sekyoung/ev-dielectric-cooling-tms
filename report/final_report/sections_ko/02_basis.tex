@@ -4,13 +4,13 @@
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.28\textwidth}}
 \toprule 항목 & 값 & 출처 \\ \midrule
 냉각유 & AmpCool AC-110, 절연 탄화수소(\cref{sec:fluid}) & TDS \cite{ampcool}, D44 \\
-인버터(전력 모듈) & $\le10$~L/min, $\Delta p\le13.8$~kPa(2~psi), 입구 기본 $\le65~^\circ$C(DOE 상한 $\le85~^\circ$C), $\le25$~psi, 입자 1~mm; 목표 $T_j\le150~^\circ$C(소자 최대 $175~^\circ$C) & DOE EDTT 2024 App.~A \cite{doe2024}; Osman \cite{osman2024} \\
+인버터(전력 모듈) & $\le10$~L/min, $\Delta p\le13.8$~kPa(2~psi), 입구 기본 $\le65~^\circ$C(DOE 상한 $\le85~^\circ$C; 65~$^\circ$C는 Osman 등과 NREL 인버터 시험의 입구 온도로, 우리 열저항을 그들과 비교하기 위해 유지, \cref{sec:inv-bench}), 입구 압력 $\le25$~psi(172~kPa, P1 출구의 게이지 압력으로 적용: 릴리프 V4, 1.7~bar), 입자 1~mm(유동에 중요한 모든 통로의 폭이 $\ge1$~mm이므로 1~mm 이물이 막지 못함); 목표 $T_j\le150~^\circ$C(소자 최대 $175~^\circ$C) & DOE EDTT 2024 App.~A \cite{doe2024}; Osman \cite{osman2024} \\
 모터 & $\le10$~L/min, $\Delta p\le13.8$~kPa, 입구 $\le85~^\circ$C, $\le25$~psi, 입자 1~mm(독립 구성품); 정격 $\ge8$~L/min & DOE EDTT 2024 App.~B \cite{doe2024}, EETT 2017 \cite{doe2017}; Remy \cite{remy_hvh250_specs} \\
 배터리, 칠러, 라디에이터, 루프 전체 & DOE 유량 제한 없음 & 로드맵은 구성품에만 상한을 둔다 \\
-배터리 열 한계 & 입구 목표 30~$^\circ$C(설계 선택. 문헌의 셀 적정 범위 약 15--35/40~$^\circ$C 안이며 연속 한계보다 충분히 낮다); 오일 온도 상승 $\le10$~K; 셀 연속 $\le52~^\circ$C; 설계 / 급속 충전 코어 $\le65~^\circ$C & 팀 목표; 코어 한계는 USABC 작동 환경 최댓값(2020 \cite{usabc2020}, 2025 \cite{usabc2025})에 근거한 본 설계의 가정 \\
+배터리 열 한계 & 입구 목표 30~$^\circ$C(설계 선택. 문헌의 셀 적정 범위 약 15--35/40~$^\circ$C 안이며 연속 한계보다 충분히 낮다); 오일 온도 상승 $\le10$~K(출구를 그 범위의 상단인 $\le40~^\circ$C로 유지; 과제에는 값이 없음); 셀 연속 $\le52~^\circ$C; 설계 / 급속 충전 코어 $\le65~^\circ$C & 팀 목표; 코어 한계는 USABC 작동 환경 최댓값(2020 \cite{usabc2020}, 2025 \cite{usabc2025})에 근거한 본 설계의 가정 \\
 모터 오일 출구 & $\le100~^\circ$C & 자체 설정한 대용 한계 [S12](85~$^\circ$C 입구 상한보다 15~K 높음); 권선 최고점이나 자석 온도는 추정하지 않으며 제조사나 오일의 한계값도 인용하지 않는다 \\
-외기 & 25 및 40~$^\circ$C & 설계 기준(가정; 라디에이터 흡입 공기는 예열되지 않은 $T_\mathrm{amb}$, 즉 에어컨 응축기와 병렬이거나 상류 배치. 반드시 지켜야 하는 패키징 요구 조건이며 손익 분기점은 $+5.8$~K, \cref{sec:error}) \\
-구동 케이스 & 연속 $P_\mathrm{ac}=55$~kW(축 출력 50.6~kW); 피크 $P_\mathrm{ac}=100$~kW(축 출력 90.0~kW)와 $P_\mathrm{ac}=150$~kW(축 출력 135.4~kW). 기계적 축 출력이 아니라 인버터 AC 출력에 적용한다(축 출력 민감도는 \cref{tab:gear,sec:error}) & \cite{doe2017,doe2024}, D99 \\
+외기 & 25 및 40~$^\circ$C & 설계 기준(가정; 라디에이터 흡입 공기는 예열되지 않은 $T_\mathrm{amb}$, 즉 에어컨 응축기와 병렬이거나 상류 배치. 반드시 지켜야 하는 패키징 요구 조건: 응축기 열이 라디에이터 공기를 5.8~K보다 많이 예열하면 30~$^\circ$C 입구를 잃는다, \cref{sec:error}) \\
+구동 케이스 & 연속 $P_\mathrm{ac}=55$~kW(축 출력 50.6~kW); 피크 $P_\mathrm{ac}=100$~kW(축 출력 90.0~kW)와 $P_\mathrm{ac}=150$~kW(축 출력 135.4~kW). 기계적 축 출력이 아니라 인버터 AC 출력에 적용한다(축 출력 민감도는 \cref{tab:gear,sec:error}); 150~kW는 30~s 피크(아래 문단) & \cite{doe2017,doe2024}, D99 \\
 구동 배치 & 후륜구동, 모터 한 개와 인버터 한 개 & 가정 [S35] \\
 \bottomrule
 \end{tabularx}
@@ -18,6 +18,9 @@
 
 \paragraph{출력 기준에 관한 주의(인버터 AC 출력 대 DOE 기계적 축 피크).}
 DOE 로드맵은 피크 출력을 \emph{모터 축의 기계적 출력}으로 정의한다 \cite{doe2017,doe2024}. 반면 본 설계의 기본 루프 케이스는 인버터 AC 전기 출력 $P_\mathrm{ac}$를 55, 100, 150~kW로 고정하므로 축 출력은 50.6, 90.0, 135.4~kW가 된다(\cref{sec:chain}). 별도의 축 출력 검토(\cref{sec:error})에 따르면 축 출력 100~kW($P_\mathrm{ac}=111.0$~kW, 40~$^\circ$C)에서도 루프는 30~$^\circ$C에서 성립하지만(칠러 여유 $+7.1$~\%, $W_\mathrm{aux}=3.66$~kW), 40~$^\circ$C에서 축 출력 150~kW($P_\mathrm{ac}=166.1$~kW)는 30~$^\circ$C에서 0.11~kW 부족하여 30.5~$^\circ$C를 유지한다.
+
+\paragraph{150~kW 케이스가 나타내는 것.}
+DOE 피크는 30~s 펄스다 \cite{doe2024}. 우리 루프의 ``150~kW'' 행은 모터와 인버터를 정상 상태에 이를 때까지 150~kW로 유지하는데, 이는 펄스(그리고 모터의 정격 피크 시간 60~s)보다 길므로 구동계 쪽 온도의 상한이 된다. 같은 행의 배터리는 직전 55~kW 상태의 발열 1.42~kW를 유지한다. 전체 팩 발열 8.11~kW로 30~s 펄스를 주어도 704.3~kJ/K의 팩에 저장되는 열은 $(8.11-1.42)~\mathrm{kW}\times30~\mathrm{s}\approx0.20$~MJ, 약 0.3~K에 불과하기 때문이다(3-D 모델은 30~s 후 최고 코어 온도 30.3~$^\circ$C를 준다, \cref{sec:battery-p150}). 따라서 이 행은 두 시간 척도로 구성한 상한이며 루프 전체의 물리적 정상 상태가 아니다. 배터리 전체 발열로 유지하는 150~kW는 \cref{sec:p150}에서 과도 해석으로 계산하며, 40~$^\circ$C에서는 정상 상태가 아니다.
 
 \paragraph{모터에 별도 유량을 줄 수 있는 이유.}
 10~L/min 제한은 두 로드맵에 각각 두 번 나온다. 부록~A에서는 인버터에, 부록~B에서는 모터에
@@ -30,7 +33,7 @@ DOE 로드맵은 피크 출력을 \emph{모터 축의 기계적 출력}으로 �
 유체이고 \cite{moreno2025}, EV 배터리, 모터, 인버터의 침지 냉각용으로 공급되어 공용 루프 하나에 적합하며
 데이터시트에 온도 의존 물성이 제시되어 있다. 또한 PFAS를 함유하지 않고 지구 온난화 지수가 0이며 인화점이
 193~$^\circ$C, 절연 내력이 2~mm에서 60~kV를 넘는다 \cite{ampcool}. 같은 계열의 저점도 등급 AC-122(40~$^\circ$C에서
-8.11 대비 5.02~cSt, 인화점 163~$^\circ$C)는 민감도 케이스로 남겨 두었다.
+8.11 대비 5.02~cSt, 인화점 163~$^\circ$C)는 민감도 케이스로 남겨 두었다. 이 등급은 Phase~1 냉각기 선별(\cref{app:inv-select})에서만 점검했고 Phase~2 루프에서는 점검하지 않았다.
 
 \begin{table}[H]\centering\small
 \caption{모든 계산에 사용한 AC-110 물성. \code{calc/fluids.py}로 평가하였으며 대기압의 액체이다(가정; 데이터시트
@@ -51,11 +54,11 @@ Prandtl 수 [--] & 171 & 107 & 58 & 40 & 10.1 \\
 
 물성식은 다음과 같다. $\rho=820/[1+0.00067\,(T-15.6)]$~kg/m$^3$($T$ 단위 $^\circ$C); $c_p$와 $k$는 0, 40,
 100~$^\circ$C의 데이터시트 값을 잇는 구간 선형식(2060.8, 2212.1, 2439.0~J/(kg\,K); 0.1382, 0.1359,
-0.1325~W/(m\,K)); $\nu$는 ASTM D341(Walther) 형식 $\log_{10}\log_{10}(\nu+0.7)=A-B\log_{10}T_\mathrm{K}$로,
-40~$^\circ$C 미만에서는 0과 40~$^\circ$C(41.10, 8.11~cSt), 그 이상에서는 40과 100~$^\circ$C(8.11, 2.22~cSt)를
-지나도록 맞추었다(D93). 0--100~$^\circ$C 밖의 값은 외삽이다($-20~^\circ$C에서 154~cSt). 공개된 두 값에 따르면 모델은
-70~$^\circ$C에서 최대 12.5~\% 낮게 나올 수 있다 [O26]. 따라서 비관 모델에서는 점도를 12~\% 높이며 이는 그 차이를
-약 2~\%만 남기고 모두 포함한다.
+0.1325~W/(m\,K)); $\nu$는 ASTM D341(Walther) 형식 $\log_{10}\log_{10}(\nu+0.7)=A-B\log_{10}T_\mathrm{K}$($\nu$는 cSt, $T_\mathrm{K}$는 K)로,
+40~$^\circ$C 미만에서는 0과 40~$^\circ$C(41.10, 8.11~cSt; $A=9.8325$, $B=3.9495$), 그 이상에서는 40과 100~$^\circ$C(8.11, 2.22~cSt; $A=10.0596$, $B=4.0405$)를
+지나도록 맞추었다(D93). 데이터시트는 이 세 온도에서만 점도를 준다. 0--100~$^\circ$C 밖의 값은 외삽이다($-20~^\circ$C에서 154~cSt). 70~$^\circ$C에서 모델은 공개된 두 값보다
+최대 12.5~\% 낮다 [O26](우리 값 $=$ 큰 값의 $0.875$배, 즉 그 값은 우리 값의 $1.143$배). 다만 둘 다 측정값이 아니다: 하나는 같은 데이터시트를 보간한 값이고 \cite{kemerli2025}, 다른 하나는 검증되지 않았다. 대비책으로 비관 모델에서는 점도를 12~\%($\times1.12$) 높이며 이는 그 차이를
+약 2~\%($1.143/1.12=1.02$)만 남기고 모두 포함한다.
 
 \begin{table}[H]\centering\small
 \caption{기술 데이터시트 \cite{ampcool}의 그 밖의 AC-110 데이터.}\label{tab:fluid-other}
@@ -71,18 +74,18 @@ Prandtl 수 [--] & 171 & 107 & 58 & 40 & 10.1 \\
 \end{table}
 
 사용 가능 온도 범위의 하한은 유동점이며 실질적으로는 냉간 시동 점도(\cref{sec:cold})가 제한한다. 확보한 자료에는
-막 온도(film temperature) 한계가 없어(B13 요청) 잠정 벽면 한계로 145--160~$^\circ$C를 사용한다 [S36].
+막 온도(film temperature) 한계가 없다(제조사에 요청, B13). 막 온도는 뜨거운 벽에 닿는 오일층의 온도이며, 산화와 코킹은 벌크 온도보다 높은 이곳에서 시작한다. 우리가 읽을 수 있었던 AC-110이나 비슷한 절연 냉각유의 데이터시트 중 이 한계를 밝힌 것은 없다. 잠정 벽면 한계로 145--160~$^\circ$C를 사용한다 [S36]. 이는 공학적 판단(D95)으로, 탄화수소 산화 속도는 10~K마다 대략 두 배가 되고 가벼운 합성 탄화수소(PAO) 성분은 약 150~$^\circ$C 이상에서 빠르게 증발하므로 인화점 193~$^\circ$C보다 30--50~K 낮게 잡았다. 공급업체 확인이 필요하다.
 
 \begin{table}[H]\centering\footnotesize
 \caption{Phase~1과 Phase~2에서 선별한 절연 냉각유 후보(단상 유체는 1~atm, 2상 후보는 포화 상태의 물성; 2상 전체 전달 물성은 \cref{tab:inv-fluids}).}\label{tab:fluid-cands}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
 \toprule 후보 & 상 / $T$ 범위 & $\nu$(또는 $T_\mathrm{sat}$) & 절연성 & 안전, GWP, 적합성 & 역할 / 출처 \\ \midrule
-\textbf{AmpCool AC-110} & 1-ph, $-57$ ~ $\sim150~^\circ$C(잠정 [S36]) & 8.11~cSt(40~$^\circ$C), 4.23~cSt(65~$^\circ$C) & $>60$~kV/2~mm; $>10^{14}~\Omega$\,cm & 인화점 193~$^\circ$C, GWP~0, PFAS 없음; FKM/HNBR(EPDM 불가) & \textbf{선정} \cite{ampcool} \\
+\textbf{AmpCool AC-110} & 1-ph, $-57$--$\sim150~^\circ$C(잠정 [S36]) & 8.11~cSt(40~$^\circ$C), 4.23~cSt(65~$^\circ$C) & $>60$~kV/2~mm; $>10^{14}~\Omega$\,cm & 인화점 193~$^\circ$C, GWP~0, PFAS 없음; FKM/HNBR(EPDM 불가) & \textbf{선정} \cite{ampcool} \\
 AmpCool AC-122 & 1-ph, 유동점 $<-50~^\circ$C & 5.02~cSt(40~$^\circ$C) & $>60$~kV/2~mm & 인화점 163~$^\circ$C, GWP~0, PFAS 없음; 탄화수소 & 민감도 \cite{ampcool} \\
 R-1336mzz(Z) (Opteon SF33) & 2-ph, 2.74~bar에서 $T_\mathrm{sat}=63.8~^\circ$C & $h_{fg}=149$~kJ/kg & $10^8~\Omega$\,cm(통전 Cu에 대한 파괴 시험 없음) & 불연성, GWP~2; HFO(불소계), 공용 오일 루프와 비적합 & Phase~1 2상 최종 후보, 탈락(\cref{app:inv-2ph}) \\
 R245fa & 2-ph, 5.32~bar에서 $T_\mathrm{sat}=65~^\circ$C & $h_{fg}=166$~kJ/kg & 절연성 HFC & 불연성, GWP~1030; DOE 25~psig 상한 초과 & Phase~1 선별 D, 제외(\cref{app:inv-2ph}) \\
-Novec 649 & 2-ph, 1~atm에서 $T_\mathrm{sat}=49~^\circ$C & 낮은 $h_{fg}$ & 높은 절연성 & PFAS / 플루오로케톤; Zuber CHF 불합격(여유 0.73--0.86, Phase~1 선별 D17) & Phase~1 선별, 탈락(\cref{app:inv-2ph}) \\
+Novec 649 & 2-ph, 1~atm에서 $T_\mathrm{sat}=49~^\circ$C & 낮은 $h_{fg}$ & 높은 절연성 & PFAS / 플루오로케톤; Zuber CHF 불합격($q''_\mathrm{CHF}/q''_\mathrm{die}=0.73$--0.86 $<1$, 즉 소손; Phase~1 선별 D17) & Phase~1 선별, 탈락(\cref{app:inv-2ph}) \\
 \bottomrule
 \end{tabularx}
 \end{table}

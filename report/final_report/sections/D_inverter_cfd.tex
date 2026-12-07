@@ -37,11 +37,25 @@ All finalists use one inverter module with only the heat sink exchanged
 \begin{itemize}\itemsep0pt
 \item Copper spreader $30\times34\times3$\,mm below the fluid ($z=-3$ to 0); six $5\times5$\,mm die footprints at
 $x=4.5$--9.5 and 20.5--25.5\,mm, $y=6.96$--11.96, 14.5--19.5 and 22.04--27.04\,mm. Die and silver sinter are not
-meshed: $T_j=T_\mathrm{Cu,max}+3.63$\,K (die 2.71\,K, sinter 0.91\,K, one-dimensional).
+meshed: $T_j=T_\mathrm{Cu,max}+3.63$\,K (die 2.71\,K, sinter 0.91\,K, one-dimensional), i.e.\
+$\Delta T=(Q_\mathrm{die}/A_\mathrm{die})\,t/k$ with $Q_\mathrm{die}/A_\mathrm{die}=113\,\mathrm W/25\,\mathrm{mm^2}$, SiC
+$t=0.18$\,mm, $k=300$\,W/(m\,K) (assumed) and Ag sinter $t=0.05$\,mm, $k=247$\,W/(m\,K) \cite{osman2024}
+(\cref{tab:inv-stack}). At another die heat the step scales with $Q_\mathrm{die}$.
+\item The two die columns (high-side and low-side switches, at different electrical potentials) sit at $x<15$ and $x>15$\,mm.
+The Phase~1 conduction model split the spreader into two conductors with a 2\,mm gap at $x=14$--16\,mm
+(\code{calc/phase1/inverter\_deprecated/fd\_conduction.py}); the CFD slab is continuous. In the slot-fed quarter
+domains $x=15$\,mm is a symmetry plane, so no heat crosses it and the result equals that of a split spreader (apart from
+the 1\,mm of copper per side that a 2\,mm gap removes); in the end-fed half domain of A\,+\,E heat can cross $x=15$\,mm,
+which slightly favours A\,+\,E. How the printed lattice and the cover are split electrically is not modelled.
 \item Domain coordinate $y'=y-17$\,mm: 0 (symmetry, middle-die centre) to 17\,mm (side wall); $z$ from $-3$\,mm to
 the fluid height $H$ (4\,mm lattice and fins, 6\,mm pins). End-fed designs (\code{par}, \code{pins}): $x=0$--30\,mm,
 half module, flow $\dot V/2$. Slot-fed designs (\code{jet}, \code{jetc}, \code{sung}): $x=0$--15\,mm with symmetry at
-both ends, quarter module, flow $\dot V/4$.
+both ends, quarter module, flow $\dot V/4$. The plane at $x=15$\,mm is a true mirror plane of the module; the one at
+$x=0$ (the module's outer edge) is an assumption: it treats the edge as a frictionless adiabatic wall and mirrors the
+0.5\,mm outlet strip there, i.e.\ it neglects the wall friction and edge heat loss of the real module end. The gyroid
+itself has no mirror symmetry about these planes, so the \code{symmetry} condition also imposes a mirrored flow on a
+lattice that is not mirrored. Neither effect was quantified (no full-module run exists); both apply equally to
+\code{jet} and \code{jetc}.
 \item \code{jet}/\code{jetc}: inlet slot in the cover at $x=6.5$--7.5\,mm over the die length in $y'$; outlets are
 0.5\,mm cover strips at $x=0$ and 15\,mm over the full width. \code{jetc} removes all lattice solid in the 1\,mm
 column under each slot (extended by $\pm0.5$\,mm in $y'$) for $z>1$\,mm.
@@ -57,7 +71,16 @@ where $c(\varphi)$ is the $\varphi$-quantile of $f$ over one period and
 $\varphi(z)=0.5+0.3\,\mathrm{clip}(z/H,0,1)$ is the local porosity. The level set is
 sampled on a voxel grid of $a/40=62.5$\,\si{\micro\metre}, triangulated by marching cubes, welded, oriented with
 outward normals (checked by the signed volume) and written as a binary STL whose header does not start with
-``solid''. Lattice-layer porosity of the meshed \code{jetc}: 0.646; STL: 1\,696\,788 triangles.
+``solid''. Lattice-layer porosity of the meshed \code{jetc}: 0.646; STL: 1\,696\,788 triangles. The analytic mean of
+$\varphi(z)$ is 0.650, and clearing the slot column raises it; the meshed value is nevertheless slightly lower because
+\code{topoSet} moves fluid pockets sealed inside the lattice into the solid and snapping shifts the interface by part of
+a cell (no breakdown of the two was archived).
+\item Minimum passage of the lattice (the ``passing sphere'' of \cref{tab:inv-lattice}): the largest sphere that can pass
+through the uniform gyroid at the tightest porosity, 0.5 at the root, found by a Euclidean distance transform of the
+fluid voxels on a $3\times3\times3$ periodic tile and bisection on the radius $r$ for which the set of points with
+distance $\ge r$ still percolates through the tile (\code{calc/phase1/inverter\_deprecated/tpms\_check.py},
+\code{tpms\_check.json}). It gives 0.650\,mm for $a=1.6$\,mm; the level set is self-similar, so the passage scales with
+$a$ and $a=2.5$\,mm gives $0.650\cdot2.5/1.6=1.02$\,mm. The cleared slot column of \code{jetc} only widens passages.
 \end{itemize}
 
 \subsection{Meshes}
@@ -141,8 +164,15 @@ $\pm0.05$\,K and $\pm0.5$\,\%; reported values are means over the second half of
 oscillate slightly about a steady mean). In the module runs momentum and pressure initial residuals end near or below
 $10^{-6}$, the fluid enthalpy residual below $4\times10^{-4}$ and temperatures change by less than 0.01\,K over the
 last 100 iterations (400--500); the exception is A\,+\,E \code{c24} at 6.67\,L/min, whose solid residual stalls near
-$2.2\times10^{-2}$ while the integral outputs are steady. Energy imbalance (outlet minus inlet enthalpy flux over the
-heat input) is within 0.6\,\% in the reproduction cases and $+1.0$ to $+2.0$\,\% in the module cases (e.g.\ $+1.9$\,\% on \code{c16} and $+1.5$\,\% on \code{c24}, consistent with \code{topoSet} snapped-patch area discretisation on the heated faces, mirroring the $-1.9$\,\% snapped inlet-area error below; $R''$ is normalised by nominal $Q_\mathrm{die}=113.0$\,W, so a $+1.5$--1.9\,\% excess input makes $T_j$ slightly conservative).
+$2.2\times10^{-2}$ while the integral outputs are steady (its energy imbalance is $+1.9$\,\%, the same as the converged
+runs, \code{cfd\_module.json} \code{mod\_pins\_q6.67\_c24}). Energy imbalance (outlet minus inlet enthalpy flux over the
+heat input) is within 0.6\,\% in the reproduction cases and $+1.0$ to $+2.0$\,\% in the module cases (e.g.\ $+1.9$\,\% on \code{c16} and $+1.5$\,\% on \code{c24}, consistent with \code{topoSet} snapped-patch area discretisation on the heated faces, mirroring the $-1.9$\,\% snapped inlet-area error below; $R''$ is normalised by nominal $Q_\mathrm{die}=113.0$\,W, so a $+1.5$--1.9\,\% excess input makes $T_j$ slightly conservative). The heated patches lie on the flat
+\code{blockMesh} bottom, not on the snapped surface: \code{topoSet} selects whole background faces, whose edges do not
+fall on the die edges (e.g.\ $4.5\,\mathrm{mm}/0.156\,\mathrm{mm}=28.8$ cells), so the patch area and hence the applied
+power differ slightly from 25\,mm$^2$ and 113\,W. We kept the nominal 113\,W in the normalisation because the excess
+power then errs on the safe (hot) side. The second-half mean uses the function-object samples written every 50
+iterations from iteration 250 to 500 (six samples); the acceptance band above ($\pm0.05$\,K, $\pm0.5$\,\%) bounds their
+oscillation.
 \begin{align}
 \Delta p&=\overline{p}_\mathrm{in}-\overline{p}_\mathrm{out}\ \text{(area means, static)},\qquad
 P_\mathrm{hyd}=\Delta p\,\dot V_\mathrm{module},\\
@@ -152,8 +182,11 @@ R''_{\mathrm{Cu}\text{-}f}=\frac{(T_\mathrm{Cu,max}-T_\mathrm{in})A_\mathrm{die}
 where $R''_{\mathrm{Cu}\text{-}f}$ excludes the 3.63\,K die-plus-sinter step, whereas $R''_{j\text{-}f}$ in \cref{eq:inv-network} includes it.
 The die spread is the difference between the hottest and coolest die-mean temperatures; common-$\Delta p$ and
 common-power values are log--log interpolations of $T_\mathrm{max}-T_\mathrm{in}$ along each flow sweep
-(\code{calc/phase1/inverter/cfd\_module\_post.py}, \code{inv\_basis\_check.py}). The matrix script uses an offset of
-3.6\,K instead of 3.63\,K.
+(\code{calc/phase1/inverter/cfd\_module\_post.py}, \code{inv\_basis\_check.py}): with the three sweep points
+$(\Delta p_i,\theta_i)$, $\ln\theta$ is interpolated linearly in $\ln\Delta p$. Targets outside the swept range are
+extrapolations along the last segment and are flagged as such in \code{inv\_basis\_check.json} (\code{extrap}); e.g.\
+\code{jetc} at 10\,kPa lies beyond its highest point of 3.24\,kPa, so the 10\,kPa values of \cref{sec:inv-feedstudy} and of
+the main text are extrapolated. The matrix script uses an offset of 3.6\,K instead of 3.63\,K.
 
 \subsubsection{Static against total pressure drop}\label{app:inv-dpdef}
 \code{flowRateInletVelocity} prescribes a uniform velocity on the inlet patch, and $\Delta p$ above omits the change of
@@ -168,6 +201,11 @@ Design & inlet area [mm$^2$] & $u_\mathrm{in}$ / $u_\mathrm{out}$ [m/s] & $\Delt
 A + E (half) & 59.2 & 0.47 / 0.27 & 1.35 & $+0.06$ & 1.41\\\bottomrule
 \end{tabular}
 \end{table}
+\noindent The dynamic term is the inlet head minus the outlet head: for \code{jetc}
+$\tfrac12\rho u_\mathrm{in}^2=\tfrac12\cdot793.7\cdot1.886^2=1.41$\,kPa and $\tfrac12\rho u_\mathrm{out}^2=0.30$\,kPa, net
+$+1.11$\,kPa; the ``$\approx1.4$\,kPa slot-inlet dynamic head'' quoted in the main text is the gross inlet term, before
+crediting the outlet recovery. The A\,+\,E inlet area (59.2\,mm$^2$) is smaller than the open channel section because the
+first pin row is cut by the inlet face (\cref{app:inv-select}).
 Repeating the log--log interpolation on the total values gives at 3\,kPa $T_j-T_\mathrm{in}$ a \code{jetc} lead of about 1\,K on the standard mesh and 2\,K on the
 fine mesh, instead of 8 and 10\,K. Note that \cref{tab:inv-dpdyn} credits $-0.30$\,kPa of outlet dynamic-head recovery and omits inlet slot contraction ($K\approx0.5$); with a realistic sudden expansion at the 0.5\,mm outlet slot (no recovery, Borda--Carnot $K\approx1$) plus slot entry loss, the manifold-to-manifold drop of \code{jetc} rises to roughly 2.3--3.0\,kPa, eliminating the hydraulic lead over A\,+\,E. This estimate bounds the claim and does not replace a manifold computation.
 
@@ -207,7 +245,7 @@ adiabatic; unit-cell cuts \code{symmetry}; outlets \code{inletOutlet} at 1\,bar.
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}\toprule
 Case & geometry and domain & fluid ($\rho$, $c_p$, $k$, $\mu$), solid $k$ & load, inlet, model\\\midrule
 Kemerli et al.\ \cite{kemerli2025} gyroid & unit-width channel, $a=1.6$\,mm, $H=4$\,mm, $L=10$\,mm, base 0.4\,mm & AC-110: 783, 2326, 0.134, 3.4\,mPa\,s; Cu 387.6 & 50\,W/cm$^2$, 343.15\,K, 0.4\,m/s; laminar\\
-Osman et al.\ \cite{osman2024,osman2021thesis} jet on elliptic pins & quarter of $7.25\times17.25$\,mm cell ($8.2\times3.625$\,mm); pins $D_h$ 1\,mm, $a/b=3$, $H$ 4\,mm, $S_L$ 1.58, $S_D$ 2.17\,mm, 23 pins (layout inferred, wetted area $+3$\,\%); 0.8\,mm base; 2.38\,mm jet, 1\,mm end slots & WEG 50/50 65\,\si{\celsius}: 1048, 3519, 0.42, 1.2; Cu 383.5 & 250\,W/cm$^2$ on $5\times5$\,mm, 338.15\,K; SST and $k$--$\varepsilon$\\
+Osman et al.\ \cite{osman2024,osman2021thesis} jet on elliptic pins & quarter of $7.25\times17.25$\,mm cell ($8.2\times3.625$\,mm: half of the 16.4\,mm heat-sink length, not of the 17.25\,mm cell pitch); pins $D_h$ 1\,mm, $a/b=3$, $H$ 4\,mm, $S_L$ 1.58, $S_D$ 2.17\,mm, 23 pins (layout inferred, wetted area $+3$\,\%); 0.8\,mm base; 2.38\,mm jet, 1\,mm end slots & WEG 50/50 65\,\si{\celsius}: 1048, 3519, 0.42, 1.2; Cu 383.5 & 250\,W/cm$^2$ on $5\times5$\,mm, 338.15\,K; SST and $k$--$\varepsilon$\\
 Moreno et al.\ \cite{moreno2022tpel} slot jet on fins & quarter of a $10\times10$\,mm cell, Cu 2\,mm; fins 0.2\,mm, channels 0.425\,mm, 4\,mm tall; slot 1.75\,mm; device $5\times5$\,mm & AC-100 70\,\si{\celsius}: 761, 2326, 0.13, 2.5; Cu 390 & 50\,W/cm$^2$, 343.15\,K, 1/2/4.1\,L/min per 12 devices; laminar\\
 You et al.\ \cite{you2024} TPMS duct & $16\times16\times96$\,mm duct, 3\,mm AlSi10Mg wall, six 16\,mm cells, porosity 0.75, 50\,mm extensions & water 25\,\si{\celsius}: 998.2, 4182, 0.6 (assumed), 0.89; wall 103 & 300\,kW/m$^2$ on $22\times96$\,mm (inferred), 0.1--0.4\,m/s; laminar, SST, $k$--$\varepsilon$\\
 Sung and Mudawar \cite{sung2008single} jets into channel & quarter unit cell $x=0$--10\,mm of $L$ 20, $W$ 1.83, channel $1\times3$\,mm, $H_w$ 7.62; 14 jets 0.39\,mm (equal-area squares 0.3456\,mm), pitch 1.43; flux scaled $\times200/183$ & HFE-7100 (CoolProp, anchored to 3M data), at 0\,\si{\celsius}: 1567.8, 1133, 0.074, 0.777; at $-20$\,\si{\celsius}: 1614.1, 1093, 0.078, 1.061; Cu 390 & 50 and 91\,W/cm$^2$; 273.15 / 253.15\,K; SST, $k$--$\varepsilon$\\
@@ -250,9 +288,9 @@ Kemerli gyroid, $h$ & 28\,775 vs 31\,619\,W/m$^2$K & $-9.0$\,\% & max 9.1\,\% (m
 You TPMS, SST, $R$ at 0.1/0.2/0.4\,m/s (87.2/67.0/52.5\,K/kW ref.) & 91.6/84.0/78.8\,K/kW & $+5/+25/+50$\,\% & $\approx\pm4$\,\%\\
 You, 0.2\,m/s: laminar 0.6\,mm mesh; $k$--$\varepsilon$ 0.6\,mm & 76.1; 73.3\,K/kW & $+13.5$; $+9.4$\,\% & $\approx\pm4$\,\%\\
 Lee and Kim pins, $R''_\mathrm{eff}$ at 50/150/300\,mL/min (0.120/0.0625/0.044\,K\,cm$^2$/W) & 0.162/0.074/0.044\,K\,cm$^2$/W & $+35/+19/+1$\,\% & $\approx$3.6--9.1\,\%\\
-Sung jets, $k$--$\varepsilon$, 50\,W/cm$^2$, wall rise $\Delta T_w$ (40.0/20.5/16.0\,K) & 33.0/21.5/18.5\,K & $-17.5/+4.8/+16$\,\% & $\approx\pm$2--3\,\% (instr.)\\
-Sung jets, $k$--$\varepsilon$, 91\,W/cm$^2$, $\Delta T_w$ (77/42/33\,K) & 52.9/37.4/32.5\,K & $-31/-11/-1.6$\,\% & same\\
-Sung jets, SST, 50\,W/cm$^2$, $\Delta T_w$ & 48.9/31.4/25.8\,K & $+22/+53/+61$\,\% & same\\\bottomrule
+Sung jets, $k$--$\varepsilon$, 50\,W/cm$^2$, $\mathrm{Re}_\mathrm{jet}$ 900/2320/3610, wall rise $\Delta T_w$ (40.0/20.5/16.0\,K) & 33.0/21.5/18.5\,K & $-17.5/+4.8/+16$\,\% & $\approx\pm$2--3\,\% (instr.)\\
+Sung jets, $k$--$\varepsilon$, 91\,W/cm$^2$, $\mathrm{Re}_\mathrm{jet}$ 890/1980/3050, $\Delta T_w$ (77/42/33\,K) & 52.9/37.4/32.5\,K & $-31/-11/-1.6$\,\% & same\\
+Sung jets, SST, 50\,W/cm$^2$, $\mathrm{Re}_\mathrm{jet}$ 900/2320/3610, $\Delta T_w$ & 48.9/31.4/25.8\,K & $+22/+53/+61$\,\% & same\\\bottomrule
 \end{tabularx}
 \end{table}
 
@@ -271,20 +309,73 @@ Lee and Kim pins, three flows & 0.85/3.85/11.8 vs 0.34/1.16/2.6\,kPa & $\times2.
 
 \paragraph{The Kemerli pressure-drop factor.} Heat transfer agrees within the paper's bound, but $\Delta p$ is about three
 times Kemerli's CFD value (pumping power 9.25 against 3.43\,mW, $\times2.7$; $\times3.0$ in $\Delta p$, with their
-$\Delta p$ back-calculated from pumping power assuming a 1.8\,mm wide cell). We varied the flow definition and the mesh: an
-open-face-velocity reading of ``0.4\,m/s'' (flow ratio 0.60, 1.8\,mm cell) gives a pumping power, and hence a
-$\Delta p$ against the paper's value back-calculated at that flow, of $-35$\,\%, but $h$ $-38$\,\%; a second variant gives $\Delta p$ $\times2.37$ with $h$ $-22$\,\%; refining to 40 cells per period
-(2.3\,M cells) gives $\times2.41$ with $h$ $-19$\,\% on that variant, and changes $h$ by $+3.8$\,\% and $\Delta p$ by
-$+1.7$\,\% between 28 and 40 cells (\code{results/phase1/inverter/cfd\_F.json}, \code{kemerli\_variants} and
-\code{kemerli\_grid\_28\_40}). No single reading reconciles both quantities. We keep the pressure drop as computed
+$\Delta p$ back-calculated from pumping power assuming a 1.8\,mm wide cell). The paper is ambiguous about the cell: its
+abstract gives a 1.6\,mm ``periodic width'', its text a 1.8\,mm domain; our baseline uses 1.6\,mm (\cref{tab:inv-paperset}).
+We therefore varied the cell size and the reading of ``0.4\,m/s'' (\cref{tab:inv-kemvar}). No single reading reconciles
+both quantities.
+\begin{table}[H]\centering\footnotesize
+\caption{Kemerli variants (\code{results/phase1/inverter/cfd\_F.json}, \code{kemerli\_variants}, \code{kemerli\_grid\_28\_40};
+generator \code{.venv/bin/python tools/phase1/inverter/cfd\_case\_F.py <preset> <cells per a>}). ``Flow ratio'' is the
+volume flow relative to $0.4\,\mathrm{m/s}\times4\,\mathrm{mm}\times$ cell width; $\Delta p$ ratio against the paper's
+1191\,Pa (derived from its pumping power).}\label{tab:inv-kemvar}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xrrrr@{}}\toprule
+Preset, cells per $a$ & flow definition & flow ratio & $h$ vs paper & $\Delta p$ [Pa] & $\Delta p$ ratio\\\midrule
+\code{F1\_val}, 28 & $a=1.6$\,mm, 0.4\,m/s as superficial velocity over the $4\times1.6$\,mm inlet face & 1.00 & $-9.0$\,\% & 3615 & $\times3.04$\\
+\code{F1\_val18}, 28 & $a=1.8$\,mm, same superficial reading & 1.00 & $-22$\,\% & 2817 & $\times2.37$\\
+\code{F1\_val18}, 40 & same, refined (2.3\,M cells) & 1.00 & $-19$\,\% & 2865 & $\times2.41$\\
+\code{F1\_val18o}, 28 & $a=1.8$\,mm, 0.4\,m/s as a uniform velocity on the open (fluid) part of the inlet face (\code{inlet\_open}) & 0.60 & $-38$\,\% & 1280 & $\times1.07$\\\bottomrule
+\end{tabularx}
+\end{table}
+\noindent The open-face reading brings the pressure drop to the paper's level (its pumping power is 35\,\% below the
+paper's, because the flow is 0.60 times smaller) but loses 38\,\% in $h$. Between 28 and 40 cells per period $h$ changes by $+3.8$\,\% and $\Delta p$ by $+1.7$\,\%. We keep the pressure drop as computed
 (conservative for the pump) and treat lattice $\Delta p$ as uncertain by this factor. For the other mismatches the
 papers' pressure definitions include manifolds, ports or entry losses that our domains do not.
 
 \paragraph{Assessment.} Against both measured pin/fin references (\cref{tab:inv-val}, Osman fine mesh and Moreno), our CFD \emph{under-predicts} thermal resistance by 8--17\,\% (an optimistic bias, mostly outside the papers' $\pm$5--10\,\% uncertainty bands); laminar/microscale cases and transitional jets deviate more (up to about 60\,\% with SST, which behaved like laminar flow here). Comparisons between our own designs share mesh rules, model and data reduction, and we rely on them more than on absolute values.
 
+\subsubsection{Absolute accuracy of the junction temperature}\label{app:inv-tjacc}
+The main text (\cref{sec:inverter,sec:error}) quotes an absolute $T_j$ accuracy of about $\pm6$\,K at the sizing point
+and $\pm10$--15\,K at the 65\,\si{\celsius}\,/\,113\,W anchor. It is derived here from the data above; no further
+uncertainty analysis exists.
+\begin{enumerate}\itemsep0pt
+\item \emph{Quantity.} The error is applied to the junction-to-inlet rise $\theta_j=T_j-T_\mathrm{in}$, since the inlet
+temperature is a boundary condition. Sizing point (fine mesh, \cref{tab:inv-loopcheck}): $\theta_j=75.39-37.6=37.8$\,K
+($\theta_\mathrm{Cu}=T_\mathrm{Cu,max}-T_\mathrm{in}=36.3$\,K plus the 1.5\,K die-and-sinter step). Anchor (\code{jetc}
+\code{c24}, 3.33\,L/min, \cref{tab:inv-gci}): $\theta_j=152.5-65=87.5$\,K ($\theta_\mathrm{Cu}=83.9$\,K).
+\item \emph{Validation term.} Against the two measured references reproduced at fine resolution (\cref{tab:inv-val}: Osman
+fine mesh $-17/-12.5/-9.5$\,\%, Moreno $-13/-11.2/-8.5$\,\%) our CFD gives a thermal resistance lower than measured by
+$d=8.5$--17\,\%, mean 12\,\%. Both are pin or fin structures in liquid at moderate Reynolds number, the closest available
+analogues of the module; no measured gyroid data exist (Kemerli's $-9$\,\% is against their CFD).
+\item \emph{Mesh term.} Refining \code{c16}$\to$\code{c24} lowers $\theta_\mathrm{Cu}$ by 7.5\,K at the anchor
+($91.4\to83.9$\,K, 8.2\,\%) and by the same 8.2\,\% in the 150\,kW pair (ratio 0.918, \cref{tab:inv-loopcheck}).
+Richardson extrapolation of the anchor pair (refinement ratio $r=24/16=1.5$,
+$\theta_\infty=\theta_f+(\theta_f-\theta_c)/(r^p-1)$) gives 77.9\,K for order $p=2$ and 68.9\,K for $p=1$, i.e.\ the
+mesh-converged solution would lie a further 6--15\,K \emph{lower}; with two levels the order is unknown.
+\item \emph{Combination used for the quoted band.} The validation deviations were obtained with the same meshing rules,
+so they already contain a discretisation error of the kind in item~3; we therefore did not add the mesh term again and
+took the half-width as $|d|\,\theta_j$: at the sizing point $0.12$--$0.17\times37.8=4.5$--6.4\,K, quoted as
+$\approx\pm6$\,K (upper end); at the anchor $0.12$--$0.17\times87.5=10.5$--14.9\,K, quoted as $\pm10$--15\,K. The mesh
+shift (8.2\,\%) lies inside the 8.5--17\,\% band. Adding it in quadrature instead ($\sqrt{0.17^2+0.082^2}=0.189$) would give
+7.1\,K and 16.5\,K, so the quoted figures are rounded estimates, not bounds.
+\item \emph{Direction.} The two terms have opposite signs: the measured references say the CFD is optimistic (true
+$T_j$ higher), the mesh study says further refinement would lower the computed value. The validation evidence is the
+one tied to measurements, so the band is better read one-sided: with $R_\mathrm{true}=R_\mathrm{CFD}/(1-d)$ the true
+$\theta_\mathrm{Cu}$ is higher by $d/(1-d)=9$--21\,\%, i.e.\ $+3.4$ to $+7.4$\,K at the sizing point (CFD 75.4\,\si{\celsius}
+$\to$ about 79--83\,\si{\celsius}) and $+7.8$ to $+17$\,K at the anchor. Even the upper value leaves more than 65\,K to the
+150\,\si{\celsius} target at the sizing point.
+\item \emph{Why the fine mesh is the anchor.} The law of \cref{eq:inv-tj} and the loop-point check use \code{c24} because
+it is the closer of the two meshes to the mesh-converged solution and because the validation deviations of item~2 are
+quoted for fine meshes; the band of item~4 belongs to that pairing. The good agreement of the \emph{standard} Osman mesh
+($-9.8$ to $+2.0$\,\%) is partly a cancellation of its mesh error (too hot) against the model bias (too cool), so it is
+not used as evidence of accuracy.
+\end{enumerate}
+
 \subsection{Gyroid in the envelopes of published designs}
 To avoid carrying a published gain across geometries, the F-2 gyroid was placed in each reference's footprint, height,
-base, load, fluid and flow, and the result corrected by (paper)/(our CFD of the paper's structure).
+base, load, fluid and flow, and the result corrected by (paper)/(our CFD of the paper's structure). This correction
+assumes that our CFD's bias for the paper's structure carries over multiplicatively to the gyroid in the same envelope
+(same mesh rules, fluid and flow regime); it is an assumption, which is why the uncorrected values are listed too and the
+selection rests on CFD-against-CFD comparisons.
 \begin{table}[H]\centering\footnotesize
 \caption{F-2 gyroid against published structures (equal flow unless stated; negative = gyroid cooler).}
 \label{tab:inv-envelope}
@@ -293,7 +384,7 @@ Envelope & result\\\midrule
 Moreno fins (0.425\,mm) & $R''_{\mathrm{Cu}\text{-}f}$ 45.9/33.1/24.8 against 27.7/22.5/18.5\,mm$^2$K/W for fins: 66/47/34\,\% worse; corrected 52.8/37.2/27.1\,mm$^2$K/W; $\Delta p$ 52/131/371 against 42/88/206\,Pa. With 1\,mm channels (particle rule) the gyroid is 31\,\% better at equal flow, 9\,\% better at equal pumping power, the fins 6\,\% better at equal $\Delta p$.\\
 Osman elliptic pins (fine mesh) & $R''_{\mathrm{Cu}\text{-}f}$ 11.04/10.14/9.44 against 11.25/10.15/9.35\,mm$^2$K/W: $-1.8/0/+0.9$\,\% (a tie; corrected 13.30/11.59/10.43\,mm$^2$K/W); $k$--$\varepsilon$ rerun $+1.7$\,\%.\\
 Lee and Kim pins (50/150/300\,mL/min) & $R''_\mathrm{eff}$ 0.127/0.060/0.040\,K\,cm$^2$/W: $-22/-19/-10$\,\% at equal flow, $-6/-2/+4$\,\% at equal pumping power; gyroid $\Delta p$ 1.64/7.53/22.2\,kPa.\\
-Sung jets, 0.39\,mm (50\,W/cm$^2$) & gyroid $\Delta T_w$ 56.0/40.8/24.8\,K: $+70/+90/+34$\,\% hotter at equal flow, $+89/+124/+129$\,\% at equal pumping power; at 91\,W/cm$^2$: $+78/+103/+50$ and $+94/+130/+141$\,\%.\\
+Sung jets, 0.39\,mm (50\,W/cm$^2$; the flows of \cref{tab:inv-val}) & gyroid $\Delta T_w$ 56.0/40.8/24.8\,K: $+70/+90/+34$\,\% hotter at equal flow, $+89/+124/+129$\,\% at equal pumping power; at 91\,W/cm$^2$: $+78/+103/+50$ and $+94/+130/+141$\,\%.\\
 Sung jets, 1\,mm holes & wall rise $\Delta T_w=32.4$\,K at 1.08\,kPa against gyroid 40.8\,K at 14.9\,kPa (at $\mathrm{Re}_\mathrm{jet}=2320$); gyroid 40--90\,\% hotter at equal pumping power.\\\bottomrule
 \end{tabularx}
 \end{table}
@@ -302,13 +393,37 @@ transitional jets it ties or loses. Its case rests on our module in AC-110, whic
 there (\cref{app:inv-select}).
 
 \subsection{Check of the junction-temperature law at the loop operating point}\label{app:inv-loopcheck}
+The loop model (\cref{sec:loads-inv}) computes the junction temperature with the scaling law of \cref{eq:inv-tj},
+\begin{equation*}
+T_j=65+87.5\left(\frac{Q_\mathrm{die}}{113.4\,\mathrm W}\right)^{0.968}+1.053\,(T_\mathrm{in}-65)\qquad[\si{\celsius}],
+\end{equation*}
+where 87.5\,K is $\theta_j$ of \code{jetc} on \code{c24} at 3.33\,L/min, 65\,\si{\celsius} and 113\,W per die
+(152.5\,\si{\celsius}, \cref{tab:inv-sweeps}), including the 3.63\,K die-and-sinter step; the law scales that step with
+$Q_\mathrm{die}^{0.968}$ instead of linearly, a difference of 0.04\,K at 47\,W per die. The two coefficients come from the
+Phase~1 sensitivity study of the pin cooler A\,+\,E (\code{calc/phase1/inverter\_deprecated/sens\_AE\_fd.py} $\to$
+\code{results/phase1/inverter\_deprecated/sens\_AE\_fd.json}: correlation $h_b$ plus 3-D finite-difference conduction,
+one input changed at a time from 65\,\si{\celsius}, 113\,W, 3.33\,L/min):
+$S_Q=\mathrm d\ln\theta_j/\mathrm d\ln Q_\mathrm{die}=\ln(119.72/63.96)/\ln(172/90)=0.968$ (central difference of the 90 and
+172\,W runs) and $\mathrm dT_j/\mathrm dT_\mathrm{in}=(166.99-119.61)/(85-40)=1.053$ (40 and 85\,\si{\celsius} runs). They
+were carried over because no \code{jetc} sweep in heat or inlet temperature at fixed everything else exists: the
+\code{jetc} runs vary the flow at 65\,\si{\celsius} and 113\,W, and the two loop-point runs below change heat, inlet
+temperature and viscosity law at once, so two points cannot separate the two coefficients. The check below therefore
+measures the error of the carried-over form instead of refitting it. The ``3.8\,kPa manifold reserve'' used below is the
+DOE 13.8\,kPa inverter limit minus the 10\,kPa allowed for the heat-sink core, i.e.\ the pressure left for the
+distribution manifold (\cref{app:inv-select}).
+
 \Cref{eq:inv-tj} is anchored at 113.4\,W per die and 65\,\si{\celsius} inlet with constant properties, but the loop runs
 the inverter at about 41\,\% of that heat and a 27\,K colder, more viscous inlet. Two \code{jetc} cases at the
 loop operating points (default models, 40\,\si{\celsius} ambient, \code{results/phase2/total\_design/loop\_model.json}
 \code{best}) check it. Each case is the \code{mod\_jetc\_q3.33} case of \cref{app:inv-geom,tab:inv-bc} with only the
 items of \cref{tab:inv-loopset} changed, made by \code{tools/phase1/inverter/cfd\_case\_module.py} with the arguments
 \begin{center}\code{jetc 3.33 24 visc=var tin=37.6 qdie=47.32}\quad and\quad \code{jetc 3.33 16 visc=var tin=32.7 qdie=88.81}\end{center}
-(sizing point and 150\,kW).
+(sizing point and 150\,kW). The CFD inputs are the loop heats of the converged run at the time (47.32 and 88.81\,W per
+die); the ``law'' column of \cref{tab:inv-loopcheck} evaluates \cref{eq:inv-tj} at the same inputs, so the comparison
+is like for like (at the final converged heats of 46.9 and 88.3\,W the law gives 73.4\,\si{\celsius} and about
+0.4\,K less at 150\,kW). The 150\,kW case was run on \code{c16} only; the record gives no reason, and the
+\code{c24}-scaled row of \cref{tab:inv-loopcheck} stands in for a fine-mesh run (which would take about 1.5\,h on 6 ranks,
+cf.\ 5134\,s for the sizing-point \code{c24} run).
 \begin{table}[H]\centering\footnotesize
 \caption{Set-up of the two loop-point cases (everything not listed as in \cref{tab:inv-bc,tab:inv-props,tab:inv-num}).}\label{tab:inv-loopset}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
@@ -324,7 +439,9 @@ initial fields & \multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr\textwi
 run & 500 iterations, 6 ranks, 5134\,s & 500 iterations, 6 ranks, 1810\,s\\\bottomrule
 \end{tabularx}
 \end{table}
-\noindent The die is a uniform heat flux on its $5\times5$\,mm footprint (die and sinter not meshed, $T_j=T_\mathrm{Cu,max}+3.63\,\mathrm K\cdot Q_\mathrm{die}/113.0$\,W, the one-dimensional die-plus-sinter step scaled with the heat). The team treats the uniform flux as conservative. Data reduction is as in the convergence and data-reduction subsection above: second-half means, $R_{\mathrm{th},j\text{-}f}=(T_{j,\max}-T_\mathrm{in})/Q_\mathrm{die}$ per die.
+\noindent The die is a uniform heat flux on its $5\times5$\,mm footprint (die and sinter not meshed, $T_j=T_\mathrm{Cu,max}+3.63\,\mathrm K\cdot Q_\mathrm{die}/113.0$\,W, the one-dimensional die-plus-sinter step scaled with the heat). The uniform flux is an assumption, not a conservative
+choice: a real die has a hotter centre, so its local peak would be somewhat higher; the effect was not quantified and is
+the same for every finalist (\cref{tab:inv-limits}). Data reduction is as in the convergence and data-reduction subsection above: second-half means, $R_{\mathrm{th},j\text{-}f}=(T_{j,\max}-T_\mathrm{in})/Q_\mathrm{die}$ per die.
 Both runs are converged: the hottest die changes by less than 0.001\,K from iteration 250 to 500, and the energy
 imbalance is $+1.5$\,\% (\code{c24}) and $+1.9$\,\% (\code{c16}), as in the other module cases. Because these are steady laminar solves at slot Reynolds numbers $\mathrm{Re}_\mathrm{slot}\approx 300$--$355$ at the inlet temperatures of these two runs
 ($\approx730$ at the \SI{65}{\celsius} anchor; hydraulic diameter of the $1\times5$\,mm slot) (where confined planar impinging jets can become unsteady), convergence demonstrates that a steady numerical solution exists rather than physical steadiness; no transient check was run.
@@ -364,13 +481,14 @@ single phase, no wall-temperature chemistry & AC-110 film temperature limit is a
 
 \subsection{Condensed trial log}
 \begin{table}[H]\centering\footnotesize
-\caption{Main trials and what they changed (full log: \code{report/phase1/inverter/appendix\_cfd\_notes.typ}).}
+\caption{Main trials and what they changed (full log: \code{report/phase1/inverter/appendix\_cfd\_notes.typ}). T\#: trials
+of the paper reproductions and set-up rules; O\#: optimisation steps of our module.}
 \label{tab:inv-trials}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
 Trial & what was tried & outcome\\\midrule
 T1--T6, T9 & Moreno unit cell; You laminar/SST/$k$--$\varepsilon$; Kemerli variants & unit cell matches; You deviation grows with velocity; Kemerli $\Delta p$ factor persists\\
 T7, T8, T10 & running cases concurrently; stop rule; second-half averaging & averaging adopted\\
-T11--T18 & You and fine meshes; inlet turbulence 15\,\% & intensity irrelevant ($+0.5$\,\%); finer You mesh and $k$--$\varepsilon$ improve agreement; a variant without the wall rejected\\
+T11--T18 & You and fine meshes; inlet turbulence 15\,\% & intensity irrelevant ($+0.5$\,\%); finer You mesh and $k$--$\varepsilon$ improve agreement; a variant without You's 3\,mm duct wall shell (flux on the face shared by lattice and fluid, T14) rejected\\
 T19, T20 & F-2 mesh study; fixed-temperature root & root condition replaced by uniform flux\\
 T21--T25 & Sung reproduction and gyroid in its envelope & $k$--$\varepsilon$ with refined floor layer adopted; an STL with inward normals meshed no pins (error caught from the zone size)\\
 T26, T27 & Osman with $k$--$\varepsilon$; 1\,mm jet holes & conclusions unchanged\\
@@ -382,13 +500,25 @@ O2a & open lattice away from the dies & rejected (bypass)\\\bottomrule
 
 \subsection{How to reproduce}
 \begin{enumerate}\itemsep0pt
-\item Create a case, e.g.\ \code{python tools/phase1/inverter/cfd\_case\_module.py jetc 3.33 16}
+\item Create a case, e.g.\ \code{.venv/bin/python tools/phase1/inverter/cfd\_case\_module.py jetc 3.33 16}
 (arguments: feed \code{par|jet|jetc|sung|pins}, L/min per module, cells per $a$, optional \code{phi\_off=},
-\code{jets=}, \code{visc=var}, \code{tin=} [\si{\celsius}], \code{qdie=} [W]); it writes \code{cfd/inverter/mod\_jetc\_q3.33}. Paper cases:
-\code{cfd\_case\_osman.py}, \code{cfd\_case\_moreno.py}, \code{cfd\_case\_you.py}, \code{cfd\_case\_sung.py},
-\code{cfd\_case\_leekim.py}, \code{cfd\_case\_F.py} (usage in each docstring).
-\item Run in the container: \code{NP=16 ./run\_podman.sh} inside the case directory. The \code{jetc} \code{c16} case at
-3.33\,L/min took 1558\,s on 6 ranks; the largest pin meshes 5.4--5.6\,h on 6 ranks.
-\item Reduce: post-processing scripts in \code{calc/phase1/inverter/} (\code{cfd\_module\_post.py}, \code{cfd\_repro\_post.py}, \code{cfd\_you\_post.py}, \code{cfd\_sung\_post.py}, \code{cfd\_leekim\_post.py}, \code{cfd\_F\_post.py}), followed by \code{cfd\_finalists\_\-matrix.py} (5000 Dirichlet weight draws, seeds 1 and 2), \code{inv\_basis\_check.py}, \code{ae\_gap\_check.py} and \code{benchmark\_inverter.py}. Results are written to \code{results/phase1/inverter/}.
+\code{jets=}, \code{visc=var}, \code{tin=} [\si{\celsius}], \code{qdie=} [W]). The case name is built automatically:
+\code{mod\_<feed>\_q<flow>}, then \code{\_c<cells>} only if the cells per $a$ differ from the default 16, then each
+optional argument as \code{\_<key><value>} in alphabetical order. Hence \code{jetc 3.33 24 visc=var tin=37.6 qdie=47.32}
+gives \code{cfd/inverter/mod\_jetc\_q3.33\_c24\_qdie47.32\_tin37.6\_viscvar} and the 150\,kW case (16 cells, the
+default) has no \code{\_c} part. The generator writes the dictionaries, \code{Allrun} and \code{run\_podman.sh} into the
+case directory. Paper cases: \code{cfd\_case\_osman.py}, \code{cfd\_case\_moreno.py}, \code{cfd\_case\_you.py},
+\code{cfd\_case\_sung.py}, \code{cfd\_case\_leekim.py}, \code{cfd\_case\_F.py} (usage in each docstring).
+\item Run in the container: \code{NP=6 ./run\_podman.sh} inside the case directory. \code{NP} sets the number of MPI
+ranks (\code{Allrun} writes it into every \code{decomposeParDict}; default 16). Our runs used 16 ranks on the desktop and
+6 on the server; all timings quoted (e.g.\ 1558\,s for \code{jetc} \code{c16} at 3.33\,L/min, 5.4--5.6\,h for the largest
+pin meshes) are for 6 ranks.
+\item Reduce: \code{.venv/bin/python calc/phase1/inverter/cfd\_module\_post.py} (no arguments) reads every
+\code{cfd/inverter/mod\_*} case, takes the second-half means and writes all of them to
+\code{results/phase1/inverter/cfd\_module.json} under their case names; then
+\code{.venv/bin/python calc/phase1/inverter/cfd\_finalists\_matrix.py} (5000 Dirichlet weight draws, seeds 1 and 2) and
+\code{inv\_basis\_check.py}, \code{ae\_gap\_check.py}, \code{benchmark\_inverter.py}, also without arguments. Paper cases:
+\code{cfd\_repro\_post.py}, \code{cfd\_you\_post.py}, \code{cfd\_sung\_post.py}, \code{cfd\_leekim\_post.py},
+\code{cfd\_F\_post.py}. Results are written to \code{results/phase1/inverter/}.
 \end{enumerate}
 Mesh and field data are not kept in the repository; the generators regenerate them.

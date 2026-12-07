@@ -6,8 +6,8 @@ immersed battery, the inverter and an oil-sprayed motor, with a radiator, a 12~k
 loop, and a second pump on the motor branch. Every component value is computed at its operating point by a model fitted to
 public data of the selected part.
 
-With the default models all six cases ($P_\mathrm{ac}=55$, 100 and 150~kW inverter AC output, delivering 50.6, 90.0 and 135.4~kW at the motor shaft, at 25 and 40~$^\circ$C ambient; at 150~kW with the battery heat of
-the 30~s pulse, 55~kW) hold the 30~$^\circ$C battery inlet. With the full battery heat 150~kW is not a steady state at
+With the default models all six cases ($P_\mathrm{ac}=55$, 100 and 150~kW inverter AC output, delivering 50.6, 90.0 and 135.4~kW at the motor shaft, at 25 and 40~$^\circ$C ambient; at 150~kW the battery keeps the heat of the 55~kW state, because the cells store the extra heat of
+the 30~s DOE pulse, \cref{sec:basis}) hold the 30~$^\circ$C battery inlet. With the full battery heat 150~kW is not a steady state at
 40~$^\circ$C: the chiller is at capacity after 5.5~min and the battery inlet reaches 32.6~$^\circ$C at 30~min.
 At the sizing point, $P_\mathrm{ac}=100$~kW (90.0~kW shaft) and 40~$^\circ$C, the heat load is 14.88~kW, the junction temperature 73.4~$^\circ$C by the scaling law (75.4~$^\circ$C by conjugate CFD, absolute accuracy about $\pm6$~K), the motor
 oil outlet 79.7~$^\circ$C, the chiller margin 14.2~\%, and the auxiliary power (compressor and pumps) 3.11~kW. Two separate

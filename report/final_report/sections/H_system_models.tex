@@ -6,12 +6,47 @@
 This appendix documents the governing equations, constants, solver grids, and procedures of the eight system-level sub-models whose results appear in the main text.
 All Phase~2 scripts run under \code{.venv/bin/python} from the repository root and import \code{fluids.py}, \code{component\_models.py}, and \code{loop\_model.py}.
 In \code{loop\_model.py}, the steady-state solver evaluates the inverter heat load $Q_\mathrm{inv}$ and junction temperature $T_j$ consistently at the converged inverter inlet $T_\mathrm{inv,in}$ determined by the full battery flow $V_\mathrm{bat}=V+V_b$.
+\Cref{tab:sys-search} lists every discrete search of the system models with its range, step and objective; all searches are exhaustive over the listed grid unless marked as bisection.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Search variables of the system models ($x$ = fraction of the main flow $V=\SI{10}{L/min}$ sent to the motor at V1, $V_b$ = boost pump P2 flow, $T_{b,\mathrm{in}}$ = battery inlet). ``Lexicographic'' = the first entry decides, the second breaks ties.}\label{tab:sys-search}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.3\textwidth}@{}}\toprule
+Search (function) & Variables, range and step & Objective / acceptance\\\midrule
+Steady loop (\code{loop\_model.best}) & $x=0$--$0.99$ step $0.01$; $V_b=0$--\SI{10}{L/min} step \SI{0.5}{L/min}; only $0<xV+V_b\le\SI{10}{L/min}$; $T_{b,\mathrm{in}}=\SI{30}{\celsius}$ fixed & feasible rows: min $(W_\mathrm{aux},Q_\mathrm{ch})$ lexicographic; if none, chiller capacity relaxed and min deficit $Q_\mathrm{ch}-Q_\mathrm{ch,max}$ (flagged \code{relaxed})\\
+Held battery inlet (\code{reliability\_model.held}, \code{model\_conservatism}, \code{sensitivities\_model}) & $T_{b,\mathrm{in}}=30$--\SI{52}{\celsius} step \SI{0.5}{K} (45 levels), full steady search at each & lowest level that closes without relaxation\\
+150~kW transient (\code{p150\_duration\_model.best\_state}) & $x=0$--$0.95$ step $0.05$; $V_b=0$--\SI{10}{L/min} step \SI{1}{L/min}; $8\le V_m\le\SI{10}{L/min}$; repeated at each of the 361 time steps & min $(Q_\mathrm{need}-Q_\mathrm{cap},Q_\mathrm{need})$ lexicographic (\cref{app:sys-p150})\\
+V1 stuck at $x=0$ (\code{reliability\_model.at\_inlet}) & $V_b=8.0$--\SI{10.0}{L/min} step \SI{0.5}{L/min} & min $W_\mathrm{aux}$\\
+Sustainable power after a failure (\code{reliability\_model.sustain}) & $P=5$--\SI{100}{kW}, bisection to \SI{0.5}{kW}; $V_\mathrm{bat}\in\{10,14,18,20\}$\,L/min & largest $P$ with weakest-gap core $\le\SI{52}{\celsius}$\\
+Cold hydraulic point (\code{coldstart\_model.cold\_point}) & $V\le\SI{10}{L/min}$, 50-step bisection; inner 50-step bisection on $x$ for equal branch $\Delta p$ & largest $V$ meeting spray, relief and speed limits (\cref{app:sys-cold})\\
+Derated warm-up (\code{coldstart\_model.p\_ac\_max}) & $P_\mathrm{ac}=0$--\SI{55}{kW}, 40-step bisection at each \SI{0.25}{K} step & largest $P_\mathrm{ac}$ within the cell cut-off\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Steady loop solver (\code{loop\_model.py})}\label{app:sys-loop}
+{\raggedright\noindent\emph{Script:} \code{calc/phase2/total\_design/loop\_model.py} (writes \code{results/phase2/total\_design/loop\_model.json}); every other model in this appendix calls its functions \code{heat\_loads}, \code{loop} and \code{best}.\par}
+
+\paragraph{Inputs.}
+Case $(P_\mathrm{ac},v,P_\mathrm{bat})$ = (\SI{55}{kW}, \SI{90}{km/h}, \SI{55}{kW}), (\SI{100}{kW}, \SI{120}{km/h}, \SI{100}{kW}) or (\SI{150}{kW}, \SI{120}{km/h}, \SI{55}{kW}); $P_\mathrm{ac}$ is the inverter AC output (= motor electrical input), $P_\mathrm{bat}$ the power that sets the battery heat (the \SI{150}{kW} case is a \SI{30}{s} pulse, so the pack carries the \SI{55}{kW} heat; its transient is \cref{app:sys-p150}).
+Motor speed $n=60\,v\,G/(2\pi r_\mathrm{tyre})$ (rpm, $v$ in m/s) with gear ratio $G=9.07$ and tyre radius $r_\mathrm{tyre}=\SI{0.355}{m}$ (\SI{67.8}{rpm} per km/h; \SI{6099}{rpm} at \SI{90}{km/h}); ambient $T_\mathrm{amb}=25$ or \SI{40}{\celsius}; battery inlet $T_{b,\mathrm{in}}=\SI{30}{\celsius}$ (or a held value, \cref{tab:sys-search}); main flow $V=\SI{10}{L/min}$ (DOE cap); decision variables $x$ and $V_b$.
+
+\paragraph{Procedure for one $(x,V_b)$.}
+\begin{enumerate}\itemsep0pt
+\item Heat loads (\code{heat\_loads}): motor loss by fixed-point iteration $P_\mathrm{mech}\leftarrow P_\mathrm{ac}-Q_\mathrm{mot}(P_\mathrm{mech},n)$ (30 iterations, \cref{app:models-motor}); inverter loss and $T_j$ at the inverter inlet (\cref{app:models-inv}); battery heat $Q_\mathrm{batt}$ from \cref{eq:batt-heat} at $P_\mathrm{dc}=P_\mathrm{bat}+Q_\mathrm{inv}$ and cell temperature $T_{b,\mathrm{in}}+\SI{2}{K}$; the inverter-inlet/battery-heat coupling is iterated 5 times.
+\item Temperature march in flow order, \cref{eq:lbat,eq:linv,eq:lmix,eq:lmot,eq:rad-model,eq:lmerge,eq:lch} (\cref{sec:loop-eq}); the inverter loss and $T_j$ are re-evaluated at the converged $T_\mathrm{inv,in}$. $Q_\mathrm{ch}$ is the duty that makes the merged stream return at $T_{b,\mathrm{in}}$; if it comes out negative the chiller is off and the battery inlet floats below the target.
+\item Chiller (\code{chiller}): capacity $Q_\mathrm{ch,max}$ of the plate model at $T_\mathrm{evap}=\SI{0}{\celsius}$; if $Q_\mathrm{ch}\le Q_\mathrm{ch,max}$, 40-step bisection for the $T_\mathrm{evap}$ that delivers exactly $Q_\mathrm{ch}$, then COP and $W_\mathrm{comp}$ from \cref{eq:chiller-model}.
+\item Pressure budget of P1: \[\Delta p_\mathrm{P1}=\Delta p_\mathrm{bat}+\Delta p_\mathrm{inv}+\Delta p_\mathrm{pipe}+\Delta p_\mathrm{F2}+\Delta p_\mathrm{F1}+\Delta p_\mathrm{iso}+\max(\Delta p_\mathrm{motor\,branch},\Delta p_\mathrm{chiller\,branch})\] (the branch with the larger drop sets the head; V1 throttles the other), with $\Delta p_\mathrm{inv}=\Delta p_\mathrm{core}+\SI{3.8}{kPa}\,(V/10)^2$ and the motor branch = spray $\tfrac12\rho\,[\dot V_m/(C_dA_\mathrm{spray})]^2$ ($C_d=0.6$, $A_\mathrm{spray}=42\times\pi(\SI{1.2}{mm})^2/4$) + radiator $\SI{5}{kPa}\,V_m/10$ + V3 + V1; P2 head $=\Delta p_\mathrm{F1}+\Delta p_\mathrm{bat}+\Delta p_\mathrm{pipe}+\Delta p_\mathrm{motor\,branch}+\Delta p_\mathrm{check}$. Terms: \cref{tab:dp}, \cref{app:sys-smallparts}.
+\item Pumps: speed and electrical power of P1 at $(V,\Delta p_\mathrm{P1})$ and of P2 at $(V_b,\Delta p_\mathrm{P2})$ (\cref{eq:pumpspeed,eq:pumptorque}); $W_\mathrm{aux}=W_\mathrm{comp}+W_\mathrm{P1}+W_\mathrm{P2}$.
+\item Constraints (all must hold for ``feasible''): those of \cref{sec:loop-eq}, plus pump outlet $\Delta p_\mathrm{P1}-\Delta p_\mathrm{F1}\le\SI{170}{kPa}$ (the strainer F1 is upstream of the pump, so the relief V4 sees the head minus the F1 drop).
+\end{enumerate}
+\code{best} then applies the steady search of \cref{tab:sys-search}. A row is ``relaxed'' when it meets every constraint except the chiller capacity; such rows are reported as a shortfall, never as a design point.
+Outputs per case (\code{best.<case>\_<ambient>}): all node temperatures, $Q_\mathrm{inv}$, $Q_\mathrm{mot}$, $Q_\mathrm{batt}$, $Q_\mathrm{rad}$, $Q_\mathrm{ch}$, $Q_\mathrm{ch,max}$, $T_\mathrm{evap}$, COP, pump speeds and powers, every $\Delta p$ term and the energy-balance error $(Q_\mathrm{rad}+Q_\mathrm{ch}-Q_\mathrm{tot})/Q_\mathrm{tot}$; the selected rows are \cref{tab:cases}.
 
 \subsection{150~kW transient duration and steady cell-core path}\label{app:sys-p150}
 {\raggedright\noindent\emph{Script:} \code{calc/phase2/total\_design/p150\_duration\_model.py} (writes \code{results/phase2/total\_design/p150\_duration\_model.json}).\par}
 
 \paragraph{Two-node transient ODEs.}
-The battery cells and the circulating AC-110 inventory are modelled as two coupled thermal nodes,
+The model has two state variables: the pack-mean cell temperature $T_c$ (all 200 cells lumped into one node) and the battery inlet temperature $T_b$, which also stands for the whole circulating AC-110 inventory (one lumped oil node that warms uniformly; transport delay around the loop is neglected).
+The two nodes obey
 \begin{equation}
 C_\mathrm{pack}\frac{\mathrm{d}T_c}{\mathrm{d}t}=Q_b(T_c)-Q_{bc},\qquad
 C_f\frac{\mathrm{d}T_b}{\mathrm{d}t}=\begin{cases}
@@ -19,20 +54,52 @@ C_f\frac{\mathrm{d}T_b}{\mathrm{d}t}=\begin{cases}
 Q_\mathrm{need}-Q_\mathrm{cap} & \text{otherwise,}
 \end{cases}
 \end{equation}
-with pack thermal capacity $C_\mathrm{pack}=200\times\SI{2.48}{kg}\times\SI{1420}{J/(kg\,K)}=\SI{704.3}{kJ/K}$ (aligned with \cref{tab:bat-cell}) and coolant thermal capacity $C_f=\SI{39.5}{L}\times\rho(\SI{35}{\celsius})\,c_p(\SI{35}{\celsius})=\SI{70.1}{kJ/K}$.
-Battery-to-oil heat transfer uses the mean coolant temperature and the \emph{actual} battery capacity rate $\dot C_\mathrm{bat}(T_b+\SI{5}{K},\,V_\mathrm{bat})=\rho c_p\dot V_\mathrm{bat}$ at the total pack flow $V_\mathrm{bat}=V+V_b$ ($V=\SI{10}{L/min}$ plus the current boost pump flow $V_b$):
+with pack thermal capacity $C_\mathrm{pack}=200\times\SI{2.48}{kg}\times\SI{1420}{J/(kg\,K)}=\SI{704.3}{kJ/K}$ (aligned with \cref{tab:bat-cell}) and coolant thermal capacity $C_f=\SI{39.5}{L}\times\rho(\SI{35}{\celsius})\,c_p(\SI{35}{\celsius})=\SI{39.5e-3}{m^3}\times\SI{809.5}{kg/m^3}\times\SI{2193}{J/(kg\,K)}=\SI{70.1}{kJ/K}$ (\SI{39.5}{L} = drive-loop inventory with tank reserve, \cref{tab:inventory}).
+The two heat rates in the oil equation come from the steady loop solver: at every time step \code{loop\_model.loop} is solved with battery inlet $T_b$ and with all heat inputs of that instant (the cell-to-oil heat $Q_{bc}$, the motor and inverter losses at \SI{150}{kW}) and the radiator duty at the chosen split.
+$Q_\mathrm{need}$ (\code{Q\_ch} in the code) is the chiller duty that would cool the merged return flow back to $T_b$; by the steady energy balance of the loop it equals the heat inputs minus the radiator duty.
+$Q_\mathrm{cap}$ (\code{Q\_ch\_max}) is the chiller capacity of the plate model at the same state with $T_\mathrm{evap}=\SI{0}{\celsius}$ (\cref{app:models-chiller}).
+The oil equation is then the energy balance of the lumped inventory, $C_f\,\mathrm{d}T_b/\mathrm{d}t=(\text{heat inputs}-Q_\mathrm{rad})-Q_\mathrm{ch,actual}=Q_\mathrm{need}-Q_\mathrm{ch,actual}$: while $Q_\mathrm{need}\le Q_\mathrm{cap}$ the chiller delivers $Q_\mathrm{need}$ and $T_b$ stays at the \SI{30}{\celsius} target; once $Q_\mathrm{need}>Q_\mathrm{cap}$ the chiller runs at $Q_\mathrm{cap}$ and the surplus warms the inventory.
+The battery, motor and inverter heat therefore enter the oil node through $Q_\mathrm{need}$.
+The code clamps $T_b\ge\SI{30}{\celsius}$ (the chiller never cools below its set point), which is the first case of the equation.
+
+Battery-to-oil heat transfer is driven by the cell-to-\emph{mean}-oil difference, $Q_{bc}=UA_c(T_c-\bar T_\mathrm{oil})$, with the mean oil temperature half-way through the battery rise, $\bar T_\mathrm{oil}=T_b+Q_{bc}/(2\dot C_\mathrm{bat})$, where $\dot C_\mathrm{bat}(T_b+\SI{5}{K},\,V_\mathrm{bat})=\rho c_p\dot V_\mathrm{bat}$ is the \emph{actual} battery capacity rate at the total pack flow $V_\mathrm{bat}=V+V_b$ ($V=\SI{10}{L/min}$ plus the current boost pump flow $V_b$).
+Substituting $\bar T_\mathrm{oil}$ and solving for $Q_{bc}$ gives
 \begin{equation}
 Q_{bc}=\frac{UA_c\,(T_c-T_b)}{1+UA_c/(2\dot C_\mathrm{bat})},\qquad
 UA_c=A_\mathrm{cell}\left(\frac{D_h}{\mathrm{Nu}\,k}+\frac{t_\mathrm{half}}{3k_\perp}\right)^{-1},
 \end{equation}
-where $A_\mathrm{cell}=200\times 2\times\SI{0.429}{m}\times\SI{0.126}{m}=\SI{21.62}{m^2}$, $\mathrm{Nu}=7.54$, $D_h=\SI{4}{mm}$, $t_\mathrm{half}=\SI{10}{mm}$, $k_\perp=\SI{1.15}{W/(m\,K)}$, and $k$ is evaluated for AC-110 at \SI{35}{\celsius}.
+where $A_\mathrm{cell}=200\times 2\times\SI{0.429}{m}\times\SI{0.126}{m}=\SI{21.62}{m^2}$ (both large faces of each cell), $\mathrm{Nu}=7.54$, $D_h=2\times\SI{2}{mm}=\SI{4}{mm}$ (twice the \SI{2}{mm} gap), $t_\mathrm{half}=\SI{10}{mm}$ (half the \SI{20}{mm} cell thickness), $k_\perp=\SI{1.15}{W/(m\,K)}$ (through-plane cell conductivity, \cref{tab:bat-cell}), and $k=\SI{0.136}{W/(m\,K)}$ for AC-110 at \SI{35}{\celsius}.
+$\mathrm{Nu}=7.54$ is the fully developed laminar value between parallel plates with both walls at uniform temperature; it is the lower of the two parallel-plate limits (8.235 for uniform heat flux), so it gives the smaller, conservative $UA_c$.
+The term $t_\mathrm{half}/(3k_\perp)$ is the conduction resistance from the mean cell temperature to the cell surface: a slab of half-thickness $t$ with uniform volumetric heat $q'''$, insulated at its mid-plane and cooled on its face, has the parabolic profile $T(y)-T_s=q'''(t^2-y^2)/(2k_\perp)$; its mean is $q'''t^2/(3k_\perp)$ above the surface while the face flux is $q'''t$, so the area-specific resistance is $t/(3k_\perp)$.
+With these values $h=7.54\times0.136/0.004=\SI{257}{W/(m^2\,K)}$ and $UA_c=21.62/(1/257+0.010/3.45)=\SI{3.18}{kW/K}$, so the cell time constant is $C_\mathrm{pack}/UA_c=\SI{221}{s}$ (\code{UA\_cell}, \code{tau\_cell\_s} in the JSON).
 Cell heat $Q_b(T_c)$ is evaluated from \cref{eq:batt-heat} at $P_\mathrm{dc,150}=\SI{150}{kW}+Q_\mathrm{inv}$ (with $Q_\mathrm{inv}$ evaluated at the loop's \SI{18}{L/min} battery flow).
 Because $V_b$ varies across the search grid, $Q_{bc}(T_c,T_b,V_\mathrm{bat})$ is evaluated for each candidate $V_b$ inside \code{best\_state}.
 
 \paragraph{Initial state, grid, and limits.}
 The transient starts from the \SI{55}{kW} steady state: $T_b(0)=\SI{30}{\celsius}$ and $T_c(0)=\SI{30}{\celsius}+Q_{b,55}\,\bigl(1/UA_c+1/(2\dot C_\mathrm{bat})\bigr)$, with $Q_{b,55}=\SI{1.42}{kW}$ (at \SI{32}{\celsius}) and $\dot C_\mathrm{bat}$ at the battery flow of the \SI{55}{kW} loop case of that ambient (\SI{10}{} / \SI{18}{L/min} at 25 / \SI{40}{\celsius}), giving $T_c(0)=32.85$ / \SI{31.78}{\celsius}; it is integrated by explicit Euler with $\Delta t=\SI{5}{s}$ up to $t=\SI{1800}{s}$.
-At each step, the optimiser searches $x\in\{0,0.05,\dots,0.95\}$ and $V_b\in\{0,1,\dots,10\}\,\mathrm{L/min}$ subject to $V_m=xV+V_b\in[8,10]\,\mathrm{L/min}$, $T_\mathrm{mot,out}\le\SI{100}{\celsius}$, $T_\mathrm{mot,in}\le\SI{85}{\celsius}$, and motor spray $\Delta p\le\SI{13.8}{kPa}$, minimising $(Q_\mathrm{ch}-Q_\mathrm{ch,max},\,Q_\mathrm{ch})$ (or $\min T_\mathrm{mot,out}$ if the thermal limits cannot be met).
-The cell core temperature is $T_\mathrm{core}=T_c+\Delta T_\mathrm{core}$ with $\Delta T_\mathrm{core}=q_\mathrm{cell}t_\mathrm{half}^2/(6k_\perp V_\mathrm{cell})$.
+At each step, the optimiser searches $x\in\{0,0.05,\dots,0.95\}$ and $V_b\in\{0,1,\dots,10\}\,\mathrm{L/min}$ subject to $V_m=xV+V_b\in[8,10]\,\mathrm{L/min}$, $T_\mathrm{mot,out}\le\SI{100}{\celsius}$, $T_\mathrm{mot,in}\le\SI{85}{\celsius}$, and motor spray $\Delta p\le\SI{13.8}{kPa}$, minimising the pair $(Q_\mathrm{need}-Q_\mathrm{cap},\,Q_\mathrm{need})$ (or $\min T_\mathrm{mot,out}$ if the thermal limits cannot be met).
+The pair is compared lexicographically (Python tuple order): the state with the smallest chiller deficit $Q_\mathrm{need}-Q_\mathrm{cap}$ (most negative = largest spare capacity) wins, and $Q_\mathrm{need}$ only breaks exact ties.
+The selected state supplies $Q_\mathrm{need}$, $Q_\mathrm{cap}$ and $Q_{bc}$ to the two ODEs; then $T_c\leftarrow T_c+\Delta t\,(Q_b-Q_{bc})/C_\mathrm{pack}$ and $T_b\leftarrow\max\bigl(\SI{30}{\celsius},\,T_b+\Delta t\,(Q_\mathrm{need}-Q_\mathrm{cap})/C_f\bigr)$ (the rate is zero while the chiller holds \SI{30}{\celsius}).
+Outputs per step (every sixth step stored in \code{cases.<ambient>.hist}): $T_b$, $T_c$, $T_\mathrm{core}$, $Q_b$, $Q_{bc}$, $Q_\mathrm{need}$, $Q_\mathrm{cap}$, $x$, $V_b$, $T_j$, $T_\mathrm{mot,out}$, $T_\mathrm{inv,in}$; the first chiller saturation time (\code{chiller\_sat\_s}: never at \SI{25}{\celsius}, \SI{330}{s} = \SI{5.5}{min} at \SI{40}{\celsius}) and the first crossing of each limit (\code{first}: none within \SI{30}{min}).
+\Cref{tab:sys-p150} lists the states behind \cref{sec:p150}; the battery oil rise is $\Delta T_\mathrm{oil}=T_\mathrm{inv,in}-T_b$.
+
+\begin{table}[H]\centering\footnotesize
+\caption{150~kW transient milestones (\code{p150\_duration\_model.json}, \code{cases.<ambient>.hist}, \code{t60}, \code{t\_end}; default models). Peak motor outlet over the run: \SI{99.94}{\celsius} at \SI{510}{s} (\SI{25}{\celsius}) and \SI{99.997}{\celsius} at \SI{1650}{s} (\SI{40}{\celsius}), from the stored every-sixth-step history.}\label{tab:sys-p150}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Ambient & \multicolumn{3}{c}{\SI{25}{\celsius}} & \multicolumn{3}{c}{\SI{40}{\celsius}}\\
+$t$ [s] & 0 & 60 & 1800 & 0 & 60 & 1800\\\midrule
+$T_b$ (battery inlet) [\si{\celsius}] & 30.00 & 30.00 & 30.00 & 30.00 & 30.00 & 32.60\\
+$T_c$ / $T_\mathrm{core}$ [\si{\celsius}] & 32.85 / 33.38 & 33.31 / 33.83 & 37.94 / 38.39 & 31.78 / 32.33 & 32.34 / 32.87 & 39.11 / 39.55\\
+$Q_b$ / $Q_{bc}$ [kW] & 7.89 / 2.28 & 7.78 / 2.64 & 6.75 / 6.33 & 8.17 / 1.42 & 8.02 / 1.86 & 6.52 / 5.43\\
+$Q_\mathrm{need}$ / $Q_\mathrm{cap}$ [kW] & 5.42 / 8.49 & 5.67 / 8.65 & 8.20 / 9.86 & 7.62 / 8.14 & 7.91 / 8.32 & 10.36 / 10.27\\
+$x$, $V_b$ [L/min] & 0, 8 & 0, 8 & 0.05, 8 & 0, 8 & 0, 8 & 0, 9\\
+$\Delta T_\mathrm{oil}$ [K] & 4.28 & 4.96 & 11.89 & 2.67 & 3.50 & 9.62\\
+$T_j$ / $T_\mathrm{m,out}$ [\si{\celsius}] & 101.6 / 95.9 & 102.5 / 96.6 & 111.1 / 99.8 & 99.7 / 94.4 & 100.7 / 95.2 & 111.5 / 96.6\\\bottomrule
+\end{tabular}}
+\end{table}
+The \SI{25}{\celsius} run ends with $\Delta T_\mathrm{oil}=\SI{11.9}{K}$ at \SI{18}{L/min}, above the \SI{10}{K} battery coolant-rise target of \cref{tab:basis}, because the cells have by then warmed and pass $Q_{bc}=\SI{6.3}{kW}$ to the oil; in the stored history the rise first exceeds \SI{10}{K} at \SI{840}{s} (\SI{14}{min}). At \SI{40}{\celsius} the largest stored rise is \SI{9.85}{K} at \SI{1650}{s}.
+The cell core temperature is $T_\mathrm{core}=T_c+\Delta T_\mathrm{core}$ with $\Delta T_\mathrm{core}=q_\mathrm{cell}t_\mathrm{half}^2/(6k_\perp V_\mathrm{cell})$, where $q_\mathrm{cell}=Q_b/200$ and $V_\mathrm{cell}=0.429\times0.126\times\SI{0.020}{m}=\SI{1.08e-3}{m^3}$: in the slab profile above the mid-plane (core) is $q'''t^2/(2k_\perp)$ above the surface and the mean $q'''t^2/(3k_\perp)$, so core minus mean is $q'''t^2/(6k_\perp)$.
 Threshold crossings are logged for $T_j=\SI{150}{\celsius}$ and \SI{175}{\celsius}, $T_\mathrm{core}=\SI{45}{\celsius}$ and \SI{65}{\celsius}, $T_\mathrm{mot,out}=\SI{100}{\celsius}$, and $T_\mathrm{inv,in}=\SI{65}{\celsius}$.
 
 \paragraph{Steady cell-core check (\code{cell\_core}).}
@@ -53,24 +120,42 @@ During warm-up from $T_0=\SI{-20}{\celsius}$ to $T_1=\SI{15}{\celsius}$, valve V
 \frac{\mathrm{d}T}{\mathrm{d}t}=\frac{Q_\mathrm{in}(T)}{C},\qquad
 C=C_\mathrm{pack}+C_\mathrm{cool},
 \end{equation}
-integrated over $\Delta T=\SI{0.25}{K}$ temperature steps at midpoint $T_m=T+\Delta T/2$, with $C_\mathrm{pack}=\SI{704.3}{kJ/K}$ and $C_\mathrm{cool}=\SI{34.3}{L}\times\rho(\SI{-2.5}{\celsius})\,c_p(\SI{-2.5}{\celsius})$ (loop inventory excluding the radiator).
+integrated over $\Delta T=\SI{0.25}{K}$ temperature steps at midpoint $T_m=T+\Delta T/2$, with $C_\mathrm{pack}=\SI{704.3}{kJ/K}$ and $C_\mathrm{cool}=\SI{34.3}{L}\times\rho(\SI{-2.5}{\celsius})\,c_p(\SI{-2.5}{\celsius})=\SI{34.3e-3}{m^3}\times\SI{830.1}{kg/m^3}\times\SI{2051}{J/(kg\,K)}=\SI{58.4}{kJ/K}$ (loop inventory excluding the radiator, at the mean of $T_0$ and $T_1$), so $C=\SI{762.7}{kJ/K}$; the oil heat capacity is therefore included. The time to cross one step is $\Delta t=C\,\Delta T/Q_\mathrm{in}(T_m)$, summed until $T=T_1$.
 At each midpoint $T_m$:
 \begin{enumerate}\itemsep0pt
 \item Motor loss $Q_\mathrm{mot}=P_\mathrm{ac}-P_\mathrm{mech}$ is solved by fixed-point iteration for $P_\mathrm{ac}=\SI{55}{kW}$ at \SI{6099}{rpm} (\SI{90}{km/h}) with assumed $T_\mathrm{wind}=T_\mathrm{rotor}=T_m+\Delta T_\mathrm{wind}$ ($\Delta T_\mathrm{wind}=\SI{40}{K}$ base; $+20$ and \SI{+60}{K} sensitivity variants).
 \item Inverter loss $Q_\mathrm{inv}$ is evaluated at $P_\mathrm{ac}$, \SI{650}{V}, and $T_j=T_m+\SI{30}{K}$ (assumed).
-\item Battery DC draw is $P_\mathrm{bat}=P_\mathrm{ac}+Q_\mathrm{inv}+P_\mathrm{cab}+W_\mathrm{pump}/\eta_\mathrm{dcdc}$, with cabin heater $P_\mathrm{cab}=\SI{3.7}{kW}$ (or \SI{7.0}{kW} variant) \cite{doe2024cold,humphries2026} and $\eta_\mathrm{dcdc}=0.93$ (assumed). Cell heat $Q_\mathrm{batt}$ follows \cref{eq:batt-heat} using $E_a=\SI{20.4}{kJ/mol}$ (giving $R_{-20}/R_{20}=3.75$) or $E_a$ refitted to $R_{-20}/R_{20}=5.11$ (\SI{50}{\percent} SOC) and $6.20$ (\SI{0}{\percent} SOC) from Yi et al.~\cite{yi2018}.
+\item Battery DC draw is $P_\mathrm{bat}=P_\mathrm{ac}+Q_\mathrm{inv}+P_\mathrm{cab}+W_\mathrm{pump}/\eta_\mathrm{dcdc}$, with cabin heater $P_\mathrm{cab}=\SI{3.7}{kW}$ (or \SI{7.0}{kW} variant) \cite{doe2024cold,humphries2026} and $\eta_\mathrm{dcdc}=0.93$ (assumed efficiency of the converter between the pack and the pump supply). The cabin heater is a resistance heater fed by the pack: its own heat goes to the cabin air, not to the coolant, and it enters the warm-up only through the extra pack current and thus the extra cell heat $Q_\mathrm{batt}$; this is why a larger heater shortens the warm-up. Cell heat $Q_\mathrm{batt}$ follows \cref{eq:batt-heat} using $E_a=\SI{20.4}{kJ/mol}$ (giving $R_{-20}/R_{20}=3.75$) or $E_a$ refitted to $R_{-20}/R_{20}=5.11$ (\SI{50}{\percent} SOC) and $6.20$ (\SI{0}{\percent} SOC) from Yi et al.~\cite{yi2018}.
 \item Total heating rate is $Q_\mathrm{in}=Q_\mathrm{mot}+Q_\mathrm{inv}+Q_\mathrm{batt}$.
 \end{enumerate}
 
 \paragraph{\SI{-20}{\celsius} hydraulic operating point and derating.}
-With V3 bypassing the radiator and P2 off, \code{cold\_hydraulics} (in \code{coldstart\_model.py}) splits P1 flow $V$ at V1 so that the motor branch (42-hole spray ring, $C_d=0.6$, plus the V3 and V1 ports) and the chiller branch (chiller plate model evaluated isothermally at \SI{-20}{\celsius} via \code{T\_mean=T} plus V1) have equal drops. The series terms are the battery (\SI{32}{\celsius} manifold value scaled by viscosity), the inverter core (CFD drop scaled by flow and viscosity as laminar, an upper bound), the manifold reserve (scaled as $V^2$), piping, F2, F1 and the P1 isolation valve.
-Bisection for the largest $V\le\SI{10}{L/min}$ with spray $\Delta p\le\SI{13.8}{kPa}$, pump outlet $\le\SI{170}{kPa}$ (V4 relief) and speed $\le\SI{3500}{rpm}$ gives $V=\SI{8.54}{L/min}$ (motor \SI{6.95}{L/min}, chiller \SI{1.60}{L/min}) at \SI{174.3}{kPa} pump head, relief-limited (spray \SI{6.9}{kPa}), from which the Concentric~200 model at \SI{-20}{\celsius} gives \SI{2453}{rpm} and $W_\mathrm{pump}=\SI{136}{W}$.
+With V3 bypassing the radiator and P2 off, \code{cold\_hydraulics} (in \code{coldstart\_model.py}) splits P1 flow $V$ at V1 so that the motor branch (42-hole spray ring, $C_d=0.6$, plus the V3 and V1 ports) and the chiller branch (chiller plate model evaluated isothermally at \SI{-20}{\celsius} via \code{T\_mean=T} plus V1) have equal drops (50-step bisection on the split). The 8~L/min motor-flow minimum of the warm cases (\cref{sec:loop-eq}) is not imposed here; only the \SI{13.8}{kPa} spray limit applies. The series terms are the battery (\SI{32}{\celsius} manifold value scaled by viscosity), the inverter core (CFD drop scaled by flow and viscosity as laminar, an upper bound), the manifold reserve (\SI{3.8}{kPa} at \SI{10}{L/min} scaled as $V^2$, i.e.\ treated as inertial minor losses with no viscosity correction; assumed, not checked at \SI{154}{cSt}), piping, F2, F1 and the P1 isolation valve; the radiator is bypassed and does not enter.
+Bisection for the largest $V\le\SI{10}{L/min}$ with spray $\Delta p\le\SI{13.8}{kPa}$, pump outlet $\le\SI{170}{kPa}$ (V4 relief) and speed $\le\SI{3500}{rpm}$ gives $V=\SI{8.54}{L/min}$ (motor \SI{6.95}{L/min}, chiller \SI{1.60}{L/min}) at \SI{174.3}{kPa} pump head, relief-limited (spray \SI{6.9}{kPa}), from which the Concentric~200 model at \SI{-20}{\celsius} gives \SI{2453}{rpm}, volumetric efficiency 0.98, hydromechanical efficiency 0.23 and $W_\mathrm{pump}=\SI{136}{W}$.
+The \SI{174.3}{kPa} is the pump head (all loop drops, tank to tank); the strainer F1 sits on the suction side, so with the tank at atmospheric pressure the pump outlet that the relief V4 sees is $174.3-4.3=\SI{170.0}{kPa}$ gauge and the constraint is met with equality (\cref{tab:sys-cold}); the model treats V4 as a constraint at its set point and passes no relief flow.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Pressure drops at the \SI{-20}{\celsius} cold point, $V=\SI{8.54}{L/min}$, AC-110 at \SI{154}{cSt} (\code{coldstart\_model.json}, \code{cold\_point.dp}) [kPa].}\label{tab:sys-cold}
+\begin{tabular}{@{}lr@{}}\toprule
+Term & $\Delta p$\\\midrule
+Piping (\SI{6}{m}, \cref{eq:pipe}) & 70.74\\
+Filter F2 (HYDAC LF~30) & 52.59\\
+Inverter core (CFD, laminar scaling) & 28.24\\
+Branch (motor: spray 6.93 + V3 + V1; chiller branch equal by the split) & 10.94\\
+Strainer F1 (suction side) & 4.27\\
+Battery & 3.09\\
+Inverter manifold reserve ($3.8\times0.854^2$) & 2.77\\
+P1 isolation valve & 1.63\\\midrule
+Pump head (total) & 174.27\\
+Pump outlet = head $-$ F1 (relief V4 \SI{170}{kPa}) & 170.00\\\bottomrule
+\end{tabular}
+\end{table}
 For the derated warm-up (\code{warmup\_derated}), the deliverable pack power at \SI{50}{\percent} SOC under the \SI{2.5}{V/cell} cut-off is
 \begin{equation}
 p_{\max}(T)=I_\mathrm{lim}\left(V_\mathrm{ocv}-I_\mathrm{lim}R\right),\qquad
 I_\mathrm{lim}=\min\!\left(\frac{V_\mathrm{ocv}}{2R},\,\frac{V_\mathrm{ocv}-N_sV_\mathrm{cut}}{R}\right),
 \end{equation}
-with $R=N_s(R_0+R_1)r_\mathrm{fac}(T)$. At each \SI{0.25}{K} step, 40-iteration bisection finds the maximum $P_\mathrm{ac}\le\SI{55}{kW}$ satisfying $P_\mathrm{bat}(T_m,P_\mathrm{ac})\le p_{\max}(T_m)$.
+with $N_s=200$ cells in series, $V_\mathrm{ocv}=200\times\SI{3.2687}{V}=\SI{653.7}{V}$ (generic LFP OCV table shifted by the fitted offset, \code{Cell.ocv(0.5)}, \cref{app:models-batt}), $V_\mathrm{cut}=\SI{2.5}{V}$, $R_0+R_1=\SI{1.692}{\milli\ohm}$ per cell (Stage~2 fit, \cref{app:models-batt}) and $r_\mathrm{fac}(T)=\exp[(E_a/R_u)(1/T-1/\SI{298.15}{K})]$ ($E_a=\SI{20.4}{kJ/mol}$, $R_u=\SI{8.314}{J/(mol\,K)}$; 4.32 at \SI{-20}{\celsius}), so $R=N_s(R_0+R_1)r_\mathrm{fac}(T)=\SI{1.461}{\ohm}$ at \SI{-20}{\celsius}. The cut-off branch binds: $I_\mathrm{lim}=(653.7-500)/1.461=\SI{105.2}{A}$ and $p_{\max}=105.2\times(653.7-153.7)=\SI{52.6}{kW}$ (\code{cutoff\_sensitivity}; 64.4 and \SI{69.5}{kW} for a \SI{2.2}{} and \SI{2.0}{V} cut-off). At each \SI{0.25}{K} step, 40-iteration bisection finds the maximum $P_\mathrm{ac}\le\SI{55}{kW}$ satisfying $P_\mathrm{bat}(T_m,P_\mathrm{ac})\le p_{\max}(T_m)$. Because the Stage~2 resistance overstates the voltage loss at high power (7.73 against \SI{4.05}{kW} at \SI{100}{kW}, \cref{app:models-batt}), $p_{\max}$ is on the low, conservative side. Results (deliverable power at \SI{-20}{\celsius}, time to full \SI{55}{kW}, time to \SI{15}{\celsius} per variant): \cref{tab:cold}, \code{cases.<variant>.derated} in the JSON.
 
 \subsection{Inverter three-module manifold network}\label{app:sys-invman}
 {\raggedright\noindent\emph{Script:} \code{calc/phase2/total\_design/inverter\_manifold\_model.py} (writes \code{results/phase2/total\_design/inverter\_manifold\_model.json}).\par}
@@ -78,14 +163,16 @@ with $R=N_s(R_0+R_1)r_\mathrm{fac}(T)$. At each \SI{0.25}{K} step, 40-iteration 
 \paragraph{Geometry and unknowns.}
 Each of the three inverter modules has two mirrored columns of three die slots ($1\times\SI{5}{mm}$ each, \num{18} slots total), giving \num{9} independent slot flows $q_{k,j}$ ($k\in\{0,1,2\}$ modules, $j\in\{0,1,2\}$ slots per column) and inlet port pressure $p_\mathrm{in}$ (outlet port static pressure set to zero).
 Baseline concept dimensions (assumed): U-arrangement (Z tested as sensitivity); circular supply/return risers $d_\mathrm{riser}=\SI{7}{mm}$, port length $l_\mathrm{port}=\SI{24}{mm}$, module pitch \SI{24}{mm}; rectangular inlet fingers $w_\mathrm{in}\times h_f=4\times\SI{4.5}{mm}$ ($l_\mathrm{first}=\SI{10.46}{mm}$, $l_\mathrm{slot}=\SI{7.54}{mm}$); outlet fingers $w_\mathrm{out}\times h_f=3\times\SI{4.5}{mm}$ (end strips carry $0.5\,q_{k,j}$ and middle strip carries $1.0\,q_{k,j}$).
+Topology (from the concept drawing, \code{tools/phase1/inverter/make\_jetc\_views\_fig.py}): the three modules are stacked at the \SI{24}{mm} pitch; a vertical supply riser and a vertical return riser run past all three levels. At each level a header leaves the supply riser and feeds the two inlet fingers, each running under one column of three slots in series (die centres at $y=9.46$, 17.00 and \SI{24.54}{mm}, header at $y=\SI{-1}{mm}$); the oil passes up through each slot into the outlet fingers under the end and middle strips and on to the outlet header at $y=\SI{35}{mm}$, which joins the return riser.
+In the U arrangement both ports are at level~0 (supply flows $0\to2$ up the riser, return flows $2\to0$ back); in the Z arrangement the return port is beyond level~2 (return also flows $0\to2$).
 
 \paragraph{Hydraulics and solver.}
-The slot core static drop is fitted by relative least squares to \code{mod\_jetc\_q\{1.67,3.33,6.67\}\_c24} at \SI{65}{\celsius} and scaled by fluid properties:
+The slot core static drop is fitted by relative least squares to \code{mod\_jetc\_q\{1.67,3.33,6.67\}\_c24} at \SI{65}{\celsius} ($a_{65}=\SI{1.853e7}{Pa\,s/m^3}$, $b_{65}=\SI{7.96e12}{Pa\,s^2/m^6}$ per slot, $q$ in \si{m^3/s}; fit errors $+0.3$, $-0.8$, $+0.5$~\%) and scaled by fluid properties:
 \begin{equation}
 \Delta p_\mathrm{core}(q)=a_{65}\frac{\mu}{\mu_{65}}q+b_{65}\frac{\rho}{\rho_{65}}q^2,
 \end{equation}
 augmented by slot-inlet acceleration and contraction $(1+K_\mathrm{in})\tfrac{1}{2}\rho u_\mathrm{slot}^2$ ($K_\mathrm{in}=0.5$).
-Duct friction in all risers and fingers uses the Churchill (1977) correlation \cite{white} across laminar and turbulent regimes with $D_h=4A/P$:
+Duct friction in all risers and fingers uses the Churchill (1977) correlation \cite{white} across laminar and turbulent regimes with $D_h=4A/P$ (smooth walls assumed: the roughness term $0.27\varepsilon/D_h$ of Churchill's $A$ is omitted):
 \begin{equation}
 f_d=8\left[\left(\frac{8}{\mathrm{Re}}\right)^{12}+(A+B)^{-1.5}\right]^{1/12},\quad
 A=\left[2.457\ln\!\left(\frac{1}{(7/\mathrm{Re})^{0.9}}\right)\right]^{16},\quad
@@ -96,9 +183,34 @@ Junction momentum exchanges follow the standard Bajura--Jones \cite{bajura1976} 
 \Delta p_{j,\mathrm{div}}=k_s\frac{\rho}{2}\left(V_1^2-V_2^2\right),\qquad
 \Delta p_{j,\mathrm{comb}}=k_c\frac{\rho}{2}\left(V_2^2-V_1^2\right),
 \end{equation}
-with baseline $k_s=1.0$ (supply branch tap $p_s=p+0.5\,\Delta p_{j,\mathrm{div}}$) and $k_c=2.0$ (return tap $p_r=p-0.5\,\Delta p_{j,\mathrm{comb}}$), plus finger turn losses $(1+K_\mathrm{turn})\tfrac{1}{2}\rho u_0^2$ ($K_\mathrm{turn}=0.5$) and $K_\mathrm{out}\tfrac{1}{2}\rho u_\mathrm{out}^2$ ($K_\mathrm{out}=0.5$) \cite{miller1990}. $k_s=1.0$ is the ideal (Bernoulli) recovery limit; the sweep $k_s=0.5$--$1.0$, $k_c=1.0$--$2.6$ gives a flow ratio max/min of 1.59--2.71 and a manifold $\Delta p$ of \SIrange{10.5}{17.8}{\kilo\pascal} (baseline 2.18, \SI{13.8}{\kilo\pascal}).
+with baseline $k_s=1.0$ (supply branch tap $p_s=p+0.5\,\Delta p_{j,\mathrm{div}}$) and $k_c=2.0$ (return tap $p_r=p-0.5\,\Delta p_{j,\mathrm{comb}}$), plus finger turn losses $(1+K_\mathrm{turn})\tfrac{1}{2}\rho u_0^2$ ($K_\mathrm{turn}=0.5$) and $K_\mathrm{out}\tfrac{1}{2}\rho u_\mathrm{out}^2$ ($K_\mathrm{out}=0.5$) \cite{miller1990}. The branch taps take half of each junction jump, i.e.\ the branch sees the static pressure at the middle of the junction. $k_s=1.0$ is the ideal (Bernoulli) recovery and $k_c=2.0$ the ideal \SI{90}{\degree} lateral combining momentum balance; these ideal values are the baseline because no measured coefficient exists for this manifold. The ranges $k_s=0.5$--$1.0$ and $k_c=1.0$--$2.6$ are our assumption, the same band used in the battery-manifold Monte Carlo (\code{calc/phase1/battery/batt\_manifold.py}); no single published source gives them. The baseline is not the optimistic end for uniformity: $k_s=0.8$, $k_c=2.0$ gives a max/min of 2.26 against 2.18. The sweep $k_s=0.5$--$1.0$, $k_c=1.0$--$2.6$ gives a flow ratio max/min of 1.59--2.71 and a manifold $\Delta p$ of \SIrange{10.5}{17.8}{\kilo\pascal} (baseline 2.18, \SI{13.8}{\kilo\pascal}).
 The \num{10} nonlinear equations ($p_{s,k,j}-p_{r,k,j}-\Delta p_\mathrm{core}(q_{k,j})-(1+K_\mathrm{in})\tfrac{1}{2}\rho u_\mathrm{slot}^2=0$ and $\sum Q_\mathrm{mod}=\SI{10}{L/min}$) are solved via \code{scipy.optimize.fsolve} (\code{xtol=1e-12}).
 The worst-slot junction temperature penalty is $\Delta T_{j,\mathrm{worst}}=(T_j-T_\mathrm{in})\,(q_{\min,\mathrm{rel}}^{S_q}-1)$, where $S_q=\ln(\theta_{3.33}/\theta_{1.67})/\ln 2=-0.333$ from the \code{c24} CFD sweep.
+All results are evaluated at the sizing-point inverter inlet, \SI{37.6}{\celsius} (\code{points.peak\_40}), and repeated at the \SI{150}{kW}, \SI{40}{\celsius} inlet (\SI{32.7}{\celsius}, \code{points.p150\_40}); \cref{tab:sys-invman} lists the sizing-point sweep.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Inverter manifold network at the sizing point (10~L/min, AC-110 at \SI{37.6}{\celsius}, loop $T_j=\SI{73.4}{\celsius}$ at equal slot flow; \code{inverter\_manifold\_model.json}, \code{points.peak\_40.cases}). Total = manifold + nominal core (\SI{1.05}{kPa}).}\label{tab:sys-invman}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Variant & max/min slot flow & manifold $\Delta p$ [kPa] & total $\Delta p$ [kPa] & $\Delta T_{j,\mathrm{worst}}$ [K]\\\midrule
+Baseline (riser 7, fingers \SI{4.5}{mm}, U, $k_s$ 1.0, $k_c$ 2.0) & 2.18 & 13.79 & 14.84 & 4.9\\
+Riser 10 / 12 / \SI{16}{mm} & 1.58 / 1.49 / 1.43 & 7.30 / 6.41 / 5.90 & 8.35 / 7.47 / 6.95 & 2.8 / 2.5 / 2.3\\
+Finger height 3.5 / 6 / \SI{8}{mm} & 2.41 / 2.12 / 2.16 & 16.16 / 12.32 / 11.54 & 17.21 / 13.37 / 12.60 & 5.8 / 4.8 / 5.0\\
+$k_s,k_c$ = 0.5, 1.0 / 0.8, 2.0 / 1.0, 2.6 & 1.59 / 2.26 / 2.71 & 10.50 / 15.05 / 17.79 & 11.55 / 16.11 / 18.85 & 2.7 / 5.2 / 6.6\\
+Slot entry $K_\mathrm{in}$ 0.2 / 1.0 & 2.36 / 1.97 & 13.42 / 14.42 & 14.48 / 15.47 & 5.5 / 4.2\\
+Z arrangement & 4.33 & 17.20 & 18.26 & 11.6\\
+Enlarged: riser 12, fingers \SI{6}{mm} & 1.31 & 4.83 & 5.89 & 1.6\\
+Enlarged: riser 16, fingers \SI{8}{mm} & 1.15 & 3.45 & 4.51 & 0.8\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Packaging check (\code{packaging\_check}).}
+With assumed wall allowances (manifold floor $t_\mathrm{floor}=\SI{1.5}{mm}$, riser wall $t_w=\SI{2.0}{mm}$, O-ring gland land $s=\SI{2.5}{mm}$ per side when stacked blocks are sealed, none when brazed or printed in one piece) and the concept module stack above the finger cavity (\SI{1.0}{mm} cover + \SI{4.0}{mm} gyroid + \SI{3.0}{mm} Cu + \SI{0.6}{mm} die = \SI{8.6}{mm}):
+\begin{gather}
+z_\mathrm{stack}=t_\mathrm{floor}+h_f+8.6,\quad c_z=24-z_\mathrm{stack},\\
+D_\mathrm{boss,brazed}=d_\mathrm{riser}+2t_w,\quad D_\mathrm{boss,O\text{-}ring}=d_\mathrm{riser}+2(t_w+s)\quad[\mathrm{mm}],
+\end{gather}
+where $c_z$ is the clearance left within the \SI{24}{mm} pitch. This gives $c_z=9.4$, 7.9 and \SI{5.9}{mm}, $D_\mathrm{boss,brazed}=11$, 16 and \SI{20}{mm}, and $D_\mathrm{boss,O\text{-}ring}=16$, 21 and \SI{25}{mm} for the 7/4.5, 12/6 and 16/\SI{8}{mm} riser/finger pairs; only the sealed 16/\SI{8}{mm} boss (\SI{25}{mm}) exceeds a \SI{24}{mm} side-by-side pitch.
 
 \subsection{Single-point failure analysis}\label{app:sys-rel}
 {\raggedright\noindent\emph{Script:} \code{calc/phase2/total\_design/reliability\_model.py} (writes \code{results/phase2/total\_design/reliability\_model.json}).\par}
@@ -106,12 +218,26 @@ The worst-slot junction temperature penalty is $\Delta T_{j,\mathrm{worst}}=(T_j
 Four single-point failures are injected one at a time into \code{loop\_model.best} at \SI{55}{kW} and \SI{100}{kW} (\SI{25}{\celsius} and \SI{40}{\celsius} ambient):
 \begin{itemize}\itemsep0pt
 \item \code{chiller}: chiller capacity set to zero ($Q_\mathrm{max}=0$);
-\item \code{fan}: radiator conductance scaled to $0.3\,UA_\mathrm{rad}$ (assumed natural/low-speed ram convection);
-\item \code{boost}: boost pump P2 disabled ($V_b=0$, requiring $V_m\ge\SI{8}{L/min}$ from V1 alone);
+\item \code{fan}: radiator conductance scaled to $0.3\,UA_\mathrm{rad}$ (assumed natural/low-speed ram convection; the factor 0.3 is an engineering assumption, not derived from a fan-off test or calculation, and no other factor was run);
+\item \code{boost}: boost pump P2 disabled ($V_b=0$); every constraint of \cref{sec:loop-eq} stays active, including $V_m\ge\SI{8}{L/min}$, which V1 must now supply alone ($x\ge0.8$), so the chiller branch gets at most \SI{2}{L/min};
 \item \code{v1\_x0}: split valve V1 jammed at $x=0$, sweeping $V_b\in[8.0,10.0]\,\mathrm{L/min}$ in \SI{0.5}{L/min} steps.
 \end{itemize}
-Failure of main pump P1 cuts inverter flow to zero and is not solved (drive must stop immediately).
-For each fault, \code{held()} searches battery inlet $T_{b,\mathrm{in}}\in[30,52]\,\si{\celsius}$ in \SI{0.5}{K} steps (\num{45} levels) for the lowest non-relaxed feasible loop solution and evaluates \code{cell\_core()}.
+Failure of main pump P1 cuts inverter flow to zero and is not solved (drive must stop immediately). V1 jammed at $x=1$ and V3 jammed in bypass were not computed.
+The faults are applied by temporarily replacing the chiller function or the radiator-UA function of the loop model inside a context manager that restores them afterwards.
+For each fault, \code{held()} searches battery inlet $T_{b,\mathrm{in}}\in[30,52]\,\si{\celsius}$ in \SI{0.5}{K} steps (\num{45} levels) for the lowest non-relaxed feasible loop solution (``non-relaxed'' = every constraint met, chiller capacity included; \cref{app:sys-loop}) and evaluates \code{cell\_core()}.
+\Cref{tab:sys-rel} lists the selected states; the held inlet, weakest-gap core and sustainable power are summarised in \cref{tab:fail}.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Single-failure states (\code{reliability\_model.json}; default models): held battery inlet $T_{b,\mathrm{in}}$ [\si{\celsius}], split $x$, boost $V_b$ [L/min], $W_\mathrm{aux}$ [kW], $T_j$ / $T_\mathrm{m,out}$ [\si{\celsius}]. ``none'' = no inlet up to \SI{52}{\celsius} closes. Intact loop at 55~kW, 25~\si{\celsius}: $x=0.80$, $V_b=0$, \SI{0.12}{kW}.}\label{tab:sys-rel}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Fault & 55~kW, \SI{25}{\celsius} & 55~kW, \SI{40}{\celsius} & 100~kW, \SI{25}{\celsius} & 100~kW, \SI{40}{\celsius}\\\midrule
+Chiller lost & 33.0; 0.94, 0; 0.03; 53.1 / 54.4 & 47.5; 0.93, 0; 0.03; 67.0 / 67.4 & 43.0; 0.97, 0; 0.03; 89.8 / 89.3 & none\\
+Fan lost ($UA\times0.3$) & 30.0; 0, 8; 0.80; 48.0 / 51.2 & 30.0; 0, 8; 1.94; 48.0 / 51.2 & 34.5; 0, 8; 3.14; 77.3 / 83.1 & 38.5; 0, 8; 4.56; 80.9 / 86.2\\
+Boost P2 lost & 30.0; 0.8, 0; 0.12; 50.3 / 54.6 & 36.0; 0.8, 0; 1.05; 55.9 / 59.7 & 32.0; 0.8, 0; 0.93; 81.4 / 89.4 & 43.0; 0.8, 0; 1.41; 89.8 / 96.6\\
+V1 stuck at $x=0$ & 30.0; 0, 8; 0.18; 48.0 / 51.2 & 30.0; 0, 8; 1.35; 48.0 / 51.2 & 30.0; 0, 8; 0.86; 73.4 / 79.7 & 30.0; 0, 8; 3.11; 73.4 / 79.7\\\bottomrule
+\end{tabularx}
+\end{table}
+With V1 stuck at $x=0$ the motor runs on P2 alone (\SI{8}{L/min}), which raises $W_\mathrm{aux}$ at 55~kW, \SI{25}{\celsius} from 0.12 to \SI{0.18}{kW}. The highest motor outlet over all faults is \SI{96.6}{\celsius} (P2 lost, 100~kW, \SI{40}{\celsius}).
 To find the maximum sustainable drive power keeping the weakest-gap cell core $\le\SI{52}{\celsius}$ (\code{sustain()}), bisection is performed over $P\in[5,100]\,\mathrm{kW}$ to \SI{0.5}{kW} tolerance with an assumed speed ramp $v(P)=90+30\,\mathrm{clip}((P-55)/45,\,0,\,1)\,\mathrm{km/h}$.
 At each trial power $P$, four battery flows $V_\mathrm{bat}\in\{10,14,18,20\}\,\mathrm{L/min}$ are tested by 5 fixed-point iterations for the battery inlet
 \[
@@ -125,6 +251,10 @@ and checked for loop feasibility.
 \paragraph{9.2~m sedan pipe routing.}
 Each segment of the assumed rear-drive sedan layout (drive unit, tank and pumps at rear; under-floor pack; front radiator and chiller) uses ID $D=\SI{16}{mm}$ and assumed fitting factor $K=2.5$ \cite{miller1990}, with $\Delta p=(fL/D+K)\tfrac{1}{2}\rho u^2$, $f=64/\mathrm{Re}$ for $\mathrm{Re}<2300$ and $0.316\,\mathrm{Re}^{-0.25}$ otherwise \cite{white}, evaluated at the \SI{100}{kW}/\SI{40}{\celsius} operating point (\cref{tab:pipe-routing}).
 Summing common and branch segments yields \SI{11.9}{kPa} along the main path and \SI{9.8}{kPa} along the boost path (against the \SI{23.4}{kPa} placeholder from the \SI{6}{m} assumption \code{[S14]}).
+Each segment is evaluated at its own flow and at the oil temperature of its upstream node in the sizing state (\code{loop\_model.json}, \code{best.peak\_40}): \SI{37.6}{\celsius} (battery outlet, P1 and P2 segments), \SI{40.4}{\celsius} (inverter outlet to V1 and chiller), \SI{79.7}{\celsius} (motor outlet to radiator) and \SI{30}{\celsius} (return to the battery inlet).
+$K=2.5$ is a lumped allowance per segment for its bends, tees and couplings, the same for every segment because no routing drawing exists; the fittings are not itemised in the record.
+All segments use the \SI{16}{mm} hose bore, including the suction segment for which \cref{tab:small-parts} allows \SI{20}{mm}; the smaller bore over-states that segment's drop.
+The placeholder of \cref{eq:pipe} is larger although its length is shorter because it charges the whole \SI{6}{m} and $\Sigma K=10$ at the full battery flow (\SI{18}{L/min} at \SI{40.4}{\celsius}), whereas here most of the length carries 8 or \SI{10}{L/min}; the placeholder stays in the loop model as the conservative value.
 
 \begin{table}[H]\centering\footnotesize
 \caption{Assumed 7-segment sedan pipe routing at \SI{100}{kW} and \SI{40}{\celsius} ($D=\SI{16}{mm}$, $K=2.5$ per segment).}\label{tab:pipe-routing}
@@ -146,16 +276,20 @@ Assuming $K_s/D$ stays constant at $n_{\max}=\SI{3500}{rpm}$, the required Conce
 \begin{equation}
 D=\frac{\dot V}{n_{\max}-\dot V_\mathrm{slip}(\Delta p,\mu)/D_0},
 \end{equation}
-giving $D\ge\SI{2.93}{cm^3/rev}$ at \SI{10}{L/min}, $\Delta p_{\max}$, \SI{30}{\celsius} (and \SI{2.47}{cm^3/rev} at \SI{8.5}{L/min}, \SI{174}{kPa}, \SI{-20}{\celsius}) relative to the \SI{3.55}{cm^3/rev} fitted to the data-sheet chart.
+where $D_0=\SI{3.55}{cm^3/rev}$ is the displacement fitted to the data sheet and $\dot V_\mathrm{slip}(\Delta p,\mu)=K_s\,\Delta p/\mu_\mathrm{ref}\,(\mu_\mathrm{ref}/\mu)^{a}$ is the slip of the fitted pump (\cref{app:models-pump}); the slip per unit displacement $\dot V_\mathrm{slip}/D_0$ is held constant, so $D$ appears only on the left. This is \cref{eq:pumpspeed}, $n=(\dot V+\dot V_\mathrm{slip}D/D_0)/D$, solved for $D$ at $n=n_{\max}$.
+This gives $D\ge\SI{2.93}{cm^3/rev}$ at \SI{10}{L/min}, $\Delta p_{\max}=\SI{59.3}{kPa}$ (the highest P1 head of the drive cases, 55~kW at \SI{40}{\celsius}), \SI{30}{\celsius} (and \SI{2.47}{cm^3/rev} at \SI{8.5}{L/min}, \SI{174}{kPa}, \SI{-20}{\celsius}) relative to the \SI{3.55}{cm^3/rev} fitted to the data-sheet chart.
 
 \paragraph{Three 4.8~C heat-law forms and chiller-gap sweep.}
-All three heat laws are fitted by weighted nonlinear least squares ($\sigma=\max(0.05q,\SI{1}{W})$) to the 7 Batemo energy-balance points ($I\le\SI{563}{A}$, \SI{25}{\celsius}; parameters and maximum deviations in \code{open\_items\_model.json}, \code{fastcharge\_heat}) and scaled to \SI{662}{A} and \SI{30}{\celsius} via the Arrhenius factor $\exp[(20.4\times 10^3/8.314)(1/303.15-1/298.15)]=0.873$:
+All three heat laws are fitted by weighted nonlinear least squares ($\sigma=\max(0.05q,\SI{1}{W})$) to the 7 Batemo energy-balance points ($I\le\SI{563}{A}$, \SI{25}{\celsius}; parameters and maximum deviations in \code{open\_items\_model.json}, \code{fastcharge\_heat}) and scaled to \SI{662}{A} ($4.8\times\SI{138}{Ah}$ nominal capacity) and \SI{30}{\celsius} via the Arrhenius factor $\exp[(20.4\times 10^3/8.314)(1/303.15-1/298.15)]=0.873$ (this lowers the heat by \SI{13}{\percent} for the warmer cell; it is a model credit, not a margin):
 \begin{itemize}\itemsep0pt
 \item Butler--Volmer (default): $q=R_hI^2+bI\,\mathrm{asinh}(I/I_0)$ ($R_h=\SI{0.0726}{\milli\ohm}$, $b=\SI{77.3}{mV}$, $I_0=\SI{59.6}{A}$) $\to \SI{166.3}{W/cell}$ (\SI{33.3}{kW});
 \item Power law: $q=kI^n$ ($k=\SI{0.01001}{W/A^n}$, $n=1.523$) $\to \SI{172.7}{W/cell}$ (\SI{34.5}{kW});
 \item Linear + ohmic: $q=uI+RI^2$ ($u=\SI{81.0}{mV}$, $R=\SI{0.366}{\milli\ohm}$) $\to \SI{186.9}{W/cell}$ (\SI{37.4}{kW}).
 \end{itemize}
 For the chiller gap sweep ($g\in\{0.6,0.8,1.0,1.2\}\,\mathrm{mm}$ on the Valeo $132.8\times\SI{62}{mm}$ plate), odd plate counts $N\in[11,299]$ are stepped to match the \SI{0.6}{mm} sizing-point capacity (\SI{40.44}{\celsius}, \SI{10}{L/min}, $T_\mathrm{evap}=\SI{0}{\celsius}$), yielding $(N,\Delta p_\mathrm{10})=(49,\SI{45.9}{kPa})$, $(63,\SI{15.0}{kPa})$, $(77,\SI{6.4}{kPa})$, and $(93,\SI{3.3}{kPa})$, and the full loop is rerun with the \SI{0.6}{mm} pack for comparison.
+Pack length is $N\,(g+t_\mathrm{pl})$ with plate thickness $t_\mathrm{pl}=\SI{0.4}{mm}$ (49, 76, 108 and \SI{149}{mm}).
+The WEG column of \cref{tab:gap} is the same pack run in 50/50 water--ethylene glycol at the rating condition (\SI{35}{\celsius} inlet, \SI{10}{L/min}, $T_\mathrm{evap}=\SI{5}{\celsius}$): 12.1, 12.9, 13.4 and \SI{13.8}{kW}. The packs were matched in AC-110, where the oil is laminar ($\mathrm{Re}=18$--9) and the wall-to-oil film dominates; our reading is that in WEG the larger packs keep their extra area while the film resistance is a smaller share, so their WEG rating grows. The column checks that each pack is still a 12~kW-class part.
+With the \SI{0.6}{mm} pack the loop still closes in all six cases (no chiller shortfall), P1 head becomes 42--\SI{91}{kPa}, the highest P1 speed \SI{2957}{rpm} (\SI{2909}{rpm} with \SI{1.0}{mm}), and $W_\mathrm{aux}$ changes by $-0.3$ to $+0.8$~\% (\code{chiller\_gap.loop\_with\_0\_6mm}).
 
 \subsection{Small-part pressure drops and fluid inventory}\label{app:sys-smallparts}
 \emph{Scripts:} \code{calc/phase1/small\_parts/small\_parts.py}; \code{calc/phase2/total\_design/separate\_model.py}.
@@ -168,12 +302,17 @@ With specific gravity $\mathrm{SG}=\rho/\SI{999}{kg/m^3}$ and kinematic viscosit
 \Delta p_\mathrm{el}=0.595\,Q_\mathrm{gpm}\frac{\mathrm{SUS}}{141}\frac{\mathrm{SG}}{0.86}~\mathrm{psi},\qquad
 \Delta p_\mathrm{hs}=0.278\,Q_\mathrm{gpm}^{1.59}\frac{\mathrm{SG}}{0.86}~\mathrm{psi}.
 \end{equation}
-\item \textbf{Valves \cite{rheinmetall_pcv,rheinmetall_valves}:} $\Delta p\,[\mathrm{bar}]=[\dot V\,[\mathrm{m^3/h}]/(K_v F_v)]^2\,\mathrm{SG}$ with $K_{v,\mathrm{V1}}=6.08$, $K_{v,\mathrm{V3}}=3.35$, P2 check valve $K_v=5.71$ (\SI{3.45}{kPa} cracking) and P1 isolation valve (ISO) $K_v=5.67~\mathrm{m^3/h}$, using viscosity factor $F_v(\nu)=\max(0.5,\,1-0.16\log_{10}\max(\nu,1))$ (from the AMOT curve; applied to V1, V3, and added valves).
-\item \textbf{Suction strainer F1:} assumed laminar scaling $\Delta p_\mathrm{F1}=\SI{5}{kPa}\cdot (V/10)\cdot [\nu(T)/\nu(\SI{-20}{\celsius})]$ (with $V$ in L/min).
+Here $\Delta p_\mathrm{el}$ is the element (filter medium) drop and $\Delta p_\mathrm{hs}$ the housing drop; SUS is the kinematic viscosity in Saybolt Universal Seconds, the unit of the HYDAC sizing formula. The datasheet (p.~E15, ``Sizing information'') gives the element gradient $0.595$~psi/gpm for \code{0030 D 010 BN} at its reference oil (141~SUS, SG~0.86), hence the ratios; the housing curve is read from the plot (about 1.6, 4.5 and 9.2~psi at 3, 6 and 9~gpm) and fitted as $0.278\,Q_\mathrm{gpm}^{1.59}$, with no viscosity term, as in the datasheet formula.
+\item \textbf{Valves \cite{rheinmetall_pcv,rheinmetall_valves}:} $\Delta p\,[\mathrm{bar}]=[\dot V\,[\mathrm{m^3/h}]/(K_v F_v)]^2\,\mathrm{SG}$ with $K_{v,\mathrm{V1}}=6.08$, $K_{v,\mathrm{V3}}=3.35$, P2 check valve $K_v=5.71$ (\SI{3.45}{kPa} cracking) and P1 isolation valve (ISO) $K_v=5.67~\mathrm{m^3/h}$, using viscosity factor $F_v(\nu)=\max(0.5,\,1-0.16\log_{10}\max(\nu,1))$ (applied to V1, V3, and added valves).
+Each $K_v$ is backed out of one water point of its source: V1 (Rheinmetall proportional coolant valve) $<\SI{350}{mbar}$ at \SI{60}{L/min}, $K_v=3.6/\sqrt{0.35}$; V3 (Rheinmetall High Flow CSV) $<\SI{200}{mbar}$ at \SI{25}{L/min}, $K_v=1.5/\sqrt{0.2}$; P1 isolation valve (Rheinmetall 2-way inline CSV 776.65.8, normally open, \code{refs/datasheets/Rheinmetall\_F0054b\_2WayInlineCSV.pdf}) \SI{70}{mbar} at \SI{25}{L/min}, $K_v=1.5/\sqrt{0.07}$, mass \SI{0.5}{kg} assumed; P2 check valve (Circle Seal 200-series \code{-4PP}, aluminium, \code{refs/datasheets/CircleSeal\_CheckValves\_Catalog.pdf} pp.~6--7) $C_v=6.6$, $K_v=6.6/1.156$, \SI{0.145}{kg}, cracking \SI{0.5}{psig}; its drop is $\Delta p_\mathrm{crack}+\Delta p_{K_v}$ while P2 runs and zero when P2 is off.
+$F_v$ is the viscosity correction of the AMOT model~E valve datasheet (\code{refs/datasheets/AMOT\_ModelE\_ThermostaticValve\_0820rev16.pdf}; log-linear, 1.0 at \SI{1}{cSt}, 0.68 at \SI{100}{cSt}). AMOT was the earlier V3 candidate (rejected, D70); its curve is kept because the selected valves are rated in water only, and it is the only valve viscosity correction among the project datasheets. Applying it to the Rheinmetall and Circle Seal valves is an assumption.
+\item \textbf{Radiator oil side:} $\Delta p_\mathrm{rad}=\SI{5}{kPa}\cdot V_m/\SI{10}{L/min}$, a fixed law (D53) with no temperature dependence in the code; in the cold start the radiator is bypassed by V3 and does not enter.
+\item \textbf{Suction strainer F1:} no part is selected; \SI{5}{kPa} at \SI{10}{L/min} and \SI{-20}{\celsius} is a specification (budget) the strainer must be chosen to meet, not a datasheet value. The model uses it with assumed laminar scaling $\Delta p_\mathrm{F1}=\SI{5}{kPa}\cdot (V/10)\cdot [\nu(T)/\nu(\SI{-20}{\celsius})]$ (with $V$ in L/min).
 \end{itemize}
 
 \paragraph{Fluid inventory.}
 \Cref{tab:inventory} details the component-by-component AC-110 volumes in \code{separate\_model.py}, giving \SI{38.5}{L} active (\SI{39.5}{L} with the \SI{1.0}{L} tank reserve, or \SI{42.4}{L} including the \SI{2.9}{L} fast-charge stubs and inlet filter) for the integrated loop, versus \SI{41.5}{L} for the separate-loop baseline.
+Each tank is sized as $V_\mathrm{tank}=0.094\,(V_\mathrm{circuit}+V_\mathrm{FC})+\SI{1.0}{L}$: a 9.4~\% thermal-expansion allowance on the inventory it serves plus a \SI{1.0}{L} reserve (rule of \code{calc/phase1/total\_design\_deprecated/separate\_baseline.py}), where $V_\mathrm{FC}=\SI{2.9}{L}$ is added to the circuits that carry the fast-charge stubs. This gives $0.094\times(38.52+2.9)+1.0=\SI{4.9}{L}$ (integrated, \SI{5}{L} nominal), and \SI{1.7}{L} (separate drive loop) and \SI{4.3}{L} (separate battery loop). Tank mass is $0.3+0.15\,V_\mathrm{tank}$~kg (assumed).
 
 \begin{table}[H]\centering\footnotesize
 \caption{Component-by-component AC-110 inventory (\code{separate\_model.py}) [L].}\label{tab:inventory}
@@ -181,7 +320,7 @@ With specific gravity $\mathrm{SG}=\rho/\SI{999}{kg/m^3}$ and kinematic viscosit
 Component / sub-volume & Integrated & Separate (drive + battery)\\\midrule
 Battery gaps ($204\times 0.429\times 0.126\times\SI{2}{mm}$) & 22.05 & 0 + 22.05\\
 Battery headers ($4\times 51$ Z/U) & 8.06 & 0 + 8.06\\
-Radiator (OK-ELD 4.5, assumed) & 5.20 & 5.20 + 0\\
+Radiator (OK-ELD 4.5, catalogue volume \cite{hydac}) & 5.20 & 5.20 + 0\\
 Hose (\SI{16}{mm} ID: \SI{7}{m} integrated vs $6+6\,\mathrm{m}$ separate) & 1.41 & 1.21 + 1.21\\
 Motor housing (assumed) & 1.00 & 1.00 + 0\\
 Chiller (12~kW class, assumed) & 0.50 & 0 + 0.50\\
@@ -196,23 +335,51 @@ Fast-charge stubs (\SI{2.4}{L}) + inlet filter (\SI{0.5}{L}) & $+2.90$ & $+2.90$
 {\raggedright\noindent\emph{Script:} \code{calc/phase2/total\_design/sensitivities\_model.py} (writes \code{results/phase2/total\_design/sensitivities\_model.json}).\par}
 
 \paragraph{Mechanical shaft-power rerun.}
-To separate the baseline inverter-AC basis ($P_\mathrm{ac}=100$, \SI{150}{kW}) from mechanical shaft peak (\cref{sec:basis,sec:error}), \code{shaft\_power\_sensitivity} evaluates the motor loss at $P_\mathrm{shaft}\in\{100,150\}\,\mathrm{kW}$ and \SI{8133}{rpm} (\SI{120}{km/h}), sets $P_\mathrm{ac}=P_\mathrm{shaft}+P_\mathrm{loss}$ (\SI{111.0}{} and \SI{166.1}{kW}), and reruns \code{loop\_model.best} at \SI{25}{\celsius} and \SI{40}{\celsius} (holding battery heat at the \SI{55}{kW} pulse basis for \SI{150}{kW}, and finding the lowest held battery inlet in \SI{0.5}{K} steps whenever \SI{30}{\celsius} does not close).
+To separate the baseline inverter-AC basis ($P_\mathrm{ac}=100$, \SI{150}{kW}) from mechanical shaft peak (\cref{sec:basis,sec:error}), \code{shaft\_power\_sensitivity} evaluates the motor loss at $P_\mathrm{shaft}\in\{100,150\}\,\mathrm{kW}$ and \SI{8133}{rpm} (\SI{120}{km/h}), sets $P_\mathrm{ac}=P_\mathrm{shaft}+P_\mathrm{loss}$ (\SI{111.0}{} and \SI{166.1}{kW}), and reruns \code{loop\_model.best} at \SI{25}{\celsius} and \SI{40}{\celsius} (holding battery heat at the \SI{55}{kW} pulse basis for \SI{150}{kW}, and finding the lowest held battery inlet in \SI{0.5}{K} steps whenever \SI{30}{\celsius} does not close). \Cref{tab:sys-shaft} lists the results.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Shaft-power rerun (\code{sensitivities\_model.json}, \code{shaft\_power}; default models). Chiller margin $=(Q_\mathrm{ch,max}-Q_\mathrm{ch})/Q_\mathrm{ch}$.}\label{tab:sys-shaft}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$P_\mathrm{shaft}$, $T_\mathrm{amb}$ & 100~kW, \SI{25}{\celsius} & 100~kW, \SI{40}{\celsius} & 150~kW, \SI{25}{\celsius} & 150~kW, \SI{40}{\celsius}\\\midrule
+$P_\mathrm{ac}$ [kW] & 111.0 & 111.0 & 166.1 & 166.1\\
+$Q_\mathrm{mot}$ / $Q_\mathrm{inv}$ / $Q_\mathrm{batt}$ [kW] & 10.98 / 0.99 / 4.84 & 10.98 / 0.99 / 4.84 & 16.11 / 1.92 / 1.42 & 16.11 / 1.92 / 1.42\\
+$Q_\mathrm{rad}$ / $Q_\mathrm{ch}$ / $Q_\mathrm{ch,max}$ [kW] & 11.50 / 5.36 / 8.03 & 8.36 / 8.49 / 9.10 & 14.03 / 5.47 / 8.01 & 11.13 / 8.38 / 8.28\\
+Chiller margin & $+50$~\% & $+7.1$~\% & $+46.5$~\% & $-1.3$~\% (\SI{0.11}{kW} short)\\
+Battery inlet held [\si{\celsius}] & 30 & 30 & 30 & 30.5\\
+$x$, $V_b$ [L/min] & 0.20, 6.0 & 0, 8.0 & 0.07, 7.5 & 0.02, 8.0\\
+$T_j$ / $T_\mathrm{m,out}$ [\si{\celsius}] & 82.3 / 87.1 & 81.0 / 85.3 & 113.5 / 99.8 & 113.4 / 99.4 (held: 114.0 / 99.8)\\
+$W_\mathrm{aux}$ [kW] & 1.10 & 3.66 & 1.23 & 3.85 (held: 3.77)\\\bottomrule
+\end{tabular}}
+\end{table}
 
 \paragraph{Condenser air-preheat sweep.}
 At the sizing point (\SI{100}{kW}, \SI{40}{\celsius}), the A/C condenser rejects $Q_\mathrm{cond}=Q_\mathrm{ch}+W_\mathrm{comp}=\SI{10.64}{kW}$. With full OK-ELD~4.5 air capacity rate $C_\mathrm{air,full}=\dot V_\mathrm{air}\rho_a c_{p,a}=\SI{734.7}{W/K}$ ($\dot V_\mathrm{air}=\SI{2284}{m^3/h}$, $\rho_a=\SI{1.15}{kg/m^3}$, $c_{p,a}=\SI{1007}{J/(kg\,K)}$), full series placement adds $\Delta T_\mathrm{cond}=Q_\mathrm{cond}/C_\mathrm{air,full}=\SI{14.5}{K}$ to the radiator air inlet ($T_\mathrm{rad,air}=T_\mathrm{amb}+\Delta T_\mathrm{air}$). \code{condenser\_preheat\_sensitivity} sweeps $\Delta T_\mathrm{air}\in\{0,5,10,14.5\}\,\mathrm{K}$ through \code{loop\_model.best} and bisects over $[0,20]\,\mathrm{K}$ (30 iterations) for the break-even preheat $\Delta T_\mathrm{air,\max}=\SI{5.81}{K}$ at which \SI{30}{\celsius} closure fails.
+Here $Q_\mathrm{cond}$ counts only the battery-chiller duty and its compressor work (\SI{7.59}{kW} + \SI{3.06}{kW}); cabin A/C load on the same condenser is not included. $\dot V_\mathrm{air}$ is the OK-ELD~4.5 catalogue fan flow \cite{hydac}; at 60~\% of it the full-series rise would be \SI{24.1}{K}.
+Results: at $\Delta T_\mathrm{air}=0$ and \SI{5}{K} the loop closes at \SI{30}{\celsius} (chiller margin $+14.2$ and $+1.8$~\%, $W_\mathrm{aux}=3.11$ and \SI{3.85}{kW}); at 10 and \SI{14.5}{K} it does not, and the lowest held battery inlet is 32.0 and \SI{34.0}{\celsius} ($W_\mathrm{aux}=4.33$ and \SI{4.71}{kW}) (\code{condenser\_preheat.points}).
 
 \paragraph{Chiller wall-viscosity ratio and laminar L\'ev\^eque bound.}
-At the sizing-point chiller state ($T_\mathrm{in}=\SI{40.44}{\celsius}$, $V_\mathrm{ch}=\SI{10}{L/min}$, $T_\mathrm{evap}=\SI{0}{\celsius}$, $\mathrm{Re}=11.3$, $\mathrm{Pr}=170$), \code{chiller\_viscosity\_sensitivity} multiplies Martin's Nusselt number $\mathrm{Nu}_0$ by $(\mu/\mu_w)^m$ for $m\in\{0,\,0.14,\,1/6\}$ (Sieder--Tate and Martin \cite{martin1996}), iterating the plate wall temperature self-consistently (25 iterations) via
+At the sizing-point chiller state ($T_\mathrm{in}=\SI{40.44}{\celsius}$, $V_\mathrm{ch}=\SI{10}{L/min}$, $T_\mathrm{evap}=\SI{0}{\celsius}$, $\mathrm{Re}=11.3$, $\mathrm{Pr}=170$), \code{chiller\_viscosity\_sensitivity} multiplies Martin's Nusselt number $\mathrm{Nu}_0$ by $(\mu/\mu_w)^m$ for $m\in\{0,\,0.14,\,1/6\}$ (Sieder--Tate and Martin \cite{martin1996}), iterating the plate wall temperature self-consistently (25 iterations) via the series resistances oil film $1/h$, plate $t_\mathrm{pl}/k_\mathrm{pl}$ and refrigerant film $1/h_\mathrm{ref}$:
 \begin{equation}
 T_w = T_\mathrm{evap} + (T_m - T_\mathrm{evap})\,\frac{R_\mathrm{other}}{1/h + R_\mathrm{other}},\qquad R_\mathrm{other}=\frac{t_\mathrm{pl}}{k_\mathrm{pl}}+\frac{1}{h_\mathrm{ref}},
 \end{equation}
-and compares the resulting $Q_{\max}$ against a thermally developing laminar flat-plate L\'ev\^eque bound (no chevron enhancement) at the same $\mathrm{Re}$, $\mathrm{Pr}$, $D_h$, and $L$, with inverse Graetz number $\mathrm{Gz}^{-1}=L/(D_h\,\mathrm{Re}\,\mathrm{Pr})$:
+where $T_m=\SI{25.2}{\celsius}$ is the mean oil temperature of the chiller pass, $t_\mathrm{pl}=\SI{0.4}{mm}$, $k_\mathrm{pl}=\SI{200}{W/(m\,K)}$ and $h_\mathrm{ref}=\SI{3000}{W/(m^2\,K)}$ (assumed values of the chiller model, \cref{app:models-chiller}).
+In plain terms: a viscous oil cooled at the wall is thicker next to the wall than in the core ($\mu_w>\mu$; here 24.3 against \SI{10.8}{mPa\,s}), which slows the near-wall flow and lowers $h$; the factor $(\mu/\mu_w)^m<1$ applies this correction.
+It then compares the resulting $Q_{\max}$ against a thermally developing laminar flat-plate L\'ev\^eque bound (no chevron enhancement) at the same $\mathrm{Re}$, $\mathrm{Pr}$, $D_h=2g=\SI{2}{mm}$ and plate length $L=\SI{0.105}{m}$. The L\'ev\^eque bound is the heat transfer of a smooth parallel-plate channel in laminar flow whose thermal boundary layer is still growing from the inlet; it ignores the mixing that the chevron corrugations add, so it is a lower bound. It uses the inverse Graetz number $\mathrm{Gz}^{-1}=L/(D_h\,\mathrm{Re}\,\mathrm{Pr})$:
 \begin{equation}
-\mathrm{Nu}_\mathrm{lam}=\left[7.54^3+\left(1.841\,\mathrm{Gz}^{1/3}\right)^3\right]^{1/3}\left(\frac{\mu}{\mu_w}\right)^{0.14}.
+\mathrm{Nu}_\mathrm{lam}=\left[7.54^3+\left(1.841\,\mathrm{Gz}^{1/3}\right)^3\right]^{1/3}\left(\frac{\mu}{\mu_w}\right)^{0.14},
 \end{equation}
+which blends the fully developed value 7.54 with the developing-flow term (the constant 1.841 is as coded; its source is not given in the record).
+Results (\code{chiller\_viscosity}; required duty \SI{7.59}{kW}): default Martin $Q_{\max}=\SI{8.66}{kW}$ (margin $+14.2$~\%, $T_w=\SI{7.0}{\celsius}$); $m=0.14$: factor 0.892, \SI{8.31}{kW} ($-4.1$~\%, margin $+9.5$~\%); $m=1/6$: factor 0.873, \SI{8.24}{kW} ($-4.9$~\%, margin $+8.6$~\%); L\'ev\^eque bound: $\mathrm{Gz}^{-1}=0.032$, $\mathrm{Nu}=7.63$, \SI{6.56}{kW} ($-24.3$~\%, \SI{13.5}{\percent} short).
+The AC-110 Reynolds number 11.3 lies at the low end of the $\mathrm{Re}\approx10$--$10^4$ data behind Martin's chevron correlation (VDI Heat Atlas, as noted in \code{martin\_validity\_note}); the WEG rating point that calibrated the plate gap has $\mathrm{Re}=131$.
 
 \paragraph{Motor speed / gear ratio and HV wiring.}
 The same script also persists \code{motor\_speed\_sensitivity} (gear ratios $7.17$, $8.28$, $9.07$ at \SI{120}{km/h} fixed shaft power and $P_\mathrm{ac}=\SI{100}{kW}$ at \SI{90}{km/h}, \cref{tab:gear,sec:chain}) and \code{hv\_wiring\_sensitivity} (\cref{tab:hv} and the \SI{662}{A} cable checks below).
+Gear ratio at \SI{120}{km/h}: 7.17 / 8.28 / 9.07 give 6429 / 7424 / \SI{8133}{rpm}, motor loss at \SI{100}{kW} shaft 8.79 / 9.99 / \SI{10.98}{kW} ($-20.0$ / $-9.0$ / 0~\%) and at \SI{150}{kW} shaft 13.52 / 14.91 / \SI{16.11}{kW}, and top speed at \SI{10000}{rpm} 187 / 162 / \SI{148}{km/h}.
+At $P_\mathrm{ac}=\SI{100}{kW}$ the motor runs at 92.2~\% efficiency and \SI{7.77}{kW} loss at \SI{90}{km/h} (\SI{6099}{rpm}) against 90.0~\% and \SI{9.99}{kW} at \SI{120}{km/h} (\code{motor\_speed.p100\_ac\_90kmh}, \code{p100\_ac\_120kmh}).
+
+\paragraph{Motor-flow floor.}
+\code{loop\_model.py} also stores the 55~kW, \SI{40}{\celsius} optimum without the \SI{8}{L/min} motor-flow minimum (\code{no\_motor\_floor\_cont\_40}, \code{best(..., v\_mot\_min=0)}): $x=0.24$, $V_b=0$, motor \SI{2.4}{L/min}, chiller \SI{7.6}{L/min}, $Q_\mathrm{rad}=\SI{3.96}{kW}$, $Q_\mathrm{ch}=\SI{2.22}{kW}$, $W_\mathrm{comp}=\SI{526}{W}$, $W_\mathrm{aux}=\SI{553}{W}$, motor outlet \SI{97.7}{\celsius}.
 
 \subsection{HV wiring adiabatic rise, WLTC mass penalty, and motor jacket check}\label{app:sys-aux}
 {\raggedright\noindent\emph{Scripts:} \code{calc/phase2/total\_design/sensitivities\_model.py} (\cref{sec:loads-hv}); \code{calc/phase1/total\_design\_deprecated/fc\_hx\_sizing.py}; \code{calc/phase1/motor/motor\_jacket\_check.py}.\par}
@@ -227,6 +394,7 @@ Extra traction power per kilogram of carried on-board mass is computed over WLTC
 \frac{P}{m}=\frac{\left[g C_{rr}+(1-r)\,\mathrm{PKE}/2\right]\bar v}{\eta_\mathrm{dt}},
 \end{equation}
 with $C_{rr}=0.010$, positive kinetic energy $\mathrm{PKE}=\SI{0.35}{m/s^2}$, regeneration fraction $r\in\{0,\,0.60\}$, mean speed $\bar v=\SI{46.5}{km/h}$ (\SI{12.92}{m/s}), and drivetrain efficiency $\eta_\mathrm{dt}=0.85$ (all assumed).
+PKE (positive kinetic energy) is the sum of all speed increases of the cycle per unit distance, $\mathrm{PKE}=\sum_{\dot v>0}(v_f^2-v_i^2)/x_\mathrm{total}$, in \si{m^2/s^2} per m $=$ \si{m/s^2}; the kinetic energy that must be supplied per kilogram and per metre is $\tfrac12\sum(v_f^2-v_i^2)/x_\mathrm{total}=\mathrm{PKE}/2$, which is why it is halved, and a fraction $r$ of it is recovered by regeneration. With rolling resistance $gC_{rr}$ (also force per unit mass), the bracket is the tractive force per kilogram; multiplying by $\bar v$ gives power and dividing by $\eta_\mathrm{dt}$ refers it to the battery. The value 0.35~m/s$^2$ for WLTC Class~3 is an assumed value of the script; no source is recorded for it.
 This gives \SIrange{2.55}{4.15}{W/kg}, so dropping the \SI{18.6}{kg} on-board fast-charge hardware saves \SIrange{48}{77}{W} (\SIrange{1.0}{1.7}{Wh/km}).
 
 \paragraph{Motor stator jacket check.}

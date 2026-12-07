@@ -24,6 +24,9 @@ figs/**/*.svg
 *.bbl
 *.blg
 *.vrb
+*.bcf
+*.bcf-SAVE-ERROR
+*.run.xml
 
 # --- humanize-korean scratch runs
 _workspace/

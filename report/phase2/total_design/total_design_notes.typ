@@ -701,7 +701,7 @@ are checked the same way: `import model_conservatism as MC; MC.apply_pessimistic
   - Mitigation: tank low-level switch with power derating; dry-break coupling at the fast-charge inlet (D100: the charger side carries the rest); FKM seals.
   - A dielectric leak is not an electrical hazard, unlike water–glycol.
 - *Moisture:* the vented tank breathes through a desiccant. Water lowers the dielectric strength that package E relies on; AC-110's moisture sensitivity is not quantified (open).
-  - Proposed: an optional dielectric/moisture sensor in the tank, and fluid checks at service.
+  - One dielectric/moisture sensor at the charger interface only (D112); none in the tank; fluid checks at service.
 - *Contamination:*
   - 1 mm minimum passage everywhere (DOE rule; gyroid 1.02 mm, chiller 1.0 mm since D98).
   - 10 µm filter F2 before the inverter, plus a coarse strainer F1.
@@ -923,7 +923,7 @@ at 55 kW / 25 °C).
 - *Drive loop:* tank 1 + strainer F1 → pump → filter F2 → inverter → motor spray → V3 → radiator → tank 1, with relief V4.
 - *Battery loop:* tank 2 + F1 → pump → F2 → battery → chiller → tank 2, with its own relief V4.
 - *Refrigerant loop (R-1234yf):* compressor → condenser → EXV → chiller, kept separate from AC-110 as the brief requires.
-- *Sensors:* pressure at the drive-pump outlet; temperatures at the inverter inlet, motor outlet, battery inlet and battery outlet.
+- *Sensors (D112 rule, each with one control task):* one pressure–temperature sensor at each pump outlet (drive: inverter inlet; battery: battery inlet, own 170 kPa relief); temperature at the motor outlet; a level switch and an F2 clogging indicator per loop (7; integrated 5).
 
 The integrated P&ID is in the Architecture section (`fig27_td_loop_pid.png`).
 

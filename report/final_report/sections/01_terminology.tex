@@ -1,7 +1,7 @@
 \section{Terminology and nomenclature}\label{sec:terms}
 This section defines the loop tags, selected hardware, operating cases, abbreviations, and symbols used in this report.
 ``Brief'' denotes the assignment specification: its Phase~1 compares inverter switch coolers (\cref{sec:inverter,app:inv-select}) and its Phase~2 designs the integrated drive--battery loop.
-Internal project record labels (decisions \code{D\#}, including Phase~1.5b \code{D17} and \code{D106}, assumptions \code{[S\#]}, observations \code{[O\#]}, data requests \code{B\#}/\code{C\#}, and superseded prototype/Track~1 terminology) are indexed in \cref{app:history}.
+Internal project record labels (decisions \code{D\#}, assumptions \code{[S\#]}, observations \code{[O\#]}, data requests \code{B\#}/\code{C\#}) are traceability tags into the project log only: the text never needs them to be followed, because every tag stands next to the plain-language statement it labels. Each one cited is defined in \cref{tab:app-labels} (\cref{app:history-labels}). Two older working names also appear: \emph{Phase~1.5b} is the two-phase extension of the brief's Phase~1 screening (D17: manifold two-phase plate M2, Novec~649 rejected on critical heat flux), and \emph{Track~1} is the dropped on-board fast-charge option (heat exchanger and charging pump in the car, dropped in D100).
 
 \begin{table}[H]\centering\scriptsize
 \renewcommand{\arraystretch}{1.1}
@@ -15,13 +15,13 @@ Motor / chiller branches, merge & Motor branch: V1 + P2 $\to$ 42$\times$1.2~mm s
 M0, M1, S, P & Flow-path layouts (\cref{app:flowpath}): M0 selected mixed loop; M1 radiator return to pump suction; S series; P parallel. \\
 AC-110, WEG & AmpCool AC-110 synthetic hydrocarbon dielectric coolant (whole loop); water--ethylene glycol 50/50 (catalogue rating basis). \\
 \code{jetc}, F-2, package E & Selected inverter cooler: jet-fed 2.5~mm gyroid lattice (F-2) on ceramic-free copper spreader (E); 3 modules $\times$ 6 dies. Other finalists: A\,+\,E (pin fins on E), Sung-type (jet rows); reference design: \code{par} (end-fed gyroid). \\
-HPD SiC & Infineon HybridPACK Drive SiC MOSFET module (\code{FS03MR12A6MA1B}); datasheet supplies switch losses. \\
-HVH250-090, eGearDrive & BorgWarner (formerly Remy) oil-cooled traction motor; BW (2022) and Remy (2011) maps bound its losses (default \code{cons}: BW $\times 1.344$). Coupled to eGearDrive 31-03 reducer (ratio 9.07). \\
-BYD Blade 2.0 (200S1P) & LFP prismatic cell (138~Ah nominal, 140.9~Ah Batemo) in $4\times 51$ immersion gaps (650~V nominal). \\
-Valeo chiller, HYDAC OK-ELD~4.5 & 12~kW glycol-class brazed-plate chiller ($T_\mathrm{evap}\ge 0~^\circ$C, 1.0~mm gap); oil--air radiator with 0.30~kW DC fan. \\
-SWEP B427 & Brazed-plate heat exchanger of the dropped on-board fast-charge option (Track~1; replaced by charger-side cooling via DN32 dry-break couplings). \\
-55 / 100 / 150~kW cases & Inverter AC output $P_\mathrm{ac}=55$ (90~km/h, 6099~rpm, 50.6~kW shaft), 100 (120~km/h, 8133~rpm, 90.0~kW shaft; 40~$^\circ$C is the sizing point), and 150~kW (135.4~kW shaft; drive steady, battery at 55~kW or transient check). \\
-Fast charge (4.8~C), cold start & USABC 10-min charge (80\,\%, 662~A/cell) via charger HX; $-20~^\circ$C soak and warm-up with V3 bypassing radiator, chiller off (RWD: one motor/inverter). \\
+HPD SiC & Infineon HybridPACK Drive SiC MOSFET module (\code{FS03MR12A6MA1B}); datasheet supplies switch losses. SiC: silicon carbide; MOSFET: metal-oxide-semiconductor field-effect transistor, the power switch whose die (``chip'') is cooled. \\
+HVH250-090, eGearDrive & BorgWarner (formerly Remy) oil-cooled traction motor (interior permanent magnet, hairpin winding). Two digitised efficiency maps of the same motor family bound its losses: \emph{map~A} = Remy HVH250-090-SOM map (2011, our exact variant, low-efficiency bound), \emph{map~B} = BorgWarner (BW) 2022 series map (high-efficiency bound). Default conservative motor model (\code{cons}): BW-map loss $\times 1.344$, the geometric midpoint of the two maps (\cref{app:models-motor}). Coupled to the eGearDrive 31-03 reducer (ratio 9.07). \\
+BYD Blade 2.0 (200S1P) & LFP prismatic cell (138~Ah nominal, 140.9~Ah Batemo); 200S1P = 200 cells in series, one string (650~V nominal). Pack of 4 rows of 50 cells with 51 immersion gaps per row ($4\times 51$ gaps: the two end gaps of each row, cell to wall, are also cooled). \\
+Valeo chiller, HYDAC OK-ELD~4.5 & 12~kW glycol-class brazed-plate chiller ($T_\mathrm{evap}\ge 0~^\circ$C, 1.0~mm gap; the 0.60~mm gap of the 12~kW class is inferred by our plate model, not published, \cref{sec:comp-hx}); oil--air radiator with 0.30~kW DC fan. \\
+SWEP B427, DN32 & Brazed-plate heat exchanger of the dropped on-board fast-charge option (Track~1); replaced by charger-side cooling through two DN32 dry-break couplings (DN32: nominal bore 32~mm; dry-break: closes on both sides when uncoupled, so no oil is spilled). \\
+55 / 100 / 150~kW cases & Inverter AC output $P_\mathrm{ac}=55$~kW: the DOE continuous power rating, applied at an assumed 90~km/h (6099~rpm, 50.6~kW shaft); it is a rating point, not the road load of steady 90~km/h cruise. 100~kW: DOE 2017 peak, held steady as a conservative bound (120~km/h, 8133~rpm, 90.0~kW shaft; 40~$^\circ$C is the \emph{sizing point}, the case the chiller and pumps are sized for). 150~kW: DOE 2024 peak, a pulse of 30~s in the DOE definition (135.4~kW shaft): the steady 150~kW rows hold motor and inverter at 150~kW but give the battery its 55~kW heat, because the 704~kJ/K pack stores the extra heat of a 30~s pulse (\cref{sec:basis}); with the full battery heat 150~kW is computed as a transient (\cref{sec:p150}). \\
+Fast charge (4.8~C), cold start, RWD & USABC 10-min charge (80\,\%, 662~A/cell) via charger heat exchanger (HX); $-20~^\circ$C soak and warm-up with V3 bypassing radiator, chiller off. RWD: rear-wheel drive, one motor and one inverter carry the whole drive power [S35]. \\
 Closes / short $X$~kW & Case meets all constraints at 30~$^\circ$C battery inlet; \emph{short} $X$~kW means chiller lacks $X$~kW for 30~$^\circ$C. \\
 Aux power, mixing penalty & Electrical power of compressor + P1 + P2 (fan equal in all variants, excluded). Extra chiller duty from returning warm radiator oil to the battery inlet (\cref{app:separate}). \\
 Default / pessimistic / safe-use & As-fitted models vs.\ all-pessimistic stack (\code{MC.apply\_pessimistic()}); 30~$^\circ$C-inlet and 150~kW steady claims require pessimistic verification or the ``with default models'' qualifier (\cref{sec:error}). \\
@@ -36,18 +36,43 @@ Default / pessimistic / safe-use & As-fitted models vs.\ all-pessimistic stack (
 \textbf{Term} & \textbf{Meaning}\\ \midrule
 DOE EDTT / EETT & U.S.\ DRIVE roadmaps \cite{doe2024,doe2017}: $\le 10$~L/min, $\Delta p\le 2$~psi (13.8~kPa), inlet $\le 85~^\circ$C, $\le 25$~psi, 1~mm particle cap per component (App.~A inverter, App.~B motor). \\
 USABC & U.S.\ Advanced Battery Consortium EV goals: operating environment $-30$ to $+52$~$^\circ$C \cite{usabc2020} and $-30$ to $+65$~$^\circ$C \cite{usabc2025}, 10-min charge \cite{usabc2025}; applying the upper ends to the cell core (52~$^\circ$C continuous, 65~$^\circ$C fast charge) is our design assumption. \\
-CFD & Computational fluid dynamics (OpenFOAM): inverter module CHT (\cref{app:inv-cfd}) and 3-D/2-D battery immersion and row-manifold models (\cref{app:battery}). \\
-Batemo, Martin (1996) & Cell test database (13 Blade~2.0 discharges for heat/voltage fits); chevron-plate HX correlation \cite{martin1996}. \\
-DBC, TIM, TPMS & Direct-bonded copper substrate; thermal interface material; triply periodic minimal surface (gyroid). \\
+CFD, CHT & Computational fluid dynamics (OpenFOAM); conjugate heat transfer (CHT, ``conjugate CFD''): conduction in the solids and convection in the fluid solved together, coupled at the walls. Used for the inverter module (\cref{app:inv-cfd}) and the 3-D battery gap (\cref{app:battery}). \\
+Batemo, Martin (1996) & Cell test database (13 Blade~2.0 constant-power discharges; the 7 that deliver about the full charge, 70--563~A, give the heat fit); chevron-plate HX correlation \cite{martin1996}. \\
+Battery Stage~1 / Stage~2 & The two steps of the battery cell model (\cref{app:models-batt}): \emph{Stage~1} = heat law $R_hI^2+bI\,\mathrm{asinh}(I/I_0)$ fitted to the energy shortfall of those 7 runs (the heat in the loop); \emph{Stage~2} = voltage model OCV$-R_0-R_1\|C_1$ with a two-node thermal cell, fitted to energy, runtime and surface temperature of all 13 runs (it sets the pack current only; its voltage-drop resistance $R_0+R_1$ is larger than the part that appears as heat). Not to be confused with the two-stage battery CFD (frozen-flow step below). \\
+DBC, TIM, TPMS, AM & Direct-bonded copper substrate; thermal interface material; triply periodic minimal surface (gyroid); additive manufacturing (3-D printing of the copper lattice). \\
 LFP, NMC, LMFP & LiFePO$_4$, LiNi$_x$Mn$_y$Co$_z$O$_2$, and LiMn$_x$Fe$_{1-x}$PO$_4$ cell chemistries. \\
 NTC, PTC, EXV, EPR, BPHE & Negative-temperature-coefficient thermistor; positive-temperature-coefficient electric cabin heater; electronic expansion valve; evaporator pressure regulator; brazed-plate heat exchanger. \\
-WLTC, CHF, PFAS, GWP & Worldwide Harmonized Light Vehicles Test Cycle; critical heat flux; per-/polyfluoroalkyl substances; global warming potential. \\
+WLTC, CHF, PFAS, GWP & Worldwide Harmonized Light Vehicles Test Cycle; critical heat flux (the boiling heat flux at which vapour blankets the wall and the wall temperature jumps; ``Zuber CHF'' is Zuber's pool-boiling estimate, and a CHF ``margin'' is the ratio $q''_\mathrm{CHF}/q''_\mathrm{die}$, so below 1 means burnout); per-/polyfluoroalkyl substances; global warming potential. \\
+HFC, HFO, FKM, HNBR, EPDM & Hydrofluorocarbon and hydrofluoro-olefin refrigerants; fluoroelastomer and hydrogenated nitrile seals (compatible with hydrocarbon oil); ethylene propylene diene rubber (water--glycol seal, swells in oil). \\
+ECU, BMS, NO, NPT, CSV, PA66-GF30 & Electronic control unit; battery management system; normally open (valve); US national pipe taper thread; Rheinmetall's coolant switching valve product line; glass-fibre-filled polyamide 66 (tank material). \\
 CoV, FF ($f$), \code{in\_map} & Coefficient of variation ($\sigma/\mu$); gap flow fraction ($q/\bar q$, ``FF'' in early plots); flag indicating whether a motor operating point lies inside a digitised efficiency map. \\
 OCV, SOC, DCIR, C-rate & Open-circuit voltage; state of charge; DC internal resistance; current normalised by Ah capacity (C/10 slow reference). \\
-Butler--Volmer, Arrhenius & Overpotential term $bI\,\mathrm{asinh}(I/I_0)$ and thermal factor $\exp[(E_a/R)(1/T-1/298.15)]$ in cell heat. \\
+Butler--Volmer, Arrhenius & Overpotential term $bI\,\mathrm{asinh}(I/I_0)$: the extra voltage the electrode reaction needs to pass current, which grows less than linearly with $I$; and the temperature factor $\exp[(E_a/R)(1/T-1/298.15)]$: reaction and ion transport speed up when warm, so the cell makes less heat ($E_a=20.4$~kJ/mol, $\times0.828$ at 32~$^\circ$C). \\
 PD pump, $D$, $K_s$, $\eta_v$, $\eta_{hm}$, $\eta_{mc}$ & Positive-displacement pump; displacement; slip coefficient; volumetric, hydraulic-mechanical, and motor-controller (0.80) efficiencies. \\
 BEMF, NNLS, $T_j$, $T_\mathrm{evap}$ & Back-EMF constant; non-negative least squares; SiC junction temperature ($\le 150~^\circ$C target, 175~$^\circ$C max); R-1234yf evaporating temperature ($\ge 0~^\circ$C). \\
-$UA$, NTU, $\epsilon$, COP, $\eta_\mathrm{II}$ & Overall conductance; $UA/C$; effectiveness ($1-e^{-\mathrm{NTU}}$); chiller COP $= \eta_\mathrm{II} T_\mathrm{evap}/(T_\mathrm{amb}+15~\mathrm{K}-T_\mathrm{evap})$ ($\eta_\mathrm{II}=0.445$). \\
+$UA$, NTU, $\epsilon$ & Overall conductance; $UA/C$; effectiveness $1-e^{-\mathrm{NTU}}$, exact when the other side stays at constant temperature (evaporating refrigerant in the chiller). For the radiator the other side (air) warms ($C_r\approx0.32$--0.54), so its $UA$ is an \emph{effective} value: the catalogue cross-flow duty converted to this $C_r=0$ form, so the pair reproduces the duty (\cref{app:models-rad}). \\
+COP, $\eta_\mathrm{II}$ & Chiller coefficient of performance $=Q_\mathrm{ch}/W_\mathrm{comp}=\eta_\mathrm{II}T_\mathrm{evap}/(T_\mathrm{amb}+15~\mathrm{K}-T_\mathrm{evap})$ (temperatures in K). The condensing temperature $T_\mathrm{amb}+15$~K is an assumed condenser approach; $\eta_\mathrm{II}=0.445$ is the mean of the values that reproduce two assumed COP points [S13], 3.5 at 25~$^\circ$C and 2.5 at 40~$^\circ$C ambient, at $T_\mathrm{evap}=5~^\circ$C (0.440 and 0.449). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\caption{CFD, heat-transfer and method terms used in the text.}\label{tab:terms-methods}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{Term} & \textbf{Meaning}\\ \midrule
+\code{c16}, \code{c24} & Standard and fine CFD meshes of the inverter module: background cells of $a/16=156~\mu$m and $a/24=104~\mu$m for the gyroid cell size $a=2.5$~mm (\cref{app:inv-cfd}). \\
+Caloric term & The coolant's own temperature rise $Q/(\dot m c_p)$, set by the flow rate alone (last term of \cref{eq:inv-network}). \\
+Static vs.\ total $\Delta p$ & Static: difference of static pressure inlet to outlet (used for the core comparison). Total: adds the change of dynamic head $\tfrac12\rho u^2$; it counts the kinetic energy put into the slot jet that is not recovered, which the pump must also supply (\cref{app:inv-dpdef}). \\
+Film (wall) temperature & Temperature of the oil layer touching a hot wall, where oxidation and coking start; it is above the bulk oil temperature. AC-110 has no published limit; we use a provisional 145--160~$^\circ$C [S36] (\cref{sec:fluid}). \\
+Frozen-flow step (battery CFD) & Second step of the two-step battery CFD: the velocity field of a steady isothermal solve is held fixed and only the energy equation is marched in time (\cref{app:battery-cfd}). \\
+Co, outer corrector & Courant number $u\,\Delta t/\Delta x$ (cells crossed per time step); outer correctors are the coupling iterations per time step of the PIMPLE algorithm between the solid and fluid energy equations. \\
+Gr, Ri, Gz & Grashof number $g\beta\Delta T D_h^3/\nu^2$ ($\Delta T$: wall-to-oil temperature difference, $D_h$: gap hydraulic diameter); Richardson number $\mathrm{Gr}/\mathrm{Re}^2$ (buoyancy against inertia; above 1 buoyancy matters); Graetz number $D_h\mathrm{Re}\,\mathrm{Pr}/L$ (entrance-region strength). \\
+Richardson extrapolation & Estimate of the mesh-independent value from two meshes under an assumed order of convergence (bounds for order 1 and 2 when the true order is unknown). \\
+Wall-viscosity ratio, L\'ev\^eque & Correction $(\mu/\mu_w)^{n}$ for a cold, more viscous oil layer at the chiller plate that lowers $h$; L\'ev\^eque: thermally developing laminar flow on a smooth flat plate, used as a lower bound. \\
+Dirichlet(1) weights & Random weight sets drawn uniformly over all non-negative weights that sum to 1; ``wins'' is the share of 5000 draws in which a design has the highest total. \\
+PP & Pumping (hydraulic) power $\Delta p\,\dot V$. \\
+PKE & Positive kinetic energy of a drive cycle, $\sum(v_f^2-v_i^2)/d$ over accelerations, per unit distance (\cref{app:sys-aux}). \\
 \bottomrule
 \end{tabularx}
 \end{table}

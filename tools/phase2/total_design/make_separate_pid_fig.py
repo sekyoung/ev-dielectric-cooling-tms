@@ -67,8 +67,7 @@ def loop_row(y, title, items, temps, ret_label, relief_tank, sensors=()):
     arrow((xt, y - 3.0), (xt, y - 0.4), color=MUTED)
     ax.text((xp + xt) / 2, y - 5.2, relief_tank, ha="center", fontsize=7.8, color=MUTED)
     for gi, tag in sensors:
-        for k, c in enumerate(tag):
-            sensor(X[gi] + W + GAP / 2 + 3.2 * (k - (len(tag) - 1) / 2), y + 1.3, c)
+        sensor(X[gi] + W + GAP / 2, y + 1.3, tag)
 
 
 loop_row(45, "Drive loop (AC-110, 10 L/min)",
@@ -83,7 +82,7 @@ loop_row(21, "Battery loop (AC-110, 10 L/min)",
           ("F2 + Battery", f"Q {bt['Q_ch']/1e3:.2f} kW"),
           ("Chiller 12 kW", f"{bt['Q_ch']/1e3:.2f} / {bt['Q_ch_max']/1e3:.2f} kW")],
          ["", "30.0 °C", f"{f(bt['T_bat_out'])} °C"], f"chiller outlet 30.0 °C → tank 2 ($T_{{evap}}$ {bt['T_evap']:.0f} °C)",
-         "relief V4, 1.7 bar", sensors=((1, "T"), (2, "T")))
+         "relief V4, 1.7 bar", sensors=((1, "PT"),))
 # refrigerant loop (bottom, separate fluid)
 ax.text(2, 4.5, "Refrigerant loop\n(R-1234yf,\nseparate from\nAC-110)", fontsize=9.2, weight="bold", color=REF, va="center")
 box(X[1], 1.0, W, 7.2, "Compressor", f"{bt['W_comp']:.0f} W, COP {bt['COP']:.1f}", ec=REF)
@@ -93,7 +92,7 @@ arrow((X[1] + W + 0.4, 4.6), (X[2] - 0.4, 4.6), color=REF)
 arrow((X[2] + W + 0.4, 4.6), (X[3] + 2.6, 4.6), color=REF)
 arrow((X[3] + 3.0 + W / 2 + 2.5, 8.6), (X[3] + W - 2.0, 20.6), color=REF)
 arrow((X[3] + 3.0, 20.6), (X[1] + W / 2, 8.6), color=REF)
-ax.text(64, -3.6, "Sizing point: 100 kW, 40 °C ambient   |   T = temperature sensor, P = pressure sensor   |   dashed = relief V4 to tank",
+ax.text(64, -3.6, "Sizing point: 100 kW, 40 °C ambient   |   T = temperature sensor, PT = combined pressure-temperature sensor (D112)   |   dashed = relief V4 to tank",
         ha="center", fontsize=8.2, color=MUTED)
 out = os.path.join(ROOT, "report", "phase2", "total_design", "td_separate.png")
 fig.savefig(out, dpi=200, bbox_inches="tight")

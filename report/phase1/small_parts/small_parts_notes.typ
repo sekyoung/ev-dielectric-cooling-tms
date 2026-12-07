@@ -404,6 +404,20 @@ in @sp-boost) and a normally-open isolation valve on the P1 line. D109 adds thei
 37.6 °C, 1.65 kPa at 8.6 L/min and −20 °C. Pump heads at the sizing point: P1 56.4 → 57.7 kPa, P2 39.4 → 43.6 kPa
 (pump notes). Masses and part counts unchanged (D107). Open: valve data in AC-110 (water $K_v$ with the viscosity factor).
 
+= Sensors cut to the control minimum (D112, 2026-12-06)
+<sp-d112>
+User rule: small parts as few as possible. Each loop sensor now has one control task, and nothing already measures the same
+quantity. This supersedes the 6-NTC set of the sensor row above. Kept: *T1* battery inlet NTC (30 °C target, compressor
+and V1); *PT* one pressure--temperature sensor at the P1 outlet (P1 speed against the 170 kPa relief, leak/blockage;
+the temperature is battery outlet + 0.1--0.2 K = inverter inlet, gives the viscosity for speed-to-flow, checks the 65 °C
+inverter-inlet limit); *T2* motor outlet NTC (100 °C limit [S12], V3 switch at about 50 °C); F2 clogging indicator; tank
+level switch. Moisture: one dielectric/moisture sensor at the charger interface only (in the 1.8 kg set, D73); none in
+the tank. Dropped: inverter outlet (module NTC, Infineon datasheet), battery outlet (= PT, BMS cell sensors), radiator
+outlet (V1 from the radiator model with ambient and T2; T1 closes the loop), chiller outlet (EXV on refrigerant
+superheat). Separate baseline on the same rule: P/T at each pump outlet (battery loop has its own 170 kPa relief; chairman 4 M3, 12-06), motor outlet, 2 level, 2 clogging.
+Counts: sensors 9 → 5 (separate 9 → 7); parts with sensors and controller 20 → 16 against 21 → 19. Masses unchanged
+(sensors were never in the mass sum). Figures: fig27 and td_separate regenerated. Final report: sec:comp-sensors.
+
 = Open items
 <sp-open>
 - V2 decided normally closed without V5 (D71) and V3 decided (D70); FC Track 2 (D73) has no on-board FC valves.
