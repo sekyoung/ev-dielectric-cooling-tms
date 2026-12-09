@@ -166,7 +166,7 @@ $10^{-6}$, the fluid enthalpy residual below $4\times10^{-4}$ and temperatures c
 last 100 iterations (400--500); the exception is A\,+\,E \code{c24} at 6.67\,L/min, whose solid residual stalls near
 $2.2\times10^{-2}$ while the integral outputs are steady (its energy imbalance is $+1.9$\,\%, the same as the converged
 runs, \code{cfd\_module.json} \code{mod\_pins\_q6.67\_c24}). Energy imbalance (outlet minus inlet enthalpy flux over the
-heat input) is within 0.6\,\% in the reproduction cases and $+1.0$ to $+2.0$\,\% in the module cases (e.g.\ $+1.9$\,\% on \code{c16} and $+1.5$\,\% on \code{c24}, consistent with \code{topoSet} snapped-patch area discretisation on the heated faces, mirroring the $-1.9$\,\% snapped inlet-area error below; $R''$ is normalised by nominal $Q_\mathrm{die}=113.0$\,W, so a $+1.5$--1.9\,\% excess input makes $T_j$ slightly conservative). The heated patches lie on the flat
+heat input) is within 0.6\,\% in the reproduction cases and $+1.0$ to $+2.0$\,\% in the module cases (e.g.\ $+1.9$\,\% on \code{c16} and $+1.5$\,\% on \code{c24}, consistent with the discretisation of the heated-patch area by whole \code{blockMesh} faces explained next, an error of the same size as the $-1.9$\,\% inlet-area error below; $R''$ is normalised by nominal $Q_\mathrm{die}=113.0$\,W, so a $+1.5$--1.9\,\% excess input makes $T_j$ slightly conservative). The heated patches lie on the flat
 \code{blockMesh} bottom, not on the snapped surface: \code{topoSet} selects whole background faces, whose edges do not
 fall on the die edges (e.g.\ $4.5\,\mathrm{mm}/0.156\,\mathrm{mm}=28.8$ cells), so the patch area and hence the applied
 power differ slightly from 25\,mm$^2$ and 113\,W. We kept the nominal 113\,W in the normalisation because the excess
@@ -232,7 +232,13 @@ changes \code{jetc} from 156.4 to 151.2\,\si{\celsius} and 0.91 to 0.80\,kPa, an
 \includegraphics[width=0.49\textwidth]{cfd_cases/mod_jetc_q3.33_die_xz.png}\hfill
 \includegraphics[width=0.49\textwidth]{cfd_cases/mod_pins_q3.33_die_xz.png}
 \caption{Section through a die column at 3.33\,L/min (\code{c16}): mesh, temperature and in-plane velocity for
-\code{jetc} (left) and A\,+\,E pins (right).}\label{fig:inv-cfdsec}
+\code{jetc} (left) and A\,+\,E pins (right). The plane is the $x$--$z$ plane at $y'=7.54$\,mm, through the centre of the
+side die (the middle die at $y'=0$ is not shown; \code{tools/phase1/inverter/make\_case\_figs.py}). Top: a close-up
+window about 25 cells wide (so it does not show the full 6\,mm pin height of A\,+\,E); fill colour is the cell size, cell
+edges are blue in the fluid and grey in the solid. Middle: the temperature colour scale spans the minimum and maximum in
+this plane, so it ends below the module maximum (156.4\,\si{\celsius} for \code{jetc}, at the middle die); the black
+regions are fluid near the 65\,\si{\celsius} inlet temperature. Bottom: velocity is drawn in the fluid only, so the white
+areas are solid (pins cut by the plane in A\,+\,E), and the white lines are streamlines.}\label{fig:inv-cfdsec}
 \end{figure}
 
 \subsection{Validation against published measurements}

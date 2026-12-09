@@ -24,7 +24,7 @@ inlet $\le65~^\circ$C; $T_j\le150~^\circ$C (D97; it changes no selected point); 
 250--3500~rpm (P2 may be off).
 
 \paragraph{Search.}
-$x=0$--0.99 in steps of 0.01 and $V_b=0$--10~L/min in steps of 0.5~L/min, with the battery inlet held at 30~$^\circ$C; the objective is the least auxiliary power (compressor and both pumps). The 0.30~kW radiator fan is not a variable: the HYDAC unit has a single-speed fan and its $UA$ is fitted at the catalogue air flow, so fan-off or variable-speed operation was not studied. The 150~kW transient of \cref{sec:p150} uses a coarser grid ($x$ by 0.05, $V_b$ by 1~L/min, \cref{app:sys-p150}) because it re-optimises every 5~s.
+$x=0$--0.99 in steps of 0.01 and $V_b=0$--10~L/min in steps of 0.5~L/min, with the battery inlet held at 30~$^\circ$C; the objective is the least auxiliary power (compressor and both pumps; solver procedure and search grid in \cref{app:sys-loop,tab:sys-search}). The 0.30~kW radiator fan is not a variable: the HYDAC unit has a single-speed fan and its $UA$ is fitted at the catalogue air flow, so fan-off or variable-speed operation was not studied. The 150~kW transient of \cref{sec:p150} uses a coarser grid ($x$ by 0.05, $V_b$ by 1~L/min, \cref{app:sys-p150}) because it re-optimises every 5~s.
 
 \subsection{Worked example: sizing point, 100~kW and 40~$^\circ$C}\label{sec:loop-worked}
 The optimum is $x=0$ and $V_b=8.0$~L/min: all inverter flow goes through the chiller and the motor runs on boost oil.

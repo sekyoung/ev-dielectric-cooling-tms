@@ -45,7 +45,7 @@ $k_cT^2=538$~W, 철손 $k_\mathrm{Fe}T\omega^2=7748$~W, 풍손 $k_w\omega^3=1558
 $P_\mathrm{loss}=9.99$~kW, $\eta=90.0$~\%이다(프로토타입 가정: $\eta=0.95$에서 5.00~kW).
 
 \subsection{인버터 손실과 접합 온도}\label{sec:loads-inv}
-인버터는 여섯 개의 스위치로 구성되며 각 스위치는 18개 다이 중 세 개로 표현하고 Infineon FS03MR12A6MA1B 모듈의
+인버터는 여섯 개의 스위치로 구성되며 각 스위치는 18개 다이 중 세 개로 표현하고 Infineon FS03MR12\-A6MA1B 모듈의
 데이터를 사용한다 \cite{infineon_hpd_sic}. 정현파 펄스 폭 변조(PWM), 스위칭 주파수 $f_\mathrm{sw}=10$~kHz(D79), 변조 지수 $m=0.9$(상전압 진폭과 $V_\mathrm{dc}/2$의 비), 역률 $\cos\phi=0.9$이며 셋 모두 가정이다. 스위치당
 \begin{align}
 \hat I&=\frac{\sqrt2\,P_\mathrm{ac}}{3V_\mathrm{ph}\cos\phi},\qquad V_\mathrm{ph}=\frac{mV_\mathrm{dc}}{2\sqrt2},\label{eq:ipk}\\
@@ -60,7 +60,7 @@ $E_\mathrm{on}+E_\mathrm{off}=aI+bI^2$ 맞춤값이고 400~A에서 $E_\mathrm{re
 \begin{equation}\label{eq:inv-tj}
 T_j=65+87.5\left(\frac{Q_\mathrm{die}}{113.4}\right)^{0.968}+1.053\,(T_\mathrm{in}-65)\qquad[^\circ\mathrm C,\ \mathrm W],
 \end{equation}
-이 식은 $R_\mathrm{DS(on)}(T_j)$와 함께 푼다. $1.053\,(T_\mathrm{in}-65)$ 항은 가산 항이고 기울기가 $>1$이므로 오일이 차가워질수록 $T_j-T_\mathrm{in}$을 \emph{줄인다}($Q_\mathrm{die}\to0$일 때 $T_\mathrm{in}\approx33~^\circ$C에서 비물리적인 $-1.7$~K 오프셋 포함). 반면 실제로는 더 차갑고 점도가 $2.5\times$인 AC-110은 $h$를 낮추고 $T_j-T_\mathrm{in}$을 넓힌다. 사이징점의 \code{jetc} CFD(다이당 47.3~W, 입구 37.6~$^\circ$C, $\mu(T)$; \cref{app:inv-loopcheck})는 \cref{eq:inv-tj}의 73.7~$^\circ$C에 대해 $T_j=75.4~^\circ$C를 준다. +1.7~K 오프셋은 CFD 대 CFD의 모델 형식 오차이며 더 큰 CFD 절대 정확도(사이징점에서 약 $\pm6$~K, 65~$^\circ$C / 113~W 앵커에서 $\pm10$--15~K)와는 구별된다(\cref{sec:error}).
+이 식은 $R_\mathrm{DS(on)}(T_j)$와 함께 푼다. $1.053\,(T_\mathrm{in}-65)$ 항은 가산 항이고 기울기가 $>1$이므로 오일이 차가워질수록 $T_j-T_\mathrm{in}$을 \emph{줄인다}($Q_\mathrm{die}\to0$일 때 $T_\mathrm{in}\approx33~^\circ$C에서 비물리적인 $-1.7$~K 오프셋 포함). 반면 실제로는 더 차갑고 점도가 $2.5\times$인 AC-110은 $h$를 낮추고 $T_j-T_\mathrm{in}$을 넓힌다. 사이징점의 \code{jetc} CFD(다이당 47.3~W, 입구 37.6~$^\circ$C, $\mu(T)$; \cref{app:inv-loopcheck})는 \cref{eq:inv-tj}의 73.7~$^\circ$C에 대해 $T_j=75.4~^\circ$C를 준다. +1.7~K 오프셋은 CFD 대 CFD의 모델 형식 오차이며, 더 큰 CFD 절대 정확도와는 구별된다(\cref{app:inv-tjacc}는 이를 사이징점에서 $+3.4$--$+7.4$~K(약 $+3$--$+7$~K, 실제 $T_j$가 더 높음), 65~$^\circ$C / 113~W 앵커에서 $+7.8$--$+17$~K의 단측 낙관 편향으로 도출한다; \cref{sec:error}).
 
 \paragraph{계산 예.}
 $V_\mathrm{dc}=650$~V에서 $V_\mathrm{ph}=206.8$~V rms, $\hat I=253.2$~A이다. 루프의 수렴 인버터 입구 37.6~$^\circ$C에서
@@ -71,12 +71,12 @@ $a\hat I/\pi$, $b\hat I^2/4$), 역회복 10.3~W, 즉 스위치당 140.6~W이다:
 \textbf{$Q_\mathrm{inv}=0.844$~kW}(843.8~W, $\eta=99.16$~\%, 다이당 46.9~W).
 
 \subsection{배터리 발열}\label{sec:loads-batt}
-배터리 모델은 따로 맞춘 두 부분으로 이루어진다(\cref{app:models-batt}). \emph{Stage~1}은 발열 법칙 \cref{eq:bat-heat}이며, 각 측정 방전이 느린 C/10 방전보다 덜 내놓은 에너지(그 부족분이 발열)에 맞춘다. \emph{Stage~2}는 개방 회로 전압에서 옴 저항 $R_0$와 저항--커패시턴스 쌍 $R_1C_1$(분극)을 뺀 전압 모델로, 공급 에너지, 방전 시간, 표면 온도에 맞추며 전류를 구하는 데만 쓴다. 팩은 $P_\mathrm{dc}=P_\mathrm{ac}+Q_\mathrm{inv}$를 공급한다. 팩 개방 회로 전압 $V_\mathrm{ocv}$와 Stage~2의 정상 전압 강하 저항 $R$
+배터리 모델은 따로 맞춘 두 부분으로 이루어진다(\cref{tab:terms-abbrev,app:models-batt}). \emph{Stage~1}은 발열 법칙 \cref{eq:bat-heat}이며, 각 측정 방전이 느린 C/10 방전보다 덜 내놓은 에너지(그 부족분이 발열)에 맞춘다. \emph{Stage~2}는 개방 회로 전압에서 옴 저항 $R_0$와 저항--커패시턴스 쌍 $R_1C_1$(분극)을 뺀 전압 모델로, 공급 에너지, 방전 시간, 표면 온도에 맞추며 전류를 구하는 데만 쓴다. 팩은 $P_\mathrm{dc}=P_\mathrm{ac}+Q_\mathrm{inv}$를 공급한다. 팩 개방 회로 전압 $V_\mathrm{ocv}$와 Stage~2의 정상 전압 강하 저항 $R$
 (25~$^\circ$C에서 셀당 $R_0+R_1=1.69$~m$\Omega$)로부터 $P_\mathrm{dc}=I(V_\mathrm{ocv}-IR)$을 풀면
 \begin{equation}\label{eq:current}
 I=\frac{V_\mathrm{ocv}-\sqrt{V_\mathrm{ocv}^2-4RP_\mathrm{dc}}}{2R}.
 \end{equation}
-셀당 발열은 옴 항과 Butler--Volmer 과전압 항(전극 반응을 일으키는 데 필요한 추가 전압으로 전류의 $\mathrm{asinh}$처럼 증가)의 합이며 BYD Blade 2.0의 Batemo 방전 에너지 부족분에 맞추었다 \cite{batemo_blade2}. 공개된 정출력 방전 13건 중 거의 전 용량을 내놓는 70--563~A($P\le1.7$~kW)의 7건이 발열 값을 주며 7건 모두 4~\% 이내로 맞는다(나머지는 전압 하한에서 멈추므로 그 부족분은 발열이 아니다).
+셀당 발열은 옴 항과 Butler--Volmer 과전압 항(전극 반응을 일으키는 데 필요한 추가 전압으로 전류의 $\mathrm{asinh}$처럼 증가)의 합이며 BYD Blade 2.0의 Batemo 방전 에너지 부족분에 맞추었다 \cite{batemo_blade2}. 공개된 정출력 방전 13건 중 거의 전 용량을 내놓는 70--563~A($P\le1.7$~kW)의 7건이 발열 값을 주며 7건 모두 4~\% 이내로 맞는다(C/10 기준 방전과 1.7~kW를 넘는 차단 방전 5건은 전압 하한에서 멈추므로 그 부족분은 발열이 아니다; \cref{app:models-batt}).
 \begin{equation}\label{eq:bat-heat}
 q=\left(R_hI^2+bI\,\mathrm{asinh}\frac{I}{I_0}\right)\exp\!\left[\frac{E_a}{R_g}\left(\frac1T-\frac1{298.15}\right)\right],
 \end{equation}

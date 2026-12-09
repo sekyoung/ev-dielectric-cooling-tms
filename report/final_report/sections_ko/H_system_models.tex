@@ -3,7 +3,7 @@
 % calc/phase1/small_parts/small_parts.py, calc/phase1/motor/motor_jacket_check.py, calc/phase1/total_design_deprecated/fc_hx_sizing.py.
 \section{시스템 수준 모델 설정}\label{app:sys-models}
 
-이 부록은 결과가 본문에 제시된 여덟 개 시스템 수준 하위 모델의 지배 방정식, 상수, 풀이 격자, 절차를 기록한다.
+이 부록은 결과가 본문에 제시된 아홉 개 시스템 수준 하위 모델(소절마다 하나, \cref{app:sys-loop}--\cref{app:sys-aux})의 지배 방정식, 상수, 풀이 격자, 절차를 기록한다.
 Phase~2의 모든 스크립트는 저장소 루트에서 \code{.venv/bin/python}으로 실행하며 \code{fluids.py}, \code{component\_models.py}, \code{loop\_model.py}를 불러온다.
 \code{loop\_model.py}에서 정상 상태 솔버는 인버터 발열 $Q_\mathrm{inv}$와 접합 온도 $T_j$를, 전체 배터리 유량 $V_\mathrm{bat}=V+V_b$로 결정되는 수렴 인버터 입구 온도 $T_\mathrm{inv,in}$에서 일관되게 평가한다.
 \Cref{tab:sys-search}는 시스템 모델의 모든 이산 탐색을 범위, 간격, 목적함수와 함께 정리한 것이다. 이분법으로 표시한 것 외에는 모두 표의 격자 전체를 전수 탐색한다.
@@ -26,8 +26,8 @@ V1 $x=0$ 고착(\code{reliability\_model.at\_inlet}) & $V_b=8.0$--\SI{10.0}{L/mi
 {\raggedright\noindent\emph{스크립트:} \code{calc/phase2/total\_design/loop\_model.py} (\code{results/phase2/total\_design/loop\_model.json}에 기록). 이 부록의 다른 모든 모델은 이 스크립트의 함수 \code{heat\_loads}, \code{loop}, \code{best}를 호출한다.\par}
 
 \paragraph{입력.}
-케이스 $(P_\mathrm{ac},v,P_\mathrm{bat})$는 (\SI{55}{kW}, \SI{90}{km/h}, \SI{55}{kW}), (\SI{100}{kW}, \SI{120}{km/h}, \SI{100}{kW}), (\SI{150}{kW}, \SI{120}{km/h}, \SI{55}{kW})이다. $P_\mathrm{ac}$는 인버터 AC 출력(= 모터 전기 입력), $P_\mathrm{bat}$는 배터리 발열을 정하는 출력이다(\SI{150}{kW} 케이스는 \SI{30}{s} 펄스이므로 팩은 \SI{55}{kW}의 발열을 진다; 그 과도 해석은 \cref{app:sys-p150}).
-모터 회전수는 $n=60\,v\,G/(2\pi r_\mathrm{tyre})$(rpm, $v$는 m/s)이며 감속비 $G=9.07$, 타이어 반지름 $r_\mathrm{tyre}=\SI{0.355}{m}$이다(km/h당 \SI{67.8}{rpm}; \SI{90}{km/h}에서 \SI{6099}{rpm}). 외기 $T_\mathrm{amb}=25$ 또는 \SI{40}{\celsius}, 배터리 입구 $T_{b,\mathrm{in}}=\SI{30}{\celsius}$(또는 유지 값, \cref{tab:sys-search}), 주 유량 $V=\SI{10}{L/min}$(DOE 상한), 결정 변수는 $x$와 $V_b$이다.
+{\sloppy 케이스 $(P_\mathrm{ac},v,P_\mathrm{bat})$는 (\SI{55}{kW}, \SI{90}{km/h}, \SI{55}{kW}),\allowbreak{} (\SI{100}{kW}, \SI{120}{km/h}, \SI{100}{kW}), (\SI{150}{kW}, \SI{120}{km/h}, \SI{55}{kW})이다. $P_\mathrm{ac}$는 인버터 AC 출력(= 모터 전기 입력), $P_\mathrm{bat}$는 배터리 발열을 정하는 출력이다(\SI{150}{kW} 케이스는 \SI{30}{s} 펄스이므로 팩은 \SI{55}{kW}의 발열을 진다; 그 과도 해석은 \cref{app:sys-p150}).
+모터 회전수는 $n=60\,v\,G/(2\pi r_\mathrm{tyre})$(rpm, $v$는 m/s)이며 감속비 $G=9.07$, 타이어 반지름 $r_\mathrm{tyre}=\SI{0.355}{m}$이다(km/h당 \SI{67.8}{rpm}; \SI{90}{km/h}에서 \SI{6099}{rpm}). 외기 $T_\mathrm{amb}=25$ 또는 \SI{40}{\celsius}, 배터리 입구 $T_{b,\mathrm{in}}=\SI{30}{\celsius}$(또는 유지 값, \cref{tab:sys-search}), 주 유량 $V=\SI{10}{L/min}$(DOE 상한), 결정 변수는 $x$와 $V_b$이다.\par}
 
 \paragraph{한 $(x,V_b)$에 대한 절차.}
 \begin{enumerate}\itemsep0pt
@@ -76,7 +76,7 @@ $t_\mathrm{half}/(3k_\perp)$ 항은 평균 셀 온도에서 셀 표면까지의 
 $V_b$가 탐색 격자에서 변하므로 $Q_{bc}(T_c,T_b,V_\mathrm{bat})$는 \code{best\_state} 안에서 후보 $V_b$마다 평가한다.
 
 \paragraph{초기 상태, 격자, 한계.}
-과도 해석은 \SI{55}{kW} 정상 상태에서 시작한다: $T_b(0)=\SI{30}{\celsius}$, $T_c(0)=\SI{30}{\celsius}+Q_{b,55}\,\bigl(1/UA_c+1/(2\dot C_\mathrm{bat})\bigr)$이며 $Q_{b,55}=\SI{1.42}{kW}$(\SI{32}{\celsius}에서), $\dot C_\mathrm{bat}$는 해당 외기의 \SI{55}{kW} 루프 케이스의 배터리 유량(25 / \SI{40}{\celsius}에서 \SI{10}{} / \SI{18}{L/min})에서 취하여 $T_c(0)=32.85$ / \SI{31.78}{\celsius}가 된다. $\Delta t=\SI{5}{s}$의 양해법 Euler로 $t=\SI{1800}{s}$까지 적분한다.
+과도 해석은 \SI{55}{kW} 정상 상태에서 시작한다: $T_b(0)=\SI{30}{\celsius}$, $T_c(0)=\SI{30}{\celsius}+Q_{b,55}\,\bigl(1/UA_c+1/(2\dot C_\mathrm{bat})\bigr)$이며 $Q_{b,55}=\SI{1.42}{kW}$(\SI{32}{\celsius}에서), $\dot C_\mathrm{bat}$는 해당 외기의 \SI{55}{kW} 루프 케이스의 배터리 유량(25 / \SI{40}{\celsius}에서 \SI{10}{} / \SI{18}{L/min})에서 취하여 $T_c(0)=32.85$ / \SI{31.78}{\celsius}가 된다. \SI{40}{\celsius}에서는 과도 해석도 $t=0$부터 \SI{18}{L/min}으로 운전하므로 그 정상 상태에서 시작한다($Q_{bc}(0)=Q_{b,55}=\SI{1.42}{kW}$, \cref{tab:sys-p150}). \SI{25}{\celsius}에서는 최적화기가 첫 단계에서 부스트 펌프 P2를 켠다($V_b=\SI{8}{L/min}$, 배터리 유량 10 $\to$ \SI{18}{L/min}): $T_c(0)$는 \SI{10}{L/min}의 막으로 정해졌으므로 같은 $T_c-T_b=\SI{2.85}{K}$에서 커진 $\dot C_\mathrm{bat}$가 셀-오일 열을 $Q_{bc}(0)=\SI{2.28}{kW}$로 높이고, $t=0$의 오일 상승은 \SI{55}{kW}, \SI{10}{L/min} 정상 케이스의 \SI{4.8}{K}(\cref{sec:battery-manifold})가 아닌 \SI{4.28}{K}이다. 즉 이 계산은 유량 계단으로 시작한다. $\Delta t=\SI{5}{s}$의 양해법 Euler로 $t=\SI{1800}{s}$까지 적분한다.
 각 단계에서 최적화기는 $V_m=xV+V_b\in[8,10]\,\mathrm{L/min}$, $T_\mathrm{mot,out}\le\SI{100}{\celsius}$, $T_\mathrm{mot,in}\le\SI{85}{\celsius}$, 모터 분사 $\Delta p\le\SI{13.8}{kPa}$를 제약으로 $x\in\{0,0.05,\dots,0.95\}$와 $V_b\in\{0,1,\dots,10\}\,\mathrm{L/min}$를 탐색하며 쌍 $(Q_\mathrm{need}-Q_\mathrm{cap},\,Q_\mathrm{need})$를 최소화한다(열 한계를 만족할 수 없으면 $\min T_\mathrm{mot,out}$).
 이 쌍은 사전식(Python 튜플 순서)으로 비교한다: 칠러 부족분 $Q_\mathrm{need}-Q_\mathrm{cap}$이 가장 작은(가장 음수 = 여유 용량이 가장 큰) 상태가 선택되고 $Q_\mathrm{need}$는 정확한 동률일 때만 가른다.
 선택된 상태가 $Q_\mathrm{need}$, $Q_\mathrm{cap}$, $Q_{bc}$를 두 상미분 방정식에 넘기고, $T_c\leftarrow T_c+\Delta t\,(Q_b-Q_{bc})/C_\mathrm{pack}$, $T_b\leftarrow\max\bigl(\SI{30}{\celsius},\,T_b+\Delta t\,(Q_\mathrm{need}-Q_\mathrm{cap})/C_f\bigr)$로 갱신한다(칠러가 \SI{30}{\celsius}를 유지하는 동안 변화율은 0).
@@ -109,7 +109,7 @@ T_\mathrm{core}=T_{b,\mathrm{in}}+\frac{\Delta T_\mathrm{oil}}{2}+d,\qquad
 T_\mathrm{core,hot}=T_\mathrm{inv,in}+d,\qquad
 T_\mathrm{core,wg}=T_{b,\mathrm{in}}+\frac{\Delta T_\mathrm{oil}}{f_\mathrm{wc}}+d,
 \end{equation}
-여기서 $d=Q_\mathrm{batt}/UA_c+\Delta T_\mathrm{core}$이고 $f_\mathrm{wc}(V_\mathrm{bat})$는 \SI{32}{\celsius} 평균 오일에서 평가한 매니폴드 Monte Carlo 5 백분위수 표를 선형 보간한다(설계표의 $0.901$ 및 \code{batt\_p150.py}의 \SI{30}{\celsius} 입구 평가 $0.9208$과는 별개의 평가이다; $10$, $12$, $14$, $16$, $18$, $20$, $120\,\mathrm{L/min}$에서 $0.9017$, $0.9094$, $0.9151$, $0.9193$, $0.9230$, $0.9262$, $0.9400$이며 \code{compute\_f\_wc\_table()}로 재현 가능; \cref{app:battery-manifold}).
+여기서 $d=Q_\mathrm{batt}/UA_c+\Delta T_\mathrm{core}$이고 $f_\mathrm{wc}(V_\mathrm{bat})$(\cref{sec:battery-manifold}의 Monte Carlo 값 $f_\mathrm{p5}$이며, 매니폴드 선정에 쓴 결정론적 공차 값 $f_\mathrm{wc,tol}$이 아니다)는 \SI{32}{\celsius} 평균 오일에서 평가한 매니폴드 Monte Carlo 5 백분위수 표를 선형 보간한다(설계표의 $0.901$ 및 \code{batt\_p150.py}의 \SI{30}{\celsius} 입구 평가 $0.9208$과는 별개의 평가이다; $10$, $12$, $14$, $16$, $18$, $20$, $120\,\mathrm{L/min}$에서 $0.9017$, $0.9094$, $0.9151$, $0.9193$, $0.9230$, $0.9262$, $0.9400$이며 \code{compute\_f\_wc\_table()}로 재현 가능; \cref{app:battery-manifold}).
 
 \subsection{냉간 시동 예열과 \texorpdfstring{\SI{-20}{\celsius}}{-20 °C} 유압 점검}\label{app:sys-cold}
 {\raggedright\noindent\emph{스크립트:} \code{calc/phase2/total\_design/coldstart\_model.py} (\code{results/phase2/total\_design/coldstart\_model.json}에 기록).\par}
@@ -120,7 +120,7 @@ $T_0=\SI{-20}{\celsius}$에서 $T_1=\SI{15}{\celsius}$까지의 예열 중에는
 \frac{\mathrm{d}T}{\mathrm{d}t}=\frac{Q_\mathrm{in}(T)}{C},\qquad
 C=C_\mathrm{pack}+C_\mathrm{cool},
 \end{equation}
-중점 $T_m=T+\Delta T/2$에서 $\Delta T=\SI{0.25}{K}$ 온도 단계로 적분하며 $C_\mathrm{pack}=\SI{704.3}{kJ/K}$, $C_\mathrm{cool}=\SI{34.3}{L}\times\rho(\SI{-2.5}{\celsius})\,c_p(\SI{-2.5}{\celsius})=\SI{34.3e-3}{m^3}\times\SI{830.1}{kg/m^3}\times\SI{2051}{J/(kg\,K)}=\SI{58.4}{kJ/K}$(라디에이터를 제외한 루프 보유량, $T_0$와 $T_1$의 평균에서)이므로 $C=\SI{762.7}{kJ/K}$이며 오일 열용량이 포함된다. 한 단계를 지나는 시간은 $\Delta t=C\,\Delta T/Q_\mathrm{in}(T_m)$이며 $T=T_1$까지 더한다.
+중점 $T_m=T+\Delta T/2$에서 $\Delta T=\SI{0.25}{K}$ 온도 단계로 적분하며 $C_\mathrm{pack}=\SI{704.3}{kJ/K}$, $C_\mathrm{cool}=\SI{34.3}{L}\times\rho(\SI{-2.5}{\celsius})\,c_p(\SI{-2.5}{\celsius})$ $=\SI{34.3e-3}{m^3}\times\allowbreak\SI{830.1}{kg/m^3}\times\allowbreak\SI{2051}{J/(kg\,K)}=\SI{58.4}{kJ/K}$(라디에이터를 제외한 루프 보유량, $T_0$와 $T_1$의 평균에서)이므로 $C=\SI{762.7}{kJ/K}$이며 오일 열용량이 포함된다. 한 단계를 지나는 시간은 $\Delta t=C\,\Delta T/Q_\mathrm{in}(T_m)$이며 $T=T_1$까지 더한다.
 각 중점 $T_m$에서:
 \begin{enumerate}\itemsep0pt
 \item 모터 손실 $Q_\mathrm{mot}=P_\mathrm{ac}-P_\mathrm{mech}$는 \SI{6099}{rpm}(\SI{90}{km/h})의 $P_\mathrm{ac}=\SI{55}{kW}$에 대해 고정점 반복으로 풀며 $T_\mathrm{wind}=T_\mathrm{rotor}=T_m+\Delta T_\mathrm{wind}$를 가정한다($\Delta T_\mathrm{wind}=\SI{40}{K}$ 기본; $+20$과 \SI{+60}{K} 민감도 변형).
@@ -218,7 +218,7 @@ D_\mathrm{boss,brazed}=d_\mathrm{riser}+2t_w,\quad D_\mathrm{boss,O\text{-}ring}
 네 가지 단일점 고장을 하나씩 \SI{55}{kW}와 \SI{100}{kW}(외기 \SI{25}{\celsius}와 \SI{40}{\celsius})의 \code{loop\_model.best}에 주입한다.
 \begin{itemize}\itemsep0pt
 \item \code{chiller}: 칠러 용량 0($Q_\mathrm{max}=0$);
-\item \code{fan}: 라디에이터 컨덕턴스를 $0.3\,UA_\mathrm{rad}$로 축소(자연/저속 주행풍 대류 가정; 계수 0.3은 팬 정지 시험이나 계산에서 나온 것이 아닌 공학적 가정이며 다른 계수는 실행하지 않음);
+\item \code{fan}: 라디에이터 컨덕턴스를 $0.3\,UA_\mathrm{rad}$로 축소(자연/저속 주행풍 대류 가정; 계수 0.3은 팬 정지 시험이나 계산에서 나온 것이 아닌 공학적 가정이며 다른 계수는 실행하지 않음. 따라서 \cref{tab:sys-rel}의 ``팬 상실'' 행은 이 계수에 대해서만 성립한다: 계수가 더 작으면 그 행의 유지 배터리 입구 온도가 올라가며, 이 행은 경계값이 아닌 참고값이다);
 \item \code{boost}: 승압 펌프 P2 비활성($V_b=0$); \cref{sec:loop-eq}의 모든 제약이 유지되며 $V_m\ge\SI{8}{L/min}$도 포함된다. 이를 V1이 혼자 공급해야 하므로($x\ge0.8$) 칠러 분기는 최대 \SI{2}{L/min}을 받는다;
 \item \code{v1\_x0}: 분배 밸브 V1이 $x=0$에서 고착, $V_b\in[8.0,10.0]\,\mathrm{L/min}$를 \SI{0.5}{L/min} 간격으로 스윕.
 \end{itemize}
@@ -276,7 +276,7 @@ $n_{\max}=\SI{3500}{rpm}$에서 $K_s/D$가 일정하다고 가정하면 필요�
 \begin{equation}
 D=\frac{\dot V}{n_{\max}-\dot V_\mathrm{slip}(\Delta p,\mu)/D_0},
 \end{equation}
-로 푼다. 여기서 $D_0=\SI{3.55}{cm^3/rev}$는 데이터시트에 맞춘 배제 용적이고 $\dot V_\mathrm{slip}(\Delta p,\mu)=K_s\,\Delta p/\mu_\mathrm{ref}\,(\mu_\mathrm{ref}/\mu)^{a}$는 맞춘 펌프의 누설(\cref{app:models-pump})이다. 배제 용적당 누설 $\dot V_\mathrm{slip}/D_0$를 일정하게 두므로 $D$는 좌변에만 나타난다. 이는 \cref{eq:pumpspeed} $n=(\dot V+\dot V_\mathrm{slip}D/D_0)/D$를 $n=n_{\max}$에서 $D$에 대해 푼 것이다.
+로 푼다. 여기서 $D_0=\SI{3.55}{cm^3/rev}$는 데이터시트에 맞춘 배제 용적이고 $\dot V_\mathrm{slip}(\Delta p,\mu)$ $=K_s\,\Delta p/\mu_\mathrm{ref}\,\allowbreak(\mu_\mathrm{ref}/\mu)^{a}$는 맞춘 펌프의 누설(\cref{app:models-pump})이다. 배제 용적당 누설 $\dot V_\mathrm{slip}/D_0$를 일정하게 두므로 $D$는 좌변에만 나타난다. 이는 \cref{eq:pumpspeed} $n=(\dot V+\dot V_\mathrm{slip}D/D_0)/D$를 $n=n_{\max}$에서 $D$에 대해 푼 것이다.
 데이터시트 선도에 맞춘 \SI{3.55}{cm^3/rev}에 대해 \SI{10}{L/min}, $\Delta p_{\max}=\SI{59.3}{kPa}$(구동 케이스 중 가장 높은 P1 양정, 55~kW, \SI{40}{\celsius}), \SI{30}{\celsius}에서 $D\ge\SI{2.93}{cm^3/rev}$(\SI{8.5}{L/min}, \SI{174}{kPa}, \SI{-20}{\celsius}에서는 \SI{2.47}{cm^3/rev})이다.
 
 \paragraph{4.8~C 발열 법칙 세 형식과 칠러 간극 스윕.}
@@ -306,7 +306,7 @@ D=\frac{\dot V}{n_{\max}-\dot V_\mathrm{slip}(\Delta p,\mu)/D_0},
 \item \textbf{밸브 \cite{rheinmetall_pcv,rheinmetall_valves}:} $\Delta p\,[\mathrm{bar}]=[\dot V\,[\mathrm{m^3/h}]/(K_v F_v)]^2\,\mathrm{SG}$, $K_{v,\mathrm{V1}}=6.08$, $K_{v,\mathrm{V3}}=3.35$, P2 체크 밸브 $K_v=5.71$(개방 압력 \SI{3.45}{kPa}), P1 차단 밸브(ISO) $K_v=5.67~\mathrm{m^3/h}$이며 점도 계수 $F_v(\nu)=\max(0.5,\,1-0.16\log_{10}\max(\nu,1))$(V1, V3, 추가 밸브에 적용)를 쓴다.
 각 $K_v$는 출처의 물 기준 한 점에서 구한다: V1(Rheinmetall 비례 냉각수 밸브) \SI{60}{L/min}에서 $<\SI{350}{mbar}$, $K_v=3.6/\sqrt{0.35}$; V3(Rheinmetall High Flow CSV) \SI{25}{L/min}에서 $<\SI{200}{mbar}$, $K_v=1.5/\sqrt{0.2}$; P1 차단 밸브(Rheinmetall 2-way inline CSV 776.65.8, 상시 개방, \code{refs/datasheets/Rheinmetall\_F0054b\_2WayInlineCSV.pdf}) \SI{25}{L/min}에서 \SI{70}{mbar}, $K_v=1.5/\sqrt{0.07}$, 질량 \SI{0.5}{kg} 가정; P2 체크 밸브(Circle Seal 200 시리즈 \code{-4PP}, 알루미늄, \code{refs/datasheets/CircleSeal\_CheckValves\_Catalog.pdf} pp.~6--7) $C_v=6.6$, $K_v=6.6/1.156$, \SI{0.145}{kg}, 개방 압력 \SI{0.5}{psig}; 그 압력 강하는 P2 운전 중 $\Delta p_\mathrm{crack}+\Delta p_{K_v}$, P2 정지 시 0이다.
 $F_v$는 AMOT model~E 밸브 데이터시트의 점도 보정이다(\code{refs/datasheets/AMOT\_ModelE\_ThermostaticValve\_0820rev16.pdf}; 로그 선형, \SI{1}{cSt}에서 1.0, \SI{100}{cSt}에서 0.68). AMOT는 이전 V3 후보(D70에서 기각)였으며, 선정한 밸브들은 물 기준 정격만 있고 이 곡선이 프로젝트 데이터시트 중 유일한 밸브 점도 보정이므로 유지한다. Rheinmetall과 Circle Seal 밸브에 적용하는 것은 가정이다.
-\item \textbf{라디에이터 오일 측:} $\Delta p_\mathrm{rad}=\SI{5}{kPa}\cdot V_m/\SI{10}{L/min}$, 코드에서 온도 의존성이 없는 고정 법칙(D53)이다. 냉간 시동에서는 라디에이터가 V3로 우회되어 들어가지 않는다.
+\item \textbf{라디에이터 오일 측:} $\Delta p_\mathrm{rad}=\SI{5}{kPa}\cdot V_m/\SI{10}{L/min}$, 코드에서 온도 의존성이 없는 고정 법칙(D53)이다. 이 값은 OK-ELD~4.5 카탈로그 도표 \cite{hydac}에서 나왔다(\code{calc/phase1/cooling/radiator\_catalogue.py}): \SI{30}{mm^2/s} 오일에서 \SI{10}{L/min}일 때 \SIrange{9}{14}{kPa}에, \SI{10}{mm^2/s}(표에 있는 가장 낮은 점도)의 카탈로그 점도 계수 0.35를 곱하면 \SIrange{3}{5}{kPa}가 된다. 상한인 \SI{5}{kPa}를 택하고 유량에 선형으로(층류) 환산한다. 60--\SI{70}{\celsius}의 AC-110은 4--\SI{5}{mm^2/s}로 \SI{10}{mm^2/s}보다 낮으므로, \SI{10}{mm^2/s} 계수를 쓰면 압력 강하를 과대 예측한다. 냉간 시동에서는 라디에이터가 V3로 우회되어 들어가지 않는다.
 \item \textbf{흡입 스트레이너 F1:} 선정한 부품이 없다. \SI{10}{L/min}, \SI{-20}{\celsius}에서 \SI{5}{kPa}는 스트레이너가 만족하도록 골라야 할 사양(예산)이지 데이터시트 값이 아니다. 모델은 이를 가정한 층류 환산 $\Delta p_\mathrm{F1}=\SI{5}{kPa}\cdot (V/10)\cdot [\nu(T)/\nu(\SI{-20}{\celsius})]$($V$는 L/min).
 \end{itemize}
 
@@ -393,11 +393,11 @@ $2\times\SI{2}{m}$($L=\SI{4}{m}$) 급속 충전 인입 케이블에서 $I=\SI{66
 \begin{equation}
 \frac{P}{m}=\frac{\left[g C_{rr}+(1-r)\,\mathrm{PKE}/2\right]\bar v}{\eta_\mathrm{dt}},
 \end{equation}
-$C_{rr}=0.010$, 양의 운동에너지 $\mathrm{PKE}=\SI{0.35}{m/s^2}$, 회생 비율 $r\in\{0,\,0.60\}$, 평균 속도 $\bar v=\SI{46.5}{km/h}$(\SI{12.92}{m/s}), 구동계 효율 $\eta_\mathrm{dt}=0.85$(모두 가정)이다.
+$C_{rr}=0.010$, 양의 운동에너지 $\mathrm{PKE}=\SI{0.35}{m/s^2}$, 회생 비율 $r\in\{0,\,0.60\}$, 평균 속도 $\bar v=\SI{46.5}{km/h}$ (\SI{12.92}{m/s}), 구동계 효율 $\eta_\mathrm{dt}=0.85$(모두 가정)이다.
 PKE(양의 운동에너지)는 주행 사이클의 모든 속도 증가를 단위 거리당으로 더한 값 $\mathrm{PKE}=\sum_{\dot v>0}(v_f^2-v_i^2)/x_\mathrm{total}$이며 단위는 m당 \si{m^2/s^2} $=$ \si{m/s^2}이다. 킬로그램당, 미터당 공급해야 하는 운동에너지는 $\tfrac12\sum(v_f^2-v_i^2)/x_\mathrm{total}=\mathrm{PKE}/2$이므로 절반으로 나누며, 그 중 비율 $r$을 회생으로 되찾는다. 구름 저항 $gC_{rr}$(역시 단위 질량당 힘)과 함께 괄호는 킬로그램당 견인력이고, $\bar v$를 곱하면 동력, $\eta_\mathrm{dt}$로 나누면 배터리 기준이 된다. WLTC Class~3의 값 0.35~m/s$^2$는 스크립트의 가정값이며 출처가 기록되어 있지 않다.
 결과는 \SIrange{2.55}{4.15}{W/kg}이며 따라서 \SI{18.6}{kg}의 탑재 급속 충전 하드웨어를 제거하면 \SIrange{48}{77}{W}(\SIrange{1.0}{1.7}{Wh/km})를 절약한다.
 
 \paragraph{모터 고정자 재킷 점검.}
-\code{motor\_jacket\_check.py}는 2015년 BMW~i3급 나선형 고정자 재킷($25\times\SI{11.5}{mm}$ 직사각 덕트, $D_h=\SI{15.8}{mm}$, 평균 지름 \SI{0.26}{m}, \SI{0.132}{m} 적층 위의 \SI{5}{mm} 리브 $\Rightarrow 4.4$회전, $L=\SI{3.59}{m}$, 가열 면적 $A_\mathrm{ht}=W L=\SI{0.090}{m^2}$ \cite{nrel17,doe2017})을 $Q_\mathrm{mot}=\SI{5}{kW}$에서 평가한다.
+\code{motor\_jacket\_check.py}는 2015년 BMW~i3급 나선형 고정자 재킷($25\times\SI{11.5}{mm}$ 직사각 덕트, $D_h=\SI{15.8}{mm}$, 평균 지름 \SI{0.26}{m}, \SI{0.132}{m} 적층 위의 \SI{5}{mm} 리브 $\Rightarrow 4.4$회전, $L=\SI{3.59}{m}$, 가열 면적 $A_\mathrm{ht}=W L=\SI{0.090}{m^2}$; 덕트 치수는 \cite{nrel17}, \SI{0.132}{m} 적층 길이는 \cite{doe2017}에서 왔고, \SI{0.26}{m} 평균 지름과 \SI{5}{mm} 리브는 우리의 가정이다)을 $Q_\mathrm{mot}=\SI{5}{kW}$에서 평가한다.
 $\mathrm{Re}<3000$에는 완전 발달 층류의 $\mathrm{Nu}=5.0$과 $f\,\mathrm{Re}=69$(종횡비 $2.2:1$, 한 벽 가열 \cite{shah1978})를 적용하고 $\mathrm{Re}>3000$에는 Gnielinski/Petukhov 상관식 \cite{incropera2011}을 쓴다(천이 $\mathrm{Re}>2300$에서는 난류 상한으로도 사용).
 \SI{10}{L/min}에서 WEG(\SI{65}{\celsius}, $\mathrm{Re}=7976$)는 $h=\SI{1957}{W/(m^2\,K)}$, $\Delta T_\mathrm{wall}=\SI{28}{K}$인 반면 AC-110(\SI{70}{\celsius}, $\mathrm{Re}=2405$)은 $h=\SI{43}{W/(m^2\,K)}$($\Delta T_\mathrm{wall}=\SI{1306}{K}$; 난류 상한 \SI{276}{W/(m^2\,K)}, \SI{202}{K})이므로 AC-110의 재킷 냉각은 배제된다.

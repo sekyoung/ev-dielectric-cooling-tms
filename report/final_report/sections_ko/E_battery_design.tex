@@ -31,6 +31,13 @@ $Q_\mathrm{rem}/(\rho c_p\cdot\SI{5}{K})$이다.
 \emph{발열 기준.} 선별 발열 $I^2(1.25\,\mathrm{DCIR})$은 우리가 검증할 수 없었던 팀 조사 DCIR 0.65~m$\Omega$로 Blade~2.0에서
 71.3~kW를 준다. \cref{app:models-batt}의 셀 모델은 30~\si{\celsius}에서 33.3~kW를 준다. 둘 다 측정 범위 563~A를 넘어 외삽하고
 충전 방향 데이터가 없으므로, 아래 급속 충전 CFD는 71.3~kW를 최선 추정이 아닌 고발열 경계(모델의 약 2배)로 유지한다.
+\emph{LMFP 등급(민감도).} \cref{sec:battery}에서 언급한 두 번째 데이터 세트는 같은 Blade~2.0 셀(\cref{tab:bat-screen}의
+용량, 질량, 셀당 발열)에 시판 LMFP 등급의 전압, 즉 공칭 3.80~V, 최대 4.30~V, 방전 종지 2.50~V를 적용한 것으로,
+\code{calc/phase1/battery/fastcharge\_cells.py}에 입력된 값이다. 이 등급의 출처 문서는 기록에 없다.
+$N_s=\min[\mathrm{round}(650/3.80),\lfloor775/4.30\rfloor]=171$개 직렬, 1병렬(171S1P, 공칭 649.8~V, 최대 735.3~V,
+89.67~kWh)이며, $171\times\SI{2.48}{kg}=\SI{424.1}{kg}$, 4.8\,C에서 $171\times\SI{356.5}{W}=\SI{60.96}{kW}$이다
+(\code{results/phase1/battery/fastcharge\_cells.json}, \code{sensitivity\_short\_blade2\_lmfp\_3p8V}). 같은 셀 발열에서 셀
+수가 적으므로 팩 발열이 작고, 따라서 200S1P 세트가 보수적이며 전체에 걸쳐 이를 쓴다.
 
 \begin{table}[H]\centering\footnotesize
 \caption{후보 셀 선별(일정 저항 발열 기준).}\label{tab:bat-screen}
@@ -120,22 +127,22 @@ $b\times s$: 없음, $1.5\times1.0$, $1.0\times2.0$, $1.5\times\{1.5,2.0,2.5,3.0
 근 탐색에 실패하여 제외). 헤더 냉각유 체적:
 $V_h=2N_rn\,p_ga^2+2N_rp_rA^2$($a$, $A$: 열 헤더와 주 헤더의 변).
 \item 최악 조건 점검: 가장 약한 간극에 그 위치의 압력 차에서 $g-\SI{0.2}{mm}$와 슬롯 폭
-$b-\SI{0.05}{mm}$를 부여하며 그 유량 분율이 $f_{\mathrm{wc}}$이다. 다음 식에서 구한다.
+$b-\SI{0.05}{mm}$를 부여하며 그 유량 분율이 $f_{\mathrm{wc,tol}}$이다(결정론적 최악 공차 값; 셀 코어 점검에 쓰는 Monte Carlo 5번째 백분위 값은 $f_{\mathrm{p5}}$, \cref{sec:battery-manifold}). 다음 식에서 구한다.
 $\Delta p_{\mathrm{br}}(q;\,g-\SI{0.2}{mm},\,b-\SI{0.05}{mm})=\Delta p_{\mathrm{br}}(f_{\min}\bar q;\,g,\,b)$,
 $\bar q=Q/(N_rn)$.
-\item 실현 가능(\num{1297}개): \SI{10}{L/min}에서 $f_{\mathrm{wc},10}\ge0.868$이고 $\Delta p_{10}\le\SI{1}{kPa}$;
-\SI{120}{L/min}에서 $f_{\mathrm{wc},120}\ge0.900$. 값 $0.868=\Delta T_{\mathrm{rise}}/(\Delta T_{\mathrm{rise}}+0.5)$,
+\item 실현 가능(\num{1297}개): \SI{10}{L/min}에서 $f_{\mathrm{wc,tol},10}\ge0.868$이고 $\Delta p_{10}\le\SI{1}{kPa}$;
+\SI{120}{L/min}에서 $f_{\mathrm{wc,tol},120}\ge0.900$. 값 $0.868=\Delta T_{\mathrm{rise}}/(\Delta T_{\mathrm{rise}}+0.5)$,
 $\Delta T_{\mathrm{rise}}=\SI{3.29}{K}$이다. 즉 가장 약한 간극은 평균 오일 상승보다 최대 0.5~K 더 뜨거울 수 있다(평균 유량의
 비율 $f$인 간극의 상승은 $\Delta T_\mathrm{rise}/f$). 0.5~K는 선택한 균일도 예산이며 유도 근거는 기록되어 있지 않다.
 이는 선정 당시의 기준(\SI{10}{L/min}에서
 \SI{969}{W})이다. 현재의 \SI{55}{\kilo\watt} 발열 \SI{1.42}{kW}에서는 \SI{10}{L/min}의 온도 상승이 \SI{4.8}{K}이고
-같은 규칙은 $f_{\mathrm{wc},10}\ge0.906$을 요구한다. 선정 설계(0.897)의 최악 초과 온도는 \SI{0.55}{K}로 \SI{0.5}{K} 기준을
-약간 넘는다(루프 배터리 유량 \SI{18}{L/min}에서는 상승 \SI{2.7}{K}, Monte Carlo $f_{\mathrm{wc}}=0.923$, \SI{0.22}{K}). 설계는 유지한다.
+같은 규칙은 $f_{\mathrm{wc,tol},10}\ge0.906$을 요구한다. 선정 설계(0.897)의 최악 초과 온도는 \SI{0.55}{K}로 \SI{0.5}{K} 기준을
+약간 넘는다(루프 배터리 유량 \SI{18}{L/min}에서는 상승 \SI{2.7}{K}, Monte Carlo $f_{\mathrm{p5}}=0.923$, \SI{0.22}{K}). 설계는 유지한다.
 \item 파레토 전선(설계 24개), 두 목적 함수 모두 최소화: $V_h$와 $\Delta p_{120}$(실현 가능 설계를 $V_h$로 정렬하고
-$\Delta p_{120}$를 \SI{1}{Pa}보다 크게 낮추면 유지). $f_{\mathrm{wc}}$는 실현 가능 한계이며 목적 함수가
+$\Delta p_{120}$를 \SI{1}{Pa}보다 크게 낮추면 유지). $f_{\mathrm{wc,tol}}$는 실현 가능 한계이며 목적 함수가
 아니다.
-\item 선택 규칙: $N_r\in\{4,5\}$(정확히 200셀), U형 팩, $f_{\mathrm{wc},10}\ge0.878$,
-$f_{\mathrm{wc},120}\ge0.91$, \SI{120}{L/min}의 펌프 동력(효율 50\,\%) $\le\SI{100}{W}$, 헤더 체적 최소.
+\item 선택 규칙: $N_r\in\{4,5\}$(정확히 200셀), U형 팩, $f_{\mathrm{wc,tol},10}\ge0.878$,
+$f_{\mathrm{wc,tol},120}\ge0.91$, \SI{120}{L/min}의 펌프 동력(효율 50\,\%) $\le\SI{100}{W}$, 헤더 체적 최소.
 \end{itemize}
 두 유량 한계는 실현 가능 하한에 여유 0.01을 더한 값이다(0.868 + 0.01, 0.900 + 0.01; \code{batt\_manifold\_sb2.py}). 가정한
 펌프 효율 50\,\%에서 100~W 상한은 $\Delta p_{120}\le\SI{25}{kPa}$와 같다. 이 여유와 상한은 유도한 값이 아닌 설계 선택이다.
@@ -158,7 +165,7 @@ $6\times34$ & $4\times33$, $2\times34$ & $0.75\times2.74$ & 2.06 & 너무 길고
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccccccc@{}}\toprule
-설계 & 배치, 형식 & $a/A$ [mm] & 슬롯 [mm] & 헤더 [L] & $f_{\min}$($f_{\mathrm{wc}}$) 10 & $\Delta p_{10}$ [Pa] & $f_{\min}$($f_{\mathrm{wc}}$) 120 & $\Delta p_{120}$ [kPa]\\\midrule
+설계 & 배치, 형식 & $a/A$ [mm] & 슬롯 [mm] & 헤더 [L] & $f_{\min}$($f_{\mathrm{wc,tol}}$) 10 & $\Delta p_{10}$ [Pa] & $f_{\min}$($f_{\mathrm{wc,tol}}$) 120 & $\Delta p_{120}$ [kPa]\\\midrule
 슬롯 없는 최선안(불합격) & $6\times34$ Z/U & 30/50 & 없음 & 21.76 & 0.446 (0.325) & 16 & 0.377 (0.275) & 0.59\\
 좁은 슬롯 & $4\times51$ Z/U & 15/30 & $1.5\times1.0$ & 5.30 & 0.937 (0.902) & 650 & 0.967 (0.934) & 58.3\\
 최소 체적 & $3\times68$ Z/U & 15/25 & $1.5\times1.0$ & 3.73 & 0.905 (0.871) & 812 & 0.946 (0.914) & 68.1\\
@@ -170,10 +177,10 @@ $6\times34$ & $4\times33$, $2\times34$ & $0.75\times2.74$ & 2.06 & 너무 길고
 
 슬롯을 $1.5\times1.0$에서 $1.5\times1.5$~mm로 바꾸면 $\Delta p_{120}$가 58\,\% 줄어든다(슬롯 손실은 $q^2$에 비례하며
 \SI{120}{L/min}에서 \SI{24.7}{kPa} 중 약 \SI{24}{kPa}를 차지한다). 선정 설계는 \SI{80}{L/min}에서
-\SI{11.2}{kPa}(\SI{29.8}{W}), $f_{\mathrm{wc}}=0.935$이다. 대각 포트가 허용된다면 Z/Z 변형이 대안이다.
+\SI{11.2}{kPa}(\SI{29.8}{W}), $f_{\mathrm{wc,tol}}=0.935$이다. 대각 포트가 허용된다면 Z/Z 변형이 대안이다. 이 변형은 선택 규칙 밖에 있다(Z형 팩이며, $f_{\mathrm{wc,tol},120}=0.904$는 실현 가능 하한 0.900은 넘지만 선택 여유 0.91에는 못 미친다).
 
 \paragraph{이중 모드 운전을 위한 변경.} 이전 최적화(\code{batt\_manifold.py}, SDI 팩)는 주행 케이스만 다루었다(
-\SI{10}{L/min}, \SI{4.41}{K} 상승에 대해 $f_{\mathrm{wc}}\ge0.898$, $V_h$ 최소). 선정 셀에 대해
+\SI{10}{L/min}, \SI{4.41}{K} 상승에 대해 $f_{\mathrm{wc,tol}}\ge0.898$, $V_h$ 최소). 선정 셀에 대해
 \code{batt\_manifold\_sb2.py}는 \SI{120}{L/min} 급속 충전 제약을 추가하고 마찰 급전환을
 \cref{eq:bat-blend}로 바꾸며 격자를 더 높은 슬롯과 큰 헤더로 확장하고 주행 하한을 0.868(상승
 \SI{3.29}{K})로 옮긴다. 주행만 고려한 최적안은 $1.5\times\SI{1.0}{mm}$ 슬롯을 쓰며 급속 충전에서 \SI{58.3}{kPa}가 든다.
@@ -233,6 +240,31 @@ $\pm\SI{0.03}{mm}$ & 100 / 100\,\% & 0.901/0.920/0.935 & 235/275/332 & 0.940/0.9
 $\pm\SI{0.05}{mm}$ & 100 / 100\,\% & 0.889/0.908/0.924 & 235/275/332 & 0.928/0.944/0.954 & 19.8/25.7/33.9\\
 \bottomrule\end{tabular}
 \end{table}
+
+\subsection{일반적인 냉각판과의 벤치마크}\label{app:battery-bench}
+\Cref{tab:bat-bench}는 \cite{boyd2022}의 냉각판 지표로 계산한 것이다(스크립트
+\code{calc/phase1/battery/benchmark\_battery.py}, 결과 \code{results/phase1/battery/benchmark\_battery.json}).
+지표는 모두 냉각 표면 기준이다: $\varepsilon=(T_\mathrm{out}-T_\mathrm{in})/(T_\mathrm{surf,max}-T_\mathrm{in})$,
+$R=(T_\mathrm{surf,max}-T_\mathrm{in})/Q$, 편차 $=T_\mathrm{surf,max}-T_\mathrm{surf,min}$, 냉각 동력 $\Delta p\dot V$.
+우리 경우에는 입구 대비 가장 뜨거운 셀 코어 상승도 함께 낸다.
+\begin{itemize}\itemsep0pt
+\item 주행 55~kW(정상): $Q=\SI{1424}{W}$는 \code{loop\_model.json}(\code{cont\_25})의 55~kW, 25~\si{\celsius} 배터리
+발열이며, AC-110 10~L/min, 30~\si{\celsius}이다. 오일 상승은 $Q/C$이고, 면과 코어 온도 단계는 969~W 매니폴드 점에서 $Q$에
+선형으로 환산한다(유량 고정의 층류 간극, 같은 분배): 가장 뜨거운 면 $=30+(33.67-30)\,Q/\SI{969}{W}$. 가장 차가운 면은 입구
+온도에 1-D 간극 입구 벽면 단계를 더한 값이므로 5.2~K 편차는 CFD 값이 아닌 추정이다. $\Delta p=\SI{268.6}{Pa}$는
+매니폴드와 슬롯을 포함한다(간극만 \SI{3.06}{Pa}). 냉각 면적 $A=200\times2\times0.429\times\SI{0.126}{m}=\SI{21.6}{m^2}$.
+\item 급속 충전 4.8\,C: 두 행 모두 600~s 과도 CFD의 $t=\SI{600}{s}$ 값이다(\cref{app:battery-cfd}; 120~L/min,
+30~\si{\celsius}, 최악 간극 유량 분율 0.955). $Q$는 그 순간 냉각유로 들어가는 열을 팩 규모로 환산한 값이며(침지
+58\,860~W, 냉각판 22\,980~W; 발생 71.3~kW 중 나머지는 셀에 저장), 따라서 $\varepsilon$와 $R$은 순간값이다. $\Delta p$: 침지는
+매니폴드와 슬롯 포함 24.7~kPa(간극만 35~Pa, 0.07~W), 냉각판은 채널만 6.93~kPa. 과도 해석에서 표면 최솟값은 표본하지
+않았으므로 편차는 주지 않는다.
+\item Boyd 판: $A=\SI{0.25}{m^2}$에 1000~W; $R=\SI{7.0e-3}{K/W}$는 논문 자신의 $T_\mathrm{max}$와 $Q$에서 구했다(논문은
+이들과 맞지 않는 0.07을 인쇄).
+\end{itemize}
+$R$은 부품 전체의 값이며 면적으로 정규화하지 않았다. 냉각 면적당 $R''=RA$는 Boyd 판 $1.75\times10^{-3}$~m$^2$K/W,
+55~kW의 우리 침지 $8.2\times10^{-2}$, 4.8\,C에서 침지 $8.9\times10^{-3}$, 우리 냉각판 $2.3\times10^{-3}$
+($A=200\times0.429\times\SI{0.020}{m}=\SI{1.72}{m^2}$)이다. 즉 침지 팩의 낮은 $R$은 단위 면적당 더 나은 막 계수가 아니라
+86배 큰 젖음 면적에서 나온다.
 
 \subsection{폐기한 SDI 기준 설계에서 이어받은 결과}\label{app:battery-carry}
 
@@ -542,7 +574,10 @@ $f_{\min}$ / $f_{\max}$ & 0.9976 / 1.0056 & 0.9978 / 1.0049\\
 
 평면 슬라이스는 열 중앙(간극~24)에 얕은 유량 최소를 유지하는 반면, 헤더 Reynolds 수가 천이 영역에 있는
 \SI{120}{L/min}의 3-D 네트워크는 최소를 간극~1에 둔다. 슬롯이 지배하므로 두 편차는 모두 작다.
-이 일치는 헤더 방정식이 해상된 층류 유동과 정합함을 보여 준다. 그러나 간극 유량 분율이 0.08\,\% 이내로 일치함에도 네트워크의 전체 압력 강하가 $+10.9$\,\% 과대한 것(21.90 대 19.75\,kPa)은 설명되지 않았으며 이 평면 점검은 천이 또는 3차원 헤더 손실에 대해서는 아무것도 말해 주지 않는다.
+이 일치는 헤더 방정식이 해상된 층류 유동과 정합함을 보여 준다. 그러나 간극 유량 분율이 0.08\,\% 이내로 일치함에도 네트워크의 전체 압력 강하가 $+10.9$\,\% 과대한 것(21.90 대 19.75\,kPa)은 설명되지 않았으며 이 평면 점검은 천이 또는 3차원 헤더 손실에 대해서는 아무것도 말해 주지 않는다. 또한 CFD 값은 부과한 다공질 영역 하나가 평균 간극 속도에서 주는 강하보다도 작다
+($u=\SI{1.1655e-6}{m^3/s}/(51\,g\cdot\SI{1}{mm})=\SI{0.0114}{m/s}$: $\rho(\nu d+fu/2)uL_p=0.47+20.69=\SI{21.16}{kPa}$). 따라서
+19.75~kPa 판독값(반복 300)은 스스로 부과한 슬롯 법칙과 정합하지 않는다. 원인은 추적하지 않았으며 반복 323에서의
+판독값은 기록되지 않았다. 평면 헤더 높이 $a_2=\SI{5}{mm}$는 기록의 설정값이며 그 선정 이유는 기록되어 있지 않다.
 
 \subsubsection{모델 간 교차 점검}
 \SI{30}{\degreeCelsius} 입구의 \SI{600}{s}에서(둘 다 \SI{30}{\degreeCelsius}에서 시작) 3-D 간극 CFD와 2-D 과도 모델의 내부 최고는 63.9와 \SI{61.2}{\degreeCelsius}

@@ -2,10 +2,10 @@
 \subsection{압력 강하 항}\label{sec:dp-terms}
 \begin{itemize}
 \item 배터리: 본 매니폴드 회로망 모델의 매니폴드와 간극 값을 유량에 대해 보간(\cref{app:battery}).
-\item 인버터: CFD의 모듈 코어(10~L/min에서 정압 0.86~kPa; 65~$^\circ$C 오일로 계산한 값을 주행 케이스에 그대로 사용하며, 점도에 비례하는 층류로 환산하면 37.6~$^\circ$C 사이징점 입구에서 최대 1.8~kPa, 양정 +0.9~kPa; \cref{sec:cold}의 냉간 시동은 환산함)에 아직 설계하지 않은 매니폴드의 예비분 3.8~kPa(DOE의 구성품당 상한 13.8~kPa \cite{doe2017}를 Phase~1에서 히트싱크 코어 10~kPa와 매니폴드 및 포트 3.8~kPa로 나눈 값)를 더한다(개념 도면보다 훨씬 큰 유로에서만 만족할 수 있다, \cref{sec:inv-manifold}). 그 예비분 중 약 1.4~kPa는 슬롯 입구 가속에 소비된다(\cref{app:inv-dpdef}).
-\item 배관: 배터리 유량이 흐르는 내경 16~mm, 6~m(가정 [S14], 보수적), \cref{eq:pipe}. 전체 길이를 두 펌프가 공유하는 구간(배터리와 복귀관)에 두므로 두 펌프의 양정에 모두 포함하며, 인버터 출구 온도에서 평가한다. 30--37.6~$^\circ$C에서는 같은 식이 23.4~kPa 대신 19.2--23.7~kPa를 준다. $\sum K=10$은 굽힘, 티, 커플링에 대한 가정 일괄값으로 피팅 목록이 없으며, \cref{sec:dp-pipes}의 경로 추정은 구간당 가정값 $K=2.5$를 쓴다.
+\item 인버터: CFD의 모듈 코어(10~L/min에서 정압 0.86~kPa; 65~$^\circ$C 오일로 계산한 값을 주행 케이스에 그대로 사용하며, 점도에 비례하는 층류로 환산하면 37.6~$^\circ$C 사이징점 입구에서 최대 1.8~kPa, 양정 +0.9~kPa; \cref{sec:cold}의 냉간 시동은 환산함)에 아직 설계하지 않은 매니폴드의 예비분 3.8~kPa(DOE의 구성품당 상한 13.8~kPa \cite{doe2017}를 Phase~1에서 히트싱크 코어 10~kPa와 매니폴드 및 포트 3.8~kPa로 나눈 값)를 더한다(개념 도면보다 훨씬 큰 유로에서만 만족할 수 있다, \cref{sec:inv-manifold}). 그 예비분 중 슬롯 입구 동압 총 1.4~kPa(출구 회복 후 순 1.1~kPa, \cref{app:inv-dpdef})가 슬롯 입구 가속에 소비된다.
+\item 배관: 배터리 유량이 흐르는 내경 16~mm, 6~m(가정 [S14], 보수적), \cref{eq:pipe}. 전체 길이를 두 펌프가 공유하는 구간(배터리와 복귀관)에 두므로 두 펌프의 양정에 모두 포함하며, 인버터 출구 온도에서 평가한다. 30--37.6~$^\circ$C에서는 같은 식이 23.4~kPa 대신 19.2--23.7~kPa를 준다(30~$^\circ$C에서 강하가 더 작은 이유는 $\mathrm{Re}\approx2140$이 \cref{eq:pipe}의 층류 분기에 들어가기 때문이다). $\sum K=10$은 피팅 목록이 없는 출처 미상의 임시 일괄값(가정 [S14], \code{phase2\_loop.py})이며, \cref{sec:dp-pipes}의 경로 추정은 구간당 가정값 $K=2.5$를 쓴다.
 \item 필터 F2(HYDAC LF~30)는 데이터시트 값이다. 스트레이너 F1은 선정된 부품이 아니라 요구 조건이다: 10~L/min, $-20~^\circ$C에서 5~kPa의 가정 예산을 층류($\propto\nu\dot V$)로 환산하며, 앞으로 선정할 스트레이너가 이를 만족해야 한다(\code{calc/phase1/small\_parts/small\_parts.py}, \cref{app:sys-smallparts}).
-\item 모터 분기: 분사 오리피스 $\Delta p=\tfrac12\rho\,[\dot V_m/(C_dA)]^2$($A=47.5$~mm$^2$(1.2~mm 구멍 42개), 가정한 일정값 $C_d=0.6$(D53; 사이징점에서 구멍 속도 2.8~m/s, 구멍 레이놀즈 수 약 390이므로 일정한 $C_d$ 자체가 가정이다, \cref{sec:cold}))에 라디에이터($5~\mathrm{kPa}\cdot V_m/10$, HYDAC OK-ELD 4.5의 오일 측 곡선 \cite{hydac}을 65~$^\circ$C의 AC-110으로 환산하고 실제 라디에이터 온도로 다시 환산하지 않음; 냉간 시동에서는 V3가 라디에이터를 우회하므로 쓰지 않음)와 V1, V3의 밸브 포트를 더한다. 모든 밸브 포트는 $\Delta p=\mathrm{SG}\,[\dot V/(K_vF_v)]^2$(bar, m$^3$/h)를 따르며, 점도 계수 $F_v(\nu)$는 보유한 밸브 자료 중 유일한 점도 곡선인 AMOT 밸브 데이터시트에서 빌려 왔다(가정; 37.6~$^\circ$C에서 $F_v=0.85$, 즉 물 기준 $K_v$ 강하의 +39~\%; \cref{app:sys-smallparts}).
+\item 모터 분기: 분사 오리피스 $\Delta p=\tfrac12\rho\,[\dot V_m/(C_dA)]^2$($A=47.5$~mm$^2$(1.2~mm 구멍 42개), 가정한 일정값 $C_d=0.6$(표준 예리 오리피스 임시값, D53, \code{phase2\_loop.py}, 실측이나 Re 보정 없음; 사이징점에서 구멍 속도 2.8~m/s, 구멍 레이놀즈 수 약 390이므로 일정한 $C_d$ 자체가 가정이다, \cref{sec:cold}))에 라디에이터($5~\mathrm{kPa}\cdot V_m/10$, HYDAC OK-ELD 4.5 오일 측 선도 \cite{hydac}의 10~L/min, 30~mm$^2$/s 값 0.09--0.14~bar에 카탈로그 최하 점도 계수 $K=0.35$(10~mm$^2$/s)를 곱해 3.2--4.9~kPa를 얻고, 60--70~$^\circ$C AC-110 기준 10~L/min에서 고정 5~kPa로 올림하여 실제 라디에이터 온도로 다시 환산하지 않고 분기 유량에 선형 비례 적용; \code{calc/phase1/cooling/radiator\_catalogue.py}, D53; 냉간 시동에서는 V3가 라디에이터를 우회하므로 쓰지 않음)와 V1, V3의 밸브 포트를 더한다. 모든 밸브 포트는 $\Delta p=\mathrm{SG}\,[\dot V/(K_vF_v)]^2$(bar, m$^3$/h)를 따르며, 점도 계수 $F_v(\nu)$는 보유한 밸브 자료 중 유일한 점도 곡선인 AMOT 밸브 데이터시트에서 빌려 왔다(가정; 37.6~$^\circ$C에서 $F_v=0.85$, 즉 물 기준 $K_v$ 강하의 +39~\%; \cref{app:sys-smallparts}).
 \item 칠러 분기: 판 모델(Martin 상관식 \cite{martin1996})에 V1 포트를 더한다.
 \end{itemize}
 \begin{equation}\label{eq:pipe}
@@ -30,7 +30,7 @@ P1의 양정은 배터리, 인버터, 배관, F2, F1과 두 분기 중 큰 쪽�
 P1: $0.77+4.66+23.4+12.4+0.51+14.7+1.26=57.7$~kPa. P2: $0.51+0.77+23.4+14.7+4.24=43.6$~kPa. 18~L/min, 40.4~$^\circ$C의 배관:
 $u=1.49$~m/s, $\mathrm{Re}\approx2980$(천이 영역에 Blasius 식을 그대로 적용하는 것은 보수적), $f=0.0428$, $(0.0428\cdot6/0.016+10)\cdot\tfrac12\cdot807\cdot1.49^2=23.4$~kPa.
 8~L/min, 37.6~$^\circ$C의 분사: $u=1.33\times10^{-4}/(0.6\cdot4.75\times10^{-5})=4.68$~m/s,
-$\Delta p=\tfrac12\cdot808\cdot4.68^2=8.8$~kPa. 1.0~mm 칠러에서는 모터 분기가 P1의 양정을 결정한다.
+$\Delta p=\tfrac12\cdot808\cdot4.68^2=8.84$~kPa. 모터 분기의 나머지는 라디에이터($5\cdot8/10=4.00$~kPa, 고정)와 79.7~$^\circ$C 모터 출구에서의 V3 직통 포트($K_v=3.35$~m$^3$/h, $F_v=0.92$, 1.90~kPa; $x=0$에서 V1은 모터 유량을 통과시키지 않음)이며 합계는 $8.84+4.00+1.90=14.74$~kPa이다. 칠러 분기는 판(40.4~$^\circ$C 입구, $T_\mathrm{evap}=5.1~^\circ$C에서 5.92~kPa)과 40.4~$^\circ$C 인버터 출구에서의 V1 포트($K_v=6.09$~m$^3$/h, $F_v=0.86$, 1.07~kPa)로 합계 6.99~kPa이다. 1.0~mm 칠러에서는 모터 분기가 P1의 양정을 결정한다.
 
 \subsection{펌프 모델과 운전점}\label{sec:dp-pump}
 Concentric~200 e-OP \cite{concentric_200eop}는 용적식 펌프로 모델링하며(D93) 행정 체적 $D=3.55$~cm$^3$/rev와 누설
@@ -60,7 +60,7 @@ $P_\mathrm{el}=0.0906\cdot304.3/0.80=34.5$~W이다. 실제 흡입 온도(배터�
 2~W 낮고 회전수는 약 16~rpm 높다.
 
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{펌프 운전점(기본 모델, 30~$^\circ$C 오일에서 평가; 실제 따뜻한 배터리 출구 흡입 온도 32.7--38.8~$^\circ$C에서 P1 회전수는 6--17~rpm 높고 동력은 0.7--2.0~W 낮다, \code{loop\_model.json}); 범위는 외기 25와 40~$^\circ$C에 걸친 것.}\label{tab:pumps}
+\caption{펌프 운전점(기본 모델, 30~$^\circ$C 오일에서 평가; 실제 따뜻한 배터리 출구 흡입 온도 32.7--38.8~$^\circ$C에서 P1 회전수는 6--17~rpm 높고 동력은 0.7--2.0~W 낮으며, 가동 시 P2 회전수는 4--12~rpm 높고 동력은 0.4--1.1~W 낮다, \code{loop\_model.json}); 범위는 외기 25와 40~$^\circ$C에 걸친 것.}\label{tab:pumps}
 \begin{tabular}{@{}llllllll@{}}
 \toprule & \multicolumn{3}{c}{주 펌프 P1} & \multicolumn{4}{c}{승압 펌프 P2} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-8}
 케이스 & 양정 [kPa] & 회전수 [rpm] & $P_\mathrm{el}$ [W] & 유량 [L/min] & 양정 [kPa] & 회전수 [rpm] & $P_\mathrm{el}$ [W] \\ \midrule
@@ -90,7 +90,7 @@ $P_\mathrm{el}=0.0906\cdot304.3/0.80=34.5$~W이다. 실제 흡입 온도(배터�
 부하에 대해 더 크지만 막힌 채널은 배터리의 유일한 능동 냉각을 고갈시키므로 크기를 줄이기 위해 그 위험을 감수하지는
 않는다.
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{사이징점에서 용량이 같은 칠러 판 팩(\code{open\_items\_model.py}; AC-110 $\Delta p$는 $T_\mathrm{in}=40.4~^\circ$C, $T_\mathrm{evap}=0~^\circ$C에서 평가; \cref{tab:dp}의 운전 $T_\mathrm{evap}=5.1~^\circ$C에서는 5.9~kPa; 15.8~L/min은 폐기한 20~L/min 모드(D99)의 칠러 분기 유량으로, 상한 유량 확인점으로 남김). 팩들은 사이징점의 AC-110에서 맞춘 것이며, WEG 열은 각 팩의 수-글리콜 등급 조건 정격으로 맞춘 팩들이 여전히 12~kW급 부품임을 보여 준다. 0.6~mm 팩은 등급 정격에서 추정한 형상이고 1.0~mm 팩은 같은 판의 판 모델 변형으로, 확인된 카탈로그 부품이 아니다(공급사 자료 요청, B16).}\label{tab:gap}
+\caption{사이징점에서 용량이 같은 칠러 판 팩(\code{open\_items\_model.py}; AC-110 $\Delta p$는 $T_\mathrm{in}=40.4~^\circ$C, $T_\mathrm{evap}=0~^\circ$C에서 평가하며 오일 물성은 $T_\mathrm{in}$과 $T_\mathrm{evap}+10$~K의 평균에서 취함, \cref{app:models-chiller}; \cref{tab:worked,tab:cases}의 운전 $T_\mathrm{evap}=5.1~^\circ$C는 \cref{tab:dp}의 5.9~kPa를 줌; 15.8~L/min은 폐기한 20~L/min 모드(D99)의 칠러 분기 유량으로, 상한 유량 확인점으로 남김). 팩들은 사이징점의 AC-110에서 맞춘 것이며, WEG 열은 각 팩의 수-글리콜 등급 조건 정격으로 맞춘 팩들이 여전히 12~kW급 부품임을 보여 준다(1.0~mm에서 WEG 정격이 12.1에서 13.4~kW로 오르는 이유는 AC-110이 층류·경막 지배여서 간극을 넓힐 때 AC-110 열량을 맞추려면 판 수가 더 많이 필요하고, 그 늘어난 전열 면적이 액막 저항 비중이 작은 WEG 정격을 높이기 때문이다; \cref{app:sys-open}). 0.6~mm 팩은 등급 정격에서 추정한 형상이고 1.0~mm 팩은 같은 판의 판 모델 변형으로, 확인된 카탈로그 부품이 아니다(공급사 자료 요청, B16).}\label{tab:gap}
 \begin{tabular}{@{}cccccc@{}}
 \toprule 간극 [mm] & 판 수 & 팩 길이 [mm] & 10 / 15.8~L/min의 AC-110 $\Delta p$ [kPa] & WEG 정격 [kW] & 1~mm 규칙 \\ \midrule
 0.6 & 49 & 49 & 45.9 / 76.4 & 12.1 & 불만족 \\
@@ -107,6 +107,4 @@ AC-110에서의 공급사 정격(B16)과 F2 하류의 마모 이물이 적게 �
 \subsection{배관 경로 추정}\label{sec:dp-pipes}
 6~m의 임시값 [S14]를 배터리 전유량에 적용하면 23.4~kPa이다. 후륜구동 세단(후방에 구동 유닛, 탱크, 펌프, 바닥 아래에
 팩, 전방에 라디에이터와 칠러; 모든 위치는 가정, CAD 없음)에 대해 구간별로 추정하면 내경 16~mm 호스 9.2~m이며 각
-구간에 해당 유량을 적용하면 100~kW, 40~$^\circ$C에서 주 펌프 경로 11.9~kPa, 승압 경로 9.8~kPa이다. 따라서 임시값은
-양정에서 약 두 배 보수적이지만 경로상의 호스 길이는 질량 계산에 쓴 7~m를 넘는다. 두 항목 모두 차량 배치가 정해져야
-확정된다.
+구간에 해당 유량을 적용하면 100~kW, 40~$^\circ$C에서 주 펌프 경로 11.9~kPa, 승압 경로 9.8~kPa이다. 따라서 임시값은 양정에서 약 두 배 보수적이다. 질량과 유체 보유량(\cref{app:sep-mass})에서는 통합 루프에 7~m(주 루프 임시값 6~m에 모터 승압 분기 가정값 1~m 추가)를 적용하며, 9.2~m 세단 경로 추정은 이후의 확인 계산으로 두 집계에 되먹이지 않았다. 두 항목 모두 차량 배치가 정해져야 확정된다.

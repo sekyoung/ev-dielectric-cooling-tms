@@ -63,7 +63,12 @@ F-2(선정) & 2.5 & 4 & 0.5$\to$0.8 & 1.02 & 만족\\\bottomrule
 \begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{fig2_candidates.png}
 \caption{1단계의 후보 개념(다이 열 하나의 단면). 빨간 태그는 1\,mm 규칙이 적용되는 유동상 핵심
-유로를 표시한다. A--D는 DBC 패키지, E2--E7과 F는 package E 위.}\label{fig:inv-cands}
+유로를 표시한다. A--D는 DBC 패키지, E2--E7과 F는 package E 위. F 패널은 끝단 공급(\code{par})을 보이며, 슬롯 공급 \code{jetc}는
+\cref{fig:inv-jetc}에, Sung형과 E7의 슬롯 배치는 \cref{tab:inv-jets}에 있다. 패널 안의 주석: ``NREL 2014: $+3$\,\%''는 Waye 등이
+전체 인버터 시험에서 얻은 단순 제트의 작은 열전달 이득(NREL 보고서 NREL/CP-5400-61060, 2014); ``Lee \& Kim''은 C2가
+따르는 매니폴드 마이크로채널 핀 휜 연구 \cite{leekim2024}; ``Osman SS: 11.8\,mm$^2$K/W''는 \cite{osman2024}에 발표된 모듈
+열저항; PPS/PEEK(폴리페닐렌 설파이드, 폴리에테르에테르케톤)는 절연 유체와 함께 통전 구리를 절연하는 후보 고분자 하우징
+재료이다.}\label{fig:inv-cands}
 \end{figure}
 \paragraph{표기 설명.} 문자는 냉각기를, 접미어는 변형안이나 냉각유를 나타낸다(Phase~1 기록, \code{steps.md} D17, D23--D29):
 \begin{itemize}\itemsep0pt
@@ -81,15 +86,20 @@ E6 구획 레인(기각), E7 = 6\,mm 구리 확산판 위의 E5로 행렬까지 
 
 \subsection{비교 대상 냉각유}
 \begin{table}[H]\centering\footnotesize
-\caption{65\,\si{\celsius}에서의 1단계 비교 유체 물성(단상 유체는 1\,atm; 2상 유체는 포화액).
-후보 선별과 안전/적합성 데이터는 \cref{sec:basis}(\cref{tab:fluid-cands}).}\label{tab:inv-fluids}
+\caption{65\,\si{\celsius}에서의 1단계 비교 유체 물성(단상 유체는 1\,atm; 2상 유체는 포화액, R-1336mzz(Z)는 포화 온도
+63.8\,\si{\celsius}). AC-110과 AC-122: \code{calc/fluids.py}의 데이터시트 맞춤식. 2상 유체: $\rho$, $c_p$, $p_\mathrm{sat}$, $h_{fg}$와
+증기 밀도 $\rho_v$는 CoolProp 상태방정식, 액체 점도는 공급사 자료(R-1336mzz(Z)는 Chemours Opteon SF33, Novec~649는 3M
+데이터시트)에 맞춘 Andrade 식(\code{phase15\_r1336.py}, \code{phase15\_twophase.py}); Novec~649의 $k$는 단상으로 쓰지 않아
+필요하지 않았으므로 표시하지 않는다. 후보 선별과 안전/적합성 데이터는 \cref{sec:basis}(\cref{tab:fluid-cands}).}\label{tab:inv-fluids}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}rrrr>{\raggedright\arraybackslash}X@{}}\toprule
 유체 & $\rho$ [kg/m$^3$] & $c_p$ [J/(kg\,K)] & $k$ [W/(m\,K)] & $\mu$ [mPa\,s] & 비고\\\midrule
 AC-110 \cite{ampcool} & 794 & 2307 & 0.134 & 3.36 & $>$60\,kV/2\,mm, 인화점 193\,\si{\celsius}, GWP~0, PFAS 없음\\
 WEG 50/50(참고) \cite{osman2024} & 1048 & 3519 & 0.420 & 1.20 & 전도성, 세라믹 절연 필요\\
 R245fa (D) (CoolProp) & 1221 & 1431 & 0.080 & 0.25 & $p_\mathrm{sat}=5.32$\,bar, $h_{fg}=166$\,kJ/kg, GWP~1030\\
-R-1336mzz(Z) (A2-Z, M2-Z, E7) & 1257 & 1305 & 0.077 & 0.25 & 2.74\,bar에서 포화 63.8\,\si{\celsius}, $h_{fg}=149$\,kJ/kg, $10^8$\,\si{\ohm}\,cm, GWP~2\\\bottomrule
+AC-122(재최적화 검토 전용) \cite{ampcool} & 765 & 2307 & 0.134 & 2.24 & 같은 데이터시트의 저점도 등급\\
+R-1336mzz(Z) (A2-Z, M2-Z, E7) & 1257 & 1305 & 0.077 & 0.25 & 2.74\,bar에서 포화 63.8\,\si{\celsius}, $h_{fg}=149$\,kJ/kg, $\rho_v=17.9$\,kg/m$^3$, $10^8$\,\si{\ohm}\,cm, GWP~2\\
+Novec~649 (A2-N, M2-N) & 1473 & 1140 & -- & 0.36 & 1.71\,bar에서 포화 65\,\si{\celsius}, $h_{fg}=83$\,kJ/kg, $\rho_v=21.2$\,kg/m$^3$\\\bottomrule
 \end{tabularx}
 \end{table}
 65\,\si{\celsius}에서 AC-110은 WEG에 비해 열전도율이 0.32배, 점도가 2.8배, Prandtl 수가 5.7배이다.
@@ -118,8 +128,13 @@ Cu(바닥) & 0.80 & 383.5 & 2.09 & 0.82\\\midrule
 (\code{calc/phase1/inverter\_deprecated/stack.py})은 각 층을 변이 $2t\tan45^\circ=2t$만큼 커지는 정사각 절두체로 보며,
 $5\times5$\,mm 다이에서 시작해 앞 층의 바닥에서 이어 간다: $R''_{45^\circ}=t\,A_\mathrm{die}/(k\,s_1s_2)$, $s_1$, $s_2$는
 층 위와 아래의 변 길이이다(예: 상부 Cu $0.8/383.5\cdot25/(5.46\cdot7.06)\cdot10^{3}=1.35$\,mm$^2$K/W). 각 변은 다이의
-단위 셀 $7.54\times16$\,mm(다이와 이웃 간극의 절반)에서 제한된다. 이 제한은 하부 Cu에서 걸리므로 그 행은 제한 없는
-0.73이 아니라 0.82\,mm$^2$K/W이다. 다이와 소결층 행은 모듈 CFD에 쓰는 1차원 온도 단차 $T_j-T_\mathrm{Cu}$이기도 하다:
+단위 셀 $7.54\times16$\,mm(다이와 이웃 간극의 절반)에서 제한된다. 한 변이 제한에 닿으면 층은 더 이상 정사각 절두체가
+아니므로 \code{stack.py}는 일반형 $R''_{45^\circ}=A_\mathrm{die}\int_0^t\mathrm dz/[k\,a(z)\,b(z)]$를 적분한다. 각 변 $a$, $b$는
+제한에 닿을 때까지 $2z$만큼 커진다(400개 구간; 제한이 없는 정사각 층에서는 위의 닫힌 식과 같다). 7.54\,mm 제한은
+Si$_3$N$_4$ 층 안 0.24\,mm 지점에서 처음 걸리며(이 층의 변은 7.06에서 7.70\,mm로 커진다), 그 행은 2.537에서
+2.544\,mm$^2$K/W로만 커지므로 여전히 2.54로 표시된다. 하부 Cu 전체는 제한된 변 $a=7.54$\,mm에서, $b$는 7.70에서
+9.30\,mm로 커지므로 적분은 $R''=A_\mathrm{die}\ln(b_2/b_1)/(2k\,a)=25\ln(9.30/7.70)/(2\cdot0.3835\cdot7.54)=0.82$\,mm$^2$K/W
+($k$는 W/(mm\,K))가 되어 제한 없는 값 0.73\,mm$^2$K/W보다 크다. 다이와 소결층 행은 모듈 CFD에 쓰는 1차원 온도 단차 $T_j-T_\mathrm{Cu}$이기도 하다:
 $q''=113\,\mathrm W/25\,\mathrm{mm^2}=4.52$\,W/mm$^2$에서 $\Delta T=q''R''_{1D}$는 $4.52\cdot0.600=2.71$\,K(SiC),
 $4.52\cdot0.202=0.91$\,K(Ag), 합 3.63\,K이다(\cref{app:inv-geom}).
 
@@ -138,7 +153,10 @@ D 2상 & 0.67 & 6.44 & 0.072 & 12.1 & 120 & 3.5\\\bottomrule
 \end{table}
 
 \begin{table}[H]\centering\small
-\caption{상관식 사슬의 부분별 검증.}\label{tab:inv-corrcheck}
+\caption{상관식 사슬의 부분별 검증. 핀 뱅크 행: 설계 A의 엇갈림 배열 핀 뱅크 횡방향 한 주기, 10열(다이 셀 하나 15\,mm),
+전체 높이 6\,mm에 대한 정상 층류 CFD로, AC-110은 65\,\si{\celsius} 일정 물성($\mathrm{Pr}=57.6$, $\mathrm{Re}_{\max}=84.5$)이며 같은
+조건(10열, $\mathrm{Pr}/\mathrm{Pr}_s=1$)의 상관식과 비교하였다. 핀 효율 행: 같은 띠를 구리 핀과 $k\times10^4$(등온)으로 푼
+연성 CFD이며 두 열량의 비가 CFD 표면 효율이다. Osman 행: 그의 물--글리콜 모듈과 시험 조건. 출처: Phase~1 기록.}\label{tab:inv-corrcheck}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xll@{}}\toprule
 검증 항목 & 기준 / 모델 & 판정\\\midrule
 핀 뱅크 $h$ 대 본 CFD(등온 핀) & 3851 / 3973\,W/(m$^2$\,K) & $+3$\,\%\\
@@ -156,14 +174,14 @@ Osman 등 \cite{osman2024}이 발표한 모듈 열저항(11.8\,mm$^2$K/W)은 재
 물--글리콜($\mathrm{Re}\approx4300$)보다 핀 바닥에 덜 도달한다. Osman의 검증된 핀 위 제트 데이터가 물--글리콜에서 본 상관식 매핑의 1.84배였고 핀 채널 자체도 상관식과 복합 열전달 CFD 간에 12--18\,K 차이가 났으므로 최종 비교는 통일된 복합 열전달 CFD로 옮겼다(\cref{sec:inv-cfdcomp}).
 
 \paragraph{이 부록의 모든 행렬에 쓰인 점수 규칙, 가중치, 관문.} 같은 규칙이 상관식 단계 행렬
-(\cref{tab:inv-fullmatrix,tab:inv-scen}, \code{calc/phase1/inverter\_deprecated/final\_matrix.py})과 CFD 최종 후보 행렬
-(\cref{tab:inv-final,tab:inv-final333}, \code{calc/phase1/inverter/cfd\_finalists\_matrix.py})에 쓰인다. 정량 기준은 1--5로
+(\cref{tab:inv-fullmatrix,tab:inv-scen})과 CFD 최종 후보 행렬(\cref{tab:inv-final,tab:inv-final333})에 쓰인다. 스크립트는 각각
+\code{calc/phase1/inverter\_deprecated/final\_matrix.py}와 \code{calc/phase1/inverter/cfd\_finalists\_matrix.py}이다. 정량 기준은 1--5로
 선형 변환한 뒤 잘라낸다:
 \begin{equation}
 s_{T_j}=1+4\,\frac{175-T_{j,\max}}{175-125},\qquad s_\mathrm{spread}=1+4\,\frac{10-\Delta T_\mathrm{die}}{10},\qquad
-s_{\Delta p}=1+4\,\frac{10-\Delta p}{10}\quad(T\ \text{은}\ \si{\celsius},\ \Delta T_\mathrm{die}\ \text{은 K},\ \Delta p\ \text{는 kPa}),
+s_{\Delta p}=1+4\,\frac{10-\Delta p}{10},
 \end{equation}
-즉 125\,\si{\celsius}, 다이 편차 0, 압력 강하 0이 5점이고 175\,\si{\celsius}, 편차 10\,K, 방열판 허용치 10\,kPa가 1점이다
+여기서 $T_{j,\max}$는 \si{\celsius}, $\Delta T_\mathrm{die}$는 K, $\Delta p$는 kPa 단위이다. 즉 125\,\si{\celsius}, 다이 편차 0, 압력 강하 0이 5점이고 175\,\si{\celsius}, 편차 10\,K, 방열판 허용치 10\,kPa가 1점이다
 (예: 3.33\,L/min의 \code{jetc}: $1+4\cdot(175-160.0)/50=2.20$). 여기와 \cref{tab:inv-fullmatrix}에서 ``$\Delta T$'' 열은 접합 온도
 상승이 아니라 다이 편차(가장 뜨거운 다이 빼기 가장 차가운 다이)이다.
 \emph{비등 안전성}은 모든 단상 안에서 5점이다. 2상 안은 1--5 범위의 절반을 핫스폿 CHF 여유(1.0이면 0, $\ge1.5$이면 만점,
@@ -175,7 +193,7 @@ $>$ 가공 핀 $>$ 제트 판을 더한 핀 또는 적층 제조 격자 $>$ 다�
 안이 3점(AC-110 또는 R-1336mzz(Z) 속의 통전 구리, 또는 DBC 위의 극성 냉매)이다. 비용은 부품과 보조기기 수를 센다(칠러나
 밀봉 루프는 1점). 최종 후보의 점수(막힘/제작성/절연/비용)는 A\,+\,E 2/4/3/4, \code{jetc} 2/2/3/2(인쇄 구리), Sung-type
 3/3/3/3(가정: 1\,mm 열린 채널은 핀 간극보다 덜 막힘; 스카이빙 핀과 드릴 가공 덮개로 A보다 부품 하나 많음)이다.
-\emph{가중치:} 팀이 단상 비교용으로 정한 Phase~1 가중치(\code{steps.md} D11, 11-08 사용자 승인)는 $T_{j,\max}$ 0.25, 다이
+\emph{가중치:} 팀이 단상 비교용으로 정한 Phase~1 가중치(\code{steps.md} D11, 11-08 팀 승인)는 $T_{j,\max}$ 0.25, 다이
 편차 0.10, $\Delta p$ 0.10, 막힘 0.15, 제작성 0.15, 절연 0.10, 비용 0.15였다. 이는 유도된 값이 아니라 판단이다: 과제의
 첫 번째 지표인 접합 온도가 가장 큰 단일 가중치를 받고, 네 판단 기준이 합해서 0.55를 받는다. 2상 안이 들어오면서
 (D17, D30) 비등 안전성 기준 0.15를 더하고 합이 1이 되도록 Phase~1 가중치에 0.85를 곱하였다: $T_{j,\max}$ 0.2125, 편차
@@ -188,7 +206,13 @@ $T_{j,\max}$에 0.5, ``비등 안전성 우선''은 비등에 0.3, ``비용과 �
 기준에서는 $\Delta p$가 구성상 같다. 이들은 순위를 바꿀 수 없으며 빼면 차이만 확대된다(비등과 절연을 빼면
 $1/0.765=1.31$배). 상관식 단계 행렬에서는 이들이 안을 구분하므로 합계를 비교할 수 있게 남겨 두었다.
 \emph{관문}(합계 0, ``제외''): $T_{j,\max}>175$\,\si{\celsius}; DOE 한계 25\,psi(172\,kPa)를 넘는 입구 압력(D는 5.32\,bar의
-포화 R245fa 필요); 1\,mm 미만의 유동 결정 유로(F-1: 0.65\,mm); 평균 열유속 CHF 여유 1 미만.
+포화 R245fa 필요); 1\,mm 미만의 유동 결정 유로(F-1: 0.65\,mm); 평균 열유속 CHF 여유 1 미만. CHF 관문이 평균 젖음면 열유속을 쓰는 것은
+11-08의 첫 2상 선별에서 이어받았기 때문이고, 또 최고점 여유는 Zuber의 \emph{풀}비등 CHF를 쓰므로 강제 유동에 대해
+보수적이기 때문이다. 이 값은 모든 포화 R-1336mzz(Z) 및 Novec~649 판에서 1 미만(0.43--0.69, \cref{tab:inv-2ph})이므로,
+이것으로 관문을 두면 비교 전에 2상 방식 전체가 제외될 뿐이다(\code{phase15\_twophase.py} 설명문). 대신 최고점 여유는
+비등 안전성 점수에 들어간다. 이는 관대한 규칙이다: CHF는 국소 현상이므로 평균으로는 통과하고 최고점에서 실패하는
+판(A2-Z, M2-Z)은 안전함이 입증되지 않는다(Phase~1 기록). 2상 방식은 채택되지 않았으므로(\cref{app:inv-2ph}) 선정된
+설계의 순위는 이 규칙에 의존하지 않는다.
 
 \begin{table}[H]\centering\scriptsize
 \caption{상관식 단계의 전체 가중 평가 행렬(D, A2-Z, M2-Z는 DBC, E7은 6\,mm Cu, 그 외는 package E).
@@ -250,9 +274,13 @@ E7은 1단계 전체에서 열적으로 가장 우수하다. 그럼에도 2상 �
 \item 비등 냉매는 Phase 2의 공용 구동계 냉각유가 될 수 없으므로(오일은 이 조건에서 비등하지 않는다),
 압력과 온도를 따로 제어하는 별도의 밀폐 루프를 강제하며 이는 과제의 단일 공용 절연 루프에 어긋난다.
 \item E7의 임계 열유속 여유는 FC-72와 PF-5052의 상관식을 슬롯 폭, 셀 비, 밀도비에서 외삽한 것에 근거하며 본
-케이스의 시험 데이터는 없다. A 판(A2-Z)에서 하류 최고점은 체적 기준 97\,\%의 증기에 노출된다.
+케이스의 시험 데이터는 없다. A 판(A2-Z)에서 하류 최고점은 체적 기준 97\,\%의 증기에 노출된다(국소 건도 $x=0.30$은 3차원 FD 해의 열유속으로
+각 유로를 따라 세운 에너지 수지에서, 균질 기공률 $\alpha=(x/\rho_v)/[x/\rho_v+(1-x)/\rho_l]$, $\rho_v=17.9$, $\rho_l=1257$\,kg/m$^3$,
+\cref{tab:inv-fluids}; \code{phase15\_twophase.json}).
 \item E7은 24\,\si{\celsius} 입구를 위해 칠러(세 모듈에 대해 가정 COP 3.7에서 약 0.55\,kW$_\mathrm{e}$ $=3\times678\,\mathrm W/3.7$)가 필요하고
-통전 구리 위에서 R-1336mzz(Z)($10^8$\,\si{\ohm}\,cm)의 전기적 허용성은 입증된 것이 아니라 가정이다.
+통전 구리 위에서 R-1336mzz(Z)($10^8$\,\si{\ohm}\,cm)의 전기적 허용성은 입증된 것이 아니라 가정이다. 이 연구는 650\,V
+통전 구리에 대한 저항률이나 누설 전류 기준을 정하지 않았고, Phase~1 기록은 자료를 구할 수 없어 전기적·전기화학적
+영향을 무시할 수 있다고 가정하였다(이 때문에 11-08의 A2, M2 안은 절연된 DBC 패키지 위에 두었다).
 \item R-1336mzz(Z)는 불소계 화합물(OECD 정의의 PFAS)이다. R245fa는 지구 온난화 지수가 높고($\approx$1000)
 허용 입구 압력을 초과한다.
 \end{enumerate}
@@ -307,9 +335,9 @@ Richardson 외삽, 차수 2 / 1 & 15\,380 / 17\,080 & -- & 87.2 / 80.2\\\bottomr
 \code{jetc} & 6.67 & 144.3 & 79.3 & 3.24 & 0.36\\\bottomrule
 \end{tabular}
 \end{table}
-동일 정압 $\Delta p$ 1\,/\,3\,/\,10\,kPa(각 유량 스윕을 따른 로그--로그 보간, \cref{app:inv-cfd}; 스윕 밖의 값은 외삽:
-\code{jetc}의 10\,kPa, \code{jet}의 1과 10\,kPa, \code{par}의 1과 3\,kPa)에서 $\theta_\mathrm{Cu}$는 \code{jetc}가 90.4\,/\,80.0\,/\,70.0\,K,
-\code{par}가 95.8\,/\,87.0\,/\,78.3\,K, \code{jet}이 97.2\,/\,86.8\,/\,76.7\,K이다. 3.33\,L/min에서 기각한 변형안은
+동일 정압 $\Delta p$ 1\,/\,3\,/\,10\,kPa(각 유량 스윕을 따른 로그--로그 보간, \cref{app:inv-cfd}; 스윕 밖의 값은 외삽: \code{jetc}의 10\,kPa,
+\code{jet}의 1과 10\,kPa, \code{par}의 1과 3\,kPa)에서 $\theta_\mathrm{Cu}$는 \code{jetc}가 90.4 / 80.0 / 70.0\,K,
+\code{par}가 95.8 / 87.0 / 78.3\,K, \code{jet}이 97.2 / 86.8 / 76.7\,K이다. 3.33\,L/min에서 기각한 변형안은
 다이당 슬롯 세 개(0.98\,kPa에서 접합 온도 169.0\,\si{\celsius}, 대비 160.0\,\si{\celsius})와 다이에서 떨어진 영역의 열린
 격자(공극률 0.8--0.9; 0.62\,kPa에서 구리 최고 165.6\,\si{\celsius}: 냉각유가 다이를 우회)이다.
 
@@ -370,7 +398,8 @@ Cu 표면에서 냉각유 입구까지 [K] & 71.8 & 75.5 & 144.9\\
 나오며 합계는 \code{cfd\_finalists.json}(\code{equal\_flow\_3.33})을 재현한다.
 \begin{table}[H]\centering\footnotesize
 \caption{모듈당 3.33\,L/min(표준 격자)에서의 최종 후보 가중 행렬: 값 $\to$ 점수 $\to$ 가중 점수. 마지막 행: 상수 기준 둘
-(비등, 절연)을 빼고 $1/0.765$로 재정규화한 합계.}\label{tab:inv-final333}
+(비등, 절연)을 빼고 $1/0.765$로 재정규화한 합계. Sung-type은 제외된다($T_j>175$\,\si{\celsius}).}\label{tab:inv-final333}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lrlll@{}}\toprule
 기준 & 가중치 & A\,+\,E & \code{jetc} & Sung-type\\\midrule
 $T_{j,\max}$ & 0.2125 & 162.7\,\si{\celsius} $\to$ 1.98 $\to$ 0.421 & 160.0\,\si{\celsius} $\to$ 2.20 $\to$ 0.468 & 234.9\,\si{\celsius} $\to$ 1.00 $\to$ 0.213\\
@@ -381,7 +410,7 @@ $\Delta p$ & 0.085 & 1.35\,kPa $\to$ 4.46 $\to$ 0.379 & 0.91\,kPa $\to$ 4.64 $\t
 제작성 & 0.1275 & 4 $\to$ 0.510 & 2 $\to$ 0.255 & 3 $\to$ 0.383\\
 절연 & 0.085 & 3 $\to$ 0.255 & 3 $\to$ 0.255 & 3 $\to$ 0.255\\
 비용 & 0.1275 & 4 $\to$ 0.510 & 2 $\to$ 0.255 & 3 $\to$ 0.383\\\midrule
-합계 & 1 & \textbf{3.19} & 2.90 & 2.97(제외: $T_j>175$\,\si{\celsius})\\
+합계 & 1 & \textbf{3.19} & 2.90 & 2.97(제외)\\
 상수 기준 제외 합계 & & 2.85 & 2.48 & 2.57\\\bottomrule
 \end{tabular}
 \end{table}
@@ -391,9 +420,12 @@ $\Delta p$ & 0.085 & 1.35\,kPa $\to$ 4.46 $\to$ 0.379 & 0.91\,kPa $\to$ 4.64 $\t
 9.1\,K 낮음; 코어 $\Delta p$ 5.65\,kPa).
 
 \paragraph{루프 운전점에서의 최종 후보.} 위 순위는 가혹한 Phase~1 기준(다이당 113\,W, 65\,\si{\celsius})이다. 100\,kW,
-외기 40\,\si{\celsius}의 루프 데이터시트 손실로 평가하면(\code{inv\_basis\_check.json}, 각 설계의 CFD $\theta_j$를
-\cref{eq:inv-tj}의 법칙으로 환산; A\,+\,E와 \code{par}의 루프 조건 CFD는 없음) $T_j$는 A\,+\,E 78.0 / 75.3\,\si{\celsius}
-(\code{c16} / \code{c24}), \code{jetc} 76.7 / 73.4\,\si{\celsius}, \code{par} 72.7\,\si{\celsius}(\code{c16})이다. 150\,\si{\celsius}까지의
+외기 40\,\si{\celsius}의 루프 데이터시트 손실(인버터 입구 37.6\,\si{\celsius}, 다이당 46.9\,W; A\,+\,E와 \code{par}의 루프 조건
+CFD는 없음)로 평가하여, 각 설계의 3.33\,L/min CFD $\theta_j$를 열량에 선형으로 환산하면
+$T_j=T_\mathrm{in}+\theta_j\,Q_\mathrm{die}/113.4$\,W(\code{inv\_basis\_check.json}, \code{sizing\_point}; \cref{tab:inv-final3}와 같은 값)
+A\,+\,E 78.0 / 75.6\,\si{\celsius}(\code{c16} / \code{c24}), \code{jetc} 76.9 / 73.8\,\si{\celsius}, \code{par} 73.1\,\si{\celsius}(\code{c16})이다.
+대신 루프의 법칙 \cref{eq:inv-tj}로 환산하면 0.3--0.4\,K 낮다(77.7 / 75.2, 76.5 / 73.4, 72.7\,\si{\celsius}; 73.4\,\si{\celsius}는
+\cref{sec:loads-inv}의 루프 모델 \code{jetc} 값). 150\,\si{\celsius}까지의
 여유는 세 안 모두 100\,kW에서 72--77\,K, 150\,kW에서 41--52\,K이다. 순서는 65\,\si{\celsius}에서와 같고 차이(최대 5\,K)는 CFD의
 절대 불확도(\cref{app:inv-tjacc})보다 작다.
 
@@ -401,7 +433,7 @@ $\Delta p$ & 0.085 & 1.35\,kPa $\to$ 4.46 $\to$ 0.379 & 0.91\,kPa $\to$ 4.64 $\t
 무작위 가중치의 66--73\,\%). 그 우위는 전부 제작성과 비용 판단 점수(4/4 대 2/2, 각 0.1275)에서 나온다: 열과 수력 기준만
 보면 \code{jetc}가 실현 가능한 모든 추출에서 이기고, 조밀 격자에서 \code{jetc}의 제작성과 비용을 3/3으로 올리면 1위가
 되며(3.44 대 3.38), 3/2이면 여전히 A\,+\,E가 앞선다(3.38 대 3.32)(Phase~1 기록, \code{inverter\_report.typ}). 그럼에도 팀은
-\code{jetc}를 선정하였다(D59, 사용자가 D101과 D108에서 확인). 기록된 이유는 다음과 같다: (i)~DOE 유량 상한에서 세 후보
+\code{jetc}를 선정하였다(D59, 팀이 D101과 D108에서 확인). 기록된 이유는 다음과 같다: (i)~DOE 유량 상한에서 세 후보
 모두 100\,kW에서 70\,K 넘는 여유를 가지므로 온도로 결정되지 않는다; (ii)~경사, 조정 가능한 격자와 적층 제조의 설계 자유도가
 추가 최적화의 여지를 남기며, 가공 핀은 그렇지 않다; (iii)~\code{jetc}의 정압 코어 압력 강하가 가장 낮다(조밀 격자: 0.86
 대 A\,+\,E 1.38\,kPa; \code{par} 표준 격자 5.65\,kPa). ``발전 잠재력''(ii)은 가중 기준이 아니므로 이는 행렬의 결과가 아니라

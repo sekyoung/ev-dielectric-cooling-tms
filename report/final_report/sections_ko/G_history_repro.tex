@@ -69,8 +69,16 @@ D112 & 센서를 제어에 필요한 최소로 줄이고 각각 한 가지 임�
 라벨 & 결정\\\midrule\endfirsthead
 \toprule 라벨 & 결정\\\midrule\endhead
 D3 & (11-08) 냉각유 AmpCool AC-110(\cref{sec:fluid}).\\
+D9 & (11-08) 1~mm 입자 규칙을 유동에 중요한 통로(노즐, 슬롯, 핀 간극)에 적용; 열린 표면 형상은 더 작아도 허용(\cref{app:inv-select}).\\
+D11 & (11-08) Phase~1 단상 선정: 세라믹 없는 3~mm 구리 방열판(패키지 E) 위의 핀-휜 A; 팀 기본 가중치 채택.\\
 D17 & (11-08) ``Phase~1.5b'', 인버터 선별의 2상 확장: 매니폴드 2상 판 M2가 고온점을 젖은 상태로 유지; Novec~649는 CHF 미달; 2상 유체로 R-1336mzz(Z) 유지.\\
+D23--D29 & (11-09) 후보 라벨 E(세라믹 없는 구리), E2--E7(혼합 2상 과냉 비등 변형안), F-1/F-2(자이로이드 격자); 잠정 추정과 최우수 2상 안 E7 선정.\\
+D30 & (11-09) 0.15 비등 안전성 가중치(Phase~1 가중치 $\times0.85$)와 필수 관문을 추가한 통합 결정 행렬.\\
 D44 & (11-16) 통합 루프 프로토타입 시작: 패키지 E의 자이로이드 F-2, AC-110 루프.\\
+D45 & (11-16) 초기 배터리 기준 팩 Samsung SDI 94~Ah NMC(177S1P, 61.2~kWh), 이후 셀 선별의 에너지 하한 설정.\\
+D53 & (11-17) 모터 고정자 재킷 점검(AC-110에서 재킷 기각, 분사 링 채택, $C_d=0.6$), 고정 라디에이터 오일 측 압력 강하 5~kPa$\cdot V_m/10$, 가정 WEG 칠러 강하 10~kPa, DOE 2024 150~kW 케이스 추가.\\
+D58 & (11-23) 4.8\,C 급속 충전용 BYD Blade~2.0(200S1P) 선정; 이중 모드 $4\times51$ Z/U 매니폴드(10 및 120~L/min)와 4.8\,C CFD 완료.\\
+D59 & (11-24) 인버터 최종 후보 통합; 제트 공급식 자이로이드(\code{jetc})를 통합 루프에 채택, A\,+\,E는 대안으로 유지.\\
 D62 & (11-29) 펌프: EMP OP80 대신 Concentric 200 e-OP 선정.\\
 D63 & (11-29) 라디에이터: 카탈로그로 검증된 기준안 HYDAC OK-ELD 4.5 유지; 물--글리콜 EV 라디에이터는 채택하지 않음.\\
 D64 & (11-29) 기준 모터 BorgWarner(Remy) HVH250-090, 오일 냉각; 대안 YASA P400~R, 현대 E-GMP.\\
@@ -85,6 +93,7 @@ D92, D93 & (12-02) 라디에이터 카탈로그 점 수정과 계열 맞춤; 측
 D95 & (12-03) 미해결 데이터 요청의 공개 자료 점검(비관 세트의 압축기 COP $\times0.8$, 잠정 막 온도 한계 [S36]).\\
 D97, D98 & (12-03) 루프 탐색에 접합부 한계 추가; 칠러 1.0~mm 간극 채택.\\
 D99, D100 & (12-03) 20~L/min 고유량 모드 폐지; 급속 충전은 충전기를 통해서만(Track~1 폐기).\\
+D101 & (12-03) D99에서 20~L/min 고유량 모드를 폐지한 뒤에도 \code{jetc} 유지(D108에서 명시적 행렬 예외 결정으로 확인).\\
 D102, D103 & (12-03) 탱크 6에서 5~L로; 모터 손실을 손실 자체에 맞춤.\\
 D105 & (12-03) Typst 기록으로 전체 보고서 초안 작성 및 검토.\\
 D106, D107 & (12-03/04) 심사위원·심사위원장 검토 수정(\cref{tab:app-history}).\\
@@ -111,7 +120,7 @@ D109--D112 & (12-04/06) 코드 감사 수정, 데이터시트 선도에 맞춘 �
  \item \textbf{차량 탑재 급속 충전 분기(Track~1, D100에서 폐기).} 이전의 차량 탑재 급속 충전안은 SWEP B427급 브레이징 판형 열교환기, MAHLE eP80 충전 펌프 \cite{mahle_ep80}, 스트레이너, 차단 밸브 두 개(V2 포함), 유량계로 총 \SI{20.4}{\kilogram}였고, 남은 충전기 접속 부품(DN32 커플링, \SI{10}{\micro\metre} 입구 필터, 릴리프, 절연 센서)은 \SI{1.8}{\kilogram}이다. 추가 \SI{18.6}{\kilogram}를 매 주행에 싣고 다니면 \SIrange{48}{77}{\watt}가 든다(\SIrange{1.0}{1.7}{\watt\hour\per\kilo\metre}, WLTC의 \SIrange{2.6}{4.2}{\watt\per\kilogram}, 회생 60\,\% 또는 없음, $C_{rr}=0.010$, 구동계 $\eta=0.85$; \SI{150}{\watt\hour\per\kilo\metre} 차량의 \SIrange{0.7}{1.1}{\percent}, 산업용 프레임 열교환기라면 \SIrange{2}{3}{\percent}). \SI{7.8}{\litre}의 탑재 분기를 제거하면 \SI{32}{\milli\metre} 스터브 \SI{2.4}{\litre}와 필터 $\approx\SI{0.5}{\litre}$만 남아 공칭 팽창 탱크가 \SI{6}{\litre}에서 \SI{5}{\litre}로 줄었다(D102). 또한 \SI{71.3}{\kilo\watt} 급속 충전 상한에서 \SI{704.3}{\kilo\joule\per\kelvin}의 셀을 30에서 \SI{20}{\celsius}로 예냉하려면 $\approx\SI{7}{\mega\joule}$(칠러 전체 출력 \SI{8.66}{\kilo\watt}로 $\approx\SI{13.5}{\minute}$)이 소요된다. 주행 후의 \SI{30}{\celsius} 셀에서 \SI{20}{\celsius} 충전기 회수로 시작하면 내부 온도는 $\approx\SI{55.5}{\celsius}$이며 \SI{30}{\celsius} 회수에서는 \SI{63.9}{\celsius}이다.
  \item \textbf{\SI{20}{\litre\per\minute} 고유량 ``turbo'' 모드(D99에서 폐지).} 이전 프로토타입은 \SI{10}{\litre\per\minute}에서 $T_j$가 \SI{161}{\celsius}에 이르렀기 때문에 \SI{150}{\kilo\watt}에서 주 루프 유량을 \SI{20}{\litre\per\minute}(인버터 모듈당 \SI{6.67}{\litre\per\minute})로 두 배로 하였다. 이는 회전당 $\ge\SI{7.0}{\centi\metre\cubed}$의 주 펌프 사양을 요구하였고 \SI{170}{\kilo\pascal} 릴리프 설정 부근에서 작동하였다($T_j=\SI{87}{\celsius}$, \SI{10}{\litre\per\minute}에서는 \SI{100}{\celsius}). 승압 펌프 P2와 수정한 라디에이터 맞춤으로 \SI{10}{\litre\per\minute}면 충분해져 고유량 모드를 없앴다.
  \item \textbf{초기 라디에이터 컨덕턴스(\SI{300}{\watt\per\kelvin}, D92에서 수정).} 프로토타입 실행은 \SI{10}{\litre\per\minute}에서 $UA=\SI{300}{\watt\per\kelvin}$를 썼는데 이는 계열 카탈로그 맞춤이 \SI{384}{\watt\per\kelvin}로 올리기 전에 한 단계 작은 HYDAC 냉각기 크기의 곡선에서 읽은 값이었다.
- \item \textbf{배터리의 두 발열 기준 변천과 SDI 이어받기.} 배터리 매니폴드($f_\mathrm{wc}\ge 0.868$, \SI{969}{\watt} / \SI{10}{\litre\per\minute}에서 초과 $\le\SI{0.5}{\kelvin}$로 설정)와 3-D 급속 충전 CFD는 초기 수명 일정 저항 기준(셀당 \SI{0.65}{\milli\ohm}, 확인하지 못한 팀 조사값; 4.8\,C에서 $\times1.25$로 \SI{71.3}{\kilo\watt})으로 먼저 완료하였다. 이후의 Batemo 방전 에너지 셀 모델(\cref{sec:loads-batt})은 \SI{55}{\kilo\watt}에서 \SI{1.42}{\kilo\watt}, \SI{100}{\kilo\watt}에서 \SI{4.05}{\kilo\watt}, 4.8\,C에서 \SIrange{33.3}{37.4}{\kilo\watt}를 준다. 간극 향상 CFD(\cref{app:battery-carry})는 이전의 Samsung SDI \SI{94}{\ampere\hour} NMC 기준에서 이어받았다.
+ \item \textbf{배터리의 두 발열 기준 변천과 SDI 이어받기.} 배터리 매니폴드($f_\mathrm{wc,tol}\ge 0.868$, \SI{969}{\watt} / \SI{10}{\litre\per\minute}에서 초과 $\le\SI{0.5}{\kelvin}$로 설정)와 3-D 급속 충전 CFD는 초기 수명 일정 저항 기준(셀당 \SI{0.65}{\milli\ohm}, 확인하지 못한 팀 조사값; 4.8\,C에서 $\times1.25$로 \SI{71.3}{\kilo\watt})으로 먼저 완료하였다. 이후의 Batemo 방전 에너지 셀 모델(\cref{sec:loads-batt})은 \SI{55}{\kilo\watt}에서 \SI{1.42}{\kilo\watt}, \SI{100}{\kilo\watt}에서 \SI{4.05}{\kilo\watt}, 4.8\,C에서 \SIrange{33.3}{37.4}{\kilo\watt}를 준다. 간극 향상 CFD(\cref{app:battery-carry})는 이전의 Samsung SDI \SI{94}{\ampere\hour} NMC 기준에서 이어받았다.
 \end{itemize}
 
 \subsection{미해결 과제 점검표}\label{app:open}
@@ -137,6 +146,8 @@ D109--D112 & (12-04/06) 코드 감사 수정, 데이터시트 선도에 맞춘 �
 배관 경로와 매니폴드 & 차량 배치(추정: \SI{9.2}{\metre}, 주 경로 \SI{11.9}{\kilo\pascal} 대 임시값 \SI{23.4}{\kilo\pascal}, \cref{sec:dp}); 3모듈 인버터 매니폴드: 1-D 피치 점검에서 \SI{12}{mm} 라이저 / \SI{6}{mm} 핑거가 \SI{24}{mm} 피치에 맞고(총 \SI{5.9}{\kilo\pascal}, 최대/최소 1.31), \SI{16}{mm}/\SI{8}{mm}는 브레이징하면 \SI{3.8}{\kilo\pascal} 예비분을 만족함(\SI{25}{mm} O-ring 보스는 \SI{24}{mm} 초과); 3-D CFD는 여전히 필요(\cref{sec:inv-manifold}).\\
 유체 한계와 화재 안전 & AC-110 탄성체 팽윤 시험, \SI{650}{\volt} 절연의 수분 문턱값, 막 온도 한계, 탄화수소 화재 하중 평가(열폭주 시 $\approx\SI{40}{\litre}$), 셀과 통전 인버터 구리 사이의 배출 가스/전해액 격리.\\
 펌프 역류 차단 & P2 체크 밸브와 P1 급속 충전 차단 밸브를 BOM과 질량 집계에 추가(D107, \cref{sec:arch-path,app:separate}); 개방 압력과 정지 순서의 벤치 검증은 미해결.\\
+급속 충전 유압 격리 & \SI{120}{\litre\per\minute} 충전기 유량이 합류부, 칠러·라디에이터 분기, 대기 개방 탱크로 흐르지 않도록 막는 밸브 구성 설계(\cref{sec:arch-control}; 현재는 탱크 압력 귀환만 정해짐, D75).\\
+P2 과압 보호 & 자체 릴리프 밸브나 압력 센서가 없는 승압 펌프 P2의 과압 보호 수단 추가(\cref{sec:arch-control}).\\
 배치 M1 & 약 \SI{14}{\kelvin}의 배터리 냉각유 온도 상승이 허용된다면 후보(또는 전환식 M0/M1 회수)(\cref{app:flowpath}).\\\bottomrule
 \end{longtable}}
 
@@ -170,20 +181,21 @@ TD/\code{flowpath\_model.py}(\code{DT\_BAT\_MAX=15}) & TD/\code{flowpath\_model\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Phase~2에서 불러오거나 인용하는 Phase~1 보조 스크립트:}}\\
 \code{phase1/small\_parts/small\_parts.py} & (불러오는 모듈) & \cref{sec:comp-small,sec:dp,app:separate}\\
+\code{phase1/small\_parts/v3\_selection.py} & \code{phase1/small\_parts/v3\_selection.json} & \cref{sec:comp-small}\\
 \code{phase1/motor/motor\_jacket\_check.py} & \code{phase1/motor/motor\_jacket\_check.json} & \cref{sec:comp-motor}\\
 \midrule
-\multicolumn{3}{@{}l}{\emph{Phase~2가 읽는 고정된 Phase~1 입력(\code{run\_all.sh}가 다시 돌리지 않음; 형상 변경 후 수동 재실행):}}\\
-\code{phase1/battery/batt\_manifold\_sb2.py} & \code{phase1/battery/batt\_manifold\_sb2.json}(매니폴드 $\Delta p$, $f_\mathrm{wc}$) & \cref{sec:battery-manifold,app:battery-manifold}\\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{14.3cm}}{\emph{Phase~2가 읽는 고정된 Phase~1 입력(\code{run\_all.sh}가 다시 돌리지 않음; 형상 변경 후 수동 재실행):}}\\
+\code{phase1/battery/batt\_manifold\_sb2.py} & \code{phase1/battery/batt\_manifold\_sb2.json}(매니폴드 $\Delta p$, $f_\mathrm{wc,tol}$) & \cref{sec:battery-manifold,app:battery-manifold}\\
 \code{phase1/battery/batt\_p150.py}, \code{cfd\_batt\_sb2\_post.py} & 150~kW와 급속 충전 배터리 결과 & \cref{sec:battery-p150,sec:battery-fc}\\
 \code{phase1/inverter/cfd\_module\_post.py}(CFD 케이스 후) & \code{phase1/inverter/cfd\_module.json}($T_j$ 기준값, 코어 $\Delta p$) & \cref{sec:inverter,app:inv-cfd}\\
 \code{phase1/inverter/cfd\_finalists\_matrix.py}, \code{inv\_basis\_check.py}, \code{benchmark\_inverter.py} & \code{cfd\_finalists.json}, \code{inv\_basis\_check.json}, \code{benchmark\_inverter.json} & \cref{sec:inverter}\\
-\code{phase1/inverter\_deprecated/sens\_AE\_fd.py} & \code{sens\_AE\_fd.json}($T_j$ 법칙 지수) & \cref{sec:loads-inv,app:models-inv}\\\bottomrule
+\code{phase1/inverter\_deprecated/sens\_AE\_fd.py}(및 보관된 상관식 스크립트 \code{model.py}, \code{correlations.py}, \code{fd\_conduction.py}, \code{stack.py}) & \code{sens\_AE\_fd.json}($T_j$ 법칙 지수) & \cref{sec:loads-inv,app:inv-select,app:models-inv}\\\bottomrule
 \end{longtable}
 \sloppy
 어떤 설계 변형의 비관 점검은 \code{model\_conservatism as MC}를 불러와 \code{MC.apply\_pessimistic()}을 호출한 뒤 별도 프로세스에서 \code{loop\_model.best(case, T\_amb)}를 실행한다. 두 규칙은 충돌하지 않는다. \code{apply\_pessimistic()}은 \code{loop\_model}의 모듈 수준 모델 \emph{인스턴스}(모터, 인버터, 팩, 칠러, 펌프)를 제자리에서 조정하고 \code{fluids.ac110}을 감싸므로 클래스는 건드리지 않지만, 같은 Python 프로세스의 이후 호출은 모두 비관 모델을 보게 된다. 따라서 안전한 변형 실행은 (1) 새 프로세스를 시작하고, (2) 자신의 매개변수를 인스턴스에 설정하며(예: \code{loop\_model.CH = Chiller(77, 1.0e-3)}), (3) 비관 결과가 필요할 때만 \code{MC.apply\_pessimistic()}을 호출하고, (4) \code{loop\_model.best(case, T\_amb)}를 호출한다.\par
 \fussy
 
-그림은 \code{tools/phase2/total\_design/}의 \code{make\_td\_loop\_fig.py}, \code{make\_td\_pid\_fig.py}(XeLaTeX와 \code{pdftoppm} 필요), \code{make\_separate\_pid\_fig.py}와 \code{tools/phase2/component\_remodel/}의 \code{make\_component\_fit\_figs.py}, \code{make\_family\_figs.py}로 결과 파일에서 다시 생성한다.
+{\sloppy 그림은 \code{tools/phase2/total\_design/}의 \code{make\_td\_loop\_fig.py}, \code{make\_td\_pid\_fig.py}(XeLaTeX와 \code{pdftoppm} 필요), \code{make\_separate\_pid\_fig.py}와 \code{tools/phase2/component\_remodel/}의 \code{make\_component\_fit\_figs.py}, \code{make\_family\_figs.py}로 결과 파일에서 다시 생성한다.\par}
 
 \subsection{구성품 모델의 재맞춤}
 각 구성품 모델은 \code{component\_models.py}의 \code{fit\_*} 함수로 벤치 또는 차량 측정값에 다시 맞출 수 있으며 필요한 측정 항목과 함수 이름은 \cref{app:models-refit}(\cref{tab:models-refit})에 있다.

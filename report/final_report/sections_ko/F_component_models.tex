@@ -109,6 +109,26 @@ $T_j=73.4$~\si{\celsius}. 열 경로는 CFD 기준에서 다이당 $R_{\mathrm{t
 \paragraph{보수성.} 스위칭 에너지는 150~\si{\celsius} 값이다(25~\si{\celsius} 대비 $+3.4$\,\%).
 $R_\mathrm{DS(on)}$은 대표값이다. 최대값($\times1.345$)은 수렴 입구에서 100~kW 발열을 0.844에서 0.95~kW로, $T_j$를
 73.4에서 78.1~\si{\celsius}로 올린다.
+\paragraph{스위칭 주파수 한계.} \cref{sec:inv-loop}의 20~kHz 값과 주파수 한계는 150~kW, 650~V에서 위 절차의 단계 (3)--(4)를
+$f_\mathrm{sw}$를 변수로 하여 푼 것이다. 주어진 입구 온도에서 $R_\mathrm{DS(on)}$과 $T_j$를 위와 같이 반복하고, $T_j$가
+한계에 이르는 $f_\mathrm{sw}$를 1--60~kHz 사이의 이분법으로 찾는다(\code{component\_models.py}, \code{f\_sw\_limit};
+\code{component\_models.json}, \code{inverter.points}, \code{inverter.f\_sw\_limits\_150kW}). 스위칭 항과 회복 항은
+$f_\mathrm{sw}$에 비례하고, 도통 항은 $R_\mathrm{DS(on)}(T_j)$를 통해서만 커진다. 65~\si{\celsius}는 Phase~1 최악 입구,
+32.7~\si{\celsius}는 150~kW 루프 입구이다(\cref{tab:inv-loop}).
+\begin{table}[H]\centering\footnotesize
+\caption{150~kW, 650~V에서 스위칭 주파수에 따른 인버터(typical $R_\mathrm{DS(on)}$; 스위치당 손실, 스위치 6개;
+\code{component\_models.json}).}\label{tab:inv-fsw}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+경우 & $T_\mathrm{in}$ [\si{\celsius}] & $f_\mathrm{sw}$ [kHz] & 도통 / 스위칭 / 회복 [W] & $Q$ [kW] & $Q_\mathrm{die}$ [W] & $T_j$ [\si{\celsius}]\\\midrule
+기준 & 65 & 10 & 153.5 / 124.2 / 15.4 & 1.76 & 97.7 & 140.8\\
+150~\si{\celsius} 목표 & 65 & 12.1 & 161.1 / 150.4 / 18.6 & 1.98 & 110.0 & 150.0\\
+ & 65 & 15 & 172.4 / 186.3 / 23.1 & 2.29 & 127.3 & 162.9\\
+175~\si{\celsius} 소자 최대 & 65 & 17.7 & 183.9 / 219.7 / 27.2 & 2.59 & 143.6 & 175.0\\
+ & 65 & 20 & 194.6 / 248.4 / 30.8 & 2.84 & 157.9 & 185.6\\
+루프 입구 & 32.7 & 20 & 154.2 / 248.4 / 30.8 & 2.60 & 144.5 & 141.6\\
+150~\si{\celsius} 목표, 루프 입구 & 32.7 & 21.9 & 161.1 / 272.5 / 33.8 & 2.80 & 155.8 & 150.0\\\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{배터리 발열, 전압, 열 경로}\label{app:models-batt}
 \paragraph{데이터.} BYD Blade 2.0의 Batemo Cell Explorer 페이지 \cite{batemo_blade2}: 25~\si{\celsius}의 정전력 방전
@@ -160,7 +180,7 @@ $(653.7-607.2)~\mathrm V/(200\times166.1~\mathrm A)=1.40$~m$\Omega$/셀($1.69\ti
 \paragraph{열 경로.} 각 셀은 2~mm 오일 간극 두 개 사이에 있다(셀 50개 한 줄에 간극 51개: 셀 사이 49개와 양 끝의 셀--벽
 간극 하나씩이므로 모든 셀의 두 면이 젖는다): $\mathrm{Nu}=7.54$, $D_h=2g=4$~mm, 35~\si{\celsius}에서
 $h=257$~W\,m$^{-2}$K$^{-1}$, $A=2\times0.429\times0.126~\mathrm m^2\times200=21.6$~m$^2$/팩($UA_\mathrm{film}=hA=5.55$~kW/K).
-실제 면 조건은 균일 벽 온도($\mathrm{Nu}=7.54$)와 균일 열유속($\mathrm{Nu}=8.235$; \cref{sec:battery-manifold}의 정상 간극
+실제 면 조건은 균일 벽 온도($\mathrm{Nu}=7.54$)와 균일 열유속($\mathrm{Nu}=8.235$; \cref{sec:battery-gap}의 정상 간극
 추정과 입구 항을 더해 \cref{app:battery-fd}에서 사용) 사이에 있으며, 과도 모델은 보수적으로 작은 값($h$가 8.4\,\% 낮음)을
 쓴다. 셀 안에서 양면 냉각되는 두께 절반 $t_\mathrm{half}=10$~mm 평판의 균일 체적 발열 $q'''$는 포물선
 $T(y)-T_s=q'''(t_\mathrm{half}^2-y^2)/(2k_\perp)$를 주며, 그 평균은 표면보다 $q'''t_\mathrm{half}^2/(3k_\perp)$, 중심은
@@ -182,13 +202,17 @@ $\times0.828$)은 보수적이지 \emph{않다}. 563~A 초과의 데이터는 �
 Valeo는 냉각유 측 데이터를 공개하지 않는다): 유로 길이 0.105~m와 폭 0.050~m(외형 안에서 가정), 0.4~mm Al 판
 ($k_\mathrm{pl}=200$~W\,m$^{-1}$K$^{-1}$), 셰브론 각 $\phi=60^\circ$(주 유동 축에서 측정), 면적 확대 1.17, 포트 16~mm. 판 두께,
 각도, 면적 확대, 포트 크기, $k_\mathrm{pl}$은 우리가 가정한 값이다(Valeo 명시값이 아님). (2) 오일 측은 Martin \cite{martin1996}의
-$\mathrm{Nu}=0.122\,\mathrm{Pr}^{1/3}(\xi\,\mathrm{Re}^2\sin2\phi)^{0.374}$(점도비 계수 $(\mu/\mu_w)^{1/6}$는 생략. 오일이 $T_\mathrm{evap}=0$--5~\si{\celsius}를 향해 냉각되어 $\mu_w>\mu$, $(\mu/\mu_w)^{1/6}<1$이므로 이 생략은 비보수적이며 사이징점에서 $Q_\mathrm{max}$를 $4.1$--$4.9$\,\% 과대 예측한다, \cref{sec:error}; 비관 용량 계수 $\times0.8$이 이를 포괄), $D_h=2B/1.17$, Hagen--Martin 마찰 계수 $1/\sqrt{\xi}=\cos\phi/\sqrt{0.18\tan\phi+0.36\sin\phi+\xi_0/\cos\phi}+(1-\cos\phi)/\sqrt{3.8\,\xi_1}$($\mathrm{Re}<2000$에서 $\xi_0=64/\mathrm{Re}$, $\xi_1=597/\mathrm{Re}+3.85$; $\mathrm{Re}\ge2000$에서 $\xi_0=(1.8\log_{10}\mathrm{Re}-1.5)^{-2}$, $\xi_1=39/\mathrm{Re}^{0.289}$); 냉매 측
-$h=3000$~W\,m$^{-2}$K$^{-1}$(가정). (3) 판이 $N$개이면 냉각유는 간극 $B$의 채널 $n_\mathrm{ch}=\lfloor(N-1)/2\rfloor$개를 쓴다:
+$\mathrm{Nu}=0.122\,\mathrm{Pr}^{1/3}(\xi\,\mathrm{Re}^2\sin2\phi)^{0.374}$(점도비 계수 $(\mu/\mu_w)^{1/6}$는 생략. 오일이 $T_\mathrm{evap}=0$--5~\si{\celsius}를 향해 냉각되어 $\mu_w>\mu$, $(\mu/\mu_w)^{1/6}<1$이므로 이 생략은 비보수적이며 사이징점에서 $Q_\mathrm{max}$를 $4.1$--$4.9$\,\% 과대 예측한다, \cref{sec:error}; 비관 용량 계수 $\times0.8$이 이를 포괄), $D_h=2B/1.17$, Hagen--Martin 마찰 계수
 \begin{equation*}
-u=\frac{\dot V}{n_\mathrm{ch}WB},\quad A=2n_\mathrm{ch}LW\cdot1.17,\quad
-UA=\frac{A}{1/h+t_\mathrm{pl}/k_\mathrm{pl}+1/h_\mathrm{ref}},\quad
-\varepsilon=1-e^{-UA/C},\quad Q=\varepsilon C(T_\mathrm{in}-T_\mathrm{evap}),
+\frac{1}{\sqrt{\xi}}=\frac{\cos\phi}{\sqrt{0.18\tan\phi+0.36\sin\phi+\xi_0/\cos\phi}}+\frac{1-\cos\phi}{\sqrt{3.8\,\xi_1}}
 \end{equation*}
+($\mathrm{Re}<2000$에서 $\xi_0=64/\mathrm{Re}$, $\xi_1=597/\mathrm{Re}+3.85$; $\mathrm{Re}\ge2000$에서 $\xi_0=(1.8\log_{10}\mathrm{Re}-1.5)^{-2}$, $\xi_1=39/\mathrm{Re}^{0.289}$); 냉매 측
+$h=3000$~W\,m$^{-2}$K$^{-1}$(가정). (3) 판이 $N$개이면 냉각유는 간극 $B$의 채널 $n_\mathrm{ch}=\lfloor(N-1)/2\rfloor$개를 쓴다:
+\begin{gather*}
+u=\frac{\dot V}{n_\mathrm{ch}WB},\quad A=2n_\mathrm{ch}LW\cdot1.17,\quad
+UA=\frac{A}{1/h+t_\mathrm{pl}/k_\mathrm{pl}+1/h_\mathrm{ref}},\\
+\varepsilon=1-e^{-UA/C},\quad Q=\varepsilon C(T_\mathrm{in}-T_\mathrm{evap}),
+\end{gather*}
 \begin{equation*}
 \Delta p=\xi\frac{L}{D_h}\frac{\rho u^2}{2}+1.5\frac{\rho u_\mathrm{port}^2}{2},\qquad u_\mathrm{port}=\frac{\dot V}{\pi D_\mathrm{port}^2/4}
 \end{equation*}
@@ -200,7 +224,7 @@ UA=\frac{A}{1/h+t_\mathrm{pl}/k_\mathrm{pl}+1/h_\mathrm{ref}},\quad
 Valeo 수치가 아니다. 따라서 0.60~mm 간극은 공개값이 아니라 모델이 추정한 값이다. 물--글리콜 물성은 일정한
 65~\si{\celsius} 값(\code{calc/fluids.py})이므로 35~\si{\celsius} 정격 입구에서 점도가 약 2배 과소 평가된다: 보정된 간극은
 작은 쪽으로, AC-110 $\Delta p$는 높은 쪽으로 나온다. 온도 의존 물--글리콜 물성으로 다시 보정하지는 않았다(B16이 Valeo에
-AC-110 정격을 요청). 등급(D81)은 6.5~kW AC-110 요구를 만족하는 가장 작은 정격(11~kW)보다 한 단계 위이다. 루프는
+AC-110 정격을 요청). 등급(D81)은 6.5~kW AC-110 요구를 만족하는 가장 작은 정격(11~kW)보다 한 단계 위이다. 이 6.5~kW는 프로토타입 칠러 사양(D68)으로, 프로토타입 사이징점(6.0~L/min, 입구 50.4~\si{\celsius}, $T_\mathrm{evap}=5$~\si{\celsius})에서 평가한 값이다. 이 점에서 9, 10, 11, 12~kW 등급은 AC-110에서 각각 5.57, 6.08, 6.51, 6.87~kW를 낸다(\code{component\_models.py} docstring). 즉 현재 루프의 열부하가 아니다. 현재 사이징점 칠러 부하 7.59~kW(\cref{tab:worked})에 대해서는 등급 선택을 직접 확인한다. 루프에 쓰는 1.0~mm, 77판 팩은 $T_\mathrm{evap}=0$~\si{\celsius}에서 $Q_\mathrm{max}=8.66$~kW로 14.2\,\% 여유를 준다(\cref{tab:worked}). 루프는
 용량이 같은(사이징점에서 AC-110 용량이 같은) 1.0~mm, 77판 팩을 쓴다(\code{calc/phase2/total\_design/open\_items\_model.py}; D98; 판 간극별 비교는 \cref{tab:gap}).
 (5) 압축기: $\mathrm{COP}=\eta_{II}\,T_\mathrm{evap}/(T_c-T_\mathrm{evap})$(온도는 K), 응축 온도
 $T_c=T_\mathrm{amb}+15$~K(\cref{eq:chiller-model}). 15~K 응축기 접근 온도차와 COP 두 점(외기 25에서 3.5,
@@ -222,7 +246,9 @@ $T_\mathrm{evap}=5$~\si{\celsius})에 대해 모델 COP는 20, 30,
 입구)에서 203점, 명시 허용차 $\pm5$\,\%; 정격 팬 풍량 910, 1338, 2052, 2284, 3581, 5020~m$^3$/h. 카탈로그는 시험 오일을
 밝히지 않으므로 30~cSt(선도의 $\Delta p$ 기준이 30~mm$^2$/s)와 일반 광유 값 870~kg\,m$^{-3}$, 1900~J\,kg$^{-1}$K$^{-1}$,
 $k=0.13$~W\,m$^{-1}$K$^{-1}$를 가정한다. OK-ELD~4.5 곡선은 10.8~L/min에서 시작하므로 그 아래의 모든 루프 유량(8~L/min
-사이징점 포함)은 계열 맞춤을 통한 외삽이다.
+사이징점 포함)은 계열 맞춤을 통한 외삽이다. 이 부록은 라디에이터 $UA$만 모델링한다. 루프의 오일 측 압력 강하 법칙
+$\Delta p_\mathrm{rad}=\SI{5}{kPa}\cdot V_m/\SI{10}{L/min}$은 같은 카탈로그의 $\Delta p$ 차트와 점도 계수에서 읽었으며,
+그 유도는 \cref{app:sys-smallparts}에 있다.
 \paragraph{모델이 필요한 이유.} 루프에는 6--12~L/min의 AC-110에서의 라디에이터 $UA$가 필요하지만 카탈로그는 각 크기의
 용량을 시험 오일로 더 높은 유량에서만 준다. 오일 측 저항과 공기 측 저항을 분리해야 다른 오일과 낮은 유량으로 옮길 수
 있다. 한 크기만으로는 둘을 분리할 수 없으므로(곡선의 유량 범위가 너무 짧다) 오일 측 유로 형식이 같다는 가정 아래 여섯

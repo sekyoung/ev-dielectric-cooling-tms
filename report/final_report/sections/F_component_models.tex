@@ -115,6 +115,27 @@ CFD reference ($UA=23.3$~W/K for 18 dies) and 0.73--0.76~K/W in the loop cases.
 \paragraph{Conservatism.} Switching energies are the 150~\si{\celsius} values ($+3.4$\,\% over 25~\si{\celsius}).
 $R_\mathrm{DS(on)}$ is typical: the maximum ($\times1.345$) raises the 100~kW heat at the converged inlet from 0.844 to 0.95~kW and $T_j$ from
 73.4 to 78.1~\si{\celsius}.
+\paragraph{Switching-frequency limits.} The 20~kHz values and the frequency limits of \cref{sec:inv-loop} use procedure
+steps (3)--(4) above at 150~kW and 650~V, with $f_\mathrm{sw}$ as the variable: for a given inlet, $R_\mathrm{DS(on)}$ and
+$T_j$ are iterated as above, and the $f_\mathrm{sw}$ at which $T_j$ reaches the limit is found by bisection between 1 and
+60~kHz (\code{component\_models.py}, \code{f\_sw\_limit}; \code{component\_models.json}, \code{inverter.points},
+\code{inverter.f\_sw\_limits\_150kW}). The switching and recovery terms are proportional to $f_\mathrm{sw}$; the conduction
+term grows only through $R_\mathrm{DS(on)}(T_j)$. 65~\si{\celsius} is the Phase~1 worst-case inlet, 32.7~\si{\celsius} the
+150~kW loop inlet (\cref{tab:inv-loop}).
+\begin{table}[H]\centering\footnotesize
+\caption{Inverter at 150~kW, 650~V against switching frequency (typical $R_\mathrm{DS(on)}$; loss per switch, six switches;
+\code{component\_models.json}).}\label{tab:inv-fsw}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Case & $T_\mathrm{in}$ [\si{\celsius}] & $f_\mathrm{sw}$ [kHz] & cond.\ / sw.\ / rec.\ [W] & $Q$ [kW] & $Q_\mathrm{die}$ [W] & $T_j$ [\si{\celsius}]\\\midrule
+Baseline & 65 & 10 & 153.5 / 124.2 / 15.4 & 1.76 & 97.7 & 140.8\\
+150~\si{\celsius} target & 65 & 12.1 & 161.1 / 150.4 / 18.6 & 1.98 & 110.0 & 150.0\\
+ & 65 & 15 & 172.4 / 186.3 / 23.1 & 2.29 & 127.3 & 162.9\\
+175~\si{\celsius} device maximum & 65 & 17.7 & 183.9 / 219.7 / 27.2 & 2.59 & 143.6 & 175.0\\
+ & 65 & 20 & 194.6 / 248.4 / 30.8 & 2.84 & 157.9 & 185.6\\
+Loop inlet & 32.7 & 20 & 154.2 / 248.4 / 30.8 & 2.60 & 144.5 & 141.6\\
+150~\si{\celsius} target, loop inlet & 32.7 & 21.9 & 161.1 / 272.5 / 33.8 & 2.80 & 155.8 & 150.0\\\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Battery heat, voltage and thermal path}\label{app:models-batt}
 \paragraph{Data.} Batemo Cell Explorer page of the BYD Blade 2.0 \cite{batemo_blade2}: 13 constant-power discharges at
@@ -169,7 +190,7 @@ Stage~2 refit constrained to the Stage~1 heat was not made.
 and one cell-to-wall gap at each end, so every cell has two wetted faces): $\mathrm{Nu}=7.54$, $D_h=2g=4$~mm,
 $h=257$~W\,m$^{-2}$K$^{-1}$ at 35~\si{\celsius}, $A=2\times0.429\times0.126~\mathrm m^2\times200=21.6$~m$^2$ per pack
 ($UA_\mathrm{film}=hA=5.55$~kW/K). The real face condition lies between uniform wall temperature ($\mathrm{Nu}=7.54$) and
-uniform heat flux ($\mathrm{Nu}=8.235$, used for the steady gap estimate in \cref{sec:battery-manifold} and, with the entry
+uniform heat flux ($\mathrm{Nu}=8.235$, used for the steady gap estimate in \cref{sec:battery-gap} and, with the entry
 term, in \cref{app:battery-fd}); the transient models take the lower value, 8.4\,\% lower $h$, as the conservative choice.
 In the cell, uniform volumetric heat $q'''$ in a slab of half thickness $t_\mathrm{half}=10$~mm cooled on both faces gives
 the parabola $T(y)-T_s=q'''(t_\mathrm{half}^2-y^2)/(2k_\perp)$; its mean lies $q'''t_\mathrm{half}^2/(3k_\perp)$ and its
@@ -192,13 +213,17 @@ part report; Valeo publishes no coolant-side data): flow length 0.105~m and widt
 0.4~mm Al plate ($k_\mathrm{pl}=200$~W\,m$^{-1}$K$^{-1}$), chevron angle $\phi=60^\circ$ (measured from the main flow axis),
 area enlargement 1.17, ports 16~mm; plate thickness, angle, enlargement, port size and $k_\mathrm{pl}$ are our assumed
 values (not stated by Valeo). (2) Oil side after Martin \cite{martin1996},
-$\mathrm{Nu}=0.122\,\mathrm{Pr}^{1/3}(\xi\,\mathrm{Re}^2\sin2\phi)^{0.374}$ (viscosity-ratio factor $(\mu/\mu_w)^{1/6}$ omitted, which is non-conservative here because the oil is cooled toward $T_\mathrm{evap}=0$--5~\si{\celsius}, so $\mu_w>\mu$ and $(\mu/\mu_w)^{1/6}<1$, over-predicting $Q_\mathrm{max}$ by $4.1$--$4.9$\,\% at the sizing point, \cref{sec:error}; covered by the pessimistic $\times0.8$ capacity factor), $D_h=2B/1.17$, with Hagen--Martin friction factor $1/\sqrt{\xi}=\cos\phi/\sqrt{0.18\tan\phi+0.36\sin\phi+\xi_0/\cos\phi}+(1-\cos\phi)/\sqrt{3.8\,\xi_1}$ ($\xi_0=64/\mathrm{Re}$, $\xi_1=597/\mathrm{Re}+3.85$ for $\mathrm{Re}<2000$; $\xi_0=(1.8\log_{10}\mathrm{Re}-1.5)^{-2}$, $\xi_1=39/\mathrm{Re}^{0.289}$ for $\mathrm{Re}\ge2000$); refrigerant side
-$h=3000$~W\,m$^{-2}$K$^{-1}$ (assumed). (3) With $N$ plates the coolant uses $n_\mathrm{ch}=\lfloor(N-1)/2\rfloor$ channels of gap $B$:
+$\mathrm{Nu}=0.122\,\mathrm{Pr}^{1/3}(\xi\,\mathrm{Re}^2\sin2\phi)^{0.374}$ (viscosity-ratio factor $(\mu/\mu_w)^{1/6}$ omitted, which is non-conservative here because the oil is cooled toward $T_\mathrm{evap}=0$--5~\si{\celsius}, so $\mu_w>\mu$ and $(\mu/\mu_w)^{1/6}<1$, over-predicting $Q_\mathrm{max}$ by $4.1$--$4.9$\,\% at the sizing point, \cref{sec:error}; covered by the pessimistic $\times0.8$ capacity factor), $D_h=2B/1.17$, with the Hagen--Martin friction factor
 \begin{equation*}
-u=\frac{\dot V}{n_\mathrm{ch}WB},\quad A=2n_\mathrm{ch}LW\cdot1.17,\quad
-UA=\frac{A}{1/h+t_\mathrm{pl}/k_\mathrm{pl}+1/h_\mathrm{ref}},\quad
-\varepsilon=1-e^{-UA/C},\quad Q=\varepsilon C(T_\mathrm{in}-T_\mathrm{evap}),
+\frac{1}{\sqrt{\xi}}=\frac{\cos\phi}{\sqrt{0.18\tan\phi+0.36\sin\phi+\xi_0/\cos\phi}}+\frac{1-\cos\phi}{\sqrt{3.8\,\xi_1}}
 \end{equation*}
+($\xi_0=64/\mathrm{Re}$, $\xi_1=597/\mathrm{Re}+3.85$ for $\mathrm{Re}<2000$; $\xi_0=(1.8\log_{10}\mathrm{Re}-1.5)^{-2}$, $\xi_1=39/\mathrm{Re}^{0.289}$ for $\mathrm{Re}\ge2000$); refrigerant side
+$h=3000$~W\,m$^{-2}$K$^{-1}$ (assumed). (3) With $N$ plates the coolant uses $n_\mathrm{ch}=\lfloor(N-1)/2\rfloor$ channels of gap $B$:
+\begin{gather*}
+u=\frac{\dot V}{n_\mathrm{ch}WB},\quad A=2n_\mathrm{ch}LW\cdot1.17,\quad
+UA=\frac{A}{1/h+t_\mathrm{pl}/k_\mathrm{pl}+1/h_\mathrm{ref}},\\
+\varepsilon=1-e^{-UA/C},\quad Q=\varepsilon C(T_\mathrm{in}-T_\mathrm{evap}),
+\end{gather*}
 \begin{equation*}
 \Delta p=\xi\frac{L}{D_h}\frac{\rho u^2}{2}+1.5\frac{\rho u_\mathrm{port}^2}{2},\qquad u_\mathrm{port}=\frac{\dot V}{\pi D_\mathrm{port}^2/4}
 \end{equation*}
@@ -212,7 +237,12 @@ therefore inferred by the model, not published. The water--glycol properties are
 (\code{calc/fluids.py}), so at the 35~\si{\celsius} rating inlet the viscosity is understated about twofold: the calibrated
 gap comes out on the small side and the AC-110 $\Delta p$ on the high side; a recalibration with temperature-dependent
 water--glycol properties was not made (B16 asks Valeo for the AC-110 rating). The class (D81) is one above the smallest
-rating that meets the 6.5~kW AC-110 requirement (11~kW). The loop uses the
+rating that meets the 6.5~kW AC-110 requirement (11~kW). That 6.5~kW is the prototype chiller specification (D68), evaluated
+at the prototype sizing point (6.0~L/min, 50.4~\si{\celsius} inlet, $T_\mathrm{evap}=5$~\si{\celsius}), where the 9, 10, 11
+and 12~kW classes give 5.57, 6.08, 6.51 and 6.87~kW in AC-110 (\code{component\_models.py} docstring); it is not the duty of
+the present loop. Against the present sizing-point duty of 7.59~kW (\cref{tab:worked}) the class choice is checked directly:
+the 1.0~mm, 77-plate pack used in the loop gives $Q_\mathrm{max}=8.66$~kW at $T_\mathrm{evap}=0$~\si{\celsius}, a 14.2\,\%
+margin (\cref{tab:worked}). The loop uses the
 equal-capacity 1.0~mm, 77-plate pack (equal AC-110 capacity at the sizing point; \code{calc/phase2/total\_design/open\_items\_model.py}; D98; comparison across plate gaps in \cref{tab:gap}).
 (5) Compressor: $\mathrm{COP}=\eta_{II}\,T_\mathrm{evap}/(T_c-T_\mathrm{evap})$ with temperatures in K and condensing temperature
 $T_c=T_\mathrm{amb}+15$~K (\cref{eq:chiller-model}). The 15~K condenser approach and the two COP points (3.5 at 25 and 2.5
@@ -236,7 +266,9 @@ at $\Delta T=40$~K (oil inlet minus air inlet), stated tolerance $\pm5$\,\%; rat
 and 5020~m$^3$/h. The catalogue does not state the test oil; we assume 30~cSt (the chart's $\Delta p$ basis is
 30~mm$^2$/s) and typical mineral-oil values 870~kg\,m$^{-3}$, 1900~J\,kg$^{-1}$K$^{-1}$, $k=0.13$~W\,m$^{-1}$K$^{-1}$.
 The OK-ELD~4.5 curve starts at 10.8~L/min, so all loop flows below it (the 8~L/min sizing point included) are
-extrapolated through the family fit.
+extrapolated through the family fit. This appendix models only the radiator $UA$; the oil-side pressure-drop law of the
+loop, $\Delta p_\mathrm{rad}=\SI{5}{kPa}\cdot V_m/\SI{10}{L/min}$, is read from the same catalogue's $\Delta p$ chart and its
+viscosity factor, and its derivation is in \cref{app:sys-smallparts}.
 \paragraph{Why a model.} The loop needs the radiator $UA$ in AC-110 at 6--12~L/min, whereas the catalogue gives the duty
 of each size in its test oil at higher flows. Separating the oil-side from the air-side resistance is what allows the move
 to another oil and to lower flow; one size alone cannot separate them (its curve covers too short a flow range), so all

@@ -35,6 +35,13 @@ and not subtracted); and the flow is $Q_\mathrm{rem}/(\rho c_p\cdot\SI{5}{K})$ w
 of 0.65~m$\Omega$, which we could not verify. The cell model of \cref{app:models-batt} gives 33.3~kW at 30~\si{\celsius};
 both extrapolate beyond the measured 563~A, and neither has charge-direction data, so the fast-charge CFD below keeps
 71.3~kW as a high-heat bound (about twice the model) rather than a best estimate.
+\emph{LMFP tier (sensitivity).} The second data set quoted in \cref{sec:battery} is the same Blade~2.0 cell (capacity,
+mass and per-cell heat of \cref{tab:bat-screen}) with the voltages of a marketed LMFP tier, 3.80~V nominal, 4.30~V maximum
+and 2.50~V cut-off, as entered in \code{calc/phase1/battery/fastcharge\_cells.py}; no source document for that tier is in
+the record. $N_s=\min[\mathrm{round}(650/3.80),\lfloor775/4.30\rfloor]=171$ in series, one string (171S1P, 649.8~V nominal,
+735.3~V maximum, 89.67~kWh), $171\times\SI{2.48}{kg}=\SI{424.1}{kg}$ and $171\times\SI{356.5}{W}=\SI{60.96}{kW}$ at 4.8\,C
+(\code{results/phase1/battery/fastcharge\_cells.json}, \code{sensitivity\_short\_blade2\_lmfp\_3p8V}). Fewer cells at the
+same cell heat give less pack heat, so the 200S1P set is the conservative one and is used throughout.
 
 \begin{table}[H]\centering\footnotesize
 \caption{Screening of candidate cells (constant-resistance heat basis).}\label{tab:bat-screen}
@@ -125,22 +132,22 @@ layouts, 4 type pairs, 23 header pairs, 12 slots), of which \num{4339} solved at
 others failed in the root finder and were dropped). Header coolant volume:
 $V_h=2N_rn\,p_ga^2+2N_rp_rA^2$ ($a$, $A$: row and main header sides).
 \item Worst-case check: the weakest gap is given $g-\SI{0.2}{mm}$ and slot width $b-\SI{0.05}{mm}$ at its local pressure
-difference; its flow fraction is $f_{\mathrm{wc}}$, from
+difference; its flow fraction is $f_{\mathrm{wc,tol}}$ (deterministic worst-case tolerance value; the Monte Carlo 5th-percentile value used in the cell-core check is $f_{\mathrm{p5}}$, \cref{sec:battery-manifold}), from
 $\Delta p_{\mathrm{br}}(q;\,g-\SI{0.2}{mm},\,b-\SI{0.05}{mm})=\Delta p_{\mathrm{br}}(f_{\min}\bar q;\,g,\,b)$ with
 $\bar q=Q/(N_rn)$.
-\item Feasible (\num{1297}): $f_{\mathrm{wc},10}\ge0.868$ and $\Delta p_{10}\le\SI{1}{kPa}$ at \SI{10}{L/min};
-$f_{\mathrm{wc},120}\ge0.900$ at \SI{120}{L/min}. The value $0.868=\Delta T_{\mathrm{rise}}/(\Delta T_{\mathrm{rise}}+0.5)$
+\item Feasible (\num{1297}): $f_{\mathrm{wc,tol},10}\ge0.868$ and $\Delta p_{10}\le\SI{1}{kPa}$ at \SI{10}{L/min};
+$f_{\mathrm{wc,tol},120}\ge0.900$ at \SI{120}{L/min}. The value $0.868=\Delta T_{\mathrm{rise}}/(\Delta T_{\mathrm{rise}}+0.5)$
 with $\Delta T_{\mathrm{rise}}=\SI{3.29}{K}$, i.e.\ the weakest gap may run at most 0.5~K hotter than the mean oil rise
 (a gap at fraction $f$ of the mean flow has the rise $\Delta T_\mathrm{rise}/f$). The 0.5~K is a chosen uniformity budget;
 no derivation of it is recorded. This is the selection-time basis (\SI{969}{W} at
 \SI{10}{L/min}). At the current \SI{55}{\kilo\watt} heat of \SI{1.42}{kW} the rise at \SI{10}{L/min} is \SI{4.8}{K} and the
-same rule needs $f_{\mathrm{wc},10}\ge0.906$: the selected design (0.897) gives a worst-case excess of \SI{0.55}{K}, slightly
-over the \SI{0.5}{K} criterion (at the loop battery flow of \SI{18}{L/min}, rise \SI{2.7}{K} and Monte Carlo $f_{\mathrm{wc}}=0.923$, \SI{0.22}{K}); the design is kept.
+same rule needs $f_{\mathrm{wc,tol},10}\ge0.906$: the selected design (0.897) gives a worst-case excess of \SI{0.55}{K}, slightly
+over the \SI{0.5}{K} criterion (at the loop battery flow of \SI{18}{L/min}, rise \SI{2.7}{K} and Monte Carlo $f_{\mathrm{p5}}=0.923$, \SI{0.22}{K}); the design is kept.
 \item Pareto front (24 designs), two objectives, both minimised: $V_h$ and $\Delta p_{120}$ (feasible designs sorted by
-$V_h$, one kept if it lowers $\Delta p_{120}$ by more than \SI{1}{Pa}). $f_{\mathrm{wc}}$ is a feasibility limit, not an
+$V_h$, one kept if it lowers $\Delta p_{120}$ by more than \SI{1}{Pa}). $f_{\mathrm{wc,tol}}$ is a feasibility limit, not an
 objective.
-\item Choice rule: $N_r\in\{4,5\}$ (exact 200 cells), U-type pack, $f_{\mathrm{wc},10}\ge0.878$,
-$f_{\mathrm{wc},120}\ge0.91$, pump power at \SI{120}{L/min} (50\,\% efficiency) $\le\SI{100}{W}$, minimum header volume.
+\item Choice rule: $N_r\in\{4,5\}$ (exact 200 cells), U-type pack, $f_{\mathrm{wc,tol},10}\ge0.878$,
+$f_{\mathrm{wc,tol},120}\ge0.91$, pump power at \SI{120}{L/min} (50\,\% efficiency) $\le\SI{100}{W}$, minimum header volume.
 The two flow limits are the feasibility floors plus a margin of 0.01 (0.868 + 0.01, 0.900 + 0.01;
 \code{batt\_manifold\_sb2.py}); the 100~W cap at an assumed 50\,\% pump efficiency is the same as $\Delta p_{120}\le\SI{25}{kPa}$.
 These margins and caps are design choices, not derived. 120~L/min is the fast-charge flow assumed for the charger-side
@@ -164,7 +171,7 @@ $6\times34$ & $4\times33$, $2\times34$ & $0.75\times2.74$ & 2.06 & too long, une
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccccccc@{}}\toprule
-Design & layout, type & $a/A$ [mm] & slot [mm] & header [L] & $f_{\min}$($f_{\mathrm{wc}}$) 10 & $\Delta p_{10}$ [Pa] & $f_{\min}$($f_{\mathrm{wc}}$) 120 & $\Delta p_{120}$ [kPa]\\\midrule
+Design & layout, type & $a/A$ [mm] & slot [mm] & header [L] & $f_{\min}$($f_{\mathrm{wc,tol}}$) 10 & $\Delta p_{10}$ [Pa] & $f_{\min}$($f_{\mathrm{wc,tol}}$) 120 & $\Delta p_{120}$ [kPa]\\\midrule
 Best without slot (fails) & $6\times34$ Z/U & 30/50 & none & 21.76 & 0.446 (0.325) & 16 & 0.377 (0.275) & 0.59\\
 Tight slot & $4\times51$ Z/U & 15/30 & $1.5\times1.0$ & 5.30 & 0.937 (0.902) & 650 & 0.967 (0.934) & 58.3\\
 Minimum volume & $3\times68$ Z/U & 15/25 & $1.5\times1.0$ & 3.73 & 0.905 (0.871) & 812 & 0.946 (0.914) & 68.1\\
@@ -176,11 +183,11 @@ Low $\Delta p$ & $3\times68$ Z/U & 25/40 & $2.0\times2.0$ & 9.99 & 0.905 (0.871)
 
 Going from the $1.5\times1.0$ to the $1.5\times1.5$~mm slot cuts $\Delta p_{120}$ by 58\,\% (the slot loss grows as $q^2$;
 at \SI{120}{L/min} it supplies about \SI{24}{kPa} of the \SI{24.7}{kPa}). At \SI{80}{L/min} the selected design gives
-\SI{11.2}{kPa} (\SI{29.8}{W}) and $f_{\mathrm{wc}}=0.935$. The Z/Z variant is the alternative if opposite-corner ports are
-acceptable.
+\SI{11.2}{kPa} (\SI{29.8}{W}) and $f_{\mathrm{wc,tol}}=0.935$. The Z/Z variant is the alternative if opposite-corner ports are
+acceptable; it lies outside the choice rule (Z-type pack, and $f_{\mathrm{wc,tol},120}=0.904$ meets the 0.900 feasibility floor but not the 0.91 choice margin).
 
 \paragraph{Changes for dual-mode operation.} The earlier optimisation (\code{batt\_manifold.py}, SDI pack) had the drive
-case only (\SI{10}{L/min}, $f_{\mathrm{wc}}\ge0.898$ for a \SI{4.41}{K} rise, minimum $V_h$). For the selected cell,
+case only (\SI{10}{L/min}, $f_{\mathrm{wc,tol}}\ge0.898$ for a \SI{4.41}{K} rise, minimum $V_h$). For the selected cell,
 \code{batt\_manifold\_sb2.py} adds the \SI{120}{L/min} fast-charge constraint, replaces the friction switch by
 \cref{eq:bat-blend}, extends the grid to taller slots and larger headers, and moves the drive floor to 0.868 (rise
 \SI{3.29}{K}). A drive-only optimum would use $1.5\times\SI{1.0}{mm}$ slots, which cost \SI{58.3}{kPa} at fast charge.
@@ -241,6 +248,32 @@ $\pm\SI{0.03}{mm}$ & 100 / 100\,\% & 0.901/0.920/0.935 & 235/275/332 & 0.940/0.9
 $\pm\SI{0.05}{mm}$ & 100 / 100\,\% & 0.889/0.908/0.924 & 235/275/332 & 0.928/0.944/0.954 & 19.8/25.7/33.9\\
 \bottomrule\end{tabular}
 \end{table}
+
+\subsection{Benchmark against a typical cold plate}\label{app:battery-bench}
+\Cref{tab:bat-bench} is computed by \code{calc/phase1/battery/benchmark\_battery.py} $\to$
+\code{results/phase1/battery/benchmark\_battery.json} on the cold-plate metrics of \cite{boyd2022}, all at the cooled
+surface: $\varepsilon=(T_\mathrm{out}-T_\mathrm{in})/(T_\mathrm{surf,max}-T_\mathrm{in})$,
+$R=(T_\mathrm{surf,max}-T_\mathrm{in})/Q$, spread $=T_\mathrm{surf,max}-T_\mathrm{surf,min}$ and cooling power $\Delta p\dot V$;
+for our cases also the hottest cell core above the inlet.
+\begin{itemize}\itemsep0pt
+\item Drive, 55~kW (steady): $Q=\SI{1424}{W}$ is the 55~kW, 25~\si{\celsius} battery heat of \code{loop\_model.json}
+(\code{cont\_25}), AC-110 at 10~L/min and 30~\si{\celsius}. The oil rise is $Q/C$; the face and core steps are scaled
+linearly in $Q$ from the 969~W manifold point (laminar gaps at fixed flow, same split): hottest face
+$=30+(33.67-30)\,Q/\SI{969}{W}$; the coldest face is the inlet temperature plus the 1-D gap-inlet wall step, so the
+5.2~K spread is an estimate, not a CFD value. $\Delta p=\SI{268.6}{Pa}$ includes manifold and slots (gaps alone
+\SI{3.06}{Pa}). Cooled area $A=200\times2\times0.429\times\SI{0.126}{m}=\SI{21.6}{m^2}$.
+\item Fast charge, 4.8\,C: both rows are the 600~s transient CFD at $t=\SI{600}{s}$ (\cref{app:battery-cfd}), 120~L/min,
+30~\si{\celsius}, worst-gap flow fraction 0.955. $Q$ is the heat entering the coolant at that instant, scaled to the pack
+(58\,860~W immersion, 22\,980~W cold plate, of 71.3~kW generated; the rest is stored in the cells), so $\varepsilon$ and
+$R$ are instantaneous values. $\Delta p$: immersion 24.7~kPa with manifold and slots (gaps alone 35~Pa, 0.07~W); cold plate
+6.93~kPa, channels only. The surface minimum was not sampled in the transient runs, so no spread is given.
+\item Boyd plates: 1000~W on $A=\SI{0.25}{m^2}$; $R=\SI{7.0e-3}{K/W}$ from the paper's own $T_\mathrm{max}$ and $Q$ (it
+prints 0.07, inconsistent with them).
+\end{itemize}
+$R$ is a whole-component value and is not normalised by area. Per unit cooled area, $R''=RA$ is
+$1.75\times10^{-3}$~m$^2$K/W for the Boyd plate, $8.2\times10^{-2}$ for our immersion at 55~kW,
+$8.9\times10^{-3}$ for immersion and $2.3\times10^{-3}$ for our cold plate ($A=200\times0.429\times\SI{0.020}{m}=\SI{1.72}{m^2}$) at 4.8\,C:
+the immersion pack's lower $R$ comes from its 86 times larger wetted area, not from a better film per unit area.
 
 \subsection{Results carried over from the superseded SDI baseline}\label{app:battery-carry}
 
@@ -555,7 +588,11 @@ the 3-D fast-charge cases against the 52 and \SI{65}{\degreeCelsius} values.}\la
 
 The planar slice keeps a shallow mid-row flow minimum (gap~24), whereas the 3-D network at \SI{120}{L/min}, with header
 Reynolds numbers in the transition range, puts the minimum at gap~1; both spreads are small because the slots dominate.
-The agreement shows that the header equations are consistent with a resolved laminar flow; however, the $+10.9$\,\% total pressure-drop overshoot of the network (21.90 against 19.75\,kPa) remains unexplained despite matching the gap flow fractions to 0.08\,\%, and this planar check says nothing about transitional or three-dimensional header losses.
+The agreement shows that the header equations are consistent with a resolved laminar flow; however, the $+10.9$\,\% total pressure-drop overshoot of the network (21.90 against 19.75\,kPa) remains unexplained despite matching the gap flow fractions to 0.08\,\%, and this planar check says nothing about transitional or three-dimensional header losses. The CFD value is also below the drop that the imposed porous zone alone gives at the mean gap velocity
+($u=\SI{1.1655e-6}{m^3/s}/(51\,g\cdot\SI{1}{mm})=\SI{0.0114}{m/s}$: $\rho(\nu d+fu/2)uL_p=0.47+20.69=\SI{21.16}{kPa}$), so the
+19.75~kPa reading (iteration 300) is not consistent with the slot law it imposes; the cause was not traced, and a reading
+at iteration 323 was not recorded. The planar header height $a_2=\SI{5}{mm}$ is the record's set-up value; the reason for it
+is not recorded.
 
 \subsubsection{Cross-checks between the models}
 At \SI{600}{s} with a \SI{30}{\degreeCelsius} inlet (both starting at \SI{30}{\degreeCelsius}), the 3-D gap CFD and the 2-D transient model give core maxima of 63.9 and \SI{61.2}{\degreeCelsius}

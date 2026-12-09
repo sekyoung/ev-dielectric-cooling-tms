@@ -65,7 +65,13 @@ F-2 (selected) & 2.5 & 4 & 0.5$\to$0.8 & 1.02 & met\\\bottomrule
 \begin{figure}[H]\centering
 \includegraphics[width=\textwidth]{fig2_candidates.png}
 \caption{Candidate concepts of the first stage (section through one die column). Red tags mark the flow-critical
-passages subject to the 1\,mm rule. A--D on the DBC package, E2--E7 and F on package E.}\label{fig:inv-cands}
+passages subject to the 1\,mm rule. A--D on the DBC package, E2--E7 and F on package E. Panel F shows the end-fed feed (\code{par}); the slot-fed
+\code{jetc} is drawn in \cref{fig:inv-jetc} and the Sung-type and E7 slot layouts are given in \cref{tab:inv-jets}. Annotations
+in the panels: ``NREL 2014: $+3$\,\%'' is the small heat-transfer gain found for plain jets in a full inverter test by
+Waye et al.\ (NREL report NREL/CP-5400-61060, 2014); ``Lee \& Kim'' is the manifold-microchannel pin-fin study that
+C2 follows \cite{leekim2024}; ``Osman SS: 11.8\,mm$^2$K/W'' is the published module resistance of \cite{osman2024};
+PPS/PEEK (polyphenylene sulfide, polyether ether ketone) are the candidate polymer housing materials which, with the
+dielectric fluid, insulate the live copper.}\label{fig:inv-cands}
 \end{figure}
 \paragraph{Label key.} Letters name the cooler, a suffix the variant or fluid (Phase~1 record, \code{steps.md} D17, D23--D29):
 \begin{itemize}\itemsep0pt
@@ -85,15 +91,21 @@ carried to the matrix. The figure shows them as one panel.
 
 \subsection{Coolants of the comparison}
 \begin{table}[H]\centering\footnotesize
-\caption{Fluid properties of the first-stage comparison at 65\,\si{\celsius} (1\,atm for single-phase fluids; saturated liquid for two-phase fluids).
-Candidate screening and safety/compatibility data are in \cref{sec:basis} (\cref{tab:fluid-cands}).}\label{tab:inv-fluids}
+\caption{Fluid properties of the first-stage comparison at 65\,\si{\celsius} (1\,atm for single-phase fluids; saturated liquid for two-phase fluids,
+R-1336mzz(Z) at its 63.8\,\si{\celsius} saturation). AC-110 and AC-122: datasheet fits of \code{calc/fluids.py}. Two-phase fluids: CoolProp
+equation of state for $\rho$, $c_p$, $p_\mathrm{sat}$, $h_{fg}$ and the vapour density $\rho_v$; liquid viscosity from an Andrade fit to the
+supplier bulletins (Chemours Opteon SF33 for R-1336mzz(Z), 3M Novec~649 datasheet; \code{phase15\_r1336.py}, \code{phase15\_twophase.py});
+$k$ of Novec~649 was not needed (no single-phase use) and is not given. Candidate screening and safety/compatibility data are in
+\cref{sec:basis} (\cref{tab:fluid-cands}).}\label{tab:inv-fluids}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}rrrr>{\raggedright\arraybackslash}X@{}}\toprule
 Fluid & $\rho$ [kg/m$^3$] & $c_p$ [J/(kg\,K)] & $k$ [W/(m\,K)] & $\mu$ [mPa\,s] & remarks\\\midrule
 AC-110 \cite{ampcool} & 794 & 2307 & 0.134 & 3.36 & $>$60\,kV/2\,mm, flash 193\,\si{\celsius}, GWP~0, no PFAS\\
 WEG 50/50 (ref.) \cite{osman2024} & 1048 & 3519 & 0.420 & 1.20 & conductive, requires ceramic insulation\\
 R245fa (D) (CoolProp) & 1221 & 1431 & 0.080 & 0.25 & $p_\mathrm{sat}=5.32$\,bar, $h_{fg}=166$\,kJ/kg, GWP~1030\\
-R-1336mzz(Z) (A2-Z, M2-Z, E7) & 1257 & 1305 & 0.077 & 0.25 & sat.\ 63.8\,\si{\celsius} at 2.74\,bar, $h_{fg}=149$\,kJ/kg, $10^8$\,\si{\ohm}\,cm, GWP~2\\\bottomrule
+AC-122 (re-optimisation check only) \cite{ampcool} & 765 & 2307 & 0.134 & 2.24 & lower-viscosity grade of the same datasheet\\
+R-1336mzz(Z) (A2-Z, M2-Z, E7) & 1257 & 1305 & 0.077 & 0.25 & sat.\ 63.8\,\si{\celsius} at 2.74\,bar, $h_{fg}=149$\,kJ/kg, $\rho_v=17.9$\,kg/m$^3$, $10^8$\,\si{\ohm}\,cm, GWP~2\\
+Novec~649 (A2-N, M2-N) & 1473 & 1140 & -- & 0.36 & sat.\ 65\,\si{\celsius} at 1.71\,bar, $h_{fg}=83$\,kJ/kg, $\rho_v=21.2$\,kg/m$^3$\\\bottomrule
 \end{tabularx}
 \end{table}
 Compared with WEG at 65\,\si{\celsius}, AC-110 has 0.32 times the conductivity, 2.8 times the viscosity and 5.7 times
@@ -124,8 +136,13 @@ spreading model (\code{calc/phase1/inverter\_deprecated/stack.py}) treats each l
 by $2t\tan45^\circ=2t$, starting from the bare $5\times5$\,mm die and continuing from the previous layer's base:
 $R''_{45^\circ}=t\,A_\mathrm{die}/(k\,s_1s_2)$ with $s_1$, $s_2$ the sides at the top and bottom of the layer (e.g.\ Cu top:
 $0.8/383.5\cdot25/(5.46\cdot7.06)\cdot10^{3}=1.35$\,mm$^2$K/W). Each side is capped at the die's unit cell, $7.54\times16$\,mm
-(die plus half of each neighbouring gap); the cap is reached in the Cu base, which is why that row is 0.82 rather than the
-uncapped 0.73\,mm$^2$K/W. The die and sinter rows are also the 1-D step $T_j-T_\mathrm{Cu}$ used with the module CFD:
+(die plus half of each neighbouring gap). Once one side reaches its cap the layer is no longer a square frustum, so
+\code{stack.py} integrates the general form $R''_{45^\circ}=A_\mathrm{die}\int_0^t\mathrm dz/[k\,a(z)\,b(z)]$, with each side
+$a$, $b$ growing as $2z$ until capped (400 slices; for an uncapped square layer this is the closed form above). The 7.54\,mm
+cap is first reached 0.24\,mm into the Si$_3$N$_4$ layer (its sides grow from 7.06 to 7.70\,mm), which raises that row only
+from 2.537 to 2.544\,mm$^2$K/W, so it still prints 2.54. The whole Cu base then runs at the capped side $a=7.54$\,mm while
+$b$ grows from 7.70 to 9.30\,mm, and the integral becomes $R''=A_\mathrm{die}\ln(b_2/b_1)/(2k\,a)
+=25\ln(9.30/7.70)/(2\cdot0.3835\cdot7.54)=0.82$\,mm$^2$K/W ($k$ in W/(mm\,K)) rather than the uncapped 0.73\,mm$^2$K/W. The die and sinter rows are also the 1-D step $T_j-T_\mathrm{Cu}$ used with the module CFD:
 $\Delta T=q''R''_{1D}$ with $q''=113\,\mathrm W/25\,\mathrm{mm^2}=4.52$\,W/mm$^2$ gives $4.52\cdot0.600=2.71$\,K (SiC) and
 $4.52\cdot0.202=0.91$\,K (Ag), together 3.63\,K (\cref{app:inv-geom}).
 
@@ -144,7 +161,11 @@ D two-phase & 0.67 & 6.44 & 0.072 & 12.1 & 120 & 3.5\\\bottomrule
 \end{table}
 
 \begin{table}[H]\centering\small
-\caption{Part-by-part checks of the correlation chain.}\label{tab:inv-corrcheck}
+\caption{Part-by-part checks of the correlation chain. Pin-bank rows: our steady laminar CFD of one transverse period of
+design A's staggered bank, 10 rows (one 15\,mm die cell), full 6\,mm height, AC-110 at constant 65\,\si{\celsius} properties
+($\mathrm{Pr}=57.6$, $\mathrm{Re}_{\max}=84.5$), against the correlations at the same conditions (10 rows, $\mathrm{Pr}/\mathrm{Pr}_s=1$).
+Fin-efficiency row: the same strip as conjugate CFD with copper pins and with $k\times10^4$ (isothermal); the ratio of the two
+heat flows is the CFD surface efficiency. Osman rows: his water--glycol module and test conditions. Source: Phase~1 record.}\label{tab:inv-corrcheck}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xll@{}}\toprule
 Check & reference / model & verdict\\\midrule
 Pin-bank $h$ against our CFD (isothermal pins) & 3851 / 3973\,W/(m$^2$\,K) & $+3$\,\%\\
@@ -167,9 +188,9 @@ finalist matrix (\cref{tab:inv-final,tab:inv-final333}, \code{calc/phase1/invert
 Quantitative criteria are mapped linearly onto 1--5 and clipped:
 \begin{equation}
 s_{T_j}=1+4\,\frac{175-T_{j,\max}}{175-125},\qquad s_\mathrm{spread}=1+4\,\frac{10-\Delta T_\mathrm{die}}{10},\qquad
-s_{\Delta p}=1+4\,\frac{10-\Delta p}{10}\quad(T\ \text{in}\ \si{\celsius},\ \Delta T_\mathrm{die}\ \text{in K},\ \Delta p\ \text{in kPa}),
+s_{\Delta p}=1+4\,\frac{10-\Delta p}{10},
 \end{equation}
-so 125\,\si{\celsius}, a zero die spread and zero pressure drop score 5, while 175\,\si{\celsius}, a 10\,K spread and the
+with $T_{j,\max}$ in \si{\celsius}, $\Delta T_\mathrm{die}$ in K and $\Delta p$ in kPa, so 125\,\si{\celsius}, a zero die spread and zero pressure drop score 5, while 175\,\si{\celsius}, a 10\,K spread and the
 10\,kPa heat-sink allowance score 1 (e.g.\ \code{jetc} at 3.33\,L/min: $1+4\cdot(175-160.0)/50=2.20$). Here and in
 \cref{tab:inv-fullmatrix} the column ``$\Delta T$'' is the die spread (hottest minus coolest die), not the junction rise.
 \emph{Boiling safety} is 5 for every single-phase option; for two-phase options half of the 1--5 range comes from the
@@ -184,7 +205,7 @@ copper in AC-110 or in R-1336mzz(Z), or a polar refrigerant on DBC); cost counts
 sealed loop scores 1). The finalist scores (clogging/manufacturing/insulation/cost) are A\,+\,E 2/4/3/4, \code{jetc}
 2/2/3/2 (printed copper) and Sung-type 3/3/3/3 (assumed: 1\,mm open channels clog less than pin gaps; skived fins plus a
 drilled cover, one part more than A).
-\emph{Weights:} the Phase~1 weights set by the team for the single-phase comparison (\code{steps.md} D11, accepted by the user
+\emph{Weights:} the Phase~1 weights set by the team for the single-phase comparison (\code{steps.md} D11, approved by the team
 on 11-08) were $T_{j,\max}$ 0.25, die spread 0.10, $\Delta p$ 0.10, clogging 0.15, manufacturing 0.15, insulation 0.10 and
 cost 0.15. They are a judgement, not a derivation: the junction temperature, the brief's first metric, carries the largest
 single weight, and the four judgement criteria together 0.55. When two-phase options entered (D17, D30), a boiling-safety
@@ -202,7 +223,13 @@ rescales the differences (by $1/0.765=1.31$ for boiling and insulation). They we
 the correlation-stage matrix, where they do separate options.
 \emph{Gates} (total set to 0, ``gated''): $T_{j,\max}>175$\,\si{\celsius}; inlet pressure above the DOE limit of 25\,psi
 (172\,kPa; D needs 5.32\,bar saturated R245fa); a flow-critical passage below 1\,mm (F-1: 0.65\,mm); a mean-flux CHF margin
-below 1.
+below 1. The CHF gate uses the mean wetted-area flux because it was carried over from the first two-phase screen of 11-08,
+and because the hot-spot margin uses Zuber's \emph{pool}-boiling CHF, which is conservative for forced flow: it is below 1
+for every saturated R-1336mzz(Z) and Novec~649 plate (0.43--0.69, \cref{tab:inv-2ph}), so gating on it would only have removed the whole class before
+comparison (\code{phase15\_twophase.py} docstring). The hot-spot margin enters the boiling-safety score instead. This is
+lenient: CHF is a local event, and a plate that passes on the mean but fails at the hot spot (A2-Z, M2-Z) is not shown to
+be safe (Phase~1 record). No two-phase option was adopted (\cref{app:inv-2ph}), so the ranking of the selected design
+does not depend on this rule.
 
 \begin{table}[H]\centering\scriptsize
 \caption{Full weighted matrix of the correlation stage (package E except D, A2-Z, M2-Z on DBC; E7 on 6\,mm Cu).
@@ -266,10 +293,15 @@ conditions), so it forces a separate sealed loop with its own pressure and tempe
 one shared dielectric loop.
 \item E7's critical-heat-flux margin rests on correlations for FC-72 and PF-5052, extrapolated in slot width,
 cell ratio and density ratio; no test data exist for our case. In the A plate (A2-Z) the downstream hot spot sees
-97\,\% vapour by volume.
+97\,\% vapour by volume (local quality $x=0.30$ from an energy balance along each lane with the heat flux of the 3-D FD
+solve; homogeneous void fraction $\alpha=(x/\rho_v)/[x/\rho_v+(1-x)/\rho_l]$ with $\rho_v=17.9$ and $\rho_l=1257$\,kg/m$^3$,
+\cref{tab:inv-fluids}; \code{phase15\_twophase.json}).
 \item E7 needs a chiller (about 0.55\,kW$_\mathrm{e}$ $=3\times678\,\mathrm W/3.7$ for the three modules at an assumed COP of
 3.7) for its 24\,\si{\celsius} inlet, and
-the electrical acceptability of R-1336mzz(Z) ($10^8$\,\si{\ohm}\,cm) on live copper is assumed, not shown.
+the electrical acceptability of R-1336mzz(Z) ($10^8$\,\si{\ohm}\,cm) on live copper is assumed, not shown: the study
+set no resistivity or leakage criterion for live copper at 650\,V, and the Phase~1 record assumed electrical and
+electrochemical effects negligible because no data could be obtained (for this reason the 11-08 options A2 and M2 were
+kept on the insulated DBC package).
 \item R-1336mzz(Z) is a fluorinated compound (PFAS under the OECD definition); R245fa has a high global warming
 potential ($\approx$1000) and exceeds the allowed inlet pressure.
 \end{enumerate}
@@ -394,7 +426,8 @@ in full; every score follows from the rules above and the standard-mesh values o
 reproduce \code{cfd\_finalists.json} (\code{equal\_flow\_3.33}).
 \begin{table}[H]\centering\footnotesize
 \caption{Weighted matrix of the finalists at 3.33\,L/min per module (standard mesh): value $\to$ score $\to$ weighted
-score. Last row: totals without the two constant criteria (boiling, insulation), renormalised by $1/0.765$.}\label{tab:inv-final333}
+score. Last row: totals without the two constant criteria (boiling, insulation), renormalised by $1/0.765$. Sung-type is gated ($T_j>175$\,\si{\celsius}).}\label{tab:inv-final333}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lrlll@{}}\toprule
 Criterion & weight & A\,+\,E & \code{jetc} & Sung-type\\\midrule
 $T_{j,\max}$ & 0.2125 & 162.7\,\si{\celsius} $\to$ 1.98 $\to$ 0.421 & 160.0\,\si{\celsius} $\to$ 2.20 $\to$ 0.468 & 234.9\,\si{\celsius} $\to$ 1.00 $\to$ 0.213\\
@@ -405,7 +438,7 @@ clogging & 0.1275 & 2 $\to$ 0.255 & 2 $\to$ 0.255 & 3 $\to$ 0.383\\
 manufacturing & 0.1275 & 4 $\to$ 0.510 & 2 $\to$ 0.255 & 3 $\to$ 0.383\\
 insulation & 0.085 & 3 $\to$ 0.255 & 3 $\to$ 0.255 & 3 $\to$ 0.255\\
 cost & 0.1275 & 4 $\to$ 0.510 & 2 $\to$ 0.255 & 3 $\to$ 0.383\\\midrule
-total & 1 & \textbf{3.19} & 2.90 & 2.97 (gated: $T_j>175$\,\si{\celsius})\\
+total & 1 & \textbf{3.19} & 2.90 & 2.97 (gated)\\
 total without constant criteria & & 2.85 & 2.48 & 2.57\\\bottomrule
 \end{tabular}
 \end{table}
@@ -416,9 +449,12 @@ the coolest of the three gyroid feeds (150.9\,\si{\celsius}, 9.1\,K below \code{
 
 \paragraph{The finalists at the loop operating point.} The ranking above is at the severe Phase~1 basis (113\,W per die,
 65\,\si{\celsius}). Evaluated with the loop's datasheet losses at 100\,kW and 40\,\si{\celsius} ambient
-(\code{inv\_basis\_check.json}, the CFD $\theta_j$ of each design scaled with the law of \cref{eq:inv-tj}; no CFD of A\,+\,E or
-\code{par} at loop conditions exists), $T_j$ is 78.0 / 75.3\,\si{\celsius} for A\,+\,E (\code{c16} / \code{c24}),
-76.7 / 73.4\,\si{\celsius} for \code{jetc} and 72.7\,\si{\celsius} for \code{par} (\code{c16}); the margins to 150\,\si{\celsius}
+(37.6\,\si{\celsius} inverter inlet, 46.9\,W per die; no CFD of A\,+\,E or \code{par} at loop conditions exists), the
+CFD $\theta_j$ of each design at 3.33\,L/min scaled linearly in heat, $T_j=T_\mathrm{in}+\theta_j\,Q_\mathrm{die}/113.4$\,W
+(\code{inv\_basis\_check.json}, \code{sizing\_point}; the same values as \cref{tab:inv-final3}), gives 78.0 / 75.6\,\si{\celsius} for
+A\,+\,E (\code{c16} / \code{c24}), 76.9 / 73.8\,\si{\celsius} for \code{jetc} and 73.1\,\si{\celsius} for \code{par} (\code{c16}).
+Scaling with the loop's law \cref{eq:inv-tj} instead gives 0.3--0.4\,K less (77.7 / 75.2, 76.5 / 73.4 and 72.7\,\si{\celsius};
+73.4\,\si{\celsius} is the loop model's \code{jetc} value of \cref{sec:loads-inv}). The margins to 150\,\si{\celsius}
 are 72--77\,K at 100\,kW and 41--52\,K at 150\,kW for all three. The order is the same as at 65\,\si{\celsius}, and the
 differences (at most 5\,K) are smaller than the absolute CFD uncertainty (\cref{app:inv-tjacc}).
 
@@ -427,7 +463,7 @@ A\,+\,E first (66--73\,\% of the feasible random weightings). Its whole lead com
 judgement scores (4/4 against 2/2, 0.1275 each): on the thermal and hydraulic criteria alone \code{jetc} wins every feasible
 draw, and on the fine mesh raising \code{jetc}'s manufacturing and cost to 3/3 makes it first (3.44 against 3.38), while
 3/2 still leaves A\,+\,E ahead (3.38 against 3.32) (Phase~1 record, \code{inverter\_report.typ}). The team nevertheless
-selected \code{jetc} (D59, confirmed by the user as D101 and D108). The reasons on record are: (i)~at the DOE flow cap all
+selected \code{jetc} (D59, confirmed by the team as D101 and D108). The reasons on record are: (i)~at the DOE flow cap all
 three candidates keep more than 70\,K margin at 100\,kW, so the choice is not decided by temperature; (ii)~the graded,
 tunable lattice and the design freedom of additive manufacturing leave room for further optimisation, which machined pins
 do not; (iii)~\code{jetc} has the lowest static core pressure drop (fine mesh: 0.86 against 1.38\,kPa for A\,+\,E;

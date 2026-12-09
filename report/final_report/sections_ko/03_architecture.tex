@@ -54,7 +54,7 @@ $\rightarrow$ 라디에이터 HYDAC OK-ELD 4.5 $\rightarrow$ 합류.
 \caption{계산 결과를 반영한 전체 배관 계장도(P\&ID)
 (\code{tools/phase2/total\_design/make\_td\_pid\_fig.py}; 수치는 \code{results/phase2/total\_design/loop\_model.json}).
 위: 사이징점(100~kW, 40~$^\circ$C)의 모든 구성품과 소형 부품, 절점 온도, 유량, 열부하, 압력 강하, 펌프 운전점,
-냉매 루프와 제약 조건 검사. 아래: 전체 케이스. V2와 V5 태그는 폐기한 차량 탑재 급속 충전 부품(Track~1)의 것이어서 번호가 건너뛴다. V6 공기 빼기/배유 나사와 급속 충전 커플링은 그리지 않았다. P1 양정은 두 분기 압력 강하 중 큰 값을 쓴다(\cref{sec:dp}). V4 주석은 P1 출구 게이지 압력으로, P1 양정보다 0.5~kPa(스트레이너 F1) 낮다. ECU, BMS: \cref{tab:terms-abbrev}.}\label{fig:pid}
+냉매 루프와 제약 조건 검사. 아래: 전체 케이스. V2와 V5 태그는 폐기한 차량 탑재 급속 충전 부품(Track~1)의 것이어서 번호가 건너뛴다. V6 공기 빼기/배유 나사와 급속 충전 커플링은 그리지 않았다. P1 양정은 두 분기 압력 강하 중 큰 값을 쓴다(\cref{sec:dp}): 사이징점에서 모터 분기(14.7~kPa)는 분사 8.8 + 라디에이터 4.0 + V3 1.9~kPa(79.7~$^\circ$C), 칠러 분기(7.0~kPa)는 칠러 5.9 + V1 1.1~kPa(40.4~$^\circ$C)이며, 필터 F2(12.4~kPa)는 37.6~$^\circ$C에서 평가한다. V4 주석은 P1 출구 게이지 압력으로, P1 양정보다 0.5~kPa(스트레이너 F1) 낮다. ECU, BMS: \cref{tab:terms-abbrev}.}\label{fig:pid}
 \end{figure}
 \end{landscape}
 
