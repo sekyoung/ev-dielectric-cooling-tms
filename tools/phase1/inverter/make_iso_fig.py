@@ -120,13 +120,28 @@ if case.startswith("mod_"):
             xs = [6.5, 7.5, 7.5, 6.5, 6.5]
             ys = [y0, y0, y1, y1, y0]
             ax.plot(xs, ys, [ztop_d] * 5, color="#1f6fb4", lw=2.2, zorder=20)
-        ax.text2D(0.02, 0.02,
+            ax.plot(xs, ys, [z0_d] * 5, color="#1f6fb4", lw=1.2, ls=":", zorder=20)     # slot projected onto the die plane
+            for xc, yc in ((6.5, y0), (7.5, y0), (6.5, y1), (7.5, y1)):                 # vertical alignment: slot over die centre
+                ax.plot([xc, xc], [yc, yc], [z0_d, ztop_d], color="#1f6fb4", lw=1.0, ls=":", zorder=20)
+        ax.text2D(0.02, -0.09,
                   "Cyan dashed (z = 0): SiC die footprints (half + full die)\n"
-                  "Blue solid (z = 4 mm): cleared jet-slot inlet above dies\n"
+                  "Blue solid (z = 4 mm): cleared jet-slot inlet; blue dotted: its\n"
+                  "  vertical projection onto z = 0, centred on each die (x = 7 mm)\n"
+                  "White star: peak wetted-wall temperature\n"
                   "Colour scale: wetted solid–fluid wall (Cu die peak is hotter)",
                   transform=ax.transAxes, fontsize=8.8, color="#222",
                   bbox=dict(fc="white", ec="#bbb", alpha=0.9, boxstyle="round,pad=0.3"))
 
+# peak wetted-wall temperature: face with the highest T, marked at its centroid
+kmax = int(np.argmax(Tc)); cpk = verts[kmax].mean(axis=0)
+ax.scatter(*cpk, marker="*", s=260, c="white", edgecolors="black", linewidths=1.0, zorder=30, depthshade=False)
+from mpl_toolkits.mplot3d import proj3d  # noqa: E402
+fig.canvas.draw()
+x2, y2, _ = proj3d.proj_transform(*cpk, ax.get_proj())
+ax.annotate(f"peak wetted wall {Tc[kmax]:.1f} °C\n(x {cpk[0]:.1f}, y {cpk[1]:.1f}, z {cpk[2]:.1f} mm)", xy=(x2, y2), xycoords="data",
+            xytext=(-95, 115), textcoords="offset points", fontsize=9.0, color="#111", ha="center", zorder=31,
+            bbox=dict(fc="white", ec="#888", alpha=0.95, boxstyle="round,pad=0.25"), arrowprops=dict(arrowstyle="-|>", color="#111", lw=1.0))
+print(f"peak wetted wall {Tc[kmax]:.2f} C at {cpk.round(2)} mm")
 sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(lo, hi))
 cb = fig.colorbar(sm, ax=ax, shrink=0.58, pad=0.14)
 cb.set_label("wetted wall temperature [°C] (solid–fluid interface)", fontsize=10.5)

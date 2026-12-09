@@ -230,11 +230,12 @@ TEX = r"""\documentclass[border=6pt]{standalone}
 \textbf{Heat balance:} loop <<Qt>>\,kW = radiator <<Qr>> + chiller <<Qc>>\,kW (closure <<bal>>\,\%).\quad
 \textbf{Auxiliary power:} <<Waux>>\,W (comp.\ <<Wc>> + P1 <<W1>> + P2 <<W2>>).\\
 \textbf{$\Delta p$ [kPa]:} battery <<dpb>>, piping <<dppipe>>, F1 <<dpf1>>, F2 <<dpf2>>, P1 iso <<dpiso>>, inv.\ <<dpi>>, motor branch <<dpmb>>, chiller branch <<dpcb>> (P1 head = <<dptot>>\,kPa); P2 check <<dpchk>> (P2 head <<dpboost>>\,kPa).\\
+\textbf{Note:} P1 head conservatively adds $\max$(motor branch <<dpmb>>, chiller branch <<dpcb>>)\,kPa at $x$ = <<x>>, although at $x$ = 0 the V1 motor port carries no P1 flow; F2 <<dpf2>>\,kPa is evaluated at the P1 outlet / inverter inlet, <<Tii>>\dC.\\
 \textbf{Checks:} $T_{m,\mathrm{out}}\!\le\!100$\dC{} <<c_mout>>;\; $T_{m,\mathrm{in}}\!\le\!85$\dC{} <<c_min>>;\; $V_m\in[8,10]$\,L/min <<c_mflow>>;\; spray $\Delta p\!\le\!13.8$\,kPa <<c_mdp>>;\; $T_{i,\mathrm{in}}\!\le\!65$\dC{} <<c_inv>>;\; $Q_\mathrm{ch}\!\le\!Q_\mathrm{ch,max}$ <<c_cap>>;\; $p_\mathrm{P1}\!\le\!170$\,kPa <<c_rel>>;\; $T_j\!\le\!150$\dC{} \checkmark.\\
 \textbf{Instrumentation (D112):} T1 battery inlet, T2 motor outlet; PT P1 discharge pressure and temperature; $\Delta$P F2 clogging indicator; L tank level. Module, winding and cell temperatures come from the inverter, motor and BMS sensors; moisture is checked at the charger interface. Fast charge couples externally to battery ports (P1 isolated by ISO, P2 stopped).};
 
 % ---------- all-case operating-point table (>= 7.5 pt at landscape text width)
-\node[anchor=north west, font=\fontsize{10.5}{12.6}\selectfont] at (-1.7,-6.75) {%
+\node[anchor=north west, font=\fontsize{10.5}{12.6}\selectfont] at (-1.7,-7.55) {%
 \setlength{\tabcolsep}{5.2pt}%
 \begin{tabular}{l r c c r r r r c r r r r r r l}
 \toprule

@@ -2,7 +2,7 @@
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\textwidth]{td_loop.png}
 \caption{The integrated AC-110 loop at the sizing point, 100~kW and 40~$^\circ$C
-(\code{tools/phase2/total\_design/make\_td\_loop\_fig.py}). Chiller ``$Q$ 7.59/8.66~kW'' is duty / capacity; temperatures in $^\circ$C; at $x=0$ the V1 motor port carries no flow, so the motor gets only the 8~L/min of P2. Full detail in \cref{fig:pid}.}\label{fig:loop}
+(\code{tools/phase2/total\_design/make\_td\_loop\_fig.py}). Chiller ``$Q$ 7.59 / max 8.66~kW'' is duty / maximum capacity; temperatures in $^\circ$C; at $x=0$ the V1 motor port carries no flow (0~L/min at the V1 valve symbol), so the motor gets only the 8~L/min of P2; the battery return hops over the lines it crosses (no junction). Full detail in \cref{fig:pid}.}\label{fig:loop}
 \end{figure}
 
 \subsection{Flow path in the drive modes}\label{sec:arch-path}

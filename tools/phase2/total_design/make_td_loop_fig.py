@@ -9,7 +9,8 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
+import numpy as np
+from matplotlib.patches import FancyBboxPatch, Polygon
 
 ROOT = projpaths.ROOT
 b = json.load(open(os.path.join(ROOT, "results", "phase2", "total_design", "loop_model.json")))["best"]["peak_40"]
@@ -41,7 +42,7 @@ box(1.5, 22, 16.5, 9.5, "Battery", f"Q {b['Q_batt']/1e3:.2f} kW\n{f(b['V_battery
 box(21.0, 5, 15.0, 8.5, "Tank + F1", "5 L, vented")
 box(40.5, 5, 18.5, 8.5, "Main pump P1", f"{f(b['V_lpm'])} L/min, {b['dp']['total']/1e3:.0f} kPa")
 box(63.5, 5, 21.0, 8.5, "F2 + Inverter", f"Q {b['Q_inv']/1e3:.2f} kW, $T_j$ {b['Tj_inv']:.0f} °C")
-box(90.0, 20.5, 24.0, 10.5, "Chiller (12 kW)", f"Q {b['Q_ch']/1e3:.2f}/{b['Q_ch_max']/1e3:.2f} kW\n$T_{{evap}}$ {b['T_evap']:.1f}, out {f(b['T_ch_out'])} °C")
+box(90.0, 20.5, 24.0, 10.5, "Chiller (12 kW)", f"Q {b['Q_ch']/1e3:.2f} / max {b['Q_ch_max']/1e3:.2f} kW\n$T_{{evap}}$ {b['T_evap']:.1f} °C, out {f(b['T_ch_out'])} °C")
 box(63.5, 40.5, 22.0, 9.5, "Motor HVH250", f"Q {b['Q_mot']/1e3:.2f} kW, {f(b['V_motor'])} L/min\n{f(b['T_mot_in'])} → {f(b['T_mot_out'])} °C")
 box(90.0, 40.5, 25.5, 9.5, "Radiator", f"OK-ELD 4.5, Q {b['Q_rad']/1e3:.2f} kW\nout {f(b['T_rad_out'])} °C")
 box(40.5, 40.5, 18.5, 9.5, "Boost pump P2", f"{f(b['V_boost'])} L/min, {b['dp']['boost']/1e3:.0f} kPa")
@@ -53,15 +54,34 @@ arrow((9.7, 21.5), (20.6, 9.5), f"{f(b['T_inv_in'])} °C", off=(-4.2, -1.6))
 arrow((36.5, 9.25), (40.0, 9.25))
 arrow((59.5, 9.25), (63.0, 9.25))
 arrow((85.0, 9.25), (101.0, 20.0), f"{f(b['V_chiller'])} L/min, {f(b['T_inv_out'])} °C", off=(6.5, -2.2))
-arrow((74.0, 14.0), (74.0, 40.0), f"V1 split x = {b['x']:.2f}", off=(-8.8, -1.5), color=MUTED)
+arrow((74.0, 14.0), (74.0, 40.0), color=MUTED)
+VY = 19.5                                                          # V1 split valve on the motor port (bow-tie symbol)
+ax.add_patch(Polygon([(72.6, VY - 1.4), (75.4, VY - 1.4), (72.6, VY + 1.4), (75.4, VY + 1.4)], closed=True, fc="white", ec=INK, lw=1.3, zorder=5))
+ax.text(71.6, VY, f"V1 split x = {b['x']:.2f}\n{b['x'] * b['V_lpm']:.0f} L/min to motor", fontsize=8.8, color=MUTED, ha="right", va="center",
+        bbox=dict(fc="white", ec="none", pad=0.6))
 arrow((28.0, 14.0), (45.5, 40.0), "", color=ACC)
 ax.text(32.5, 21.0, "suction\nheader", fontsize=8.8, color=ACC, ha="right", bbox=dict(fc="white", ec="none", pad=0.5))
 arrow((59.5, 45.25), (63.0, 45.25), color=ACC)
 arrow((86.0, 45.25), (89.5, 45.25))
 arrow((102.5, 40.0), (M[0] + 0.8, M[1] + 0.5))
 arrow((89.5, 27.0), (M[0] + 0.7, M[1] - 0.5))
-arrow(M, (18.5, 27.5), "")
-ax.text(51.0, 33.4, f"mix → battery in {f(b['T_bat_in'])} °C", fontsize=8.8, color=INK, ha="center",
+# battery return with line jumps over the suction header and the V1 motor port
+P0, P1 = np.array(M), np.array([18.5, 27.5])
+d = (P1 - P0) / np.linalg.norm(P1 - P0)
+nrm = np.array([-d[1], d[0]]) * np.sign(d[0])                      # hop upward
+def cross(a, c):                                                   # intersection parameter along P0->P1 with segment a->c
+    A = np.array([[P1[0] - P0[0], a[0] - c[0]], [P1[1] - P0[1], a[1] - c[1]]])
+    return np.linalg.solve(A, np.array(a) - P0)[0]
+ts = sorted(cross(a, c) for a, c in [((74.0, 14.0), (74.0, 40.0)), ((28.0, 14.0), (45.5, 40.0))])
+r, pts = 1.0, [P0]
+for t in ts:
+    c0 = P0 + (P1 - P0) * t
+    th = np.linspace(np.pi, 0, 15)
+    pts += list(c0 + np.outer(np.cos(th) * r, d) + np.outer(np.sin(th) * r, nrm))
+pts = np.array(pts + [P1 - d * 2.0])
+ax.plot(pts[:, 0], pts[:, 1], color=INK, lw=1.4, solid_capstyle="butt")
+arrow(tuple(P1 - d * 2.0), tuple(P1))
+ax.text(58.5, 33.4, f"mix → battery in {f(b['T_bat_in'])} °C", fontsize=8.8, color=INK, ha="center",
         bbox=dict(fc="white", ec="none", pad=0.6))
 ax.text(1.5, 55.2, "Integrated AC-110 thermal loop — sizing point (100 kW, 40 °C ambient)",
         fontsize=11.8, weight="bold", color=INK)

@@ -10,7 +10,7 @@ Internal project record labels (decisions \code{D\#}, assumptions \code{[S\#]}, 
 \textbf{Term} & \textbf{Meaning}\\ \midrule
 P1, P2 & Concentric~200 e-OP positive-displacement pumps: P1 drives inverter flow $V$ (10~L/min) after tank/strainer F1; P2 boosts battery-outlet oil from the suction header to the motor branch ($V_b$). \\
 T, F1, F2 & Vented 5~L tank with desiccant breather (T); coarse suction strainer (F1); 10~$\mu$m HYDAC LF~30 pressure filter (F2). \\
-V1, V3, V4, V6, CV, ISO & Proportional split valve after inverter (V1, motor share $x$); 3-way radiator bypass valve for warm-up (V3); 1.7~bar relief valve to tank (V4); manual bleed and drain screws (V6); P2 outlet check valve (CV); P1 normally-open fast-charge isolation valve (ISO). \\
+V1, V3, V4, V6, CV, ISO & Proportional split valve after inverter (V1, motor share $x$); 3-way radiator bypass valve for warm-up (V3); 1.7~bar relief valve to tank (V4); manual bleed and drain screws (V6, not drawn in \cref{fig:pid}); P2 outlet check valve (CV); P1 normally-open fast-charge isolation valve (ISO). \\
 Motor / chiller branches, merge & Motor branch: V1 + P2 $\to$ 42$\times$1.2~mm spray ring $\to$ V3 $\to$ radiator $\to$ merge ($V_m=xV+V_b$). Chiller branch: V1 $\to$ chiller $\to$ merge ($V_c=(1-x)V$). Merge feeds the battery inlet (target 30~$^\circ$C). \\
 M0, M1, S, P & Flow-path layouts (\cref{app:flowpath}): M0 selected mixed loop; M1 radiator return to pump suction; S series; P parallel. \\
 AC-110, WEG & AmpCool AC-110 synthetic hydrocarbon dielectric coolant (whole loop); water--ethylene glycol 50/50 (catalogue rating basis). \\
