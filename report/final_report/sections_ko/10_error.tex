@@ -1,39 +1,41 @@
 \section{오차 예산과 안전 사용 규칙}\label{sec:error}
+대부분의 모델 오차는 열적 여유에 비해 작다. 가장 큰 미해결 위험은 냉각 측의 칠러 용량, 라디에이터에서 응축기로 들어가는 더운 공기(및 모델링하지 않은 실내 에어컨), 그리고 모터 손실이다. \cref{sec:safe}의 비관 검토는 오차가 동시에 작용해도 유지되는 결론을 보여 준다.
 \subsection{오차 예산}
-\Cref{tab:errbudget}에 구성품 모델의 주요 불확도를 정리하였다(\cref{app:models}).
+\Cref{tab:errbudget}에 각 설계 결과가 얼마나 벗어날 수 있는지 정리하였다. 각 수치의 산출 방법은 마지막 열에 적힌 부록에 있다.
 {\footnotesize
-\begin{longtable}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-6.9cm-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{4.5cm}}
-\caption{오차 예산. BW와 Remy: HVH250의 두 공개 효율 지도(\cref{app:models-motor}의 지도~B와 지도~A).}\label{tab:errbudget}\\
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-5.8cm-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{2.5cm}}
+\caption{오차 예산: 각 불확도가 설계 결과에 미치는 가능한 영향.}\label{tab:errbudget}\\
 \toprule
-원인 & 크기 & 영향\\\midrule
+오차 원인 & 설계 결과에 미치는 영향 & 세부 내용\\\midrule
 \endfirsthead
 \caption[]{오차 예산(계속).}\\
 \toprule
-원인 & 크기 & 영향\\\midrule
+오차 원인 & 설계 결과에 미치는 영향 & 세부 내용\\\midrule
 \endhead
 \midrule\multicolumn{3}{r}{\footnotesize\emph{다음 쪽에 계속}}\\
 \endfoot
 \bottomrule
 \endlastfoot
-모터 지도 맞춤 & 손실 rms \SIrange{0.53}{0.70}{\kilo\watt}(\SIrange{13}{18}{\percent}), $\ge$\SI{5000}{rpm} 및 $\ge$\SI{40}{\kilo\watt}에서 편향 없음; 지도 가장자리 최대 \SIrange{4}{6}{\kilo\watt} & \SI{100}{\kilo\watt}에서 모터 발열 $\pm$\SIrange{0.7}{1.1}{\kilo\watt}\\
-모터 상하한 & BW에서 Remy까지 = 손실 $\times 1$--$\times 1.81$; 기본 $\times 1.344$; Remy 지도(지도~A)의 시험 전압과 오일 조건은 명시되지 않음(같은 데이터시트 면의 곡선에서 \SI{70}{\celsius}, \SI{15}{\litre\per\minute}로 가정). 본 설계는 \SI{8}{\litre\per\minute}, \SI{650}{\volt} & \SI{100}{\kilo\watt}, \SI{8133}{rpm}에서 \SIrange{7.4}{13.4}{\kilo\watt}\\
-모터, \SI{150}{\kilo\watt}와 손실식 형태 & \SI{150}{\kilo\watt}는 두 지도 밖; $k_h=k_e=0$은 영 토크에서 무부하 철손을 0으로 둠 & 외삽; 철손 분리는 미검증\\
-모터 분사와 열 한계 & \SI{8}{\litre\per\minute}에서의 분사 열전달과 피복 범위 미검증; 모터 손실 전부가 오일에 도달한다고 가정; \SI{100}{\celsius} 오일 출구는 권선 최고점이나 자석 온도의 추정이 없는 자체 설정 대용값 [S12] & 정량화하지 않음; \SI{150}{\kilo\watt}에서 대용 한계가 구속 조건\\
-인버터 CFD 절대 정확도 & 격자 두 수준뿐(\code{c16}$\to$\code{c24}에서 $T_\mathrm{Cu,max}$가 \SI{7.5}{\kelvin} 이동), 실측 핀/휜 시험 대비 8--\SI{17}{\percent} 낙관적 검증 편향(\cref{tab:inv-val}) & $T_j$ 절대 정확도는 사이징점에서 $\approx\pm\SI{6}{\kelvin}$, \SI{65}{\celsius} / \SI{113}{\watt} 앵커에서 $\pm\SIrange{10}{15}{\kelvin}$(상한이 아닌 어림 추정; 한쪽 방향으로 읽으면 CFD가 낙관적이어서 사이징점의 실제 $T_j$는 \SIrange{3}{7}{\kelvin} 높음; 유도는 \cref{app:inv-tjacc}; 잠정 벽면 막 한계 \SIrange{145}{160}{\celsius}에 대해 중요)\\
-접합 온도 법칙(모델 형식) & \cref{eq:inv-tj}(핀 냉각기 지수, 기울기 $1.053>1$)를 앵커 발열의 \SI{41}{\percent}, \SI{27}{\kelvin} 낮은 입구에 적용; 사이징점의 \code{jetc} CFD(\SI{47.3}{\watt}/die, \SI{37.6}{\celsius}, $\mu(T)$, 조밀 격자; \cref{app:inv-loopcheck})로 확인 & CFD 대 CFD 자기 일관성: CFD $T_j$가 \SI{1.7}{\kelvin} 높음(\SI{75.4}{\celsius} 대 \SI{73.7}{\celsius}); \SI{150}{\kilo\watt}: $+\SI{1.1}{\kelvin}$(격자 환산); 코어 $\Delta p$ $+\SI{11}{\percent}$\\
-배터리 발열과 급속 충전 CFD & 방전 7점 중 7점이 \SI{4}{\percent} 이내(\SI{25}{\celsius}, $\le$\SI{563}{\ampere}); 충전 방향 미검증; 급속 충전 CFD는 쿠랑 수 $\mathrm{Co}\approx16$(유동이 시간 간격마다 약 16개 셀을 지남)에서 격자/시간 간격 연구 없음(외부 보정, 곧 시간 간격 안의 PIMPLE 반복을 3$\to$20회로 늘리자 코어 \SI{1.3}{\kelvin} 이동, \cref{sec:battery-fc}) & \SI{100}{\kilo\watt}에서 $\pm\SI{0.2}{\kilo\watt}$; 급속 충전 CFD의 수치 불확도 $\pm\SIrange{2}{3}{\kelvin}$\\
-인버터 & $f_\mathrm{sw}$, $m$, $\cos\varphi$, 스위칭 전압 지수 1.3은 가정 & 스위칭 손실 $\pm$\SI{30}{\percent}는 \SI{100}{\kilo\watt}에서 $\to \pm$\SI{0.15}{\kilo\watt}(다이오드 역회복 포함 \SI{0.16}{\kilo\watt})\\
-칠러와 COP & 간극 \SI{0.6}{\milli\metre}의 \SI{12}{\kilo\watt} WEG급에 보정한 뒤 \SI{1.0}{\milli\metre}로 이동(오일 $\mathrm{Re}=11.3$, $\mathrm{Pr}=170$ 대 WEG $\mathrm{Re}=131$, Martin 맞춤의 하단); 벽면 점도비와 L\'ev\^eque 상한 시험(\code{sensitivities\_model.json}); $\eta_\mathrm{II}=0.445$는 가정한 COP 두 점의 평균 [S13](외기 \SI{25}{\celsius}에서 3.5, \SI{40}{\celsius}에서 2.5, 응축 온도 $T_\mathrm{amb}+\SI{15}{\kelvin}$; \cref{app:models-chiller})(\SI{40}{\celsius}에서 $W_\mathrm{aux}$ 대비 $W_\mathrm{comp}>95\,\%$); 실측 R-1234yf EV 히트 펌프 \cite{song2023}는 \SI{40}{\celsius} 방열원에서 작동 불가였고 실내 에어컨 응축기의 공유 부하는 모델링하지 않음. 사이징점은 실내 에어컨을 끈 상태로 계산한다(다음 행의 손익 분기 예열 \SI{5.8}{\kelvin}는 라디에이터 전체 공기 유량에 직렬로 $5.8\times\SI{734.7}{\watt\per\kelvin}\approx\SI{4.3}{\kilo\watt}$의 응축기 열이 더해지는 것에 해당하며, 이는 실내 에어컨 부하 정도이다) & 용량과 $\Delta p$ $\pm$\SI{20}{\percent}(판단); 벽면 점도 인자 $(\mu/\mu_w)^{0.14}$ / $(\mu/\mu_w)^{1/6}$(차가운 판 근처의 오일이 주류보다 점성이 커서 $h$를 낮춤)는 $Q_\mathrm{max}$를 $-4.1$/$-4.9$\,\% 낮춤(사이징 여유 $9.5$/$8.6$\,\%); 평판 층류 L\'ev\^eque 상한(매끈한 판 사이의 열적 발달 층류, 곧 셰브론 증강 없음)은 $-24$\,\%($Q_\mathrm{max}=\SI{6.56}{\kilo\watt}$, 사이징 부하 \SI{7.59}{\kilo\watt}보다 $13.5$\,\% 부족); \cref{app:sys-sens}; 공급사 데이터 필요\\
-라디에이터 $UA$와 흡입 공기 & HYDAC 계열 맞춤, 하한(층류 오일 측; 카탈로그에 코어 통과 공기 유량이 없으므로 정격 팬 유량의 분율 $\varphi=0.6$--1.0을 가정하고 $UA$가 가장 작은 $\varphi$를 택함, \cref{app:models-rad} \cite{hydac}); 응축기에 의한 공기 예열 스윕(\code{sensitivities\_model.json}) & 상한은 \SIrange{25}{40}{\percent} 높음(카탈로그 공차 $\pm\SI{5}{\percent}$); 응축기 예열의 손익 분기점 $+\SI{5.8}{\kelvin}$($+\SI{10}{\kelvin}$에서는 \SI{32.0}{\celsius} 유지, 완전 직렬 $+\SI{14.5}{\kelvin}=\SI{10.64}{\kilo\watt}/\SI{734.7}{\watt\per\kelvin}$에서는 \SI{34.0}{\celsius} 유지; \cref{app:sys-sens}) $\to$ 병렬 또는 상류 공기 유로는 필수 패키징 요구\\
-출력 기준(AC 대 축) & 기본안은 $P_\mathrm{ac}=100$/\SI{150}{\kilo\watt}(축 90.0/\SI{135.4}{\kilo\watt})로 고정; 실제 축 출력 재계산(\code{sensitivities\_model.json}, \cref{tab:sys-shaft}) & \SI{40}{\celsius}의 축 \SI{100}{\kilo\watt}는 성립(칠러 여유 $+\SI{7.1}{\percent}$, $W_\mathrm{aux}=\SI{3.66}{\kilo\watt}$); \SI{40}{\celsius}의 축 \SI{150}{\kilo\watt}는 \SI{30}{\celsius}에서 \SI{0.11}{\kilo\watt} 부족하고 \SI{30.5}{\celsius} 유지\\
-펌프 & Concentric: $D$와 누설을 데이터시트 유량 선도에 맞춤(RMSE \SI{0.10}{\litre\per\minute}), 선도 오일 점도는 가정; 누설 지수와 토크는 실측 게로터 한 대에서 가져옴; $\eta_\mathrm{mc}=0.8$ 가정 \cite{concentric_200eop} & 회전수 약 $\pm$\SI{2}{\percent}(선도 오일 점도 $\times/\div 2$); 동력 $\pm$\SIrange{30}{35}{\percent}(실측 마찰의 환산)\\
-배관 & 임시값으로 \SI{16}{\milli\metre} 호스 \SI{6}{\metre} & 구동 케이스 전체에서 펌프 양정의 \SIrange{7}{24}{\kilo\pascal}\\
+모터 손실 지도 맞춤 & \SI{100}{\kilo\watt}에서 모터 발열 $\pm$\SIrange{0.7}{1.1}{\kilo\watt} & \cref{app:models-motor}\\
+어느 모터 지도가 맞는지 & \SI{100}{\kilo\watt}에서 모터 발열은 7.4에서 \SI{13.4}{\kilo\watt} 사이 어디든 될 수 있음 & \cref{app:models-motor}\\
+150\,kW에서의 모터, 분사 및 한계 & 정량화하지 않음(외삽); 자체 설정한 \SI{100}{\celsius} 오일 출구 한계가 \SI{150}{\kilo\watt}에서 구속 조건임 & \cref{app:models-motor}\\
+인버터 CFD 정확도 & 사이징점에서 실제 $T_j$는 $+$\SIrange{3}{7}{\kelvin} 높을 가능성이 있음; 여전히 \SI{150}{\celsius}보다 훨씬 낮음 & \cref{app:inv-tjacc}\\
+접합 온도 법칙 & 법칙 값이 사이징점에서 CFD보다 \SI{1.7}{\kelvin} 낮음(\SI{150}{\kilo\watt}에서 $+\SI{1.1}{\kelvin}$) & \cref{app:inv-loopcheck}\\
+배터리 방전 발열 & \SI{100}{\kilo\watt}에서 발열 $\pm\SI{0.2}{\kilo\watt}$ & \cref{app:models-batt}\\
+배터리 급속 충전 CFD & 온도 $\pm$\SIrange{2}{3}{\kelvin} & \cref{app:battery-cfd}\\
+인버터 스위칭 손실 & \SI{100}{\kilo\watt}에서 손실 $\pm\SI{0.15}{\kilo\watt}$ & \cref{app:models-inv}\\
+칠러 크기 보정 & 용량과 $\Delta p$ $\pm$\SI{20}{\percent}(판단; 공급사 데이터 필요) & \cref{app:models-chiller}\\
+칠러 오일 측 열전달 & 용량 $-$4--$-$5\,\%(여전히 충분); 하한 $-$24\,\%, \SI{7.59}{\kilo\watt} 부하보다 13.5\,\% 부족 & \cref{app:sys-sens}\\
+압축기 COP & \SI{40}{\celsius}에서 보조 동력의 대부분을 결정; 공급사 데이터 필요 & \cref{app:models-chiller}\\
+응축기 흡입 더운 공기 & $+\SI{5.8}{\kelvin}$까지 \SI{30}{\celsius} 배터리 입구 충족; $+\SI{10}{\kelvin}$에서는 \SI{32.0}{\celsius}만 유지; 라디에이터 완전 직렬($+\SI{14.5}{\kelvin}$)에서는 \SI{34.0}{\celsius}만 유지하므로 별도 공기 유로가 필수임 & \cref{app:sys-sens}\\
+실내 에어컨(미모델링) & 여유가 약 \SI{4.3}{\kilo\watt}의 추가 응축기 열과 같으며, 이는 에어컨 1개 부하 정도이므로 에어컨이 여유 전부를 쓸 수 있음 & \cref{app:sys-sens}\\
+라디에이터 $UA$ & 하한 사용; 실제 $UA$는 \SIrange{25}{40}{\percent} 더 높을 수 있음(유리) & \cref{app:models-rad}\\
+축 출력 대 AC 출력 기준 & \SI{100}{\kilo\watt} 축 출력은 여전히 성립; \SI{40}{\celsius}의 \SI{150}{\kilo\watt} 축 출력은 \SI{0.11}{\kilo\watt} 부족(\SI{30.5}{\celsius} 유지) & \cref{app:sys-sens}\\
+펌프 & 회전수 $\pm$\SI{2}{\percent}, 소비 전력 $\pm$\SIrange{30}{35}{\percent} & \cref{app:models-pump}\\
+배관 길이(임시값) & 배관이 펌프 양정의 \SIrange{7}{24}{\kilo\pascal}를 차지 & \cref{app:sys-open}\\
 \end{longtable}}
 \subsection{안전 사용 규칙: 비관 모델 세트에 의한 검토}\label{sec:safe}
-구성품 모델이 모두 보수적인 것은 아니다. 칠러 용량은 등급 정격에 보정하였고, 인버터는 전형값
-$R_\mathrm{DS(on)}$을 쓰며 배터리 모델은 데워진 셀의 발열 감소분을 인정한다. 따라서 기본 모델로 설계하고 \SI{30}{\celsius} 배터리 입구
-목표나 \SI{150}{\kilo\watt} 정상 상태에 의존하는 모든 결론은 다음을 모두 동시에 적용한 비관 세트로 다시 확인한다
-(\code{model\_conservatism.py}, 함수 \code{apply\_pessimistic()}).
+구성품 모델이 모두 보수적인 것은 아니다. 칠러 용량은 등급 정격에 보정하였고, 인버터는 전형값 $R_\mathrm{DS(on)}$을 쓰며, 배터리 모델은 데워진 셀의 발열 감소분을 인정한다. 따라서 기본 모델로 설계한다. \SI{30}{\celsius} 배터리 입구 목표나 \SI{150}{\kilo\watt} 정상 상태에 의존하는 모든 결론은 다음 항목이 동시에 작용하는 비관 세트로 다시 확인한다(\code{model\_conservatism.py}, 함수 \code{apply\_pessimistic()}).
 \begin{itemize}
  \item 모터 손실은 더 높은(Remy) 지도 수준;
  \item 인버터 $R_\mathrm{DS(on)}$은 데이터시트 최댓값($\times 1.345$), 스위칭 에너지 $\times 1.3$;
@@ -42,27 +44,43 @@ $R_\mathrm{DS(on)}$을 쓰며 배터리 모델은 데워진 셀의 발열 감소
  \item AC-110 점도 $\times 1.12$; 라디에이터 $UA \times 0.9$;
  \item 펌프 성능 저하(누설 $\times 1.5$, 두 마찰 판독값 전부, 모터와 제어기 효율 0.75).
 \end{itemize}
-\Cref{tab:safe}에 결과를 제시한다. Remy 지도가 뒷받침하는 모터 계수($\times 1.81$)를 제외하면 위의 비관 계수는 통계적 상한이 아니라 공학적 판단이며 이 중첩에는 알려진 한쪽 방향 편향(체적 혼합 $\approx\SI{0.3}{\kelvin}$, 생략한 칠러 점도비 인자, 응축기의 공기 예열 가능성, \SI{0.5}{\kelvin} 탐색 격자)이 빠져 있다. 열적 절대 한계는 연속 셀 코어 온도 $T_\mathrm{core}=T_\mathrm{bat,in}+\Delta T_\mathrm{oil}+Q_\mathrm{batt}/UA_\mathrm{core}+\Delta T_\mathrm{maldist}\le\SI{52}{\celsius}$ \cite{usabc2020}(여기서 $UA_\mathrm{core}=\SI{2.62}{\kilo\watt\per\kelvin}$는 막과 반 셀 전도를 합한 코어까지의 값으로 $Q_\mathrm{batt}/UA_\mathrm{core}=Q_\mathrm{batt}/UA_c+\Delta T_\mathrm{core}$(\cref{app:sys-p150}), 최약 간극에서 $\Delta T_\mathrm{maldist}=\Delta T_\mathrm{oil}(1/f_\mathrm{p5}-1)$), $T_j \le \SI{150}{\celsius}$, 자체 설정한 모터 오일 출구 대용값 $\le\SI{100}{\celsius}$ [S12]이다. 수치 탐색은 배터리 \emph{입구} 온도를 \SI{52}{\celsius}까지 훑으므로 유지 가능한 각 상태에서 셀 코어 온도를 함께 저장한다(\code{p150\_duration\_model.cell\_core}, \cref{sec:battery-heat,app:models-batt}의 열 경로). 대상은 팩 평균 셀, 오일 출구의 셀, 최약 간극에서의 그 셀이다(오일 온도 상승을 유량 의존 Monte Carlo 5백분위 최약 간극 분율 $f_\mathrm{p5}(V_\mathrm{bat})$로 나눔. \SI{10}{\litre\per\minute}에서 0.902, \SI{18.5}{\litre\per\minute}에서 0.924이며 \cref{tab:bat-manifold}의 결정론적 공차 케이스와 구분된다, \cref{sec:battery-manifold}). 비관 모델의 \SI{100}{\kilo\watt}, \SI{40}{\celsius}에서 유지되는 입구 \SI{38.0}{\celsius}는 \SI{45.1}{\celsius}, \SI{50.2}{\celsius}, \SI{51.0}{\celsius}를 준다(\SI{51.01}{\celsius}, 여유 \SI{0.99}{\kelvin}로 위의 모델 미반영 편향과 같은 수준).
+\Cref{tab:safe}에 결과를 정리하였다. 모터 계수($\times 1.81$, Remy 지도)만 데이터로 뒷받침되며, 위의 다른 비관 승수들은 통계적 상한이 아니라 공학적 판단이다. 또한 이 중첩에는 알려진 네 가지 한쪽 방향 편향(체적 혼합 $\approx\SI{0.3}{\kelvin}$, 생략한 칠러 점도비 인자, 응축기 공기 예열 가능성, \SI{0.5}{\kelvin} 탐색 격자)이 빠져 있다.
+
+세 가지 열적 절대 한계가 적용된다. 인버터 접합부 $T_j \le \SI{150}{\celsius}$, 자체 설정한 모터 오일 출구 대용값 $\le\SI{100}{\celsius}$, 그리고 연속 셀 코어 온도(입구 $+$ 오일 상승 $+$ 막/전도 상승 $+$ 편중 상승) $\le\SI{52}{\celsius}$ \cite{usabc2020}이다.
+비관 세트의 \SI{100}{\kilo\watt}, \SI{40}{\celsius}에서 유지되는 \SI{38.0}{\celsius} 배터리 입구는 추적한 세 셀을 모두 \SI{52}{\celsius} 아래로 유지하여 최약 간극에서 \SI{0.99}{\kelvin}의 여유를 남긴다(위의 모델 미반영 편향과 비슷한 수준; 셀 코어 모델은 \cref{app:sys-p150}):
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+추적 셀(\SI{100}{\kilo\watt}, \SI{40}{\celsius} 비관; \SI{38.0}{\celsius} 입구) & $T_\mathrm{core}$ & \SI{52}{\celsius}까지 여유\\\midrule
+팩 평균 셀 & \SI{45.1}{\celsius} & \SI{6.9}{\kelvin}\\
+오일 출구의 셀 & \SI{50.2}{\celsius} & \SI{1.8}{\kelvin}\\
+최약 간극(최소 오일)의 오일 출구 셀 & \SI{51.0}{\celsius} (\SI{51.01}{\celsius}) & \SI{0.99}{\kelvin}\\\bottomrule
+\end{tabular}
+\end{center}
 \begin{table}[H]\centering\small
-\caption{안전 사용 검토(\code{results/phase2/component\_remodel/model\_conservatism.json}; 셀 코어는 최약 간극의 셀). \SI{150}{\kilo\watt} 케이스의 배터리 발열은 \SI{30}{\second} 펄스의 값(\SI{55}{\kilo\watt})이다.}\label{tab:safe}
+\caption{안전 사용 검토(\code{results/phase2/component\_remodel/model\_conservatism.json}; 최약 간극 셀의 셀 코어). \SI{150}{\kilo\watt} 케이스의 배터리 발열은 \SI{30}{\second} 펄스의 값(\SI{55}{\kilo\watt})이다.}\label{tab:safe}
 \begin{tabularx}{\linewidth}{lp{2.8cm}>{\raggedright\arraybackslash}X}\toprule
 케이스 & 기본 모델 & 비관 세트: 유지 가능한 최저 배터리 입구; $T_j$ / 모터 출구\\\midrule
 \SI{55}{\kilo\watt}, 25 / \SI{40}{\celsius} & 성립 / 성립 & \SI{30}{\celsius}(목표 유지); 55 / \SI{60}{\celsius} 및 54 / \SI{58}{\celsius}\\
 \SI{100}{\kilo\watt}, \SI{25}{\celsius} & 성립 & \SI{30}{\celsius}; 88 / \SI{95}{\celsius}\\
 \SI{100}{\kilo\watt}, \SI{40}{\celsius} & 성립 & \SI{38.0}{\celsius}(최고 셀 코어 \SI{51.0}{\celsius}, 여유 \SI{1.0}{\kelvin}); 97 / \SI{99.2}{\celsius}\\
 \SI{150}{\kilo\watt}, \SI{25}{\celsius} & 성립 & 정상 상태 없음(\SI{30}{\celsius}에서 \SI{1.4}{\kilo\watt} 부족; \SI{32}{\celsius} 입구부터 모터 출구가 \SI{100}{\celsius} 초과, \SI{0.5}{\kelvin} 간격)\\
-\SI{150}{\kilo\watt}, \SI{40}{\celsius} & 성립 & 입구 \SI{52}{\celsius}까지 정상 상태 없음(\SI{30}{\celsius} 목표 입구에서 \SI{4.38}{\kilo\watt} 부족; 시간 제한: 그 부족분이 루프 평균 오일을 \SI{60}{\second}에 $4.38\times60/70.1\approx\SI{3.7}{\kelvin}$ 올림, AC-110 \SI{39.5}{\litre}의 \SI{70.1}{\kilo\joule\per\kelvin}, 셀 열용량 무시한 상한; \code{results/phase2/component\_remodel/model\_conservatism.json}, 키 \code{pessimistic\_p150\_notes})\\\bottomrule
+\SI{150}{\kilo\watt}, \SI{40}{\celsius} & 성립 & \SI{52}{\celsius} 입구까지 정상 상태 없음(\SI{30}{\celsius} 목표 입구에서 \SI{4.38}{\kilo\watt} 부족; 시간 제한, \SI{60}{\second} 동안 평균 오일 $\approx\SI{3.7}{\kelvin}$ 상승\textsuperscript{$a$})\\\bottomrule
 \end{tabularx}
+{\footnotesize \textsuperscript{$a$}\,셀 열용량을 무시한 상한: \SI{70.1}{\kilo\joule\per\kelvin}인 AC-110 \SI{39.5}{\litre}에 대해 \SI{60}{\second} 동안 $4.38\times60/70.1\approx\SI{3.7}{\kelvin}$(\code{results/phase2/component\_remodel/model\_conservatism.json}, 키 \code{pessimistic\_p150\_notes}).}
 \end{table}
+
 다음 진술은 비관 세트에서도 유지된다.
 \begin{itemize}
- \item \SI{30}{\celsius} 배터리 입구는 \SI{55}{\kilo\watt}(두 외기)와 \SI{25}{\celsius}의 \SI{100}{\kilo\watt}에서 유지된다;
- \item \SI{100}{\kilo\watt}, \SI{40}{\celsius}에서는 정상 유지하더라도 \emph{공식적인 상한이 아닌} 이 비관적 중첩 조건에서 모든 열적 절대 한계가 \SI{1}{\kelvin} 이내로 유지된다: 배터리 입구 \SI{38.0}{\celsius}, 최고 셀 코어 \SI{51.0}{\celsius}(\SI{52}{\celsius}보다 \SI{1.0}{\kelvin} 낮음, 최약 간극 포함), $T_j \le \SI{97}{\celsius}$, 모터 출구 \SI{99.17}{\celsius}(자체 설정 대용 한계보다 \SI{0.8}{\kelvin} 낮음, 위의 모델 미반영 편향과 같은 수준);
- \item 두 외기의 \SI{150}{\kilo\watt}는 시간 제한 이벤트(DOE \SI{30}{\second}, 모터 \SI{60}{\second} 정격)로서 안전하다.
+ \item \SI{30}{\celsius} 배터리 입구는 \SI{55}{\kilo\watt}(두 외기 온도)와 \SI{25}{\celsius}의 \SI{100}{\kilo\watt}에서 유지된다;
+ \item \SI{100}{\kilo\watt}, \SI{40}{\celsius}에서는 정상 상태로 유지하더라도 이 비관 모델 조합(\emph{공식적인 상한이 아님})에서 모든 열적 절대 한계가 \SI{1}{\kelvin} 이내의 여유로 지켜진다: 배터리 입구 \SI{38.0}{\celsius}, 최고 셀 코어 \SI{51.0}{\celsius}(\SI{52}{\celsius}보다 \SI{1.0}{\kelvin} 낮음, 최약 간극 포함), $T_j \le \SI{97}{\celsius}$, 모터 출구 \SI{99.17}{\celsius}(자체 설정 대용 한계보다 \SI{0.8}{\kelvin} 낮음, 위의 모델 미반영 편향과 비슷한 수준);
+ \item 두 외기 온도의 \SI{150}{\kilo\watt}는 시간 제한 이벤트(DOE \SI{30}{\second}, 모터 \SI{60}{\second} 정격)로서 안전하다.
 \end{itemize}
-비관 세트는 배터리 냉각유 온도 상승도 \SI{100}{\kilo\watt}, \SI{40}{\celsius}에서 \SI{10.1}{\kelvin}로, \SI{100}{\kilo\watt},
-\SI{25}{\celsius}에서 \SI{10.4}{\kelvin}로 높인다. \cref{app:flowpath}에서 배치 S와 M1을 탈락시킨 \SI{10}{\kelvin} 상한은 가정한 균일성 선호이자 기본 모델의 기준이며(\SI{52}{\celsius} 코어 한계에는 필요하지 않음, \cref{app:flowpath})
-M0도 여기서는 이를 넘으므로, M0와 M1 사이의 선택은 비관 세트에서는 확정되지 않는다.
 
-비관 세트에서도 유압 한계에는 도달하지 않는다(\code{model\_conservatism.json}). 주 펌프 P1은 \SI{100}{\kilo\watt}, \SI{25}{\celsius}에서 \SI{30}{\celsius} 오일로 평가하면 \SI{2941}{rpm}(따뜻한 흡입 \SI{40.4}{\celsius}에서 \SI{2972}{rpm}), 유지 가능한 \SI{100}{\kilo\watt}, \SI{40}{\celsius} 상태(\SI{38.0}{\celsius} 오일)에서 \SI{2967}{rpm}(따뜻한 흡입 \SI{48.1}{\celsius}에서 \SI{3000}{rpm}), 성립하지 않는 \SI{150}{\kilo\watt} / \SI{30}{\celsius} 목표에서 \SI{2964}{rpm}으로 모두 상한 \SI{3500}{rpm} 아래이다.
-다음 진술은 \emph{기본 모델 기준}에서만 성립한다: \SI{100}{\kilo\watt}, \SI{40}{\celsius}의 \SI{30}{\celsius} 목표; 두 외기 모두에서 정상 상태로서의 \SI{150}{\kilo\watt}(그것도 \SI{30}{\second} 펄스의 배터리 발열 조건에서만); \cref{sec:p150}의 냉각 측 지속 시간 결과.
+\noindent 비관 세트에서도 유압 한계에는 도달하지 않는다. 주 펌프 P1은 \SI{3500}{rpm} 아래에 머문다. 배터리 냉각유 온도 상승은 본 팀이 가정한 \SI{10}{\kelvin} 균일성 선호치를 넘으므로, 유동 배치 M0와 M1 사이의 선택(\cref{app:flowpath})은 비관 세트에서는 확정되지 않는다. 다만 \SI{52}{\celsius} 코어 한계는 여전히 유지된다(\cref{app:models-pess}).
+
+다음 세 진술은 \emph{기본 모델 기준}에서만 성립한다:
+\begin{itemize}
+ \item \SI{100}{\kilo\watt}, \SI{40}{\celsius}에서의 \SI{30}{\celsius} 목표;
+ \item 두 외기 온도 모두에서 정상 상태로서의 \SI{150}{\kilo\watt}(그것도 \SI{30}{\second} 펄스의 배터리 발열 조건에서만);
+ \item \cref{sec:p150}의 냉각 측 지속 시간 결과.
+\end{itemize}

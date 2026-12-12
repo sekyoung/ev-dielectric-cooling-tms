@@ -9,7 +9,7 @@
  \item \textbf{구동 루프:} 탱크 1과 스트레이너 F1, 펌프, 필터 F2, 인버터, 모터 분사(\SI{1.2}{mm} 구멍 43개로 통합 링보다 하나 많음), 바이패스 밸브 V3, 라디에이터, 탱크 1; 릴리프 V4.
  \item \textbf{배터리 루프:} 탱크 2와 F1, 펌프, F2, 배터리, 칠러, 탱크 2; 자체 릴리프 V4.
  \item \textbf{냉매 루프}(R-1234yf): 압축기, 응축기, 팽창 밸브, 칠러; 과제 요구에 따라 AC-110과 분리.
- \item \textbf{센서(\cref{sec:comp-sensors}와 같은 규칙):} 각 펌프 출구의 압력·온도 센서(구동 루프: 인버터 입구; 배터리 루프: 배터리 입구, 자체 170~kPa 릴리프 감시); 모터 출구의 온도; 각 탱크의 레벨 스위치와 각 F2의 막힘 표시기.
+ \item \textbf{센서(\cref{sec:comp-sensors}과 같은 규칙):} 각 펌프 출구의 압력·온도 센서(구동 루프: 인버터 입구; 배터리 루프: 배터리 입구, 자체 170~kPa 릴리프 감시); 모터 출구의 온도; 각 탱크의 레벨 스위치와 각 F2의 막힘 표시기.
 \end{itemize}
 
 \subsection{모델}
@@ -51,7 +51,7 @@ V3 & 2.88 & & \\\midrule
 \end{tabular}
 \end{table}
 \subsection{부품, 질량, 충전량}\label{app:sep-mass}
-\Cref{tab:sepmass}는 서로 다른 장비만 센다. V1은 분배 밸브, ``P2 체크''는 승압 펌프 출구의 체크 밸브, ``P1 차단''은 주 펌프의 상시 개방형 급속 충전 차단 밸브이다(\cref{sec:comp-small}). NTC는 서미스터 온도 센서이며, ``급속 충전 스터브''는 차량에 채워진 채 남는 \SI{2.4}{\litre}의 급속 충전 배관과 \SI{0.5}{\litre} 입구 필터이다. 질량은 \code{separate\_model.py}에서 다음 단위값으로 계산한다. 펌프 \SI{1.5}{\kilo\gram}, V1과 V3 각 \SI{0.5}{\kilo\gram}, V4와 F1 각 \SI{0.2}{\kilo\gram}, F2(엘리먼트 포함 HYDAC LF~30) \SI{0.82}{\kilo\gram}, P2 체크 \SI{0.145}{\kilo\gram}, P1 차단 \SI{0.5}{\kilo\gram}(가정), 탱크 $0.3+0.15\,V_\mathrm{tank}$ [kg, L], 호스 \SI{0.40}{\kilo\gram\per\metre}. 각 탱크는 담당 회로(배터리 쪽은 급속 충전 스터브 포함)의 열팽창 \SI{9.4}{\percent}와 예비 \SI{1}{\litre}를 담는다. 통합 $0.094\,(38.5+2.9)+1=\SI{4.9}{\litre}$; 분리형 구동 $0.094\times7.7+1=\SI{1.7}{\litre}$, 배터리 $0.094\,(31.8+2.9)+1=\SI{4.3}{\litre}$(회로 용적은 \cref{tab:inventory}). 반올림 전 합계는 건중량 \SI{9.70}{} 대 \SI{12.23}{\kilo\gram}, 습중량 \SI{41.58}{} 대 \SI{45.74}{\kilo\gram}이므로 차이는 건중량 \SI{2.5}{\kilo\gram}, 습중량 \SI{4.2}{\kilo\gram}이다. 호스 길이: 유압 모델은 펌프 회로마다 \SI{6}{\metre}를 부과한다(임시값, \cref{sec:dp-pipes}). 질량과 충전량에서는 통합 루프가 \SI{7}{\metre}(\SI{6}{\metre}에 승압 분기용 가정 \SI{1}{\metre}), 분리형이 \SI{12}{\metre}($2\times\SI{6}{\metre}$, 루프마다 임시값 하나)를 갖는다. \SI{9.2}{\metre} 세단 배관 경로 추정(\cref{app:sys-open})은 임시값을 나중에 점검한 것이며 어느 쪽 계산에도 쓰지 않는다. 외형 체적(\cref{tab:sepsum}): 분리형 루프가 더하는 약 \SI{+5.1}{\litre}는 두 번째 필터(\SI{1.3}{\litre}, 카탈로그), 추가 호스 \SI{5}{\metre}(약 \SI{2.3}{\litre}, 내경 \SI{16}{\milli\metre} 유압 호스의 가정 외경 $\approx\SI{24}{\milli\metre}$에 해당), 릴리프와 스트레이너(약 \SI{0.4}{\litre}), 계산 탱크 1.7+\SI{4.3}{\litre} 대 \SI{4.9}{\litre}(\SI{+1.1}{\litre})의 합이다.
+\Cref{tab:sepmass}는 서로 다른 장비만 센다. V1은 분배 밸브, ``P2 체크''는 승압 펌프 출구의 체크 밸브, ``P1 차단''은 주 펌프의 상시 개방형 급속 충전 차단 밸브이다(\cref{sec:comp-small}). NTC는 서미스터 온도 센서이며, ``급속 충전 스터브''는 차량에 채워진 채 남는 \SI{2.4}{\litre}의 급속 충전 배관과 \SI{0.5}{\litre} 입구 필터이다. 질량은 \code{separate\_model.py}에서 다음 단위값으로 계산한다. 펌프 \SI{1.5}{\kilo\gram}, V1과 V3 각 \SI{0.5}{\kilo\gram}, V4와 F1 각 \SI{0.2}{\kilo\gram}, F2(엘리먼트 포함 HYDAC LF~30) \SI{0.82}{\kilo\gram}, P2 체크 \SI{0.145}{\kilo\gram}, P1 차단 \SI{0.5}{\kilo\gram}(가정), 탱크 $0.3+0.15\,V_\mathrm{tank}$ [kg, L], 호스 \SI{0.40}{\kilo\gram\per\metre}. 각 탱크는 담당 회로(배터리 쪽은 급속 충전 스터브 포함)의 열팽창 \SI{9.4}{\percent}와 예비 \SI{1}{\litre}를 담는다. 통합 $0.094\,(38.5+2.9)+1=\SI{4.9}{\litre}$; 분리형 구동 $0.094\times7.7+1=\SI{1.7}{\litre}$, 배터리 $0.094\,(31.8+2.9)+1=\SI{4.3}{\litre}$(회로 용적은 \cref{tab:inventory}). 반올림 전 합계는 건중량 \SI{9.70}{} 대 \SI{12.23}{\kilo\gram}, 습중량 \SI{41.58}{} 대 \SI{45.74}{\kilo\gram}이므로 차이는 건중량 \SI{2.5}{\kilo\gram}, 습중량 \SI{4.2}{\kilo\gram}이다. 호스 길이: 유압 모델은 펌프 회로마다 \SI{6}{\metre}를 부과한다(임시값, \cref{sec:dp-pipes}). 질량과 충전량에서는 통합 루프가 \SI{7}{\metre}(\SI{6}{\metre}에 승압 분기용 가정 \SI{1}{\metre}), 분리형이 \SI{12}{\metre}($2\times\SI{6}{\metre}$, 루프마다 임시값 하나)를 갖는다. \SI{9.2}{\metre} 세단 배관 경로 추정(\cref{app:sys-open})은 임시값을 나중에 점검한 것이며 어느 쪽 계산에도 쓰지 않는다. 외형 체적(\cref{tab:sepsum}): 분리형 루프가 더하는 약 \SI{+5.1}{\litre}는 두 번째 필터(\SI{1.3}{\litre}: HYDAC LF~30 카탈로그 외형 $69\times123\times\SI{156}{mm}=\SI{1.32}{\litre}$, \cite{hydac_lf}의 치수 $b_1$, $b_2$, $h_1$), 추가 호스 \SI{5}{\metre}(약 \SI{2.3}{\litre}: 내경 \SI{16}{\milli\metre} 호스의 가정 외경 $\approx\SI{24}{\milli\metre}$ 기준 $\tfrac{\pi}{4}(\SI{24}{mm})^2\times\SI{5}{m}=\SI{2.26}{\litre}$; 유체만으로는 \SI{1.0}{\litre}), 릴리프와 스트레이너(약 \SI{0.4}{\litre}; 두 부품 모두 선정되지 않았으므로 카탈로그 근거 없이 가정한 여유분이다), 계산 탱크 1.7+\SI{4.3}{\litre} 대 \SI{4.9}{\litre}(\SI{+1.1}{\litre})의 합이다.
 \begin{table}[H]\centering\small
 \caption{서로 다른 장비의 부품, 질량, 충전량(라디에이터, 칠러, 급속 충전 세트는 공통이므로 제외; 합계는 반올림 전 값의 합). 분리형 배터리 루프에도 급속 충전 차단 밸브를 두면 차이는 부품 2개, 습중량 \SI{4.7}{\kilo\gram}(건중량 \SI{3.0}{\kilo\gram})이다.}\label{tab:sepmass}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
@@ -62,7 +62,7 @@ V3 & 2.88 & & \\\midrule
 열 제어기(가정) & 1 & 1\\
 센서와 제어기를 포함한 부품 수 & 16 & 19\\
 부대 설비 질량 & \SI{9.7}{\kilo\gram} & \SI{12.2}{\kilo\gram}\\
-AC-110 충전량(회로에 탱크당 예비 \SI{1}{\litre}; 통합은 급속 충전 스터브와 필터 포함 \SI{42.4}{\litre}) & \SI{39.5}{\litre} (\SI{31.9}{\kilo\gram}) & \SI{41.5}{\litre} (\SI{33.5}{\kilo\gram})\\
+AC-110 충전량(회로 용량에 탱크당 예비 \SI{1}{\litre}를 더한 값; 통합은 급속 충전 스터브와 필터 포함 \SI{42.4}{\litre}) & \SI{39.5}{\litre} (\SI{31.9}{\kilo\gram}) & \SI{41.5}{\litre} (\SI{33.5}{\kilo\gram})\\
 서로 다른 항목의 합계 & \SI{41.6}{\kilo\gram} & \SI{45.7}{\kilo\gram}\\
 호스 길이(질량 계산 가정; 유압 임시값 \SI{6}{\metre}, 경로 추정 \SI{9.2}{\metre}) & \SI{7}{\metre} & \SI{12}{\metre}\\\bottomrule
 \end{tabularx}

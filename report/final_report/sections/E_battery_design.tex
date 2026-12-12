@@ -331,6 +331,13 @@ flow [L/min] & $T_{\mathrm{in}}$ [\si{\degreeCelsius}] & gap [mm] & $Re$ & $h$ [
 \bottomrule\end{tabular}}
 \end{table}
 
+\paragraph{Error-budget notes.}
+\noindent Supporting detail for \cref{sec:error}. 
+\sloppy\begin{itemize}\itemsep0pt
+\item \emph{Battery fast-charge CFD.} no mesh/time-step study at Courant number $\mathrm{Co}\approx16$ (flow crosses about 16 cells per time step); raising outer correctors (PIMPLE iterations per time step) from 3 to 20 shifted the core \SI{1.3}{\kelvin} (\cref{sec:battery-fc}). Effect: $\pm\SIrange{2}{3}{\kelvin}$ numerical uncertainty on fast-charge CFD.
+\end{itemize}
+\par\fussy
+
 \subsection{CFD set-ups}\label{app:battery-cfd}
 
 \subsubsection{Common settings and run commands}

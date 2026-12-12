@@ -2,19 +2,20 @@
 \subsection{Pressure-drop terms}\label{sec:dp-terms}
 \begin{itemize}
 \item Battery: manifold and gaps from our manifold network model, interpolated in flow (\cref{app:battery}).
-\item Inverter: module core from CFD (0.86~kPa static at 10~L/min, computed with 65~$^\circ$C oil and used unscaled in the drive cases; scaling it as laminar with viscosity, $\propto\mu$, would give at most 1.8~kPa at the 37.6~$^\circ$C sizing-point inlet, +0.9~kPa of head; the cold start of \cref{sec:cold} does scale it) plus a 3.8~kPa reserve for the manifold (the DOE 13.8~kPa per-component cap \cite{doe2017} split in Phase~1 into 10~kPa for the heat-sink core and 3.8~kPa for manifold and ports), which is not yet designed (it can be met only with passages much larger than the concept drawing, \cref{sec:inv-manifold}); of that reserve, 1.4~kPa gross slot-inlet dynamic head (net 1.1~kPa after outlet recovery, \cref{app:inv-dpdef}) is consumed by slot-inlet acceleration.
-\item Piping: 6~m of 16~mm bore at the battery flow (assumption [S14], conservative), \cref{eq:pipe}. The whole length is placed in the leg that both pumps share (battery and return line), so it is charged to both pump heads; it is evaluated at the inverter-outlet temperature, and at 30--37.6~$^\circ$C the same formula gives 19.2--23.7~kPa instead of 23.4~kPa (the drop is smaller at 30~$^\circ$C because $\mathrm{Re}\approx2140$ falls onto the laminar branch of \cref{eq:pipe}). $\sum K=10$ is an unsourced placeholder lump (assumption [S14], \code{phase2\_loop.py}) for bends, tees and couplings with no itemised fitting list; the routing estimate of \cref{sec:dp-pipes} uses an assumed $K=2.5$ per segment instead.
-\item Filter F2 (HYDAC LF~30) from its data sheet; strainer F1 is a requirement, not a selected part: an assumed budget of 5~kPa at 10~L/min and $-20~^\circ$C, scaled as laminar ($\propto\nu\dot V$), which the strainer still to be selected must meet (\code{calc/phase1/small\_parts/small\_parts.py}, \cref{app:sys-smallparts}).
+\item Inverter: the module core from CFD (0.86~kPa static at 10~L/min) plus a 3.8~kPa reserve for the manifold. The CFD value was computed with 65~$^\circ$C oil and is used unscaled in the drive cases. Scaling it as laminar with viscosity, $\propto\mu$, would give at most 1.8~kPa at the 37.6~$^\circ$C sizing-point inlet, which is +0.9~kPa of head. The cold start of \cref{sec:cold} does scale it. The reserve comes from the DOE 13.8~kPa per-component cap \cite{doe2017}, which Phase~1 split into 10~kPa for the heat-sink core and 3.8~kPa for manifold and ports. The manifold is not yet designed, and the reserve can be met only with passages much larger than the concept drawing (\cref{sec:inv-manifold}). Of that reserve, 1.4~kPa gross slot-inlet dynamic head (net 1.1~kPa after outlet recovery, \cref{app:inv-dpdef}) is consumed by slot-inlet acceleration.
+\item Piping: 6~m of 16~mm bore at the battery flow, a conservative assumption (\cref{eq:pipe}). The whole length is placed in the leg that both pumps share (battery and return line), so it is charged to both pump heads. It is evaluated at the inverter-outlet temperature. At 30--37.6~$^\circ$C the same formula gives 19.2--23.7~kPa instead of 23.4~kPa. The drop is smaller at 30~$^\circ$C because $\mathrm{Re}\approx2140$ falls onto the laminar branch of \cref{eq:pipe}.
+\item Piping fittings: the lump $\sum K=10$ is an unsourced placeholder (\code{phase2\_loop.py}) for bends, tees and couplings, with no itemised fitting list. The routing estimate of \cref{sec:dp-pipes} uses an assumed $K=2.5$ per segment instead.
+\item Filter F2 (HYDAC LF~30) comes from its data sheet. Strainer F1 is a requirement, not a selected part. It has an assumed budget of 5~kPa at 10~L/min and $-20~^\circ$C, scaled as laminar ($\propto\nu\dot V$), which the strainer still to be selected must meet (\code{calc/phase1/small\_parts/small\_parts.py}, \cref{app:sys-smallparts}).
 \item Motor branch: spray orifices, $\Delta p=\tfrac12\rho\,[\dot V_m/(C_dA)]^2$ with $A=47.5$~mm$^2$ (42 holes of 1.2~mm) and
-an assumed constant $C_d=0.6$ (standard sharp-edged orifice placeholder, D53, \code{phase2\_loop.py}, not measured or Re-corrected; at the sizing point the hole velocity is 2.8~m/s and the hole Reynolds number about 390, so a constant $C_d$ is itself an assumption, \cref{sec:cold}), plus radiator ($5~\mathrm{kPa}\cdot V_m/10$, from the HYDAC OK-ELD 4.5 oil-side chart \cite{hydac}: 0.09--0.14~bar at 10~L/min and 30~mm$^2$/s multiplied by the catalogue's lowest tabulated viscosity factor $K=0.35$ at 10~mm$^2$/s gives 3.2--4.9~kPa, rounded up to a fixed 5~kPa at 10~L/min for AC-110 at 60--70~$^\circ$C and scaled linearly with branch flow without rescaling for the actual radiator temperature; \code{calc/phase1/cooling/radiator\_catalogue.py}, D53; in the cold start V3 bypasses the radiator, so the term is not used there) and valve ports of V1 and V3. Every valve port follows $\Delta p=\mathrm{SG}\,[\dot V/(K_vF_v)]^2$ (bar, m$^3$/h) with a viscosity factor $F_v(\nu)$ borrowed from the AMOT valve data sheet, the only viscosity curve in our valve data (assumed; $F_v=0.85$ at 37.6~$^\circ$C, i.e.\ +39~\% on the water-$K_v$ drop; \cref{app:sys-smallparts}).
+an assumed constant $C_d=0.6$ (standard sharp-edged orifice placeholder, \code{phase2\_loop.py}, not measured or Re-corrected). At the sizing point the hole velocity is 2.8~m/s and the hole Reynolds number about 390, so a constant $C_d$ is itself an assumption (\cref{sec:cold}). The branch adds the radiator and the valve ports of V1 and V3. The radiator drop is $5~\mathrm{kPa}\cdot V_m/10$, from the HYDAC OK-ELD 4.5 oil-side chart \cite{hydac}. That chart gives 0.09--0.14~bar at 10~L/min and 30~mm$^2$/s. Multiplied by the catalogue's lowest tabulated viscosity factor $K=0.35$ at 10~mm$^2$/s, this gives 3.2--4.9~kPa. We round it up to a fixed 5~kPa at 10~L/min for AC-110 at 60--70~$^\circ$C and scale it linearly with branch flow, without rescaling for the actual radiator temperature (\code{calc/phase1/cooling/radiator\_catalogue.py}). In the cold start V3 bypasses the radiator, so the term is not used there. Every valve port follows $\Delta p=\mathrm{SG}\,[\dot V/(K_vF_v)]^2$ (bar, m$^3$/h) with a viscosity factor $F_v(\nu)$ borrowed from the AMOT valve data sheet, the only viscosity curve in our valve data. This factor is assumed: $F_v=0.85$ at 37.6~$^\circ$C, i.e.\ +39~\% on the water-$K_v$ drop (\cref{app:sys-smallparts}).
 \item Chiller branch: plate model (Martin correlation \cite{martin1996}) plus the V1 port.
 \end{itemize}
 \begin{equation}\label{eq:pipe}
 \Delta p_\mathrm{pipe}=\left(f\frac{L}{d}+\sum K\right)\frac{\rho u^2}{2},\quad
 f=\begin{cases}64/\mathrm{Re} & \mathrm{Re}<2300\\ 0.316\,\mathrm{Re}^{-0.25} & \text{otherwise,}\end{cases}\quad \sum K=10 .
 \end{equation}
-The hoses are treated as hydraulically smooth. At the sizing point (\SI{18}{\litre\per\minute}, \SI{40.4}{\celsius}) the pipe Reynolds number is about 2980, on the Blasius branch; Colebrook with a hose roughness of 0--\SI{0.01}{mm} ($\varepsilon/d\le6.3\times10^{-4}$) gives $f$ 2.0--\SI{3.3}{\percent} above Blasius (0.3--\SI{0.5}{\kilo\pascal}), of which the roughness itself adds \SI{1.3}{\percent}.
-The head of P1 is the sum of battery, inverter, piping, F2, F1 and the larger of the two branches; the excess head of the other branch is dropped across its port of the proportional split valve V1, which sets $x$ (no separate balancing valve is fitted). Note that at $x=0$ (all 40~$^\circ$C cases) V1 isolates P1 from the motor branch, so charging P1 the motor-branch drop (14.7~kPa) instead of the chiller branch (7.0~kPa) is conservative by $+7.7$~kPa. The head of P2 is F1, battery, piping, the motor path and its check valve; the head of P1 also carries its isolation valve.
+The hoses are treated as hydraulically smooth. At the sizing point (\SI{18}{\litre\per\minute}, \SI{40.4}{\celsius}) the pipe Reynolds number is about 2980, on the Blasius branch. Colebrook with a hose roughness of 0--\SI{0.01}{mm} ($\varepsilon/d\le6.3\times10^{-4}$) gives $f$ 2.0--\SI{3.3}{\percent} above Blasius (0.3--\SI{0.5}{\kilo\pascal}), of which the roughness itself adds \SI{1.3}{\percent}.
+At the sizing point the motor branch (14.7~kPa) sets the head of P1 in the model. The head of P1 is the sum of battery, inverter, piping, F2, F1 and the larger of the two branches. The excess head of the other branch is dropped across its port of the proportional split valve V1, which sets $x$ (no separate balancing valve is fitted). This overstates the head. At $x=0$ (all 40~$^\circ$C cases) V1 isolates P1 from the motor branch, so P1 pumps only through the chiller branch (7.0~kPa). Charging P1 the motor-branch drop instead is therefore conservative by $+7.7$~kPa. The head of P2 is F1, battery, piping, the motor path and its check valve; the head of P1 also carries its isolation valve.
 
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Pressure drop at 100~kW and 40~$^\circ$C [kPa] (\code{loop\_model.json}). In brackets: spray in the motor branch,
@@ -31,19 +32,19 @@ plates in the chiller branch. The P1 isolation valve is in the P1 path, the P2 c
 P1: $0.77+4.66+23.4+12.4+0.51+14.7+1.26=57.7$~kPa. P2: $0.51+0.77+23.4+14.7+4.24=43.6$~kPa. Piping at 18~L/min and 40.4~$^\circ$C:
 $u=1.49$~m/s, $\mathrm{Re}\approx2980$ (applying Blasius directly in the transitional regime is conservative), $f=0.0428$, $(0.0428\cdot6/0.016+10)\cdot\tfrac12\cdot807\cdot1.49^2=23.4$~kPa.
 Spray at 8~L/min and 37.6~$^\circ$C: $u=1.33\times10^{-4}/(0.6\cdot4.75\times10^{-5})=4.68$~m/s,
-$\Delta p=\tfrac12\cdot808\cdot4.68^2=8.84$~kPa. The rest of the motor branch is the radiator ($5\cdot8/10=4.00$~kPa, fixed) plus the V3 through-port at the 79.7~$^\circ$C motor outlet ($K_v=3.35$~m$^3$/h, $F_v=0.92$, 1.90~kPa; V1 carries no motor flow at $x=0$), totalling $8.84+4.00+1.90=14.74$~kPa. The chiller branch is the plates (5.92~kPa at 40.4~$^\circ$C inlet, $T_\mathrm{evap}=5.1~^\circ$C) plus the V1 port at the 40.4~$^\circ$C inverter outlet ($K_v=6.09$~m$^3$/h, $F_v=0.86$, 1.07~kPa), totalling 6.99~kPa. With the 1.0~mm chiller the motor branch sets the head of P1.
+$\Delta p=\tfrac12\cdot808\cdot4.68^2=8.84$~kPa. The rest of the motor branch is the radiator ($5\cdot8/10=4.00$~kPa, fixed) plus the V3 through-port at the 79.7~$^\circ$C motor outlet ($K_v=3.35$~m$^3$/h, $F_v=0.92$, 1.90~kPa; V1 carries no motor flow at $x=0$). The total is $8.84+4.00+1.90=14.74$~kPa. The chiller branch is the plates (5.92~kPa at 40.4~$^\circ$C inlet, $T_\mathrm{evap}=5.1~^\circ$C) plus the V1 port at the 40.4~$^\circ$C inverter outlet ($K_v=6.09$~m$^3$/h, $F_v=0.86$, 1.07~kPa). The total is 6.99~kPa. With the 1.0~mm chiller the motor branch sets the head of P1.
 
 \subsection{Pump model and operating points}\label{sec:dp-pump}
-The Concentric~200 e-OP \cite{concentric_200eop} is modelled as a positive-displacement pump (D93) whose displacement
-$D=3.55$~cm$^3$/rev and slip coefficient are fitted (D111) to the data-sheet chart of flow against pressure rise (six speeds,
+The Concentric~200 e-OP \cite{concentric_200eop} is modelled as a positive-displacement pump. Its displacement
+$D=3.55$~cm$^3$/rev and slip coefficient are fitted to the data-sheet chart of flow against pressure rise (six speeds,
 1000--3500~rpm, 0.6--5.0~bar, Shell Spirax S6 at 95~\si{\celsius}; RMSE 0.10~L/min, \cref{app:models-pump}). The data sheet
-does not give that oil's viscosity; we assume an ATF class (35 / 7.0~cSt at 40 / 100~\si{\celsius}, hence 7.7~cSt at
+does not give that oil's viscosity. We assume an ATF class (35 / 7.0~cSt at 40 / 100~\si{\celsius}, hence 7.7~cSt at
 95~\si{\celsius}, $\mu_\mathrm{ref}=6.2$~mPa\,s at 800~kg/m$^3$). Speed follows from flow plus slip,
 \begin{equation}\label{eq:pumpspeed}
 n=\frac{\dot V+\dot V_\mathrm{slip}}{D},\qquad
 \dot V_\mathrm{slip}=K_s\frac{\Delta p}{\mu_\mathrm{ref}}\left(\frac{\mu_\mathrm{ref}}{\mu}\right)^{0.66},\qquad K_s=7.21\times10^{-13}~\mathrm m^3,
 \end{equation}
-with $n$ in rev/s (reported below in rpm), and the shaft torque $T_\mathrm{sh}$ from a loss model of Wilson form fitted to a measured automotive gerotor pump (slip exponent and torque
+with $n$ in rev/s (reported below in rpm). The shaft torque $T_\mathrm{sh}$ comes from a loss model of Wilson form, fitted to a measured automotive gerotor pump (slip exponent and torque
 data of Schumacher et al.\ \cite{schumacher2024}), with $D_r=D/2\pi$:
 \begin{equation}\label{eq:pumptorque}
 T_\mathrm{sh}=D_r\Delta p+C_v\mu\omega D_r+f_pC_0D_r\Delta p+f_cc_0\frac{D}{D_\mathrm{ref}},\qquad P_\mathrm{el}=\frac{T_\mathrm{sh}\omega}{\eta_{mc}},
@@ -51,12 +52,12 @@ T_\mathrm{sh}=D_r\Delta p+C_v\mu\omega D_r+f_pC_0D_r\Delta p+f_cc_0\frac{D}{D_\m
 $C_v=1.51\times10^4$ and $C_0=0.219$ (both dimensionless), $c_0=0.0244$~N\,m, $D_\mathrm{ref}=1.4$~cm$^3$/rev, $f_p=f_c=0.5$
 and $\eta_{mc}=0.80$ (motor and controller efficiency, assumed). The four terms are the ideal torque, viscous drag in the
 clearances, Coulomb friction proportional to pressure, and a constant seal and bearing friction. The measured pump was tested
-at one pressure, so its constant loss cannot be split between the last two terms: $f_p=f_c=0.5$ assigns half to each (the
-pessimistic set uses 1 and 1). The constant term is scaled with displacement from the 1.4~cm$^3$/rev test pump (assumed size
-scaling). Details are in \cref{app:models-pump}.
+at one pressure, so its constant loss cannot be split between the last two terms. The choice $f_p=f_c=0.5$ assigns half to each (the
+pessimistic set uses 1 and 1). The constant term is scaled with displacement from the 1.4~cm$^3$/rev test pump, an assumed size
+scaling. Details are in \cref{app:models-pump}.
 
 \paragraph{Worked example, P1 at the sizing point.}
-The model evaluates both pumps with the oil at the 30~$^\circ$C battery inlet ($\mu=9.07$~mPa\,s), a simplification: the pumps actually draw battery-outlet oil. With $\Delta p=57.7$~kPa, $D=3.549$~cm$^3$/rev, $\dot V_\mathrm{slip}=0.31$~L/min and
+The model evaluates both pumps with the oil at the 30~$^\circ$C battery inlet ($\mu=9.07$~mPa\,s). This is a simplification, because the pumps actually draw battery-outlet oil. With $\Delta p=57.7$~kPa, $D=3.549$~cm$^3$/rev, $\dot V_\mathrm{slip}=0.31$~L/min and
 $n=(10+0.31)/(3.549\times10^{-3})=2906$~rpm. The torque terms are $0.0326+0.0235+0.0036+0.0309=0.0906$~N\,m, so
 $P_\mathrm{el}=0.0906\cdot304.3/0.80=34.5$~W. Evaluated at the actual suction temperature (battery outlet, 37.6~$^\circ$C) the
 power would be about 2~W lower and the speed about 16~rpm higher.
@@ -74,24 +75,21 @@ Case & Head [kPa] & Speed [rpm] & $P_\mathrm{el}$ [W] & Flow [L/min] & Head [kPa
 \end{table}
 \begin{itemize}
 \item P1 runs at about 2900~rpm in every case on the default models ($\le2909$~rpm), which leaves about 17~\% of its
-3500~rpm limit. The loop model enforces the data-sheet range of 250--3500~rpm for P1 and a running P2;
-every selected point meets it, and P2 is off at 55~kW and 25~$^\circ$C. Under the pessimistic set (\cref{sec:error}) P1 stays at or below about 3000~rpm:
-2941~rpm at 100~kW / 25~$^\circ$C at 30~$^\circ$C oil (2972~rpm at its 40.4~$^\circ$C warm suction), 2967~rpm at the held
-100~kW / 40~$^\circ$C state at 38.0~$^\circ$C oil (3000~rpm at its 48.1~$^\circ$C warm suction), and 2964~rpm at the
-unclosed 150~kW / 30~$^\circ$C target (2976~rpm warm; \code{model\_conservatism.json}).
-\item As a margin check, the smallest displacement that would still deliver 10~L/min at the 3500~rpm limit against the highest drive head (59~kPa), with slip scaled in proportion to displacement ($K_s/D$ constant, \cref{app:sys-open}), is 2.93~cm$^3$/rev (2.47 for the cold start of \cref{sec:cold}; \code{calc/phase2/total\_design/open\_items\_model.py}),
-against 3.55 fitted, about 17~\% headroom; Concentric publishes no smaller displacement, so this is not a pump selection. The chart gives 11.0~L/min at 3500~rpm and 2~bar, above the 10~L/min specification point, for which
-the data sheet states no speed. The remaining assumption is the chart-oil viscosity: a factor of two in it would change
+3500~rpm limit. The loop model enforces the data-sheet range of 250--3500~rpm for P1 and a running P2. Every selected point meets it, and P2 is off at 55~kW and 25~$^\circ$C. Under the pessimistic set (\cref{sec:error}) P1 stays at or below about 3000~rpm. It runs at 2941~rpm at 100~kW / 25~$^\circ$C at 30~$^\circ$C oil (2972~rpm at its 40.4~$^\circ$C warm suction). It runs at 2967~rpm at the held
+100~kW / 40~$^\circ$C state at 38.0~$^\circ$C oil (3000~rpm at its 48.1~$^\circ$C warm suction). At the
+unclosed 150~kW / 30~$^\circ$C target it runs at 2964~rpm (2976~rpm warm; \code{model\_conservatism.json}).
+\item As a margin check, take the smallest displacement that would still deliver 10~L/min at the 3500~rpm limit against the highest drive head (59~kPa), with slip scaled in proportion to displacement ($K_s/D$ constant, \cref{app:sys-open}). It is 2.93~cm$^3$/rev (2.47 for the cold start of \cref{sec:cold}; \code{calc/phase2/total\_design/open\_items\_model.py}), against 3.55 fitted, about 17~\% headroom. Concentric publishes no smaller displacement, so this is not a pump selection. The chart gives 11.0~L/min at 3500~rpm and 2~bar, above the 10~L/min specification point, for which
+the data sheet states no speed. The remaining assumption is the chart-oil viscosity. A factor of two in it would change
 P1's slip by a factor of 1.6, about 50~rpm. Slip in AC-110 has not been measured. P1 is also a single point of failure
 (\cref{tab:fail}).
-\item Pumping takes 30--59~W in driving, 2--5~\% of the compressor power at 40~$^\circ$C; at 55~kW and 25~$^\circ$C, where
-the compressor draws only 91~W, it is about a quarter of the auxiliary power.
+\item Pumping takes 30--59~W in driving, 2--5~\% of the compressor power at 40~$^\circ$C. At 55~kW and 25~$^\circ$C the
+compressor draws only 91~W, and pumping is about a quarter of the auxiliary power.
 \end{itemize}
 
 \subsection{Chiller plate gap and the 1~mm rule}\label{sec:dp-gap}
-The plate gap is not published: fitting the plate count and gap so that the plate model reproduces the 12~kW class rating and an assumed 10~kPa water--glycol drop at 10~L/min gives 0.60~mm (\cref{app:models-chiller}), below the 1~mm particle rule of the DOE roadmaps. The design uses a
+The plate gap is not published. We fit the plate count and gap so that the plate model reproduces the 12~kW class rating and an assumed 10~kPa water--glycol drop at 10~L/min. This gives 0.60~mm (\cref{app:models-chiller}), below the 1~mm particle rule of the DOE roadmaps. The design uses a
 1.0~mm pack of the same plate size and the same capacity at the sizing point (8.66~kW at 40.4~$^\circ$C inlet, 10~L/min,
-$T_\mathrm{evap}=0~^\circ$C; D98). It is larger for the same duty, but a clogged channel would starve the only active cooling
+$T_\mathrm{evap}=0~^\circ$C). It is larger for the same duty. A clogged channel would starve the only active cooling
 of the battery, and we do not accept that risk for a gain in size.
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Chiller plate packs of equal capacity at the sizing point (\code{open\_items\_model.py}; AC-110 $\Delta p$ evaluated at $T_\mathrm{in}=40.4~^\circ$C, $T_\mathrm{evap}=0~^\circ$C, with oil properties at the mean of $T_\mathrm{in}$ and $T_\mathrm{evap}+10$~K, \cref{app:models-chiller}; operating $T_\mathrm{evap}=5.1~^\circ$C in \cref{tab:worked,tab:cases} gives 5.9~kPa in \cref{tab:dp}; 15.8~L/min is the chiller-branch flow of the dropped 20~L/min mode (D99), kept as an upper-flow check). The packs are matched in AC-110 at the sizing point; the WEG column is each pack's rating at the water--glycol class condition and shows that the matched packs remain 12~kW-class parts (the WEG rating rises from 12.1 to 13.4~kW at 1.0~mm because AC-110 is laminar and film-limited, so widening the gap requires more plates to match AC-110 duty, and that extra area raises the WEG rating where the liquid film is a smaller share of total resistance; \cref{app:sys-open}). The 0.6~mm pack is the geometry inferred from the class rating; the 1.0~mm pack is a plate-model variant of the same plate, not a confirmed catalogue part (supplier data requested, B16).}\label{tab:gap}
@@ -105,12 +103,11 @@ of the battery, and we do not accept that risk for a gain in size.
 \end{tabular}
 \end{table}
 The 0.6~mm pack would be less than half as long (about 0.9~kg lighter) and is the geometry on which the class rating was
-calibrated; it sits behind the 10~$\mu$m filter. In the loop it would raise the head of P1 to 86--91~kPa at 40~$^\circ$C
+calibrated. It sits behind the 10~$\mu$m filter. In the loop it would raise the head of P1 to 86--91~kPa at 40~$^\circ$C
 (P1 up to 2957~rpm, inside the limit) and change the auxiliary power by under 2~\%. It would be worth revisiting only with a
-supplier rating in AC-110 (B16) and evidence that wear debris downstream of F2 stays small.
+supplier rating in AC-110 and evidence that wear debris downstream of F2 stays small.
 
 \subsection{Pipe routing estimate}\label{sec:dp-pipes}
-The 6~m placeholder [S14] at the full battery flow gives 23.4~kPa. A segment-by-segment estimate for a rear-wheel-drive
-sedan (drive unit, tank and pumps at the rear, pack under the floor, radiator and chiller at the front; all positions
-assumed, no CAD) gives 9.2~m of 16~mm hose, each segment at its own flow, with 11.9~kPa in the main-pump path and 9.8~kPa in
-the boost path at 100~kW and 40~$^\circ$C. The placeholder is therefore conservative in head by about a factor of two; for mass and fluid inventory (\cref{app:sep-mass}) the integrated loop carries 7~m (the 6~m main-loop placeholder plus 1~m assumed for the motor boost branch), while the 9.2~m sedan routing estimate is a later check not fed back into either count; both await a vehicle layout.
+The 6~m placeholder at the full battery flow gives 23.4~kPa. A segment-by-segment estimate for a rear-wheel-drive
+sedan gives 9.2~m of 16~mm hose, each segment at its own flow. At 100~kW and 40~$^\circ$C it gives 11.9~kPa in the main-pump path and 9.8~kPa in
+the boost path. The layout is a drive unit, tank and pumps at the rear, a pack under the floor, and radiator and chiller at the front. All positions are assumed and there is no CAD. The placeholder is therefore conservative in head by about a factor of two. For mass and fluid inventory (\cref{app:sep-mass}) the integrated loop carries 7~m, the 6~m main-loop placeholder plus 1~m assumed for the motor boost branch. The 9.2~m sedan routing estimate is a later check not fed back into either count. Both await a vehicle layout.

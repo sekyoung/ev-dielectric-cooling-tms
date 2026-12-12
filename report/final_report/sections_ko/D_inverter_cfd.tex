@@ -35,7 +35,7 @@ $+0.5$\,\% 변한다.
 모든 최종 후보는 방열 구조만 바꾼 하나의 인버터 모듈을 사용한다
 (\code{tools/phase1/inverter/cfd\_case\_module.py}).
 \begin{itemize}\itemsep0pt
-\item 유체 아래의 $30\times34\times3$\,mm 구리 방열판($z=-3$--0); $x=4.5$--9.5와 20.5--25.5\,mm,
+\item 유체 아래의 $30\times34\times3$\,mm 구리 열확산판($z=-3$--0); $x=4.5$--9.5와 20.5--25.5\,mm,
 $y=6.96$--11.96, 14.5--19.5, 22.04--27.04\,mm에 $5\times5$\,mm 다이 면적 여섯 개. 다이와 은 소결층은 격자로 만들지
 않으며 $T_j=T_\mathrm{Cu,max}+3.63$\,K(다이 2.71\,K, 소결층 0.91\,K, 1차원)이다. 즉
 $\Delta T=(Q_\mathrm{die}/A_\mathrm{die})\,t/k$이며 $Q_\mathrm{die}/A_\mathrm{die}=113\,\mathrm W/25\,\mathrm{mm^2}$, SiC
@@ -176,7 +176,7 @@ $T_\mathrm{max}-T_\mathrm{in}$을 log--log 보간한 것이다
 (\code{calc/phase1/inverter/cfd\_module\_post.py}, \code{inv\_basis\_check.py}): 세 스윕 점 $(\Delta p_i,\theta_i)$에서
 $\ln\theta$를 $\ln\Delta p$에 대해 선형 보간한다. 스윕 범위 밖의 목표는 마지막 구간을 따른 외삽이며
 \code{inv\_basis\_check.json}에 (\code{extrap}) 표시된다. 예컨대 10\,kPa의 \code{jetc}는 최고점 3.24\,kPa 밖이므로
-\cref{sec:inv-feedstudy}와 본문의 10\,kPa 값은 외삽이다. 평가 행렬 스크립트는 3.63\,K 대신 3.6\,K의 오프셋을 쓴다.
+\cref{sec:inv-feedstudy}과 본문의 10\,kPa 값은 외삽이다. 평가 행렬 스크립트는 3.63\,K 대신 3.6\,K의 오프셋을 쓴다.
 
 \subsubsection{정압 강하와 전압 강하}\label{app:inv-dpdef}
 \code{flowRateInletVelocity}는 입구 패치에 균일 속도를 부여하며 위의 $\Delta p$는 동압의 변화를
@@ -347,7 +347,7 @@ $\approx\pm6$\,K), 기준점 $0.12$--$0.17\times87.5=10.5$--14.9\,K($\pm10$--15\
 대신 제곱합으로 더하면($\sqrt{0.17^2+0.082^2}=0.189$) 7.1\,K와 16.5\,K가 되므로 인용값은 한계가 아니라 반올림한 추정이다.
 \item \emph{방향.} 두 항의 부호는 반대이다: 실측 기준은 CFD가 낙관적(실제 $T_j$가 더 높음)이라 하고 격자 연구는 더 세분하면
 계산값이 낮아진다고 한다. 실측에 묶인 것은 검증 근거이므로 대역은 한쪽으로 읽는 편이 낫다: $R_\mathrm{true}=R_\mathrm{CFD}/(1-d)$로
-실제 $\theta_\mathrm{Cu}$는 $d/(1-d)=9$--21\,\% 높고, 사이징점에서 $+3.4$--$+7.4$\,K(CFD 75.4\,\si{\celsius} $\to$ 약
+실제 $\theta_\mathrm{Cu}$는 $d/(1-d)=9$--20\,\% 높고, 사이징점에서 $+3.4$--$+7.4$\,K(CFD 75.4\,\si{\celsius} $\to$ 약
 79--83\,\si{\celsius}), 기준점에서 $+7.8$--$+17$\,K이다. 상한으로도 사이징점에서 150\,\si{\celsius} 목표까지 65\,K 넘게 남는다.
 \item \emph{조밀 격자를 기준으로 삼는 이유.} \cref{eq:inv-tj}의 법칙과 루프 운전점 확인은 \code{c24}를 쓴다. 두 격자 중
 격자 수렴 해에 더 가깝고, 2항의 검증 편차가 조밀 격자에 대한 값이므로 4항의 대역이 그 조합에 해당하기 때문이다. Osman
@@ -443,6 +443,14 @@ $\mu(T)$ & \multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.
 않았으나, 입구 기울기를 1.053 대신 1.0으로 두면 법칙은 75.16과 101.8\,\si{\celsius}를 주어 두 CFD 점의 0.6\,K
 이내이다.)
 
+\paragraph{오차 예산 비고.}
+\noindent \cref{sec:error}의 보충 상세이다.
+\sloppy\begin{itemize}\itemsep0pt
+\item \emph{인버터 CFD 절대 정확도.} 격자 두 수준뿐(\code{c16}$\to$\code{c24}에서 $T_\mathrm{Cu,max}$가 \SI{7.5}{\kelvin} 이동), 실측 핀/휜 시험 대비 8--\SI{17}{\percent} 낙관적 검증 편향(\cref{tab:inv-val}). 영향: 절대 $T_j$ 정확도는 사이징점에서 $\approx\pm\SI{6}{\kelvin}$, \SI{65}{\celsius} / \SI{113}{\watt} 앵커에서 $\pm\SIrange{10}{15}{\kelvin}$(상한이 아닌 어림 추정). 한쪽 방향으로 읽으면 CFD가 낙관적이어서 사이징점의 실제 $T_j$는 \SIrange{3}{7}{\kelvin} 높음(\cref{app:inv-tjacc}); 잠정 벽면 막 한계 \SIrange{145}{160}{\celsius}에 대해 중요.
+\item \emph{접합 온도 법칙(모델 형식).} \cref{eq:inv-tj}(핀 냉각기 지수, 기울기 $1.053>1$)를 앵커 발열의 \SI{41}{\percent}, \SI{27}{\kelvin} 낮은 입구에 적용; 사이징점의 $\mu(T)$ 적용 조밀 격자 \code{jetc} CFD(\SI{47.3}{\watt}/die, \SI{37.6}{\celsius}; \cref{app:inv-loopcheck})로 확인. 영향: CFD 대 CFD 자기 일관성: CFD $T_j$가 \SI{1.7}{\kelvin} 높음(\SI{75.4}{\celsius} 대 \SI{73.7}{\celsius}); \SI{150}{\kilo\watt}: $+\SI{1.1}{\kelvin}$(격자 환산); 코어 $\Delta p$ $+\SI{11}{\percent}$.
+\end{itemize}
+\par\fussy
+
 \subsection{한계}
 \begin{table}[H]\centering\footnotesize
 \caption{모듈 CFD의 모델링 가정과 의사 결정에 대한 영향.}\label{tab:inv-limits}
@@ -457,6 +465,16 @@ $\mu(T)$ & \multicolumn{2}{>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.
 단상, 벽면 온도 화학 없음 & AC-110 막 온도 한계는 가정(\cref{sec:inverter})\\\bottomrule
 \end{tabularx}
 \end{table}
+
+\subsubsection{선정 냉각기의 남은 위험}\label{app:inv-risks}
+\noindent \cref{sec:inverter}의 보충 상세이다.
+\noindent 남은 위험을 정리한다.
+\begin{enumerate}\itemsep0pt
+\item \textbf{매니폴드} 미설계: 개념안의 보어로는 분배가 나쁘고 3.8\,kPa 예비분(구성품당 DOE 13.8\,kPa에서 Phase~1에 코어에 배정한 10\,kPa를 뺀 값)을 초과한다. 더 큰 덮개 유로(\cref{sec:inv-manifold})와 3-D 검증이 필요하다.
+\item \textbf{CFD 정확도}: 조밀 격자 CFD는 핀/휜 실측 시험 대비 $R''$를 8--17\,\% 낮게 예측한다(\cref{tab:inv-val}, 낙관 편향). 두 격자 세분화(\code{c16}$\to$\code{c24})에서 $T_\mathrm{Cu,max}$가 여전히 7.5\,K 움직이며 $\Delta p$ 불확도는 $\pm30$\,\%(격자/매니폴드에서는 최대 3--4$\times$)이다. 격자 오차와 검증 오차를 합치면 단측 낙관 편향이 된다. 실제 $T_j$는 사이징점에서 약 $+3$--$+7$\,K($+3.4$--$+7.4$\,K), 65\,\si{\celsius} / 113\,W 앵커에서 $+8$--$+17$\,K 더 높을 것으로 추정된다(유도는 \cref{app:inv-tjacc}; \cref{sec:error}).
+\item \textbf{AC-110의 벽면 온도}: 공급사가 공개한 막 온도 한계가 없다(인화점 193\,\si{\celsius}). 본 설계의 잠정 한계 145--160\,\si{\celsius}에 비추어, 입구 65\,\si{\celsius} 앵커의 다이 측 구리 최고 온도(149--156\,\si{\celsius}, 보수적으로 사용)는 한계 부근에 놓인다. 접액 구리 벽은 약 20\,K 낮은 $\approx129$--137\,\si{\celsius}이다(\cref{tab:inv-breakdown}, 위의 $+8$--$+17$\,K 단측 CFD 편향을 포함). 루프 운전점은 한계보다 충분히 낮아, 다이 측 구리가 150\,kW에서 $\approx96$\,\si{\celsius}, 비관 모델로 $\approx123$\,\si{\celsius}이다.
+\item \textbf{제조와 절연}: 1.02\,mm 유로에서 적층 제조 구리의 분말 제거는 검증되지 않았으며 루프의 10\,\si{\micro\metre} 필터에 의존한다. 그 유로는 격자가 가장 조밀한(공극률 0.5) 뿌리부를 통과하는 가장 큰 구의 크기이다(\cref{app:inv-geom}). 통전 구리의 절연에는 깨끗하고 건조한 AC-110이 필요하다(\cref{sec:materials}). 하프 브리지 모듈에서 상측과 하측 다이는 전위가 다르다. CFD는 하나의 연속된 확산판을 모델링하며, 패키지 E를 따로 절연된 구리 섬으로 나누는 전기적 분할(과 그 열적 영향)은 아직 설계하지 않았다.
+\end{enumerate}
 
 \subsection{시행 기록 요약}
 \begin{table}[H]\centering\footnotesize

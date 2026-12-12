@@ -470,6 +470,14 @@ margins to 150\,\si{\celsius}. The core $\Delta p$ rises by 0.10\,kPa (11\,\%) w
 the 3.8\,kPa manifold reserve. \Cref{eq:inv-tj} is therefore kept. (Not applied: with the inlet slope set to 1.0
 instead of 1.053 the law gives 75.16 and 101.8\,\si{\celsius}, within 0.6\,K of both CFD points.)
 
+\paragraph{Error-budget notes.}
+\noindent Supporting detail for \cref{sec:error}. 
+\sloppy\begin{itemize}\itemsep0pt
+\item \emph{Inverter CFD absolute accuracy.} two mesh levels only (\code{c16}$\to$\code{c24} shifts $T_\mathrm{Cu,max}$ by \SI{7.5}{\kelvin}), against 8--\SI{17}{\percent} optimistic validation bias on measured pin/fin tests (\cref{tab:inv-val}). Effect: absolute $T_j$ accuracy $\approx\pm\SI{6}{\kelvin}$ at sizing point and $\pm\SIrange{10}{15}{\kelvin}$ at \SI{65}{\celsius} / \SI{113}{\watt} anchor (rounded estimate, not a bound). Read one-sidedly, CFD is optimistic and true $T_j$ is \SIrange{3}{7}{\kelvin} higher at the sizing point (\cref{app:inv-tjacc}); matters against provisional \SIrange{145}{160}{\celsius} wall film limit.
+\item \emph{Junction-temperature law (model form).} \cref{eq:inv-tj} (pin-cooler exponents, slope $1.053>1$) applied at \SI{41}{\percent} of anchor heat and \SI{27}{\kelvin} colder inlet; checked by fine-mesh \code{jetc} CFD with $\mu(T)$ at sizing point (\SI{47.3}{\watt}/die, \SI{37.6}{\celsius}; \cref{app:inv-loopcheck}). Effect: CFD-against-CFD self-consistency: CFD $T_j$ is \SI{1.7}{\kelvin} higher (\SI{75.4}{\celsius} vs.\ \SI{73.7}{\celsius}); at \SI{150}{\kilo\watt}: $+\SI{1.1}{\kelvin}$ (mesh-scaled); core $\Delta p$ $+\SI{11}{\percent}$.
+\end{itemize}
+\par\fussy
+
 \subsection{Limitations}
 \begin{table}[H]\centering\footnotesize
 \caption{Modelling assumptions of the module CFD and their effect on the decision.}\label{tab:inv-limits}
@@ -484,6 +492,16 @@ smooth surfaces, ideal lattice & printed roughness raises both $h$ and $\Delta p
 single phase, no wall-temperature chemistry & AC-110 film temperature limit is an assumption (\cref{sec:inverter})\\\bottomrule
 \end{tabularx}
 \end{table}
+
+\subsubsection{Open risks of the selected cooler}\label{app:inv-risks}
+\noindent Supporting detail for \cref{sec:inverter}. 
+\noindent Remaining risks:
+\begin{enumerate}\itemsep0pt
+\item \textbf{Manifold} not designed: with the concept bores it distributes poorly and exceeds the 3.8\,kPa reserve (the DOE 13.8\,kPa per component minus the 10\,kPa allotted to the core in Phase~1). Larger cover passages (\cref{sec:inv-manifold}) and a 3-D check are required.
+\item \textbf{CFD accuracy}: fine-mesh CFD under-predicts $R''$ by 8--17\,\% against measured pin/fin tests (\cref{tab:inv-val}, optimistic bias). Two-mesh refinement (\code{c16}$\to$\code{c24}) still shifts $T_\mathrm{Cu,max}$ by 7.5\,K, and $\Delta p$ uncertainty is $\pm30$\,\% (up to 3--4$\times$ for lattices/manifolds). Combining mesh and validation errors gives a one-sided optimistic bias. True $T_j$ is estimated about $+3$ to $+7$\,K higher ($+3.4$ to $+7.4$\,K) at the sizing point and $+8$ to $+17$\,K higher at the 65\,\si{\celsius} / 113\,W anchor (derivation in \cref{app:inv-tjacc}; \cref{sec:error}).
+\item \textbf{Wall temperature of AC-110}: no supplier film-temperature limit is published (flash point 193\,\si{\celsius}). Against our provisional 145--160\,\si{\celsius} limit, the 65\,\si{\celsius}-inlet anchor's die-side copper peak (149--156\,\si{\celsius}, used conservatively) sits near the limit. The wetted copper wall is about 20\,K cooler, $\approx129$--137\,\si{\celsius} (\cref{tab:inv-breakdown}, with the $+8$ to $+17$\,K one-sided CFD bias above). Loop operating points stay well below the limit, with die-side copper $\approx96$\,\si{\celsius} at 150\,kW and $\approx123$\,\si{\celsius} with pessimistic models.
+\item \textbf{Manufacturing and insulation}: printed-copper powder removal from a 1.02\,mm passage is unverified and relies on the 10\,\si{\micro\metre} loop filter. That passage is the largest sphere that passes the lattice at its densest, 0.5-porosity root (\cref{app:inv-geom}). Live-copper insulation requires clean, dry AC-110 (\cref{sec:materials}). In a half-bridge module the high-side and low-side dies sit at different potentials. The CFD models one continuous spreader, and the electrical split of package E into separately insulated copper islands (and its thermal effect) is not yet designed.
+\end{enumerate}
 
 \subsection{Condensed trial log}
 \begin{table}[H]\centering\footnotesize

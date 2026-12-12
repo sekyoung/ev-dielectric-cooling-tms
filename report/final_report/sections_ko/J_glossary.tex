@@ -1,0 +1,98 @@
+\section{전체 용어집 및 기호}\label{app:glossary}
+이 부록은 \cref{sec:terms}에서 옮긴 전체 참조 표를 담는다: 상세 하드웨어 사양과 보조 루프 용어(\cref{tab:terms-loop-detail}), 표준, 모델 변수 및 약어(\cref{tab:terms-abbrev}), CFD 및 해석 용어(\cref{tab:terms-methods}), 그리고 기호 목록(\cref{tab:terms-nomen}).
+
+{\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{12.2cm}@{}}
+\caption{상세 하드웨어 사양, 보조 루프 태그 및 예전 작업 명칭.}\label{tab:terms-loop-detail}\\\toprule
+\textbf{용어} & \textbf{의미}\\ \midrule\endfirsthead
+\toprule\textbf{용어} & \textbf{의미}\\ \midrule\endhead
+T, F1, F2 & 제습 브리더가 달린 통기식 5~L 탱크(T); 거친 흡입 스트레이너(F1); 10~$\mu$m HYDAC LF~30 압력 필터(F2). \\
+V1, V3, V4, V6, CV, ISO & 인버터 뒤의 비례 분배 밸브(V1, 모터 분배율 $x$); 워밍업용 3방향 라디에이터 바이패스 밸브(V3); 탱크로 가는 1.7~bar 릴리프 밸브(V4); 수동 공기 빼기 및 드레인 나사(V6, \cref{fig:pid}에는 미표시); P2 출구 체크 밸브(CV); P1 상시 열림 급속 충전 차단 밸브(ISO). \\
+M0, M1, S, P & 유로 배치(\cref{app:flowpath}): M0 선정 혼합 루프; M1 라디에이터 귀환을 펌프 흡입으로 연결; S 직렬; P 병렬. \\
+HPD SiC & Infineon HybridPACK Drive SiC MOSFET 모듈(\code{FS03MR12A6MA1B}); 스위치 손실은 데이터시트 값. SiC: 탄화규소; MOSFET: 금속 산화막 반도체 전계 효과 트랜지스터, 즉 다이(``칩'')를 냉각하는 전력 스위치. \\
+HVH250-090, eGearDrive & BorgWarner(구 Remy) 오일 냉각 구동 모터(매입형 영구자석, 헤어핀 권선)로, eGearDrive 31-03 감속기(감속비 9.07)에 결합한다. 같은 모터 계열의 디지타이즈한 효율 지도 두 장으로 손실의 상하한을 둔다. \emph{map~A} = Remy HVH250-090-SOM 지도(2011, 본 설계와 같은 사양, 저효율 한계), \emph{map~B} = BorgWarner(BW) 2022 계열 지도(고효율 한계). 기본 보수 모터 모델(\code{cons}): BW 지도 손실 $\times 1.344$, 두 지도의 기하 중간값(\cref{app:models-motor}). \\
+BYD Blade 2.0 (200S1P) & LFP 각형 셀(공칭 138~Ah, Batemo 140.9~Ah); 200S1P = 셀 200개 직렬, 1열(공칭 650~V). 셀 50개짜리 4열로 이루어진 팩이며 열마다 침지 간극이 51개다($4\times 51$ 간극: 각 열 양 끝의 셀--벽 간극도 냉각한다). \\
+Valeo chiller, HYDAC OK-ELD~4.5 & 12~kW 글리콜급 브레이징 판형 칠러($T_\mathrm{evap}\ge 0~^\circ$C, 간극 1.0~mm; 12~kW급의 간극 0.60~mm는 공개 값이 아니라 판 모델로 추정한 값, \cref{sec:comp-hx}); 0.30~kW DC 팬이 달린 오일--공기 라디에이터. \\
+SWEP B427, DN32 & 제외한 차량 탑재 급속 충전 안(Track~1)의 브레이징 판형 열교환기; 두 개의 DN32 드라이브레이크 커플링을 통한 충전기 측 냉각으로 대체(DN32: 호칭 내경 32~mm; 드라이브레이크: 분리하면 양쪽이 닫혀 오일이 새지 않는 커플링). \\
+급속 충전(4.8~C), 냉간 시동, RWD & 충전기 열교환기(HX)를 통한 USABC 10분 충전(80\,\%, 셀당 662~A); $-20~^\circ$C 방치 후 V3로 라디에이터를 우회하고 칠러를 끈 워밍업. RWD: 후륜 구동, 모터와 인버터 한 조가 구동 출력 전부를 담당 [S35]. \\
+배터리 냉각유 온도 상승 상한 & 배터리 오일의 입출구 온도 상승을 $\le10$~K로 가정한 기준(30~$^\circ$C 입구에서 출구 $\le40~^\circ$C); 계산된 한계가 아니라 균일성 선호 기준이다(\cref{app:flowpath}). \\
+보조 동력, 혼합 손실 & 압축기 + P1 + P2의 전기 동력(팬은 모든 안에서 같으므로 제외). 혼합 손실: 데워진 라디에이터 오일이 배터리 입구로 돌아와 생기는 추가 칠러 부하(\cref{app:separate}). \\
+Phase~1.5b, Track~1 & 본문에 등장하는 예전 작업 명칭. \emph{Phase~1.5b}: 과제 Phase~1 선별의 2상 확장 단계로, 매니폴드 2상 판(M2)을 사용하며 임계 열유속으로 인해 Novec~649를 제외하였다. \emph{Track~1}: 열교환기와 충전 펌프를 차량에 탑재하는 제외된 차량 탑재 급속 충전 안. \\
+\bottomrule
+\end{longtable}}
+
+{\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{12.2cm}@{}}
+\caption{표준, 약어 및 모델 변수.}\label{tab:terms-abbrev}\\\toprule
+\textbf{용어} & \textbf{의미}\\ \midrule\endfirsthead
+\toprule\textbf{용어} & \textbf{의미}\\ \midrule\endhead
+\multicolumn{2}{@{}l}{\emph{표준 및 외부 데이터 출처}}\\ \midrule
+DOE EDTT / EETT & U.S.\ DRIVE 로드맵 \cite{doe2024,doe2017}: 구성품당 $\le 10$~L/min, $\Delta p\le 2$~psi(13.8~kPa), 입구 $\le 85~^\circ$C, $\le 25$~psi, 입자 상한 1~mm(App.~A 인버터, App.~B 모터). \\
+USABC & 미국 첨단 배터리 컨소시엄(U.S.\ Advanced Battery Consortium)의 EV 목표: 작동 환경 $-30$--$+52$~$^\circ$C \cite{usabc2020}와 $-30$--$+65$~$^\circ$C \cite{usabc2025}, 10분 충전 \cite{usabc2025}; 각 상한을 셀 코어에 적용하는 것(연속 52~$^\circ$C, 급속 충전 65~$^\circ$C)은 본 설계의 가정이다. \\
+Batemo, Martin (1996) & 셀 시험 데이터베이스(Blade~2.0 정출력 방전 13건; 그중 충전량을 거의 다 내보내는 7건, 70--563~A가 발열 맞춤에 쓰임); 셰브론 판형 열교환기 상관식 \cite{martin1996}. \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{모델 변수 및 열적 매개변수}}\\ \midrule
+배터리 Stage~1 (발열 법칙) & 배터리 셀 모델의 두 단계 중 첫째 단계(\cref{app:models-batt}): 완충 방전 Batemo 실행 7건의 에너지 부족분에 맞춘 발열 법칙 $R_hI^2+bI\,\mathrm{asinh}(I/I_0)$(루프의 배터리 발열을 제공). 2단계 배터리 CFD(\cref{tab:terms-methods}의 유동 고정 단계)와 혼동하지 말 것. \\
+배터리 Stage~2 (전압 모델) & 배터리 셀 모델의 둘째 단계(\cref{app:models-batt}): 2절점 열 셀을 포함한 전압 모델 OCV$-R_0-R_1\|C_1$으로, 13건 전부의 에너지, 운전 시간, 표면 온도에 맞춤. 팩 전류만 정하며, 전압 강하 저항 $R_0+R_1$은 발열로 나타나는 부분보다 크다. \\
+CoV, FF ($f$), \code{in\_map} & 변동 계수($\sigma/\mu$); 간극 유량 분율($q/\bar q$, 초기 그림에서는 ``FF''); \code{in\_map}: 모터 운전점이 디지타이즈한 효율 지도 안에 있는지를 나타내는 플래그. \\
+$f_\mathrm{wc,tol}$ & 결정론적 최악 공차 유량 분율(간극 0.2~mm, 슬롯 0.05~mm 축소, 매니폴드 선정에 사용, \cref{sec:battery-manifold}). \\
+$f_\mathrm{p5}$ & 몬테카를로 5백분위 최약 간극 유량 분율(\cref{sec:error,app:sys-p150}에서는 $f_\mathrm{wc}(V_\mathrm{bat})$로 표기, 52~$^\circ$C 셀 코어 검사에 사용). \\
+Butler--Volmer, Arrhenius & 과전압 항 $bI\,\mathrm{asinh}(I/I_0)$: 전극 반응이 전류를 흘리는 데 필요한 추가 전압으로, $I$보다 덜 가파르게 증가한다. 온도 인자 $\exp[(E_a/R)(1/T-1/298.15)]$: 따뜻할수록 반응과 이온 이동이 빨라져 셀 발열이 줄어든다($E_a=20.4$~kJ/mol, 32~$^\circ$C에서 $\times0.828$). \\
+PD pump, $D$, $K_s$, $\eta_v$, $\eta_{hm}$, $\eta_{mc}$ & 용적식 펌프; 배제 용적; 누설 계수; 체적 효율, 유압--기계 효율, 모터--제어기 효율(0.80). \\
+BEMF, NNLS, $T_j$, $T_\mathrm{evap}$ & 역기전력 상수; 비음 최소제곱법; SiC 접합 온도($\le 150~^\circ$C 목표, 최대 175~$^\circ$C); R-1234yf 증발 온도($\ge 0~^\circ$C). \\
+$UA$, NTU, $\epsilon$ & 총합 열전달 컨덕턴스; $UA/C$; 유용도 $1-e^{-\mathrm{NTU}}$, 상대 유체가 일정 온도일 때(칠러의 증발 냉매) 정확하다. 라디에이터는 상대 유체(공기)가 데워지므로($C_r\approx0.32$--0.54) $UA$가 \emph{유효}값이다. 즉 카탈로그 직교류 열량을 이 $C_r=0$ 식으로 환산한 값이어서, 이 쌍이 열량을 재현한다(\cref{app:models-rad}). \\
+COP, $\eta_\mathrm{II}$ & 칠러 성능 계수 $=Q_\mathrm{ch}/W_\mathrm{comp}=\eta_\mathrm{II}T_\mathrm{evap}/(T_\mathrm{amb}+15~\mathrm{K}-T_\mathrm{evap})$(온도는 K; $T_\mathrm{amb}+15$~K는 가정한 응축기 접근 온도차). $\eta_\mathrm{II}=0.445$는 가정한 COP 두 점 [S13]을 $T_\mathrm{evap}=5~^\circ$C에서 재현하는 값의 평균이다: 외기 25~$^\circ$C에서 3.5(0.440), 40~$^\circ$C에서 2.5(0.449). \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{약어 및 재료 코드}}\\ \midrule
+CFD, CHT & 전산유체역학(OpenFOAM); 복합 열전달(CHT, ``conjugate CFD''): 고체 전도와 유체 대류를 벽에서 결합하여 함께 푼다. 인버터 모듈(\cref{app:inv-cfd})과 3-D 배터리 간극(\cref{app:battery})에 사용. \\
+DBC, TIM, TPMS, AM & 구리 직접 접합(direct-bonded copper) 기판; 열 계면 재료; 삼중 주기 극소 곡면(자이로이드); 적층 제조(구리 격자의 3-D 프린팅). \\
+LFP, NMC, LMFP & LiFePO$_4$, LiNi$_x$Mn$_y$Co$_z$O$_2$, LiMn$_x$Fe$_{1-x}$PO$_4$ 셀 화학계. \\
+NTC, PTC, EXV, EPR, BPHE & 부온도계수 서미스터; 정온도계수 전기 실내 히터; 전자 팽창 밸브; 증발 압력 조절기; 브레이징 판형 열교환기. \\
+WLTC, CHF, PFAS, GWP & 세계 통일 소형차 시험 사이클; 임계 열유속(증기막이 벽을 덮어 벽 온도가 급등하는 비등 열유속; ``Zuber CHF''는 Zuber의 풀 비등 추정값이며, CHF ``여유''는 비 $q''_\mathrm{CHF}/q''_\mathrm{die}$이므로 1 미만이면 소손); 과불화·다불화 알킬 물질; 지구 온난화 지수. \\
+HFC, HFO, FKM, HNBR, EPDM & 수소불화탄소 및 수소불화올레핀 냉매; 불소 고무 및 수소화 니트릴 실(탄화수소 오일과 호환); 에틸렌 프로필렌 디엔 고무(물--글리콜용 실, 오일에서 팽윤). \\
+ECU, BMS, NO, NPT, CSV, PA66-GF30 & 전자 제어 장치; 배터리 관리 시스템; 상시 열림(밸브); 미국 관용 테이퍼 나사; Rheinmetall의 냉각수 전환 밸브 제품군; 유리섬유 강화 폴리아미드 66(탱크 재질). \\
+OCV, SOC, DCIR, C-rate & 개방 회로 전압; 충전 상태; 직류 내부 저항; Ah 용량으로 정규화한 전류(C/10 저속 기준). \\
+\bottomrule
+\end{longtable}}
+
+\begin{table}[H]\centering\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\caption{본문에 쓰인 CFD, 열전달 및 방법 용어.}\label{tab:terms-methods}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{용어} & \textbf{의미}\\ \midrule
+\code{c16}, \code{c24} & 인버터 모듈의 표준/미세 CFD 격자: 자이로이드 셀 크기 $a=2.5$~mm에 대해 배경 격자 $a/16=156~\mu$m, $a/24=104~\mu$m(\cref{app:inv-cfd}). \\
+칼로릭 항(caloric term) & 유량만으로 정해지는 냉각유 자체의 온도 상승 $Q/(\dot m c_p)$(\cref{eq:inv-network}의 마지막 항). \\
+정압 대 전압 $\Delta p$ & 정압: 입구에서 출구까지의 정압 차(코어 비교에 사용). 전압: 동압 $\tfrac12\rho u^2$의 변화를 더한 값으로, 회수되지 않는 슬롯 제트의 운동 에너지를 포함하며 펌프가 이것도 공급해야 한다(\cref{app:inv-dpdef}). \\
+막(벽) 온도 & 뜨거운 벽에 닿은 오일 층의 온도로, 산화와 코킹이 여기서 시작되며 벌크 오일 온도보다 높다. AC-110은 공개 한계가 없어 잠정값 145--160~$^\circ$C [S36]를 쓴다(\cref{sec:fluid}). \\
+유동 고정 단계(배터리 CFD) & 2단계 배터리 CFD의 둘째 단계: 정상 등온 해석의 속도장을 고정하고 에너지 방정식만 시간 전진한다(\cref{app:battery-cfd}). \\
+Co, 외부 보정자 & 쿠란트 수 $u\,\Delta t/\Delta x$(시간 간격당 지나가는 격자 수); 외부 보정자(outer corrector)는 PIMPLE 알고리즘에서 시간 간격마다 고체와 유체 에너지 방정식을 결합하는 반복 횟수. \\
+Gr, Ri, Gz & 그라스호프 수 $g\beta\Delta T D_h^3/\nu^2$($\Delta T$: 벽--오일 온도차, $D_h$: 간극 수력 직경); 리처드슨 수 $\mathrm{Gr}/\mathrm{Re}^2$(관성 대비 부력; 1을 넘으면 부력이 중요); 그레츠 수 $D_h\mathrm{Re}\,\mathrm{Pr}/L$(입구 영역 효과의 세기). \\
+Richardson 외삽 & 두 격자에서 가정한 수렴 차수로 격자 독립값을 추정하는 방법(실제 차수를 모를 때 1차와 2차로 범위를 준다). \\
+벽 점도비, L\'ev\^eque & 칠러 판의 차갑고 점성이 큰 오일 층이 $h$를 낮추는 효과의 보정 $(\mu/\mu_w)^{n}$; L\'ev\^eque: 매끈한 평판 위 열적 발달 층류, 하한으로 사용. \\
+Dirichlet(1) 가중치 & 합이 1인 음이 아닌 가중치 전체에서 균일하게 뽑은 무작위 가중치 집합; ``승률''은 5000회 추첨 중 해당 설계가 총점 1위인 비율. \\
+PP & 펌핑(유압) 동력 $\Delta p\,\dot V$. \\
+PKE & 주행 사이클의 양의 운동 에너지, 가속 구간의 $\sum(v_f^2-v_i^2)/d$, 단위 거리당 값(\cref{app:sys-aux}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\caption{기호와 단위.}\label{tab:terms-nomen}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}\toprule
+\textbf{기호} & \textbf{물리량} & \textbf{단위}\\ \midrule
+$x$, $V$, $V_b$, $V_m$, $V_c$, $V_\mathrm{bat}$ & V1 분배율; P1(10), P2 승압, 모터($xV+V_b$), 칠러($(1-x)V$), 배터리($V+V_b$) 유량 & --; L/min \\
+$\dot V$, $C=\rho c_p\dot V$ & 체적 유량; 열용량률 & m$^3$/s; W/K \\
+$\rho$, $c_p$, $k$, $\mu$, $\nu$, Pr, Re & 밀도, 비열, 열전도율, 점성계수/동점성계수, Prandtl 수와 Reynolds 수 & kg/m$^3$, J/(kg\,K), W/(m\,K), Pa\,s, m$^2$/s, --, -- \\
+$Q$, $Q_\mathrm{die}$, $T$, $\Delta p$ & 열률(하첨자 batt, inv, mot, rad, ch); 다이 발열; 온도(또는 모터 토크); 압력 강하 / 양정 & W; $^\circ$C (N\,m); Pa \\
+$W_\mathrm{comp}$, $P_\mathrm{el}$, $\Rjf$ & 압축기 동력; 펌프 전기 동력; 접합--유체 열저항 & W; K/W \\
+$n$, $\omega$, $v$, $r$, $G$ & 회전수, 각속도; 차량 속도, 타이어 반경, 감속비 & rpm, rad/s; km/h, m, -- \\
+$P_\mathrm{ac}$, $P_\mathrm{dc}$, $P_\mathrm{mech}$ & 인버터 AC 출력, 배터리 DC 출력, 모터 축 동력 & W \\
+$I$, $\hat I$, $R_\mathrm{DS(on)}$, $f_\mathrm{sw}$, $m$, $\cos\phi$ & 셀 전류; 상전류 최댓값; MOSFET 온 저항, 스위칭 주파수, 변조 지수, 역률 & A; $\Omega$, Hz, --, -- \\
+$E_\mathrm{on}$, $E_\mathrm{off}$, $E_\mathrm{rec}$ & 턴온, 턴오프, 다이오드 역회복 스위칭 에너지 & J \\
+$\varphi$ & 라디에이터 정격 팬 풍량 대비 공기 유량 분율(0.6--1.0, 가정, \cref{app:models-rad}) & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}

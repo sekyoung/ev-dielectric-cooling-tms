@@ -1,5 +1,5 @@
 \section{배터리에서 축까지의 동력 사슬}\label{sec:chain}
-동력 사슬은 \cref{sec:loads-batt}(Stage~1과 Stage~2의 정의 포함)의 Stage~1 실측 에너지 배터리 발열을 사용하여 $P_\mathrm{chem} = P_\mathrm{dc} + Q_\mathrm{batt}$로 닫힌다. \Cref{tab:chain}은 세 구동 케이스를 제시한다(인버터 AC 출력 $P_\mathrm{ac}$로 구분하며 축 출력은 $P_\mathrm{mech}=50.6$, $90.0$, \SI{135.4}{\kilo\watt}; \cref{sec:basis}).
+동력 사슬은 $P_\mathrm{chem} = P_\mathrm{dc} + Q_\mathrm{batt}$로 닫히며, 여기서 배터리 발열은 \cref{sec:loads-batt}의 Stage~1 실측 에너지 값이다(Stage~1과 Stage~2는 그 절에서 정의한다). \Cref{tab:chain}은 인버터 AC 출력 $P_\mathrm{ac}$로 구분한 세 구동 케이스를 제시한다. 이들은 축에서 $P_\mathrm{mech}=50.6$, $90.0$, \SI{135.4}{\kilo\watt}를 전달한다(\cref{sec:basis}).
 \begin{table}[H]\centering
 \caption{동력 사슬. $P_\mathrm{ac}$: 인버터 AC 출력; $P_\mathrm{mech}$: 모터 축 출력; $\eta = P_\mathrm{mech}/P_\mathrm{chem}$: 사슬 전체 효율.\protect\footnotemark}\label{tab:chain}
 \begin{tabular}{rrrrrr}\toprule
@@ -9,6 +9,6 @@ $P_\mathrm{ac}$ [kW] & $P_\mathrm{dc}$ [kW] & 배터리 발열 [kW] & $P_\mathrm
 150 & 151.59 & 8.11 & 159.70 & 135.42 & 84.8\\\bottomrule
 \end{tabular}
 \end{table}
-\footnotetext{모델 정합성에 관한 주(\cref{sec:loads-batt}): Stage~2의 맞춤 전류로 $V_\mathrm{ocv} I$를 계산하면(\SI{100}{\kilo\watt}에서 $653.8~\mathrm{V}\times 166.1~\mathrm{A} = \SI{108.6}{\kilo\watt}$) $P_\mathrm{dc}+Q_\mathrm{batt}=\SI{104.9}{\kilo\watt}$와 \SI{3.7}{\kilo\watt}(\SI{3.5}{\percent})의 귀속되지 않는 차이가 남는다. Stage~2의 전압 강하 저항이 Stage~1의 실측 에너지 부족분에 구속되지 않기 때문이다.}
-이 회전수에서는 모터가 가장 큰 손실이므로 각 케이스의 가정 차량 속도가 중요하다. \SI{100}{\kilo\watt}에서 속도가
-\SI{120}{\kilo\metre\per\hour}가 아니라 \SI{90}{\kilo\metre\per\hour}이면 모터 효율은 \SI{92.2}{\percent}이고 손실은 \SI{10.0}{\kilo\watt} 대신 \SI{7.8}{\kilo\watt}이다(\code{sensitivities\_model.json}).
+\footnotetext{모델 정합성에 관한 주(\cref{sec:loads-batt}): Stage~2의 맞춤 전류로 $V_\mathrm{ocv} I$를 계산하면(\SI{100}{\kilo\watt}에서 $653.8~\mathrm{V}\times 166.1~\mathrm{A} = \SI{108.6}{\kilo\watt}$) $P_\mathrm{dc}+Q_\mathrm{batt}=\SI{104.9}{\kilo\watt}$와 \SI{3.7}{\kilo\watt}(\SI{3.5}{\percent})의 귀속되지 않는 차이가 남는다. 이 차이는 Stage~2의 전압 강하 저항이 Stage~1의 실측 에너지 부족분에 구속되지 않기 때문에 발생한다.}
+이 회전수에서는 모터가 가장 큰 손실이므로 각 케이스의 가정 차량 속도가 중요하다. \SI{100}{\kilo\watt}에서
+\SI{120}{\kilo\metre\per\hour} 대신 \SI{90}{\kilo\metre\per\hour}로 두면 모터 효율은 \SI{92.2}{\percent}이고 손실은 \SI{10.0}{\kilo\watt} 대신 \SI{7.8}{\kilo\watt}이다(\code{sensitivities\_model.json}).

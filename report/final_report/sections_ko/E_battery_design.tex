@@ -130,7 +130,7 @@ $V_h=2N_rn\,p_ga^2+2N_rp_rA^2$($a$, $A$: 열 헤더와 주 헤더의 변).
 $b-\SI{0.05}{mm}$를 부여하며 그 유량 분율이 $f_{\mathrm{wc,tol}}$이다(결정론적 최악 공차 값; 셀 코어 점검에 쓰는 Monte Carlo 5번째 백분위 값은 $f_{\mathrm{p5}}$, \cref{sec:battery-manifold}). 다음 식에서 구한다.
 $\Delta p_{\mathrm{br}}(q;\,g-\SI{0.2}{mm},\,b-\SI{0.05}{mm})=\Delta p_{\mathrm{br}}(f_{\min}\bar q;\,g,\,b)$,
 $\bar q=Q/(N_rn)$.
-\item 실현 가능(\num{1297}개): \SI{10}{L/min}에서 $f_{\mathrm{wc,tol},10}\ge0.868$이고 $\Delta p_{10}\le\SI{1}{kPa}$;
+\item \sloppy 실현 가능(\num{1297}개): \SI{10}{L/min}에서 $f_{\mathrm{wc,tol},10}\ge0.868$이고 $\Delta p_{10}\le\SI{1}{kPa}$;
 \SI{120}{L/min}에서 $f_{\mathrm{wc,tol},120}\ge0.900$. 값 $0.868=\Delta T_{\mathrm{rise}}/(\Delta T_{\mathrm{rise}}+0.5)$,
 $\Delta T_{\mathrm{rise}}=\SI{3.29}{K}$이다. 즉 가장 약한 간극은 평균 오일 상승보다 최대 0.5~K 더 뜨거울 수 있다(평균 유량의
 비율 $f$인 간극의 상승은 $\Delta T_\mathrm{rise}/f$). 0.5~K는 선택한 균일도 예산이며 유도 근거는 기록되어 있지 않다.
@@ -254,7 +254,7 @@ $R=(T_\mathrm{surf,max}-T_\mathrm{in})/Q$, 편차 $=T_\mathrm{surf,max}-T_\mathr
 온도에 1-D 간극 입구 벽면 단계를 더한 값이므로 5.2~K 편차는 CFD 값이 아닌 추정이다. $\Delta p=\SI{268.6}{Pa}$는
 매니폴드와 슬롯을 포함한다(간극만 \SI{3.06}{Pa}). 냉각 면적 $A=200\times2\times0.429\times\SI{0.126}{m}=\SI{21.6}{m^2}$.
 \item 급속 충전 4.8\,C: 두 행 모두 600~s 과도 CFD의 $t=\SI{600}{s}$ 값이다(\cref{app:battery-cfd}; 120~L/min,
-30~\si{\celsius}, 최악 간극 유량 분율 0.955). $Q$는 그 순간 냉각유로 들어가는 열을 팩 규모로 환산한 값이며(침지
+30~\si{\celsius}, 최약 간극 유량 분율 0.955). $Q$는 그 순간 냉각유로 들어가는 열을 팩 규모로 환산한 값이며(침지
 58\,860~W, 냉각판 22\,980~W; 발생 71.3~kW 중 나머지는 셀에 저장), 따라서 $\varepsilon$와 $R$은 순간값이다. $\Delta p$: 침지는
 매니폴드와 슬롯 포함 24.7~kPa(간극만 35~Pa, 0.07~W), 냉각판은 채널만 6.93~kPa. 과도 해석에서 표면 최솟값은 표본하지
 않았으므로 편차는 주지 않는다.
@@ -320,6 +320,13 @@ $Ri=Gr/Re^2$(Richardson 수, 관성 대비 부력), $Gr=g\beta\Delta T_{wf}D_h^3
 \SI{87.4}{\degreeCelsius}, 평균 \SI{78.5}{\degreeCelsius}; 높이 방향 정상 1-D 상승 $q'''L^2/2k_\parallel=\SI{124.7}{K}$.}\\
 \bottomrule\end{tabular}}
 \end{table}
+
+\paragraph{오차 예산 비고.}
+\noindent \cref{sec:error}의 보충 상세이다.
+\sloppy\begin{itemize}\itemsep0pt
+\item \emph{배터리 급속 충전 CFD.} 쿠란트 수 $\mathrm{Co}\approx16$(유동이 시간 간격마다 약 16개 셀을 지남)에서 격자/시간 간격 연구 없음; 외부 보정자(시간 간격 안의 PIMPLE 반복)를 3에서 20회로 늘리자 코어가 \SI{1.3}{\kelvin} 이동함(\cref{sec:battery-fc}). 영향: 급속 충전 CFD의 수치 불확도 $\pm\SIrange{2}{3}{\kelvin}$.
+\end{itemize}
+\par\fussy
 
 \subsection{CFD 설정}\label{app:battery-cfd}
 
@@ -579,7 +586,7 @@ $f_{\min}$ / $f_{\max}$ & 0.9976 / 1.0056 & 0.9978 / 1.0049\\
 19.75~kPa 판독값(반복 300)은 스스로 부과한 슬롯 법칙과 정합하지 않는다. 원인은 추적하지 않았으며 반복 323에서의
 판독값은 기록되지 않았다. 평면 헤더 높이 $a_2=\SI{5}{mm}$는 기록의 설정값이며 그 선정 이유는 기록되어 있지 않다.
 
-\subsubsection{모델 간 교차 점검}
+\subsubsection{모델 간 교차 점검}\label{app:battery-crosscheck}
 \SI{30}{\degreeCelsius} 입구의 \SI{600}{s}에서(둘 다 \SI{30}{\degreeCelsius}에서 시작) 3-D 간극 CFD와 2-D 과도 모델의 내부 최고는 63.9와 \SI{61.2}{\degreeCelsius}
 (\SI{2.7}{K}), 오일 열은 58.86과 \SI{56.6}{kW}이며 콜드 플레이트 CFD와 1-D 모델은 88.1과
 \SI{87.4}{\degreeCelsius}이다. \SI{20}{\degreeCelsius} 입구에서는 두 모델의 초기 조건이 \emph{같지 않다}. 3-D CFD는 \SI{20}{\degreeCelsius}로 예냉한 셀에서 시작하고(\SI{600}{s}에 \SI{54.01}{\degreeCelsius}) 2-D 모델은 \SI{30}{\degreeCelsius}에서 시작하므로(\SI{52.8}{\degreeCelsius}), \SI{1.2}{K} 차이는 \SI{2.7}{K}의 3-D 대 2-D 편차가 $\sim\SI{1.5}{K}$의 초기 조건 잔여분에 일부 상쇄된 것이다. 3-D CFD를 주행 후의 \SI{30}{\degreeCelsius} 셀에서 시작하면 $\approx\SI{55.5}{\degreeCelsius}$가 될 것이다. 여기의 어떤 배터리 CFD나 모델도 액침 상태 Blade~2.0의 측정 온도와 비교하지 않았으며 이것이 남은 주요 검증 과제이다.

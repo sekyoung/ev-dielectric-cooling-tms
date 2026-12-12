@@ -115,6 +115,10 @@ CFD reference ($UA=23.3$~W/K for 18 dies) and 0.73--0.76~K/W in the loop cases.
 \paragraph{Conservatism.} Switching energies are the 150~\si{\celsius} values ($+3.4$\,\% over 25~\si{\celsius}).
 $R_\mathrm{DS(on)}$ is typical: the maximum ($\times1.345$) raises the 100~kW heat at the converged inlet from 0.844 to 0.95~kW and $T_j$ from
 73.4 to 78.1~\si{\celsius}.
+\paragraph{Loop-point check, frequency and on-resistance.}
+\noindent Supporting detail for \cref{sec:inv-loop}. 
+\noindent The 150\,\si{\celsius} junction target is met in every feasible default and pessimistic point. The caveat is that at 150\,kW the pessimistic loop has no steady state, so the 126\,\si{\celsius} entry is evaluated for the inverter in isolation. At the sizing point (100\,kW, 40\,\si{\celsius}), the scaling law gives $T_j=73.4\,\si{\celsius}$ against $75.4\,\si{\celsius}$ from conjugate CFD (\cref{app:inv-loopcheck}). The CFD runs at 47.3\,W/die against the loop's 46.9\,W/die, so the like-for-like difference is $+1.7$\,K against 73.7\,\si{\celsius}. The CFD validation bias is one-sided and optimistic, $+3$ to $+7$\,K at the sizing point ($+8$ to $+17$\,K at the 65\,\si{\celsius} / 113\,W anchor; \cref{app:inv-tjacc,sec:error}). At 20\,kHz the losses rise to 2.84\,kW at 150\,kW and, at the 65\,\si{\celsius} Phase~1 worst-case inlet, $T_j$ would reach 186\,\si{\celsius}. Switching frequency is therefore limited to about 12.1\,kHz for the 150\,\si{\celsius} design target (17.7\,kHz for the 175\,\si{\celsius} device maximum). At the 32.7\,\si{\celsius} Phase~2 loop inlet, 20\,kHz gives 141.6\,\si{\celsius} and the 150\,\si{\celsius} target is reached at 21.9\,kHz (\cref{tab:inv-fsw}). Using datasheet maximum rather than typical $R_\mathrm{DS(on)}$ raises 100\,kW heat at the converged 37.6\,\si{\celsius} inlet from 0.844 to 0.95\,kW and $T_j$ from 73.4 to 78.1\,\si{\celsius}.
+
 \paragraph{Switching-frequency limits.} The 20~kHz values and the frequency limits of \cref{sec:inv-loop} use procedure
 steps (3)--(4) above at 150~kW and 650~V, with $f_\mathrm{sw}$ as the variable: for a given inlet, $R_\mathrm{DS(on)}$ and
 $T_j$ are iterated as above, and the $f_\mathrm{sw}$ at which $T_j$ reaches the limit is found by bisection between 1 and
@@ -382,6 +386,22 @@ CWA400 curve & 7 & 3 & 0.94 kPa & 1.2\,\% & 2.0 kPa & 0.994\\\bottomrule
 The motor loss is the least certain fitted quantity, and the 1.8-fold difference between the two maps is larger than any
 fit error. The inverter and battery fits are tight but rest on few points; the family checks test how far they carry.
 
+\paragraph{Error-budget notes.}
+\noindent Supporting detail for \cref{sec:error}. 
+\sloppy\begin{itemize}\itemsep0pt
+\item \emph{Motor map fit.} loss \SIrange{0.53}{0.70}{\kilo\watt} rms (\SIrange{13}{18}{\percent}), unbiased at $\ge$\SI{5000}{rpm} and $\ge$\SI{40}{\kilo\watt}; maximum \SIrange{4}{6}{\kilo\watt} at map edges. Effect: $\pm$\SIrange{0.7}{1.1}{\kilo\watt} motor heat at \SI{100}{\kilo\watt}.
+\item \emph{Motor bound.} BW to Remy = loss $\times 1$ to $\times 1.81$; default $\times 1.344$. Test voltage and oil conditions of the Remy map (map~A) are not stated; \SI{70}{\celsius} and \SI{15}{\litre\per\minute} are assumed from curves on the same data-sheet page, against our \SI{8}{\litre\per\minute} and \SI{650}{\volt}. Effect: \SIrange{7.4}{13.4}{\kilo\watt} at \SI{100}{\kilo\watt}, \SI{8133}{rpm}.
+\item \emph{Motor, \SI{150}{\kilo\watt} and loss form.} \SI{150}{\kilo\watt} lies outside both maps; $k_h=k_e=0$ assigns zero open-circuit iron loss at zero torque. Effect: extrapolated; iron-loss split unverified.
+\item \emph{Motor spray and thermal limit.} spray heat transfer and coverage at \SI{8}{\litre\per\minute} not validated; all motor loss assumed to reach oil; \SI{100}{\celsius} oil outlet is a self-chosen surrogate [S12] with no winding hot-spot or magnet temperature estimate. Effect: not quantified; surrogate limit binds at \SI{150}{\kilo\watt}.
+\item \emph{Battery discharge heat.} 7 of 7 discharge points within \SI{4}{\percent} (\SI{25}{\celsius}, $\le$\SI{563}{\ampere}); charge direction unverified. Effect: $\pm\SI{0.2}{\kilo\watt}$ at \SI{100}{\kilo\watt}.
+\item \emph{Inverter switching loss.} $f_\mathrm{sw}$, $m$, $\cos\varphi$ and the switching-voltage exponent 1.3 assumed. Effect: $\pm$\SI{30}{\percent} switching loss $\to \pm$\SI{0.15}{\kilo\watt} (\SI{0.16}{\kilo\watt} with diode recovery) at \SI{100}{\kilo\watt}.
+\item \emph{Chiller: capacity calibration.} calibrated to a \SI{12}{\kilo\watt} WEG class at \SI{0.6}{\milli\metre} gap and moved to \SI{1.0}{\milli\metre}; oil $\mathrm{Re}=11.3$, $\mathrm{Pr}=170$ vs.\ WEG $\mathrm{Re}=131$ (low end of Martin fit). Effect: capacity and $\Delta p$ $\pm$\SI{20}{\percent} (judgement); supplier data needed.
+\item \emph{Chiller: COP \& heat-pump limit.} $\eta_\mathrm{II}=0.445$ is the mean of two assumed COP points [S13]: 3.5 at \SI{25}{\celsius} and 2.5 at \SI{40}{\celsius} ambient, condensing at $T_\mathrm{amb}+\SI{15}{\kelvin}$ (\cref{app:models-chiller}). Measured R-1234yf EV heat pump \cite{song2023} was inoperable at a \SI{40}{\celsius} sink. Effect: $W_\mathrm{comp}>95\,\%$ of $W_\mathrm{aux}$ at \SI{40}{\celsius}; COP assumption dominates auxiliary power; supplier data needed.
+\item \emph{Radiator $UA$ (catalogue fit).} HYDAC family fit, lower bound on laminar oil side; catalogue omits core air flow, so fit assumes fraction $\varphi=0.6$--1.0 of rated fan flow and keeps the $\varphi$ giving the least $UA$ (\cref{app:models-rad} \cite{hydac}). Effect: upper bound \SIrange{25}{40}{\percent} higher ($\pm\SI{5}{\percent}$ catalogue tolerance).
+\item \emph{Pumps.} Concentric: $D$ and slip fitted to data-sheet flow chart (RMSE \SI{0.10}{\litre\per\minute}) with assumed chart-oil viscosity; slip exponent and torque from one measured gerotor; $\eta_\mathrm{mc}=0.8$ assumed \cite{concentric_200eop}. Effect: speed about $\pm$\SI{2}{\percent} (chart-oil viscosity $\times/\div 2$); power $\pm$\SIrange{30}{35}{\percent} (scaling of measured friction).
+\end{itemize}
+\par\fussy
+
 \subsection{Family checks}\label{app:models-family}
 One data sheet per part leaves values open. We therefore take a physical law with the right form, fit it on family
 members that do publish the missing curve, and test it on held-out data (\code{family\_priors.py};
@@ -453,6 +473,20 @@ result file, not of a steady operating state. Up to 100~kW every thermal hard li
 at its warm suction; 2967 / 3000~rpm at the held 100~kW / 40~\si{\celsius} state; \cref{sec:error}). The
 30~\si{\celsius} battery-inlet target at 40~\si{\celsius} above 55~kW, and any steady state at 150~kW, may be claimed only
 ``with the default models'' (rule D86). 150~kW is treated as a time-limited event (\cref{sec:p150}).
+
+\paragraph{Secondary checks under the pessimistic set.}
+\noindent Supporting detail for \cref{sec:safe}. 
+The pessimistic set raises the battery coolant rise above the \SI{10}{\kelvin} cap to \SI{10.1}{\kelvin} at \SI{100}{\kilo\watt}, \SI{40}{\celsius} and \SI{10.4}{\kelvin} at \SI{100}{\kilo\watt}, \SI{25}{\celsius}. That \SI{10}{\kelvin} cap rejects layouts S and M1 in \cref{app:flowpath}; it is an assumed uniformity preference and a default-model criterion, not needed for the \SI{52}{\celsius} core limit (\cref{app:flowpath}). Because M0 exceeds the cap here too, the choice between M0 and M1 is not settled under the pessimistic set.
+
+No hydraulic limit is reached under the pessimistic set (\code{model\_conservatism.json}): main pump P1 stays below its \SI{3500}{rpm} limit in every case:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Pessimistic case & P1 at battery-inlet oil $T$ & P1 at warm suction $T$\\\midrule
+\SI{100}{\kilo\watt}, \SI{25}{\celsius} & \SI{2941}{rpm} (\SI{30}{\celsius} oil) & \SI{2972}{rpm} (\SI{40.4}{\celsius} suction)\\
+\SI{100}{\kilo\watt}, \SI{40}{\celsius} (held state) & \SI{2967}{rpm} (\SI{38.0}{\celsius} oil) & \SI{3000}{rpm} (\SI{48.1}{\celsius} suction)\\
+\SI{150}{\kilo\watt} / \SI{30}{\celsius} (unclosed target) & \SI{2964}{rpm} & ---\\\bottomrule
+\end{tabular}
+\end{center}
 
 \subsection{Refitting to measurements}\label{app:models-refit}
 Fits work on instances; a variant never patches a model class.

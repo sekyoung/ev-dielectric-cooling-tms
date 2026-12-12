@@ -1,5 +1,5 @@
 \section{Power chain from battery to shaft}\label{sec:chain}
-The chain closes as $P_\mathrm{chem} = P_\mathrm{dc} + Q_\mathrm{batt}$ using the Stage~1 measured-energy battery heat of \cref{sec:loads-batt} (where Stage~1 and Stage~2 are defined). \Cref{tab:chain} gives the three drive cases (indexed by inverter AC output $P_\mathrm{ac}$, delivering $P_\mathrm{mech}=50.6$, $90.0$ and \SI{135.4}{\kilo\watt} at the shaft; see \cref{sec:basis}).
+The chain closes as $P_\mathrm{chem} = P_\mathrm{dc} + Q_\mathrm{batt}$, where the battery heat is the Stage~1 measured-energy value of \cref{sec:loads-batt} (Stage~1 and Stage~2 are defined there). \Cref{tab:chain} gives the three drive cases, indexed by the inverter AC output $P_\mathrm{ac}$. They deliver $P_\mathrm{mech}=50.6$, $90.0$ and \SI{135.4}{\kilo\watt} at the shaft (\cref{sec:basis}).
 \begin{table}[H]\centering
 \caption{Power chain. $P_\mathrm{ac}$: inverter AC output; $P_\mathrm{mech}$: motor shaft output; $\eta = P_\mathrm{mech}/P_\mathrm{chem}$: overall chain efficiency.\protect\footnotemark}\label{tab:chain}
 \begin{tabular}{rrrrrr}\toprule
@@ -9,6 +9,6 @@ $P_\mathrm{ac}$ [kW] & $P_\mathrm{dc}$ [kW] & Battery heat [kW] & $P_\mathrm{che
 150 & 151.59 & 8.11 & 159.70 & 135.42 & 84.8\\\bottomrule
 \end{tabular}
 \end{table}
-\footnotetext{Model-consistency note (\cref{sec:loads-batt}): computing $V_\mathrm{ocv} I$ from Stage~2's fitted current ($653.8~\mathrm{V}\times 166.1~\mathrm{A} = \SI{108.6}{\kilo\watt}$ at \SI{100}{\kilo\watt}) leaves an unattributed \SI{3.7}{\kilo\watt} (\SI{3.5}{\percent}) gap against $P_\mathrm{dc}+Q_\mathrm{batt}=\SI{104.9}{\kilo\watt}$, because Stage~2's voltage-drop resistance is not constrained to Stage~1's measured energy shortfall.}
-The motor is the largest loss at these speeds, so the assumed vehicle speed of each case matters: at \SI{100}{\kilo\watt} and \SI{90}{\kilo\metre\per\hour} instead of
+\footnotetext{Model-consistency note (\cref{sec:loads-batt}): computing $V_\mathrm{ocv} I$ from Stage~2's fitted current ($653.8~\mathrm{V}\times 166.1~\mathrm{A} = \SI{108.6}{\kilo\watt}$ at \SI{100}{\kilo\watt}) leaves an unattributed \SI{3.7}{\kilo\watt} (\SI{3.5}{\percent}) gap against $P_\mathrm{dc}+Q_\mathrm{batt}=\SI{104.9}{\kilo\watt}$. The gap arises because Stage~2's voltage-drop resistance is not constrained to Stage~1's measured energy shortfall.}
+The motor is the largest loss at these speeds, so the assumed vehicle speed of each case matters. At \SI{100}{\kilo\watt} and \SI{90}{\kilo\metre\per\hour} instead of
 \SI{120}{\kilo\metre\per\hour}, the motor efficiency is \SI{92.2}{\percent} and its loss \SI{7.8}{\kilo\watt} instead of \SI{10.0}{\kilo\watt} (\code{sensitivities\_model.json}).

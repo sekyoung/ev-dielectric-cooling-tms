@@ -17,10 +17,16 @@ Drive layout & rear-wheel drive, one motor and one inverter & assumption [S35] \
 \end{table}
 
 \paragraph{Power-basis caveat (inverter AC output vs.\ DOE mechanical shaft peak).}
-The DOE roadmaps define peak power as \emph{mechanical output power at the motor shaft} \cite{doe2017,doe2024}. Our baseline loop cases instead fix the inverter AC electrical output $P_\mathrm{ac}$ at 55, 100 and 150~kW, so the shaft delivers 50.6, 90.0 and 135.4~kW (\cref{sec:chain}). A dedicated shaft-power check (\cref{sec:error,tab:sys-shaft}) shows that at 100~kW shaft ($P_\mathrm{ac}=111.0$~kW, 40~$^\circ$C) the loop still closes at 30~$^\circ$C ($+7.1$~\% chiller margin, $W_\mathrm{aux}=3.66$~kW), whereas 150~kW shaft at 40~$^\circ$C ($P_\mathrm{ac}=166.1$~kW) is 0.11~kW short at 30~$^\circ$C and holds 30.5~$^\circ$C.
+The DOE roadmaps define peak power as \emph{mechanical output power at the motor shaft} \cite{doe2017,doe2024}. Our baseline loop cases instead fix the inverter AC electrical output $P_\mathrm{ac}$ at 55, 100 and 150~kW, so the shaft delivers 50.6, 90.0 and 135.4~kW (\cref{sec:chain}). A dedicated shaft-power check (\cref{sec:error,tab:sys-shaft}) gives two results. At 100~kW shaft ($P_\mathrm{ac}=111.0$~kW, 40~$^\circ$C) the loop still closes at 30~$^\circ$C ($+7.1$~\% chiller margin, $W_\mathrm{aux}=3.66$~kW). At 150~kW shaft and 40~$^\circ$C ($P_\mathrm{ac}=166.1$~kW) the loop is 0.11~kW short at 30~$^\circ$C and holds 30.5~$^\circ$C.
 
 \paragraph{What the 150~kW case represents.}
-The DOE peak is a 30~s pulse \cite{doe2024}. Our ``150~kW'' loop rows hold the motor and the inverter at 150~kW until they reach steady state, which is longer than the pulse (and than the motor's 60~s rated peak time), so they bound the drive-side temperatures. The battery in the same rows keeps the 1.42~kW heat of the preceding 55~kW state, because a 30~s pulse at the full 8.11~kW pack heat stores only $(8.11-1.42)~\mathrm{kW}\times30~\mathrm{s}\approx0.20$~MJ in the 704.3~kJ/K pack, about 0.3~K (the 3-D model gives a hottest core of 30.3~$^\circ$C after 30~s, \cref{sec:battery-p150}). These rows are therefore a bound built from two time scales, not a physical steady state of the whole loop; 150~kW held with the full battery heat is computed as a transient in \cref{sec:p150}, where it is not a steady state at 40~$^\circ$C.
+The ``150~kW'' loop rows are a bound built from two time scales, not a physical steady state of the whole loop. They bound the drive-side temperatures, and the battery stays at its pre-pulse heat. The DOE peak is a 30~s pulse \cite{doe2024}. Three facts support this:
+\begin{itemize}
+\item The motor and the inverter are held at 150~kW until they reach steady state. Steady state takes longer than the pulse (and than the motor's 60~s rated peak time), so the rows bound the drive-side temperatures.
+\item The battery keeps the 1.42~kW heat of the preceding 55~kW state.
+\item A 30~s pulse at the full 8.11~kW pack heat stores only $(8.11-1.42)~\mathrm{kW}\times30~\mathrm{s}\approx0.20$~MJ in the 704.3~kJ/K pack, about 0.3~K. The 3-D model gives a hottest core of 30.3~$^\circ$C after 30~s (\cref{sec:battery-p150}).
+\end{itemize}
+The case of 150~kW held with the full battery heat is computed as a transient in \cref{sec:p150}, where it is not a steady state at 40~$^\circ$C.
 
 \paragraph{Why the motor may have its own flow.}
 The 10~L/min limit appears twice in both roadmaps: in Appendix~A for the inverter and in Appendix~B for the motor
@@ -29,12 +35,12 @@ total. This is what allows the boost pump of \cref{sec:arch}.
 
 \subsection{Working fluid}\label{sec:fluid}
 The brief requires a dielectric coolant, and the main design immerses the battery and sprays the motor windings with the
-same fluid that reaches the inverter dies. We chose AmpCool AC-110, a single-phase synthetic hydrocarbon (D3), for four
-reasons: it is the fluid of NREL's dielectric power-module cooling work \cite{moreno2025}; it is offered for the immersion
-cooling of EV batteries, motors and inverters, which suits one shared loop; its data sheet gives temperature-dependent
-properties; and it contains no PFAS, has a global-warming potential of 0, a flash point of 193~$^\circ$C and a dielectric
+same fluid that reaches the inverter dies. We chose AmpCool AC-110, a single-phase synthetic hydrocarbon, for four
+reasons. It is the fluid of NREL's dielectric power-module cooling work \cite{moreno2025}. It is offered for the immersion
+cooling of EV batteries, motors and inverters, which suits one shared loop. Its data sheet gives temperature-dependent
+properties. It also contains no PFAS, has a global-warming potential of 0, a flash point of 193~$^\circ$C and a dielectric
 strength above 60~kV over 2~mm \cite{ampcool}. The lower-viscosity grade AC-122 of the same series (5.02 against 8.11~cSt at
-40~$^\circ$C, flash point 163~$^\circ$C) was kept as a sensitivity case; it was checked only in the Phase~1 cooler screening (\cref{app:inv-select}), not in the Phase~2 loop.
+40~$^\circ$C, flash point 163~$^\circ$C) was kept as a sensitivity case. It was checked only in the Phase~1 cooler screening (\cref{app:inv-select}), not in the Phase~2 loop.
 
 \begin{table}[H]\centering\small
 \caption{AC-110 properties used in all calculations, evaluated with \code{calc/fluids.py}; liquid at atmospheric pressure
@@ -53,12 +59,12 @@ Prandtl number [--] & 171 & 107 & 58 & 40 & 10.1 \\
 \end{tabular}
 \end{table}
 
-The property laws are: $\rho=820/[1+0.00067\,(T-15.6)]$~kg/m$^3$ ($T$ in $^\circ$C); $c_p$ and $k$ piecewise linear through
-the data-sheet values at 0, 40 and 100~$^\circ$C (2060.8, 2212.1, 2439.0~J/(kg\,K); 0.1382, 0.1359, 0.1325~W/(m\,K));
-$\nu$ from the ASTM D341 (Walther) form $\log_{10}\log_{10}(\nu+0.7)=A-B\log_{10}T_\mathrm{K}$ ($\nu$ in cSt, $T_\mathrm{K}$ in K), fitted through 0 and
-40~$^\circ$C (41.10, 8.11~cSt; $A=9.8325$, $B=3.9495$) below 40~$^\circ$C and through 40 and 100~$^\circ$C (8.11, 2.22~cSt; $A=10.0596$, $B=4.0405$) above (D93); the data sheet gives viscosity only at these three temperatures. Values
-outside 0--100~$^\circ$C are extrapolated (154~cSt at $-20~^\circ$C). At 70~$^\circ$C it is up to 12.5~\% below two published values [O26] (ours $=0.875\times$ the higher one, i.e.\ that value is $1.143\times$ ours), but neither is a measurement: one is an
-interpolation of the same datasheet \cite{kemerli2025}, the other is unverified; as a hedge the pessimistic set raises the viscosity by 12~\% ($\times1.12$), which covers all but about 2~\% ($1.143/1.12=1.02$) of it.
+The property laws are as follows. The density is $\rho=820/[1+0.00067\,(T-15.6)]$~kg/m$^3$ ($T$ in $^\circ$C). The values $c_p$ and $k$ are piecewise linear through
+the data-sheet values at 0, 40 and 100~$^\circ$C (2060.8, 2212.1, 2439.0~J/(kg\,K); 0.1382, 0.1359, 0.1325~W/(m\,K)).
+The viscosity $\nu$ follows the ASTM D341 (Walther) form $\log_{10}\log_{10}(\nu+0.7)=A-B\log_{10}T_\mathrm{K}$ ($\nu$ in cSt, $T_\mathrm{K}$ in K). It is fitted through 0 and
+40~$^\circ$C (41.10, 8.11~cSt; $A=9.8325$, $B=3.9495$) below 40~$^\circ$C and through 40 and 100~$^\circ$C (8.11, 2.22~cSt; $A=10.0596$, $B=4.0405$) above. The data sheet gives viscosity only at these three temperatures. Values
+outside 0--100~$^\circ$C are extrapolated (154~cSt at $-20~^\circ$C). At 70~$^\circ$C the fitted viscosity is up to 12.5~\% below two published values (ours $=0.875\times$ the higher one, i.e.\ that value is $1.143\times$ ours). Neither published value is a measurement: one is an
+interpolation of the same datasheet \cite{kemerli2025}, and the other is unverified. As a hedge the pessimistic set raises the viscosity by 12~\% ($\times1.12$). This covers all but about 2~\% ($1.143/1.12=1.02$) of the gap.
 
 \begin{table}[H]\centering\small
 \caption{Other AC-110 data from the technical data sheet \cite{ampcool}.}\label{tab:fluid-other}
@@ -74,8 +80,8 @@ Materials & maker's material-compatibility warranty; assessment per interface in
 \end{table}
 
 The usable temperature range is bounded below by the pour point and, in practice, by the cold-start viscosity
-(\cref{sec:cold}). Our sources give no film-temperature limit (requested from the maker, B13). The film temperature is that of the oil layer touching a hot wall; oxidation and coking start there, above the bulk temperature. No AC-110 or comparable dielectric-coolant data sheet we could read states one. We use a provisional wall limit of
-145--160~$^\circ$C [S36], an engineering judgement (D95): 30--50~K below the 193~$^\circ$C flash point, because hydrocarbon oxidation rates roughly double per 10~K and light synthetic hydrocarbon (PAO) fractions evaporate quickly above about 150~$^\circ$C; it needs supplier confirmation.
+(\cref{sec:cold}). Our sources give no film-temperature limit, and we have asked the maker for one. The film temperature is that of the oil layer touching a hot wall. Oxidation and coking start there, above the bulk temperature. No AC-110 or comparable dielectric-coolant data sheet we could read states a limit. We use a provisional wall limit of
+145--160~$^\circ$C. This is an engineering judgement, 30--50~K below the 193~$^\circ$C flash point, because hydrocarbon oxidation rates roughly double per 10~K and light synthetic hydrocarbon (PAO) fractions evaporate quickly above about 150~$^\circ$C. It needs supplier confirmation.
 
 \begin{table}[H]\centering\footnotesize
 \caption{Dielectric coolant candidates screened across Phase~1 and Phase~2 (properties at 1~atm for single-phase fluids and at saturation for two-phase candidates; full two-phase transport properties in \cref{tab:inv-fluids}).}\label{tab:fluid-cands}

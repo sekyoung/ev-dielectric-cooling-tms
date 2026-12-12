@@ -1,39 +1,47 @@
 \section{Error budget and safe-use rule}\label{sec:error}
+Most model errors are small against the thermal margins. The largest open risks are on the cooling side: chiller
+capacity, warm air from the radiator into the condenser (and the unmodelled cabin A/C), and motor loss. The pessimistic
+check of \cref{sec:safe} shows which conclusions survive when the errors act together.
 \subsection{Error budget}
-\Cref{tab:errbudget} lists the main uncertainties of the component models (\cref{app:models}).
+\Cref{tab:errbudget} lists how wrong each design result could be. The methods behind each number are in the appendix
+named in the last column.
 {\footnotesize
-\begin{longtable}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-6.9cm-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{4.5cm}}
-\caption{Error budget. BW and Remy: the two public efficiency maps of the HVH250 (map~B and map~A of \cref{app:models-motor}).}\label{tab:errbudget}\\
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-5.8cm-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{2.5cm}}
+\caption{Error budget: possible effect of each uncertainty on the design result.}\label{tab:errbudget}\\
 \toprule
-Source & Size & Effect\\\midrule
+Error source & Effect on the design result & Detail\\\midrule
 \endfirsthead
 \caption[]{Error budget (continued).}\\
 \toprule
-Source & Size & Effect\\\midrule
+Error source & Effect on the design result & Detail\\\midrule
 \endhead
 \midrule\multicolumn{3}{r}{\footnotesize\emph{Continued on next page}}\\
 \endfoot
 \bottomrule
 \endlastfoot
-Motor map fit & loss \SIrange{0.53}{0.70}{\kilo\watt} rms (\SIrange{13}{18}{\percent}), unbiased at $\ge$\SI{5000}{rpm} and $\ge$\SI{40}{\kilo\watt}; maximum \SIrange{4}{6}{\kilo\watt} at map edges & $\pm$\SIrange{0.7}{1.1}{\kilo\watt} motor heat at \SI{100}{\kilo\watt}\\
-Motor bound & BW to Remy = loss $\times 1$ to $\times 1.81$; default $\times 1.344$; the test voltage and oil conditions of the Remy map (map~A) are not stated (\SI{70}{\celsius} and \SI{15}{\litre\per\minute} assumed from the curves on the same data-sheet page), against our \SI{8}{\litre\per\minute} and \SI{650}{\volt} & \SIrange{7.4}{13.4}{\kilo\watt} at \SI{100}{\kilo\watt}, \SI{8133}{rpm}\\
-Motor, \SI{150}{\kilo\watt} and loss form & \SI{150}{\kilo\watt} lies outside both maps; $k_h=k_e=0$ assigns zero open-circuit iron loss at zero torque & extrapolated; iron-loss split unverified\\
-Motor spray and thermal limit & spray heat transfer and coverage at \SI{8}{\litre\per\minute} not validated; all motor loss assumed to reach oil; \SI{100}{\celsius} oil outlet is a self-chosen surrogate [S12] with no winding hot-spot or magnet temperature estimate & not quantified; surrogate limit binds at \SI{150}{\kilo\watt}\\
-Inverter CFD absolute accuracy & two mesh levels only (\code{c16}$\to$\code{c24} shifts $T_\mathrm{Cu,max}$ by \SI{7.5}{\kelvin}) against 8--\SI{17}{\percent} optimistic validation bias on measured pin/fin tests (\cref{tab:inv-val}) & absolute $T_j$ accuracy $\approx\pm\SI{6}{\kelvin}$ at sizing point, $\pm\SIrange{10}{15}{\kelvin}$ at \SI{65}{\celsius} / \SI{113}{\watt} anchor (rounded estimate, not a bound; read one-sidedly the CFD is optimistic and the true $T_j$ is \SIrange{3}{7}{\kelvin} higher at the sizing point; derivation in \cref{app:inv-tjacc}) (matters against provisional \SIrange{145}{160}{\celsius} wall film limit)\\
-Junction-temperature law (model form) & \cref{eq:inv-tj} (pin-cooler exponents, slope $1.053>1$) applied at \SI{41}{\percent} of anchor heat and \SI{27}{\kelvin} colder inlet; checked by \code{jetc} CFD at sizing point (\SI{47.3}{\watt}/die, \SI{37.6}{\celsius}, $\mu(T)$, fine mesh; \cref{app:inv-loopcheck}) & CFD-against-CFD self-consistency: CFD $T_j$ \SI{1.7}{\kelvin} higher (\SI{75.4}{\celsius} vs \SI{73.7}{\celsius}); \SI{150}{\kilo\watt}: $+\SI{1.1}{\kelvin}$ (mesh-scaled); core $\Delta p$ $+\SI{11}{\percent}$\\
-Battery heat and fast-charge CFD & 7 of 7 discharge points within \SI{4}{\percent} (\SI{25}{\celsius}, $\le$\SI{563}{\ampere}); charge direction unverified; fast-charge CFD has no mesh/time-step study at Courant number $\mathrm{Co}\approx16$ (the flow crosses about 16 cells per time step; raising the outer correctors, i.e.\ the PIMPLE iterations within each time step, from 3 to 20 shifted the core \SI{1.3}{\kelvin}, \cref{sec:battery-fc}) & $\pm\SI{0.2}{\kilo\watt}$ at \SI{100}{\kilo\watt}; $\pm\SIrange{2}{3}{\kelvin}$ numerical uncertainty on fast-charge CFD\\
-Inverter & $f_\mathrm{sw}$, $m$, $\cos\varphi$ and the switching-voltage exponent 1.3 assumed & $\pm$\SI{30}{\percent} switching loss $\to \pm$\SI{0.15}{\kilo\watt} (\SI{0.16}{\kilo\watt} with diode recovery) at \SI{100}{\kilo\watt}\\
-Chiller and COP & calibrated to a \SI{12}{\kilo\watt} WEG class at \SI{0.6}{\milli\metre} gap and moved to \SI{1.0}{\milli\metre} (oil $\mathrm{Re}=11.3$, $\mathrm{Pr}=170$ vs.\ WEG $\mathrm{Re}=131$, low end of Martin fit); wall-viscosity ratio and L\'ev\^eque bound tested (\code{sensitivities\_model.json}); $\eta_\mathrm{II}=0.445$ is the mean of two assumed COP points [S13] (3.5 at 25 and 2.5 at \SI{40}{\celsius} ambient, condensing at $T_\mathrm{amb}+\SI{15}{\kelvin}$; \cref{app:models-chiller}) ($W_\mathrm{comp}>95\,\%$ of $W_\mathrm{aux}$ at \SI{40}{\celsius}); measured R-1234yf EV heat pump \cite{song2023} was inoperable at a \SI{40}{\celsius} sink, and shared cabin A/C condenser load is unmodelled: the sizing point is computed with cabin A/C off (the \SI{5.8}{\kelvin} break-even preheat in the next row corresponds to $5.8\times\SI{734.7}{\watt\per\kelvin}\approx\SI{4.3}{\kilo\watt}$ of extra condenser heat in series with the full radiator air flow, the order of a cabin A/C load) & capacity and $\Delta p$ $\pm$\SI{20}{\percent} (judgement); wall-viscosity factors $(\mu/\mu_w)^{0.14}$ / $(\mu/\mu_w)^{1/6}$ (the oil next to the cold plate is more viscous than the bulk, which lowers $h$) cut $Q_\mathrm{max}$ by $-4.1$/$-4.9$\,\% (sizing margin $9.5$/$8.6$\,\%); flat-plate laminar L\'ev\^eque bound (thermally developing laminar flow between smooth plates, i.e.\ no chevron enhancement) $-24$\,\% ($Q_\mathrm{max}=\SI{6.56}{\kilo\watt}$, $13.5$\,\% below the \SI{7.59}{\kilo\watt} sizing duty); \cref{app:sys-sens}; supplier data needed\\
-Radiator $UA$ and air inlet & HYDAC family fit, lower bound (laminar oil side; the catalogue does not state the air flow through the core, so the fit assumes a fraction $\varphi=0.6$--1.0 of the rated fan flow and keeps the $\varphi$ giving the least $UA$, \cref{app:models-rad} \cite{hydac}); condenser air preheat swept (\code{sensitivities\_model.json}) & upper bound \SIrange{25}{40}{\percent} higher ($\pm\SI{5}{\percent}$ catalogue tolerance); condenser preheat break-even $+\SI{5.8}{\kelvin}$ (at $+\SI{10}{\kelvin}$ holds \SI{32.0}{\celsius}, full series $+\SI{14.5}{\kelvin}=\SI{10.64}{\kilo\watt}/\SI{734.7}{\watt\per\kelvin}$ holds \SI{34.0}{\celsius}; \cref{app:sys-sens}) $\to$ parallel or upstream air path is a hard packaging requirement\\
-Power basis (AC vs.\ shaft) & baseline fixes $P_\mathrm{ac}=100$/\SI{150}{\kilo\watt} (90.0/\SI{135.4}{\kilo\watt} shaft); true shaft-power rerun (\code{sensitivities\_model.json}, \cref{tab:sys-shaft}) & \SI{100}{\kilo\watt} shaft at \SI{40}{\celsius} closes ($+\SI{7.1}{\percent}$ chiller margin, $W_\mathrm{aux}=\SI{3.66}{\kilo\watt}$); \SI{150}{\kilo\watt} shaft at \SI{40}{\celsius} is \SI{0.11}{\kilo\watt} short at \SI{30}{\celsius} and holds \SI{30.5}{\celsius}\\
-Pumps & Concentric: $D$ and slip fitted to the data-sheet flow chart (RMSE \SI{0.10}{\litre\per\minute}) with an assumed chart-oil viscosity; slip exponent and torque from one measured gerotor; $\eta_\mathrm{mc}=0.8$ assumed \cite{concentric_200eop} & speed about $\pm$\SI{2}{\percent} (chart-oil viscosity $\times/\div 2$); power $\pm$\SIrange{30}{35}{\percent} (scaling of the measured friction)\\
-Piping & \SI{6}{\metre} of \SI{16}{\milli\metre} hose as placeholder & \SIrange{7}{24}{\kilo\pascal} of the pump head over the drive cases\\
+Motor loss map fit & motor heat $\pm$\SIrange{0.7}{1.1}{\kilo\watt} at \SI{100}{\kilo\watt} & \cref{app:models-motor}\\
+Which motor map is right & motor heat at \SI{100}{\kilo\watt} could be anywhere from 7.4 to \SI{13.4}{\kilo\watt} & \cref{app:models-motor}\\
+Motor at 150\,kW, spray and limit & not quantified (extrapolated); the self-chosen \SI{100}{\celsius} oil-outlet limit binds at \SI{150}{\kilo\watt} & \cref{app:models-motor}\\
+Inverter CFD accuracy & true $T_j$ probably $+$\SIrange{3}{7}{\kelvin} at the sizing point; still far below \SI{150}{\celsius} & \cref{app:inv-tjacc}\\
+Junction-temperature law & law reads \SI{1.7}{\kelvin} below CFD at the sizing point ($+\SI{1.1}{\kelvin}$ at \SI{150}{\kilo\watt}) & \cref{app:inv-loopcheck}\\
+Battery discharge heat & heat $\pm\SI{0.2}{\kilo\watt}$ at \SI{100}{\kilo\watt} & \cref{app:models-batt}\\
+Battery fast-charge CFD & temperature $\pm$\SIrange{2}{3}{\kelvin} & \cref{app:battery-cfd}\\
+Inverter switching loss & loss $\pm\SI{0.15}{\kilo\watt}$ at \SI{100}{\kilo\watt} & \cref{app:models-inv}\\
+Chiller size calibration & capacity and $\Delta p$ $\pm$\SI{20}{\percent} (judgement; supplier data needed) & \cref{app:models-chiller}\\
+Chiller oil-side heat transfer & capacity $-$4 to $-$5\,\% (still enough); lower bound $-$24\,\%, which is 13.5\,\% short of the \SI{7.59}{\kilo\watt} duty & \cref{app:sys-sens}\\
+Compressor COP & sets most of the auxiliary power at \SI{40}{\celsius}; supplier data needed & \cref{app:models-chiller}\\
+Warm air into the condenser & \SI{30}{\celsius} battery inlet met up to $+\SI{5.8}{\kelvin}$; at $+\SI{10}{\kelvin}$ only \SI{32.0}{\celsius}; radiator fully in series ($+\SI{14.5}{\kelvin}$) only \SI{34.0}{\celsius}, so a separate air path is required & \cref{app:sys-sens}\\
+Cabin A/C (not modelled) & margin equals about \SI{4.3}{\kilo\watt} of extra condenser heat, about one A/C load, so A/C could use all of it & \cref{app:sys-sens}\\
+Radiator $UA$ & lower bound used; true $UA$ may be \SIrange{25}{40}{\percent} higher (favourable) & \cref{app:models-rad}\\
+Shaft versus AC power basis & \SI{100}{\kilo\watt} shaft still closes; \SI{150}{\kilo\watt} shaft at \SI{40}{\celsius} is \SI{0.11}{\kilo\watt} short (holds \SI{30.5}{\celsius}) & \cref{app:sys-sens}\\
+Pumps & speed $\pm$\SI{2}{\percent}, electric power $\pm$\SIrange{30}{35}{\percent} & \cref{app:models-pump}\\
+Pipe length (placeholder) & piping is \SIrange{7}{24}{\kilo\pascal} of the pump head & \cref{app:sys-open}\\
 \end{longtable}}
 \subsection{Safe-use rule: check against a pessimistic model set}\label{sec:safe}
 The component models are not all conservative: the chiller capacity is calibrated to a class rating, the inverter uses the typical
-$R_\mathrm{DS(on)}$, and the battery model credits warm cells. We therefore design with the default models and repeat every conclusion
-that depends on the \SI{30}{\celsius} battery-inlet target or on a \SI{150}{\kilo\watt} steady state with a pessimistic set in which all of the following act at once
-(\code{model\_conservatism.py}, function \code{apply\_pessimistic()}):
+$R_\mathrm{DS(on)}$, and the battery model credits warm cells. We therefore design with the default models.
+Every conclusion that depends on the \SI{30}{\celsius} battery-inlet target or on a \SI{150}{\kilo\watt} steady state is then repeated with a pessimistic set (\code{model\_conservatism.py}, function \code{apply\_pessimistic()}).
+In this set all of the following act at once:
 \begin{itemize}
  \item motor loss at the level of the higher (Remy) map;
  \item inverter $R_\mathrm{DS(on)}$ at the datasheet maximum ($\times 1.345$) and switching energy $\times 1.3$;
@@ -42,7 +50,18 @@ that depends on the \SI{30}{\celsius} battery-inlet target or on a \SI{150}{\kil
  \item AC-110 viscosity $\times 1.12$; radiator $UA \times 0.9$;
  \item pumps derated (slip $\times 1.5$, both friction readings in full, motor and controller efficiency 0.75).
 \end{itemize}
-\Cref{tab:safe} gives the outcome. Aside from the motor factor ($\times 1.81$, backed by the Remy map), the pessimistic multipliers above are engineering judgement rather than statistical bounds, and the stack excludes known one-sided biases (volumetric merge $\approx\SI{0.3}{\kelvin}$, omitted chiller viscosity-ratio factor, potential condenser air preheat, and the \SI{0.5}{\kelvin} search grid). The thermal hard limits are a continuous cell core temperature $T_\mathrm{core}=T_\mathrm{bat,in}+\Delta T_\mathrm{oil}+Q_\mathrm{batt}/UA_\mathrm{core}+\Delta T_\mathrm{maldist}\le\SI{52}{\celsius}$ \cite{usabc2020}, with $UA_\mathrm{core}=\SI{2.62}{\kilo\watt\per\kelvin}$ the film plus half-cell conduction to the core ($Q_\mathrm{batt}/UA_\mathrm{core}=Q_\mathrm{batt}/UA_c+\Delta T_\mathrm{core}$ of \cref{app:sys-p150}) and $\Delta T_\mathrm{maldist}=\Delta T_\mathrm{oil}(1/f_\mathrm{p5}-1)$ for the weakest gap; further $T_j \le \SI{150}{\celsius}$ and the self-chosen motor oil-outlet surrogate $\le\SI{100}{\celsius}$ [S12]. The numerical search scans the battery \emph{inlet} up to \SI{52}{\celsius}, so the cell core is stored with every held state (\code{p150\_duration\_model.cell\_core}, the thermal path of \cref{sec:battery-heat,app:models-batt}): for the pack-mean cell, the cell at the oil outlet, and that cell in the weakest gap (oil rise divided by the flow-dependent Monte Carlo 5th-percentile weakest-gap fraction $f_\mathrm{p5}(V_\mathrm{bat})$, 0.902 at \SI{10}{\litre\per\minute} to 0.924 at \SI{18.5}{\litre\per\minute}, distinct from the deterministic tolerance case of \cref{tab:bat-manifold}; \cref{sec:battery-manifold}). At \SI{100}{\kilo\watt} and \SI{40}{\celsius} pessimistic, the held \SI{38.0}{\celsius} inlet gives \SI{45.1}{\celsius}, \SI{50.2}{\celsius} and \SI{51.0}{\celsius} (\SI{51.01}{\celsius}, margin \SI{0.99}{\kelvin}, comparable to the unmodelled biases above).
+\Cref{tab:safe} gives the outcome. Only the motor factor ($\times 1.81$, the Remy map) is backed by data; the other pessimistic multipliers above are engineering judgement rather than statistical bounds. The stack also leaves out four known one-sided biases: volumetric merge ($\approx\SI{0.3}{\kelvin}$), the omitted chiller viscosity-ratio factor, potential condenser air preheat, and the \SI{0.5}{\kelvin} search grid.
+
+Three thermal hard limits apply: the inverter junction $T_j \le \SI{150}{\celsius}$, the self-chosen motor oil-outlet surrogate $\le\SI{100}{\celsius}$, and the continuous cell core temperature (inlet $+$ oil rise $+$ film/conduction rise $+$ maldistribution rise) $\le\SI{52}{\celsius}$ \cite{usabc2020}:
+At \SI{100}{\kilo\watt} and \SI{40}{\celsius} under the pessimistic set, the held \SI{38.0}{\celsius} battery inlet keeps all three tracked cells below \SI{52}{\celsius}, leaving a \SI{0.99}{\kelvin} margin in the weakest gap (comparable to the unmodelled biases above; cell-core model in \cref{app:sys-p150}):
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Tracked cell (\SI{100}{\kilo\watt}, \SI{40}{\celsius} pessimistic; \SI{38.0}{\celsius} inlet) & $T_\mathrm{core}$ & Margin to \SI{52}{\celsius}\\\midrule
+Pack-mean cell & \SI{45.1}{\celsius} & \SI{6.9}{\kelvin}\\
+Cell at the oil outlet & \SI{50.2}{\celsius} & \SI{1.8}{\kelvin}\\
+Oil-outlet cell in the weakest gap (least oil) & \SI{51.0}{\celsius} (\SI{51.01}{\celsius}) & \SI{0.99}{\kelvin}\\\bottomrule
+\end{tabular}
+\end{center}
 \begin{table}[H]\centering\small
 \caption{Safe-use check (\code{results/phase2/component\_remodel/model\_conservatism.json}; cell core of the weakest-gap cell). The \SI{150}{\kilo\watt} cases carry the battery heat of the \SI{30}{\second} pulse (\SI{55}{\kilo\watt}).}\label{tab:safe}
 \begin{tabularx}{\linewidth}{lp{2.8cm}>{\raggedright\arraybackslash}X}\toprule
@@ -51,18 +70,26 @@ Case & Default models & Pessimistic set: lowest battery inlet held; $T_j$ / moto
 \SI{100}{\kilo\watt}, \SI{25}{\celsius} & closes & \SI{30}{\celsius}; 88 / \SI{95}{\celsius}\\
 \SI{100}{\kilo\watt}, \SI{40}{\celsius} & closes & \SI{38.0}{\celsius} (hottest cell core \SI{51.0}{\celsius}, margin \SI{1.0}{\kelvin}); 97 / \SI{99.2}{\celsius}\\
 \SI{150}{\kilo\watt}, \SI{25}{\celsius} & closes & no steady state (\SI{1.4}{\kilo\watt} short at \SI{30}{\celsius}; motor outlet exceeds \SI{100}{\celsius} from a \SI{32}{\celsius} inlet, \SI{0.5}{\kelvin} steps)\\
-\SI{150}{\kilo\watt}, \SI{40}{\celsius} & closes & no steady state up to \SI{52}{\celsius} inlet (\SI{4.38}{\kilo\watt} short at the \SI{30}{\celsius} target inlet; time-limited: that shortfall raises the mean loop oil by $4.38\times60/70.1\approx\SI{3.7}{\kelvin}$ in \SI{60}{\second}, \SI{39.5}{\litre} of AC-110 at \SI{70.1}{\kilo\joule\per\kelvin}, cell heat capacity ignored, an upper bound; \code{results/phase2/component\_remodel/model\_conservatism.json}, key \code{pessimistic\_p150\_notes})\\\bottomrule
+\SI{150}{\kilo\watt}, \SI{40}{\celsius} & closes & no steady state up to \SI{52}{\celsius} inlet (\SI{4.38}{\kilo\watt} short at the \SI{30}{\celsius} target inlet; time-limited, $\approx\SI{3.7}{\kelvin}$ mean oil rise in \SI{60}{\second}\textsuperscript{$a$})\\\bottomrule
 \end{tabularx}
+{\footnotesize \textsuperscript{$a$}\,Upper bound ignoring cell heat capacity: $4.38\times60/70.1\approx\SI{3.7}{\kelvin}$ in \SI{60}{\second} for \SI{39.5}{\litre} of AC-110 at \SI{70.1}{\kilo\joule\per\kelvin} (\code{results/phase2/component\_remodel/model\_conservatism.json}, key \code{pessimistic\_p150\_notes}).}
 \end{table}
+
 The following statements survive the pessimistic set:
 \begin{itemize}
  \item the \SI{30}{\celsius} battery inlet holds at \SI{55}{\kilo\watt} (both ambients) and at \SI{100}{\kilo\watt} at \SI{25}{\celsius};
- \item at \SI{100}{\kilo\watt} and \SI{40}{\celsius}, even held steady, all thermal hard limits hold within \SI{1}{\kelvin} under this pessimistic stack, \emph{which is not a formal bound}: battery inlet \SI{38.0}{\celsius}, hottest cell core \SI{51.0}{\celsius} (\SI{1.0}{\kelvin} below \SI{52}{\celsius}, weakest gap included), $T_j \le \SI{97}{\celsius}$, and motor outlet \SI{99.17}{\celsius} (\SI{0.8}{\kelvin} below its self-chosen surrogate limit, comparable to the unmodelled biases noted above);
+ \item at \SI{100}{\kilo\watt} and \SI{40}{\celsius}, even held steady, all thermal hard limits hold within \SI{1}{\kelvin} under this pessimistic stack (\emph{this is not a formal bound}): battery inlet \SI{38.0}{\celsius}, hottest cell core \SI{51.0}{\celsius} (\SI{1.0}{\kelvin} below \SI{52}{\celsius}, weakest gap included), $T_j \le \SI{97}{\celsius}$, and motor outlet \SI{99.17}{\celsius} (\SI{0.8}{\kelvin} below its self-chosen surrogate limit, comparable to the unmodelled biases noted above);
  \item \SI{150}{\kilo\watt} at both ambients is safe as a time-limited event (DOE \SI{30}{\second}, motor \SI{60}{\second} rating).
 \end{itemize}
-The pessimistic set also raises the battery coolant rise to \SI{10.1}{\kelvin} at \SI{100}{\kilo\watt}, \SI{40}{\celsius} and \SI{10.4}{\kelvin} at
-\SI{100}{\kilo\watt}, \SI{25}{\celsius}. The \SI{10}{\kelvin} cap with which \cref{app:flowpath} rejects the layouts S and M1 is an assumed uniformity preference and a default-model
-criterion (it is not needed for the \SI{52}{\celsius} core limit, \cref{app:flowpath}); M0 exceeds it here too, so the choice between M0 and M1 is not settled under the pessimistic set.
 
-No hydraulic limit is reached under the pessimistic set (\code{model\_conservatism.json}): main pump P1 runs at \SI{2941}{rpm} at \SI{100}{\kilo\watt}, \SI{25}{\celsius} when evaluated at \SI{30}{\celsius} oil (\SI{2972}{rpm} at its \SI{40.4}{\celsius} warm suction), \SI{2967}{rpm} at the held \SI{100}{\kilo\watt}, \SI{40}{\celsius} state (\SI{38.0}{\celsius} oil; \SI{3000}{rpm} at its \SI{48.1}{\celsius} warm suction) and \SI{2964}{rpm} at the unclosed \SI{150}{\kilo\watt} / \SI{30}{\celsius} target, all below its \SI{3500}{rpm} limit.
-These statements hold only \emph{with the default models}: the \SI{30}{\celsius} target at \SI{100}{\kilo\watt} and \SI{40}{\celsius}; \SI{150}{\kilo\watt} as a steady state at either ambient (and then only with the battery heat of the \SI{30}{\second} pulse); and the cooling-side duration result of \cref{sec:p150}.
+\noindent No hydraulic limit is reached under the pessimistic set: main pump P1 stays below \SI{3500}{rpm}. The
+battery coolant rise exceeds our assumed \SI{10}{\kelvin} uniformity preference, so the choice between flow layouts M0
+and M1 (\cref{app:flowpath}) is not settled under the pessimistic set; the \SI{52}{\celsius} core limit still holds
+(\cref{app:models-pess}).
+
+Three statements hold only \emph{with the default models}:
+\begin{itemize}
+ \item the \SI{30}{\celsius} target at \SI{100}{\kilo\watt} and \SI{40}{\celsius};
+ \item \SI{150}{\kilo\watt} as a steady state at either ambient (and then only with the battery heat of the \SI{30}{\second} pulse);
+ \item the cooling-side duration result of \cref{sec:p150}.
+\end{itemize}

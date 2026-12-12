@@ -106,6 +106,20 @@ Novec~649 (A2-N, M2-N) & 1473 & 1140 & -- & 0.36 & 1.71\,bar에서 포화 65\,\s
 이 불리함이 핵심 설계 문제이다.
 
 \subsection{상관식 단계}
+\paragraph{열 경로와 열저항 회로망.}
+\noindent \cref{sec:inverter}의 보충 상세이다.
+열은 접합부에서 SiC 다이, 은 소결 접합층, 구리(기존의 구리 직접 접합(DBC) 패키지에서는 Si$_3$N$_4$ 절연층 포함)를 거쳐 냉각유로 전달된다. 다이당 열저항을 다이 면적 $A_\mathrm{die}=25$\,mm$^2$로 정규화하면
+\begin{equation}
+R''_{j\text{-}f}=\frac{(T_{j,\max}-T_{f,\mathrm{in}})A_\mathrm{die}}{Q_\mathrm{die}}
+ =\underbrace{R''_\mathrm{die}+R''_\mathrm{sinter}}_{\text{fixed}}
+ +\underbrace{R''_\mathrm{Cu}+R''_\mathrm{Si_3N_4}+R''_\mathrm{Cu}}_{\text{package}}
+ +\underbrace{R''_\mathrm{conv}}_{\text{surface}}
+ +\underbrace{\frac{A_\mathrm{die}\,\Delta T_\mathrm{coolant}}{Q_\mathrm{die}}}_{\text{local coolant rise}},
+\label{eq:inv-network}
+\end{equation}
+이다. 여기서 $\Delta T_\mathrm{coolant}$은 가장 뜨거운 다이까지의 국부 냉각유 온도 상승(병렬 슬롯 공급에서는 모듈 전체의 상승보다 작다)이고 $\Rjf=R''_{j\text{-}f}/A_\mathrm{die}$(K/W)는 과제에서 정의한 값이다. 핀, 제트, 격자는 $R''_\mathrm{conv}$에만 작용한다(열전달 계수와 접액 면적을 통해, 제트의 경우에는 높은 열전달 계수를 다이 아래에 배치하여). 유량은 칼로릭 항, 즉 냉각유 자신의 온도 상승 $Q/(\dot m c_p)$를 결정한다. 절연 냉각유를 쓰면 패키지 항도 바꿀 수 있다. 유체가 절연을 담당하므로 Si$_3$N$_4$ 층을 생략할 수 있다 \cite{moreno2022tpel}.
+세라믹은 가장 큰 전도 항이다(\cref{app:inv-select}의 \cref{tab:inv-stack}). 본 모듈의 3차원 유한차분(FD) 전도 해석에서 DBC를 3\,mm 구리 열확산판으로 바꾸면 핀 냉각기의 $T_{j,\max}$가 155.3에서 144.8\,\si{\celsius}로 낮아지고 제트와 슬롯 후보 B와 C2는 약 9--11\,K 낮아진다. 따라서 모든 최종 후보에 package E를 적용한다. 이 구리는 통전 상태이므로 절연은 AC-110을 깨끗하고 건조하게 유지하는 데 달려 있다(\cref{sec:materials}).
+
 \paragraph{기준 DBC 전도 적층과 선별 모델.} \Cref{tab:inv-stack}은 다이당 기준 DBC 전도 적층을 분해한 것이다(세라믹 Si$_3$N$_4$가 지배 항이며 세라믹 없는 package~E의 동기가 된다). 1단계 선별에서는 각 냉각 표면을 바닥 면적 기준의 유효 열전달 계수로 환산하고
 (핀 효율을 고려한 Zukauskas 핀 뱅크, Martin 원형 제트, Gaddis--Gnielinski 핀 뱅크 압력 강하, 비등은 Cooper와
 Zuber; 예컨대 \cite{incropera2011} 참조) 모듈 전체의 3-D FD 전도 모델에 균일하게 적용하였다. 벽면 점도 보정, 형상 최적화와 스크립트는 \code{calc/phase1/inverter\_deprecated/}에 있다(\code{correlations.py} $(\mathrm{Pr}/\mathrm{Pr}_s)^{0.25}$ 벽면 보정을 포함한 상관식, \code{model.py} 후보 모델, \code{stack.py} 전도 적층, \code{fd\_conduction.py} 3-D 유한차분 모듈 계산, \code{run\_phase1.py} 격자 최적화, \code{final\_matrix.py} 행렬). 수력 동력 상한 0.25\,W/module에서 유로 1\,mm의 모든 단상 후보가 유량 상한 3.33\,L/min에 먼저 걸리므로(수력 동력 0.04--0.14\,W) \cref{tab:inv-corr}는 동일 유량 비교가 된다.
@@ -341,6 +355,79 @@ Richardson 외삽, 차수 2 / 1 & 15\,380 / 17\,080 & -- & 87.2 / 80.2\\\bottomr
 다이당 슬롯 세 개(0.98\,kPa에서 접합 온도 169.0\,\si{\celsius}, 대비 160.0\,\si{\celsius})와 다이에서 떨어진 영역의 열린
 격자(공극률 0.8--0.9; 0.62\,kPa에서 구리 최고 165.6\,\si{\celsius}: 냉각유가 다이를 우회)이다.
 
+\subsection{모든 비교 기준에 대한 최종 후보의 CFD 비교}\label{app:inv-bases}
+\noindent \cref{sec:inv-cfdcomp}의 보충 상세이다.
+모듈당 DOE 유량 상한인 3.33\,L/min(총 10\,L/min)에서 단부 공급식 자이로이드(\code{par}, 참고용)는 높은 코어 압력 강하 조건에서 가장 낮은 $T_{j,\max}$를 보이며, \code{jetc}는 가장 낮은 정압 코어 압력 강하로 A\,+\,E보다 낮게 운전되고, Sung-type 혼합형은 열적으로 실패한다(\Cref{tab:inv-eqflow}). 네 설계 모두 표준 격자(\code{c16}, \cref{tab:terms-methods})에서 선별되었으며, 상위 두 최종 후보(\code{jetc}와 A\,+\,E)는 조밀 격자(\code{c24})에서도 검증하였다. \Cref{tab:inv-eqflow}는 이 동일 유량 비교를, \cref{tab:inv-common}은 다른 공통 기준에서의 비교를 제시한다.
+
+\begin{table}[H]\centering\small
+\caption{모듈당 3.33\,L/min에서의 동일 유량 모듈 CFD(65\,\si{\celsius}의 AC-110, $6\times113$\,W; 표준 격자 \code{c16} 및 조밀 격자 \code{c24}, \cref{tab:terms-methods}). 출처: \code{results/phase1/inverter/cfd\_module.json}.}\label{tab:inv-eqflow}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+설계 & $T_{j,\max}$ [\si{\celsius}] & $\Delta T_\mathrm{die}$ [K] & $\Rjf$ [K/W] & $\Delta p$ [kPa] & $W_\mathrm{hyd}$ [W]\\\midrule
+\code{jetc} 자이로이드 & 160.0 & 4.7 & 0.841 & 0.91 & 0.051\\
+A\,+\,E 핀 & 162.7 & 9.4 & 0.865 & 1.35 & 0.075\\
+Sung-type 혼합형 & 234.9 & 0.5 & 1.503 & 6.55 & 0.364\\
+\code{par} 자이로이드(단부 공급) & 150.9 & 8.3 & 0.760 & 5.65 & 0.314\\\midrule
+\code{jetc}, 조밀 격자 & 152.5 & 4.3 & 0.774\textsuperscript{*} & 0.86 & 0.048\\
+A\,+\,E, 조밀 격자 & 156.9 & 10.1 & 0.813 & 1.38 & 0.077\\\bottomrule
+\end{tabular}
+
+{\footnotesize
+\emph{정의:} CFD 영역은 구리에서 끝나므로 $T_j=T_\mathrm{Cu,max}+3.63$\,K이며, 이는 1차원 다이와 소결층 단계 $(0.60+0.20)$\,mm$^2$K/W$\times113$\,W$/25$\,mm$^2$를 더한 것이다(\cref{fig:inv-pkg}, \cref{app:inv-cfd}); $\Delta T_\mathrm{die}$는 다이 평균 온도의 편차; 다이당 $\Rjf$는 \cref{eq:inv-metrics}; $\Delta p$는 코어 정압 강하(슬롯 제트의 동압, \code{jetc}에서 $\approx1.4$\,kPa는 전압 강하에만 포함, \cref{app:inv-dpdef}); $W_\mathrm{hyd}$는 모듈당 값.\par
+\textsuperscript{*}CFD 열유속 113.0\,W/die($4.52\times10^6$\,W/m$^2$) 사용; Phase~2의 $2040.8/18=113.4$\,W/die로 정규화하면 0.772\,K/W.}
+\end{table}
+
+네 가지 CFD 비교 기준 가운데 \code{jetc}가 세 기준에서 앞서지만, 이는 DOE 인버터 유량 상한 10\,L/min을 넘겨 운전할 때뿐이며 동일 유량 행만이 모든 설계를 DOE 준수 범위 안에 둔다(\cref{tab:inv-common,tab:inv-common-flow}).
+
+\begin{table}[H]\centering\footnotesize
+\caption{비교 기준별 접합--입구 온도차 $T_j-T_\mathrm{in}$ [K](표준 격자, 각 유량 스윕의 log--log 보간; $^*$ 외삽; $^\ddagger$ 1위 설계가 DOE 인버터 유량 상한 10\,L/min 초과, \cref{tab:inv-common-flow} 참조). 출처: \code{results/phase1/inverter/inv\_basis\_check.json} 및 \code{cfd\_module.json}.}\label{tab:inv-common}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+기준 & \code{par} & \code{jetc} & A\,+\,E & 최우수\\\midrule
+\multicolumn{5}{@{}l}{\emph{모든 설계가 DOE 준수($\le10$\,L/min)}}\\
+동일 유량, 3.33\,L/min/mod(DOE 상한) & 85.9 & 95.0 & 97.7 & \code{par}\\\midrule
+\multicolumn{5}{@{}l}{\emph{공통 $\Delta p$ 및 동일 수력 동력 기준(\code{jetc}와 A\,+\,E는 $>10$\,L/min 필요)}}\\
+공통 코어 $\Delta p=3$\,kPa & 90.6$^*$ & 83.7 & 91.6 & \code{jetc}$^\ddagger$\\
+공통 코어 $\Delta p=10$\,kPa & 81.9 & 73.6$^*$ & 83.2$^*$ & \code{jetc}$^\ddagger$\\
+동일 수력 동력, 0.3\,W/mod & 86.1$^*$ & 84.0 & 91.2 & \code{jetc}$^\ddagger$\\\midrule
+\emph{추정:} 총 $\Delta p=3$\,kPa(수계산) & -- & $\approx1$\,K 우위 & 기준 & 미정\textsuperscript{\dag}\\\bottomrule
+\end{tabular}
+
+{\footnotesize \textsuperscript{\dag}CFD 패치 면적에서 구한 수계산 추정(표준 격자에서 $\approx1$\,K 우위, 조밀 격자에서 $\approx2$\,K; \code{cfd\_finalists.json}, \code{total\_dp\_estimate}; \cref{app:inv-dpdef}); 출구 동압 회복이 없고 슬롯 입구 손실을 넣으면 우위는 사라진다.}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\caption{\cref{tab:inv-common}의 비교 기준에 필요한 인버터 총유량 [L/min]($^*$ 외삽; 굵은 $^\ddagger$는 DOE 인버터 유량 상한 10\,L/min 초과). 출처: \code{results/phase1/inverter/inv\_basis\_check.json} 및 \code{cfd\_module.json}.}\label{tab:inv-common-flow}
+\begin{tabular}{@{}lrrr@{}}\toprule
+기준 & \code{par} & \code{jetc} & A\,+\,E\\\midrule
+동일 유량, 3.33\,L/min/mod(DOE 상한) & 10.0 & 10.0 & 10.0\\
+공통 코어 $\Delta p=3$\,kPa & 6.8$^*$ & \textbf{19.2}$^\ddagger$ & \textbf{16.4}$^\ddagger$\\
+공통 코어 $\Delta p=10$\,kPa & \textbf{14.2}$^\ddagger$ & \textbf{37.0}$^{*\ddagger}$ & \textbf{34.7}$^{*\ddagger}$\\
+동일 수력 동력, 0.3\,W/mod & 9.8$^*$ & \textbf{18.7}$^\ddagger$ & \textbf{17.0}$^\ddagger$\\
+\emph{추정:} 총 $\Delta p=3$\,kPa(수계산) & -- & $>10^\ddagger$ & $>10^\ddagger$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent CFD 비교의 주요 점검 사항과 한계를 정리한다.
+\begin{itemize}\itemsep0pt
+\item \textbf{공통 3\,kPa 온도 및 Sung-type 탈락:} 공통 3\,kPa 제한에서 $T_{j,\max}$는 148.7\,\si{\celsius}(\code{jetc}), 156.7\,\si{\celsius}(A\,+\,E), 267\,\si{\celsius}(Sung-type)이다. Sung-type은 모든 유량과 격자에서 175\,\si{\celsius}를 넘어 실현 불가능하다. 다이 온도 편차가 작은 것은 모듈 전체가 균일하게 과열되기 때문이다.
+\item \textbf{격자 세분화와 가변 점도:} 조밀 격자에서 A\,+\,E에 대한 \code{jetc}의 3\,kPa 우위는 8.0에서 9.9\,K로 커진다. 설계 유량에서 온도 의존 점도를 적용한 해석은 \code{jetc}를 5.2\,K, A\,+\,E를 1.6\,K 낮추므로 일정 점도 표가 선정안에 유리하게 작용한 것은 아니다.
+\item \textbf{18개 슬롯의 유량 균일성:} 과제의 이 평가 지표는 대칭면이 슬롯 유량을 같게 강제하는 CFD에는 포함되지 않으며, 가정한 매니폴드의 1차원 회로망으로 추정한다(\cref{sec:inv-manifold}).
+\item \textbf{다이 온도 편차는 동일 조건 비교가 아님:} 보고된 비교는 이상적인 대칭 슬롯 공급을 받는 \emph{1/4} 모듈(\code{jetc}, 4.7\,K)과 유동 방향으로 냉각유가 데워지는 \emph{1/2} 모듈(A\,+\,E, 9.4\,K)을 맞세운 것이므로, 슬롯 공급 방식의 편차 값은 동등한 조건의 매니폴드 비교가 아니라 이상 분배 값이다.
+\end{itemize}
+
+\noindent 대표값의 격자별 변형:
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{DOE를 준수하는 모듈당 3.33\,L/min 기준(총 10\,L/min; 65\,\si{\celsius}의 AC-110, 113\,W/die, 일정 $\mu$)에서 실현 가능한 인버터 냉각기. 값은 표준(\code{c16}) / 조밀(\code{c24}) 격자 결과(\code{par}는 표준 격자만); 평가 점수는 3.33\,L/min 표준 격자 기준.}\label{tab:inv-final3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}cccp{1.1cm}>{\raggedright\arraybackslash}X@{}}\toprule
+설계 & $T_j$ 기준점 [\si{\celsius}] & 코어 $\Delta p$ [kPa] & 150\,\si{\celsius} 대비 여유\textsuperscript{\dag} & 평가 & 잠재력 / 위험\\
+ & (표준 / 조밀) & (표준 / 조밀) & 루프 / 기준점 [K] & 점수 & \\\midrule
+A\,+\,E(기준안) & 162.7 / 156.9 & 1.35 / 1.38 & $+72$--$74$ / $-6.9$ & 3.19 & 검증된 기계 가공 대안; 코어 $\Delta p$가 더 높고 조정 여지가 적음\\
+\code{par} & 150.9 / -- & 5.65 / -- & $+77$ / $-0.9$ & -- & 10\,L/min에서 최저 $T_j$; 높은 코어 $\Delta p$와 다이 편차(8.3\,K), AM Cu\\
+\textbf{\code{jetc}}(선정) & 160.0 / 152.5 & 0.91 / 0.86 & $+73$--$76$ / $-2.5$ & 2.90 & 경사·조정 가능한 격자, AM 자유도, 최저 코어 $\Delta p$; AM 비용 견적과 매니폴드는 미해결\\\bottomrule
+\end{tabularx}
+
+{\footnotesize \textsuperscript{\dag}``루프''는 Phase~2 사이징점의 150\,\si{\celsius} 대비 여유(100\,kW / 40\,\si{\celsius}, 입구 37.6\,\si{\celsius}, 47\,W/die)이다. \code{inv\_basis\_check.json} \code{sizing\_point}의 선형 $R''_{j\text{-}f}$ 환산은 A\,+\,E \code{c24} 75.6\,\si{\celsius}, \code{jetc} \code{c24} 73.8\,\si{\celsius}, \code{par} \code{c16} 73.1\,\si{\celsius}를 주며, \cref{app:inv-select}의 \cref{eq:inv-tj} 환산은 이 값을 $-0.3$--$-0.4$\,K 이동시킨다. ``기준점''은 일정 $\mu$의 65\,\si{\celsius} CFD 기준점에서의 $150-T_j$이다. 출처: \code{cfd\_module.json}, \code{inv\_basis\_check.json}, \code{cfd\_finalists.json}.}
+\end{table}
+
 \subsection{최종 후보 상세}
 \begin{table}[H]\centering\small
 \caption{두 격자(표준 \code{c16}, 조밀 \code{c24}, \cref{app:inv-cfd})에서의 최종 후보 유량 스윕.
@@ -360,7 +447,7 @@ Sung-type & 조밀 & -- / 225.6 / 190.3 & -- / 5.50 / 21.25 & --\\\bottomrule
 \begin{tabular}{@{}lrrr@{}}\toprule
 층 & \code{jetc} & A + E & Sung-type\\\midrule
 SiC 다이 + Ag 소결(1-D) [K] & 3.6 & 3.6 & 3.6\\
-Cu 3\,mm 방열판 [K] & 19.6 & 18.6 & 21.4\\
+Cu 3\,mm 열확산판 [K] & 19.6 & 18.6 & 21.4\\
 Cu 표면에서 냉각유 입구까지 [K] & 71.8 & 75.5 & 144.9\\
 합계 [K] & 95.0 & 97.7 & 169.9\\
 최고 온도 다이 & 중앙, 슬롯 아래 & 하류 & 바깥쪽\\\bottomrule
@@ -411,7 +498,7 @@ $\Delta p$ & 0.085 & 1.35\,kPa $\to$ 4.46 $\to$ 0.379 & 0.91\,kPa $\to$ 4.64 $\t
 절연 & 0.085 & 3 $\to$ 0.255 & 3 $\to$ 0.255 & 3 $\to$ 0.255\\
 비용 & 0.1275 & 4 $\to$ 0.510 & 2 $\to$ 0.255 & 3 $\to$ 0.383\\\midrule
 합계 & 1 & \textbf{3.19} & 2.90 & 2.97(제외)\\
-상수 기준 제외 합계 & & 2.85 & 2.48 & 2.57\\\bottomrule
+상수 기준 제외 합계 & & 2.85 & 2.47 & 2.57\\\bottomrule
 \end{tabular}
 \end{table}
 \noindent \code{par}(끝단 공급 자이로이드)는 최종 후보 행렬에 없다. 공급 방식 연구(\cref{sec:inv-feedstudy})에서 모든 동일
@@ -447,5 +534,46 @@ Reynolds 수가 천이 영역(900--3600)에서 약 250으로 떨어지고, 유�
 자이로이드의 기공은 이를 재분배한다. 단일 제트를 세 제트 열로 바꾸어도 $T_j$는 $+2.5$\,K만 변했다. 6.55\,kPa의 상당
 부분은 좁은 출구 띠에서 생기며 출구를 넓혀도 열적으로 실현 가능해지지는 않는다.
 
+\paragraph{선정 냉각기의 등각 투상 및 열저항 사슬.}
+\noindent \cref{sec:inverter}의 보충 상세이다.
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\textwidth]{cfd_cases/mod_jetc_q3.33_iso.png}
+\caption{\code{jetc} 모듈 1/4의 경사 자이로이드 등각 투상($15\times17\times4$\,mm, 표준 \code{c16} 격자; CFD 고체--유체 계면을 벽면
+온도로 채색; 가시성을 위해 $z$ 방향 확대; 다이를 $z=0$의 바닥에 두어 \cref{fig:inv-jetc}와 위아래가 뒤집혀 있다). 접액 벽은 3\,mm 구리를 통한 전도 때문에 다이 쪽 구리 최고 온도(156.4\,\si{\celsius})보다 약 20\,K 낮다(\cref{app:inv-select}). $T_j$는 여기에 3.6\,K를 더한다. 별표는 접액 벽 최고 온도(136.8\,\si{\celsius}, $y=0$ 대칭면이 지나는 다이 위)를 나타내고 점선 수직선은 $z=4$\,mm 제트 슬롯 입구를 다이 평면에 투영하여 각 슬롯이 해당 다이 중앙($x=7$\,mm)에 놓임을 보여준다. 조건: CFD 기준점(다이당 \SI{113}{W}, 입구 \SI{65}{\celsius},
+\SI{3.33}{L/min}; 설정은 \cref{app:inv-cfd}). 조밀한 바닥(공극률 0.5)이 다이 위에, 열린 상부(0.8)가
+덮개 아래에 놓인다.}\label{fig:inv-iso}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{fig24_pkgE_basis.png}
+\caption{CFD 기준점의 package E와 다이당 열저항 사슬(조밀 격자, 입구 65\,\si{\celsius}:
+19.36\,mm$^2$K/W, $T_j=152.5$\,\si{\celsius}). 패널 (a)는 Phase 1 발열 기준(2.04\,kW)이며
+Phase 2 값은 \cref{tab:inv-loop}에 있다. 패널 (d)는 3\,mm 구리 열확산판에 1-D $45^\circ$ 확산 추정($\approx3.5$\,mm$^2$K/W, 15.8\,K)을 쓰지만, 복합 열전달 CFD(\cref{tab:inv-breakdown})는 열이 균일한 바닥 경계가 아니라 불연속적인 자이로이드 핀 뿌리로 횡방향 확산하므로 19.6\,K(4.34\,mm$^2$K/W)를 준다.}\label{fig:inv-pkg}
+\end{figure}
+
 \subsection{벤치마크의 주의점}\label{app:inv-bench}
+\subsubsection{양산 인버터와의 비교}\label{sec:inv-bench}
+\noindent \cref{sec:inverter}의 보충 상세이다.
+NREL의 면적당 열저항 $R''_{j\text{-}f}$와 열교환기 전체의 수력 동력 $\Delta p\,\dot V$ \cite{moreno2022jep,moreno2025}를 사용하면(CFD 코어에 매니폴드 예산 3.8\,kPa 전부를 더함: 10\,L/min에서 \code{jetc} 0.78\,W, A\,+\,E 0.86\,W), \code{jetc}의 $R''_{j\text{-}f}=19.4$\,mm$^2$K/W는 기존 WEG 양산 인버터의 0.16--0.39배이며(주로 세라믹과 TIM 제거 효과), CFD 불확도 안에서 최신 SiC 하드웨어와 비슷하다(\cref{tab:inv-bench,fig:inv-bench}; 역산의 주의점은 \cref{app:inv-select}).
+
+\begin{table}[H]\centering\small
+\caption{본 설계점(CFD, 조밀 격자)과 양산 및 연구용 인버터의 비교.
+출처: \code{results/phase1/inverter/benchmark\_inverter.json}.}\label{tab:inv-bench}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xlrr>{\raggedright\arraybackslash}p{3.6cm}@{}}\toprule
+설계 & 냉각유, $T_\mathrm{in}$ & $R''_{j\text{-}f}$ [mm$^2$K/W] & $\Delta p\,\dot V$ [W] & 근거\\\midrule
+\textbf{\code{jetc}, F-2\,+\,E} (10\,L/min) & AC-110, 65\,\si{\celsius} & 19.4 & 0.78 & 본 CFD\\
+A\,+\,E (10\,L/min) & AC-110, 65\,\si{\celsius} & 20.3 & 0.86 & 본 CFD\\
+Nissan LEAF 2012 & WEG, 65\,\si{\celsius} & $\approx$124 & 0.9 & NREL 시험 및 CFD \cite{moreno2022jep}\\
+Honda Accord HEV 2014 & WEG, 65\,\si{\celsius} & $\approx$69 & 1.0 & \cite{moreno2022jep}\\
+BMW i3 2015 & WEG, 65\,\si{\celsius} & $\approx$49.7 & 1.6 & \cite{moreno2022jep}\\
+Cree 400\,A SiC on Wieland CP3009 & WEG, 65\,\si{\celsius} & $\approx$21.8 & $\approx$1.5 & 역산 \cite{moreno2025}\\
+Infineon HybridPACK Drive SiC & WEG, 60\,\si{\celsius} & n/a(다이 면적 미공개) & 1.07 & 데이터시트 \cite{infineon_hpd_sic}\\
+NREL AC-110 시제품, 핀 간극 0.43\,mm & AC-110, 70\,\si{\celsius} & 20.5 시험; 17.4 모델 & 0.004--0.3 & \cite{moreno2025}\\\bottomrule
+\end{tabularx}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\textwidth]{fig25_inverter_benchmark.png}
+\caption{인버터 열교환기당 펌핑 동력(pumping power)에 대한 면적당 접합--유체 열저항. 본 설계의 곡선은
+코어만의 CFD 유량 스윕이며 별표는 매니폴드 예산 3.8\,kPa를 더한 값이다.}\label{fig:inv-bench}
+\end{figure}
+\subsubsection{역산의 주의점}
 양산 인버터(\cref{tab:inv-bench})는 비용과 신뢰성이 입증된 반면 본 설계의 값은 추정이고 그들의 데이터는 다른 다이 면적과 출력 정격의 물--글리콜 값이므로 의사 결정 행렬에서 제외한다. 기존 WEG 인버터에 대해 NREL은 세라믹과 열 계면 페이스트가 전체 열저항의 64--83\,\%라고 밝힌다 \cite{moreno2022jep}. 이 층들의 제거가 AC-110의 열등한 전달 물성에도 불구하고 본 설계의 $R''_{j\text{-}f}$가 0.16--0.39$\times$ 낮은 이유이다. 본 설계 값은 \cref{tab:inv-sweeps}에서 $R''_{j\text{-}f}=\theta_j/(Q_\mathrm{die}/A_\mathrm{die})$로 얻는다: $95.0/4.52=21.0$(\code{c16}), $(152.5-65)/4.52=19.4$\,mm$^2$K/W(\code{c24}). 최신 SiC 하드웨어(Wieland CP3009 위의 Cree, \cite{moreno2025}에서 역산한 $\approx21.8$\,mm$^2$K/W; 기존 WEG 인버터 49.7--124\,mm$^2$K/W \cite{moreno2022jep})에 대한 $-11$\,\%의 차이는 본 격자 이동(21.0 대 19.4\,mm$^2$K/W)과 8--17\,\%의 낙관적 CFD 검증 편향(\cref{tab:inv-val}) 안에 있으므로 ``더 낫다''가 아니라 ``비슷하다''고 주장한다. NREL AC-110 시제품은 0.43\,mm 핀 간극(본 설계의 1\,mm 입자 규칙 미달)을 쓰며 \cref{tab:inv-bench}의 일부 문헌값은 그래프에서 디지타이즈하거나 역산한 것이다.

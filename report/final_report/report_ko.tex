@@ -4,7 +4,7 @@
 % Build (in this folder): latexmk -xelatex report.tex   (biber runs automatically)
 \documentclass[11pt,a4paper]{article}
 \usepackage{kotex}
-\setmainhangulfont{Noto Sans CJK KR}[AutoFakeSlant=0.2,BoldFont=*,ItalicFont=*,SmallCapsFont=*]
+\setmainhangulfont{Noto Serif CJK KR}[AutoFakeSlant=0.2,ItalicFont=*,SmallCapsFont=*]
 \setsanshangulfont{Noto Sans CJK KR}[AutoFakeSlant=0.2,BoldFont=*,ItalicFont=*,SmallCapsFont=*]
 \xetexkofontregime{latin}
 \usepackage[margin=22mm]{geometry}
@@ -66,10 +66,11 @@
 구동계 통합 열관리 시스템 설계}\\[4pt]
 \large Dielectric-fluid direct cooling of EV traction-inverter SiC switches and an integrated thermal management system for the traction drive}
 \author{10조 \\ 송도근, 김상헌, 정하람, 김세경\\ 기계·시스템디자인공학과, 열시스템 디자인, 2026년 2학기}
-\date{최종 보고서, 2026-12-06}
+\date{최종 보고서, 2026-12-12}
 
 \begin{document}
 \maketitle
+\begin{center}\small PDF: \href{https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/report.pdf}{English} \textperiodcentered{} \href{https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/report_ko.pdf}{한국어} \textperiodcentered{} 코드와 데이터: \url{https://github.com/sekyoung/ev-dielectric-cooling-tms}\end{center}
 \input{sections_ko/00_abstract}
 \clearpage
 \tableofcontents
@@ -110,4 +111,5 @@
 \input{sections_ko/F_component_models}
 \input{sections_ko/H_system_models}
 \input{sections_ko/G_history_repro}
+\input{sections_ko/J_glossary}
 \end{document}

@@ -118,6 +118,16 @@ The cell core temperature is $T_\mathrm{core}=T_c+\Delta T_\mathrm{core}$ with $
 Threshold crossings are logged for $T_j=\SI{150}{\celsius}$ and \SI{175}{\celsius}, $T_\mathrm{core}=\SI{45}{\celsius}$ and \SI{65}{\celsius}, $T_\mathrm{mot,out}=\SI{100}{\celsius}$, and $T_\mathrm{inv,in}=\SI{65}{\celsius}$.
 
 \paragraph{Steady cell-core check (\code{cell\_core}).}
+\noindent Supporting detail for \cref{sec:safe}. 
+\[
+T_\mathrm{core} = T_\mathrm{bat,in} + \Delta T_\mathrm{oil} + \frac{Q_\mathrm{batt}}{UA_\mathrm{core}} + \Delta T_\mathrm{maldist} \le \SI{52}{\celsius}.
+\]
+\noindent The last two terms are:
+\begin{itemize}
+ \item $UA_\mathrm{core}=\SI{2.62}{\kilo\watt\per\kelvin}$: thermal conductance from the oil to the cell core, combining film and half-cell conduction ($Q_\mathrm{batt}/UA_\mathrm{core}=Q_\mathrm{batt}/UA_c+\Delta T_\mathrm{core}$ of \cref{app:sys-p150});
+ \item $\Delta T_\mathrm{maldist}=\Delta T_\mathrm{oil}(1/f_\mathrm{p5}-1)$: extra oil rise in the weakest gap, using the flow-dependent Monte Carlo 5th-percentile weakest-gap fraction $f_\mathrm{p5}(V_\mathrm{bat})$, which runs from 0.902 at \SI{10}{\litre\per\minute} to 0.924 at \SI{18.5}{\litre\per\minute} (distinct from the deterministic tolerance case of \cref{tab:bat-manifold}, \cref{sec:battery-manifold}).
+\end{itemize}
+
 For steady-state loop points (\cref{sec:error,sec:materials}), the pack-mean, outlet-end, and weakest-gap cell core temperatures are evaluated along the same 1-D path from the battery coolant rise $\Delta T_\mathrm{oil}=T_\mathrm{inv,in}-T_{b,\mathrm{in}}$:
 \begin{equation}
 T_\mathrm{core}=T_{b,\mathrm{in}}+\frac{\Delta T_\mathrm{oil}}{2}+d,\qquad
@@ -218,6 +228,34 @@ Enlarged: riser 12, fingers \SI{6}{mm} & 1.31 & 4.83 & 5.89 & 1.6\\
 Enlarged: riser 16, fingers \SI{8}{mm} & 1.15 & 3.45 & 4.51 & 0.8\\\bottomrule
 \end{tabular}}
 \end{table}
+
+\paragraph{Flow distribution and resize options.}
+\noindent Supporting detail for \cref{sec:inv-manifold}. 
+\sloppy The manifold is not designed, so we estimate it with a one-dimensional network
+(\code{inverter\_manifold\_model.py} $\to$ \code{inverter\_manifold\_model.json}) of the concept layout. The
+dimensions are assumed. The inlet and outlet risers have 7\,mm bore at 24\,mm module pitch with both ports on one end. The inlet fingers are
+$4\times4.5$\,mm under the two slot columns, with three slots in series along each finger, and the outlet fingers are $3\times4.5$\,mm.
+Each slot follows the static core drop of the module CFD (fine mesh, fitted within 1\,\%) plus a slot-entry term
+$(1+0.5)\,\rho u^2/2$. Junctions follow the Bajura--Jones dynamic-head convention (\cref{app:sys-invman}) with baseline
+$k_s=1.0$ (dividing) and $k_c=2.0$ (combining) on $\tfrac{1}{2}\rho(V_1^2-V_2^2)$ (header velocities before and after the branch). These are the ideal momentum-balance values, and the range varied below is our bracket around them, not a separately measured set. The
+worst slot's junction temperature follows from the flow exponent of the same CFD sweep,
+$T_j-T_\mathrm{in}\propto q^{-0.33}$. Mass conservation is checked in the code.\par\fussy
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Slot-flow distribution at 10\,L/min; sizing point (100\,kW, 40\,\si{\celsius}; inlet 37.6\,\si{\celsius},
+$T_j$ 73.4\,\si{\celsius} with equal flow) and, for $T_j$, 150\,kW (99.7\,\si{\celsius}). Manifold $\Delta p$ is
+port to port minus the static core drop at equal flow; the loop reserves 3.8\,kPa (full 14-variant sweep in \cref{tab:sys-invman}).}\label{tab:inv-manifold}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Passages (assumed, mm) & max/min & CoV [\%] & $\Delta p$ [kPa] & \multicolumn{2}{c}{worst $T_j$ [\si{\celsius}]}\\
+ & slot flow & & manifold & 100\,kW & 150\,kW\\\midrule
+concept: riser 7, fingers 4.5 & 2.18 & 23 & 13.8 & 78.3 (+4.9\,K) & 108.9 (+9.2\,K)\\
+riser 12, fingers 4.5 & 1.49 & 14 & 6.4 & 75.8 (+2.5) & 104.2 (+4.6)\\
+riser 12, fingers 6 & 1.31 & 8.7 & 4.8 & 74.9 (+1.6) & 102.6 (+2.9)\\
+riser 16, fingers 8 & 1.15 & 4.8 & 3.5 & 74.2 (+0.8) & 101.2 (+1.5)\\
+concept, opposite ports (Z) & 4.33 & 47 & 17.2 & 84.9 (+11.6) & 121.4 (+21.7)\\\bottomrule
+\end{tabular}
+\end{table}
+\noindent Varying the junction coefficients across our assumed range ($k_s=0.5$--$1.0$, $k_c=1.0$--$2.6$; \cref{app:sys-invman}) on the
+concept layout moves max/min between 1.59 and 2.71 and manifold $\Delta p$ between 10.5 and 17.8\,kPa (baseline 2.18, 13.8\,kPa). The concept passages are therefore too small: their manifold takes more than three times the reserve (14.8\,kPa port to port, above the 13.8\,kPa component limit). Enlarging to a 12\,mm riser and 6\,mm fingers fits the 24\,mm module pitch (7.9\,mm die clearance, 21\,mm O-ring boss OD) at 5.9\,kPa total (4.8\,kPa manifold, max/min 1.31, $+1.6$/$+2.9$\,K worst die). A 16\,mm riser and 8\,mm fingers meet the 3.8\,kPa reserve (3.5\,kPa manifold, 4.5\,kPa total, $+0.8$/$+1.5$\,K worst die, 5.9\,mm die clearance) and fit brazed (20\,mm boss OD). Their 25\,mm O-ring boss, however, exceeds a 24\,mm side-by-side pitch. The junction limit holds in every variant. No variant is selected yet: the loop keeps the 3.8\,kPa reserve, which the brazed 16/8 variant meets; the O-ring 12/6 variant would add 1.0\,kPa to the P1 head. The loop also keeps the 65\,\si{\celsius} CFD core drop (0.86\,kPa), whereas this network, at the 37.6\,\si{\celsius} sizing-point inlet, gives a core drop of 1.0--1.1\,kPa (total values above minus manifold in \cref{tab:inv-manifold}). The difference is not in the loop pressure budget.
 
 \paragraph{Packaging check (\code{packaging\_check}).}
 With assumed wall allowances (manifold floor $t_\mathrm{floor}=\SI{1.5}{mm}$, riser wall $t_w=\SI{2.0}{mm}$, O-ring gland land $s=\SI{2.5}{mm}$ per side when stacked blocks are sealed, none when brazed or printed in one piece) and the concept module stack above the finger cavity (\SI{1.0}{mm} cover + \SI{4.0}{mm} gyroid + \SI{3.0}{mm} Cu + \SI{0.6}{mm} die = \SI{8.6}{mm}):
@@ -401,6 +439,17 @@ At $P_\mathrm{ac}=\SI{100}{kW}$ the motor runs at 92.2~\% efficiency and \SI{7.7
 
 \paragraph{Motor-flow floor.}
 \code{loop\_model.py} also stores the 55~kW, \SI{40}{\celsius} optimum without the \SI{8}{L/min} motor-flow minimum (\code{no\_motor\_floor\_cont\_40}, \code{best(..., v\_mot\_min=0)}): $x=0.24$, $V_b=0$, motor \SI{2.4}{L/min}, chiller \SI{7.6}{L/min}, $Q_\mathrm{rad}=\SI{3.96}{kW}$, $Q_\mathrm{ch}=\SI{2.22}{kW}$, $W_\mathrm{comp}=\SI{526}{W}$, $W_\mathrm{aux}=\SI{553}{W}$, motor outlet \SI{97.7}{\celsius}.
+
+\paragraph{Error-budget notes.}
+\noindent Supporting detail for \cref{sec:error}. 
+\sloppy\begin{itemize}\itemsep0pt
+\item \emph{Chiller: wall-viscosity \& L\'ev\^eque bounds.} oil-side heat-transfer sensitivity tested in \code{sensitivities\_model.json} (\cref{app:sys-sens}): cold-wall viscosity ratio $(\mu/\mu_w)^{0.14}$ / $(\mu/\mu_w)^{1/6}$ (more viscous oil at the cold plate lowers $h$) and flat-plate laminar L\'ev\^eque bound (thermally developing smooth-plate flow, no chevron enhancement). Effect: wall-viscosity factors cut $Q_\mathrm{max}$ by $-4.1$/$-4.9$\,\% (sizing margin $9.5$/$8.6$\,\%); L\'ev\^eque bound cuts $Q_\mathrm{max}$ by $-24$\,\% ($Q_\mathrm{max}=\SI{6.56}{\kilo\watt}$, $13.5$\,\% below the \SI{7.59}{\kilo\watt} sizing duty).
+\item \emph{Chiller: shared cabin A/C load.} shared cabin A/C condenser load is unmodelled; the sizing point is computed with cabin A/C off. Effect: the \SI{5.8}{\kelvin} break-even air preheat (condenser preheat row below) equals $5.8\times\SI{734.7}{\watt\per\kelvin}\approx\SI{4.3}{\kilo\watt}$ of extra condenser heat in series with the full radiator air flow (the order of a cabin A/C load).
+\item \emph{Condenser air preheat.} condenser air preheat swept in \code{sensitivities\_model.json} (\cref{app:sys-sens}). Effect: break-even $+\SI{5.8}{\kelvin}$; at $+\SI{10}{\kelvin}$ holds \SI{32.0}{\celsius}; full series $+\SI{14.5}{\kelvin}=\SI{10.64}{\kilo\watt}/\SI{734.7}{\watt\per\kelvin}$ holds \SI{34.0}{\celsius} $\to$ parallel or upstream air path is a hard packaging requirement.
+\item \emph{Power basis (AC vs.\ shaft).} baseline fixes $P_\mathrm{ac}=100$/\SI{150}{\kilo\watt} (90.0/\SI{135.4}{\kilo\watt} shaft); true shaft-power rerun in \code{sensitivities\_model.json} (\cref{tab:sys-shaft}). Effect: \SI{100}{\kilo\watt} shaft at \SI{40}{\celsius} closes ($+\SI{7.1}{\percent}$ chiller margin, $W_\mathrm{aux}=\SI{3.66}{\kilo\watt}$); \SI{150}{\kilo\watt} shaft at \SI{40}{\celsius} is \SI{0.11}{\kilo\watt} short at \SI{30}{\celsius} and holds \SI{30.5}{\celsius}.
+\item \emph{Piping.} \SI{6}{\metre} of \SI{16}{\milli\metre} hose as placeholder. Effect: \SIrange{7}{24}{\kilo\pascal} of the pump head over the drive cases.
+\end{itemize}
+\par\fussy
 
 \subsection{HV wiring adiabatic rise, WLTC mass penalty, and motor jacket check}\label{app:sys-aux}
 {\raggedright\noindent\emph{Scripts:} \code{calc/phase2/total\_design/sensitivities\_model.py} (\cref{sec:loads-hv}); \code{calc/phase1/total\_design\_deprecated/fc\_hx\_sizing.py}; \code{calc/phase1/motor/motor\_jacket\_check.py}.\par}

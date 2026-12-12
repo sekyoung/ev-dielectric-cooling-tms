@@ -7,10 +7,9 @@
 \begin{equation}\label{eq:speed}
 n=\frac{v}{3.6\,r}\,\frac{60}{2\pi}\,G ,
 \end{equation}
-여기서 $v$의 단위는 km/h, $r$의 단위는 m이다. $G=9.07$(HVH 모터와 함께 판매되는 단속 감속기 BorgWarner eGearDrive 31-03의 공개 감속비 범위 6.54--9.07에서 선정; OEM 데이터시트로 확인 필요)과 $r=0.355$~m(Hyundai
-Ioniq~5 RWD의 타이어 등급, 235/55R19와 255/45R20에서 추정한 동반경)에서 km/h당 67.8~rpm이다. 케이스의 속도는
-가정이다(D79): 55~kW는 90~km/h(6099~rpm); 100과 150~kW는 120~km/h(8133~rpm).
-이 출력들은 주행 부하가 아니라 정격점이다. 55~kW는 DOE 연속 출력 \cite{doe2017}, 100과 150~kW는 DOE 최대 출력 \cite{doe2017,doe2024}이며, 2024 로드맵은 최대 출력을 30~s 동안의 출력으로 정의한다 \cite{doe2024}. 따라서 55~kW 케이스는 평지 순항이 아니라 가정한 속도에서의 지속 고부하(예: 긴 오르막, 연속 정격 시험)를 나타내며, 속도는 모터 회전수와 그에 따른 철손만 정한다.
+여기서 $v$의 단위는 km/h, $r$의 단위는 m이다. 감속비는 $G=9.07$이다. 이는 HVH 모터와 함께 판매되는 단일 속도(1단) 감속기 BorgWarner eGearDrive 31-03의 공개 감속비 범위 6.54--9.07에서 선정하였으며, OEM 데이터시트로 확인이 필요하다. 타이어 반경은 $r=0.355$~m이다(Hyundai Ioniq~5 RWD의 타이어 등급으로, 235/55R19와 255/45R20에서 추정한 동반경). 이 둘을 적용하면 km/h당 67.8~rpm이다. 케이스의 속도는 가정이다:
+55~kW는 90~km/h(6099~rpm), 100과 150~kW는 120~km/h(8133~rpm)이다.
+이 출력들은 주행 부하가 아니라 정격점이다. 55~kW는 DOE 연속 출력이다 \cite{doe2017}. 100과 150~kW는 DOE 최대 출력이며 \cite{doe2017,doe2024}, 2024 로드맵은 이를 30~s 동안의 최대 출력으로 정의한다 \cite{doe2024}. 따라서 55~kW 케이스는 평지 순항이 아니라 가정한 속도에서의 지속 고부하(예: 긴 오르막, 연속 정격 시험)를 나타낸다. 속도는 모터 회전수와 그에 따른 철손만 정한다.
 
 \begin{table}[H]\centering\small
 \caption{120~km/h에서 감속비가 모터 손실에 미치는 영향. 기본 모터 모델, \emph{기계적 축 출력}을 100과 150~kW로 고정
@@ -33,11 +32,10 @@ Ioniq~5 RWD의 타이어 등급, 235/55R19와 255/45R20에서 추정한 동반�
 \begin{equation}\label{eq:motor-loss}
 P_\mathrm{loss}=c_0+k_cT^2+k_h\omega+k_e\omega^2+k_w\omega^3+k_\mathrm{Fe}T\omega^2 ,
 \end{equation}
-토크 $T$의 단위는 N\,m(여기서 $T$는 온도가 아니라 토크), 각속도 $\omega$의 단위는 rad/s이다. 여섯 항은 상수 손실 $c_0$, 동손 $k_cT^2$, 무부하 철손인 히스테리시스 $k_h\omega$와 와전류 $k_e\omega^2$, 풍손 $k_w\omega^3$, 부하 의존 철손 $k_\mathrm{Fe}T\omega^2$이며, 손실에 대한 비음수 최소제곱으로 맞춘다(\cref{app:models-motor}). 기본 계수는 BorgWarner 지도 맞춤에 1.344를 곱한 값이다(D78; D103부터는 손실에 대해
-맞춤): $c_0=151$~W, $k_c=0.0481$~W/(N\,m)$^2$, $k_h=k_e=0$, $k_w=2.52\times10^{-6}$~W\,s$^3$,
+토크 $T$의 단위는 N\,m(여기서 $T$는 온도가 아니라 토크), 각속도 $\omega$의 단위는 rad/s이다. 여섯 항은 상수 손실 $c_0$, 동손 $k_cT^2$, 무부하 철손인 히스테리시스 $k_h\omega$와 와전류 $k_e\omega^2$, 풍손 $k_w\omega^3$, 부하 의존 철손 $k_\mathrm{Fe}T\omega^2$이다. 맞춤은 손실에 대한 비음수 최소제곱으로 수행한다(\cref{app:models-motor}). 기본 계수는 손실에 대해 맞춘 BorgWarner 지도 맞춤에 1.344를 곱한 값이다: $c_0=151$~W, $k_c=0.0481$~W/(N\,m)$^2$, $k_h=k_e=0$, $k_w=2.52\times10^{-6}$~W\,s$^3$,
 $k_\mathrm{Fe}=1.011\times10^{-4}$~W\,s$^2$/(N\,m). 인버터 AC 출력 $P_\mathrm{ac}$가 모터 입력이며
 $P_\mathrm{mech}=P_\mathrm{ac}-P_\mathrm{loss}(P_\mathrm{mech}/\omega,\omega)$를 반복 계산으로 푼다. 모터 손실은 모두
-오일로 간다고 가정한다. $k_h=k_e=0$이므로 이 맞춤은 영 토크에서 무부하 철손을 0으로 두고 9.99~kW 중 7.75를 $k_\mathrm{Fe}T\omega^2$에 배정하며 150~kW는 두 효율 지도를 모두 벗어난 외삽이다. 또한 모터 오일 출구 상한 100~$^\circ$C는 권선 최고점이나 자석 온도의 추정이 없는 자체 설정 대용값이다 [S12](\cref{sec:error}).
+오일로 간다고 가정한다. $k_h=k_e=0$이므로 이 맞춤은 영 토크에서 무부하 철손을 0으로 두고 9.99~kW 중 7.75~kW를 $k_\mathrm{Fe}T\omega^2$에 배정한다. 150~kW 케이스는 두 효율 지도를 모두 벗어난 외삽이다. 또한 모터 오일 출구 상한 100~$^\circ$C는 권선 핫스폿이나 자석 온도의 추정이 없는 자체 설정 대용값이다(\cref{sec:error}).
 
 \paragraph{계산 예.}
 $\omega=8133\cdot2\pi/60=851.7$~rad/s. 해는 $P_\mathrm{mech}=90.01$~kW, $T=105.7$~N\,m에서 수렴한다. 각 항은 동손
@@ -46,54 +44,50 @@ $P_\mathrm{loss}=9.99$~kW, $\eta=90.0$~\%이다(프로토타입 가정: $\eta=0.
 
 \subsection{인버터 손실과 접합 온도}\label{sec:loads-inv}
 인버터는 여섯 개의 스위치로 구성되며 각 스위치는 18개 다이 중 세 개로 표현하고 Infineon FS03MR12\-A6MA1B 모듈의
-데이터를 사용한다 \cite{infineon_hpd_sic}. 정현파 펄스 폭 변조(PWM), 스위칭 주파수 $f_\mathrm{sw}=10$~kHz(D79), 변조 지수 $m=0.9$(상전압 진폭과 $V_\mathrm{dc}/2$의 비), 역률 $\cos\phi=0.9$이며 셋 모두 가정이다. 스위치당
+데이터를 사용한다 \cite{infineon_hpd_sic}. 변조 방식은 정현파 펄스 폭 변조(PWM)이며, 스위칭 주파수 $f_\mathrm{sw}=10$~kHz, 변조 지수 $m=0.9$(상전압 진폭과 $V_\mathrm{dc}/2$의 비), 역률 $\cos\phi=0.9$를 사용한다. 세 값 모두 가정이다. 스위치당
 \begin{align}
 \hat I&=\frac{\sqrt2\,P_\mathrm{ac}}{3V_\mathrm{ph}\cos\phi},\qquad V_\mathrm{ph}=\frac{mV_\mathrm{dc}}{2\sqrt2},\label{eq:ipk}\\
 P_\mathrm{sw,tot}&=\underbrace{\frac{R_\mathrm{DS(on)}(T_j,\hat I/2)\,\hat I^2}{4}}_\text{conduction}
 +\underbrace{f_\mathrm{sw}\!\left(\frac{a\hat I}{\pi}+\frac{b\hat I^2}{4}\right)\!\left(\frac{V_\mathrm{dc}}{600}\right)^{1.3}}_\text{switching}
 +\underbrace{f_\mathrm{sw}E_\mathrm{rec}\frac{\hat I/\pi}{400}\frac{V_\mathrm{dc}}{600}}_\text{recovery}.\label{eq:pswitch}
 \end{align}
-각 스위치는 정현파 상전류 $i=\hat I\sin\theta$의 반파를 담당한다. 도통 손실은 동기 정류(역방향 전류를 바디 다이오드가 아니라 MOSFET 채널이 흘림)를 가정하므로 스위치는 반 주기 동안 도통하고 주기 평균 $i^2$은 $\hat I^2/4$이다. $R_\mathrm{DS(on)}$은 대표 전류 $\hat I/2$에서 읽는다. 스위칭 에너지도 같은 방식으로 평균하며 주기 평균 $|i|$는 $\hat I/\pi$, $i^2$은 $\hat I^2/4$이다. 데이터시트 에너지는 600~V, 400~A에서 측정되었으므로 이 값을 기준으로 둔다. 전압 지수 1.3은 가정이며(Wolfspeed SiC 모듈 네 종은 1.21--1.43, \cref{app:models-family}) 역회복 에너지는 전류와 전압에 선형으로 스케일링한다(가정). $a=86.07~\mu$J/A와 $b=21.84$~nJ/A$^2$는 150~$^\circ$C 데이터시트 선도의
+각 스위치는 정현파 상전류 $i=\hat I\sin\theta$의 반파를 담당한다. 도통 손실은 동기 정류를 가정한다. 즉, 역방향 전류를 바디 다이오드가 아니라 MOSFET 채널이 흘린다. 따라서 스위치는 반 주기 동안 도통하고 주기 평균 $i^2$은 $\hat I^2/4$이다. $R_\mathrm{DS(on)}$은 대표 전류 $\hat I/2$에서 읽는다. 스위칭 에너지도 같은 방식으로 평균한다. 주기 평균 $|i|$는 $\hat I/\pi$, $i^2$은 $\hat I^2/4$이다. 데이터시트 에너지는 600~V, 400~A에서 측정되었으므로 이 값을 기준으로 둔다. 전압 지수 1.3은 가정이다(Wolfspeed SiC 모듈 네 종은 1.21--1.43, \cref{app:models-family}). 역회복 에너지는 전류와 전압에 선형으로 스케일링한다(가정). $a=86.07~\mu$J/A와 $b=21.84$~nJ/A$^2$는 150~$^\circ$C 데이터시트 선도의
 $E_\mathrm{on}+E_\mathrm{off}=aI+bI^2$ 맞춤값이고 400~A에서 $E_\mathrm{rec}=4.7$~mJ이다(\cref{app:models-inv}).
-접합 온도는 \code{jetc} 냉각기의 모듈 CFD 점(입구 65~$^\circ$C, 다이당 113.4~W에서 152.5~$^\circ$C)을, 핀 냉각기에
-대한 Phase~1 상관식과 3-D 유한차분 민감도 연구에서 가져온 지수로 스케일링한다(\code{sens\_AE\_fd.json}). 이 지수는 \code{jetc} 점에 다시 맞추지 않았으며, 그에 따른 오차는 루프 조건의 \code{jetc} CFD 두 건으로 \cref{app:inv-loopcheck}에서 평가한다.
+접합 온도는 선정된 제트 공급 자이로이드 냉각기(\code{jetc}; 입구 65~$^\circ$C, 다이당 113.4~W에서 152.5~$^\circ$C)의 모듈 CFD 점을 스케일링한다. 지수는 핀 냉각기에 대한 Phase~1 상관식과 3-D 유한차분 민감도 연구에서 가져왔다(\code{sens\_AE\_fd.json}). 이 지수는 \code{jetc} 점에 다시 맞추지 않았다. \Cref{app:inv-loopcheck}은 루프 조건의 \code{jetc} CFD 두 건과 비교하여 그에 따른 오차를 평가한다:
 \begin{equation}\label{eq:inv-tj}
 T_j=65+87.5\left(\frac{Q_\mathrm{die}}{113.4}\right)^{0.968}+1.053\,(T_\mathrm{in}-65)\qquad[^\circ\mathrm C,\ \mathrm W],
 \end{equation}
-이 식은 $R_\mathrm{DS(on)}(T_j)$와 함께 푼다. $1.053\,(T_\mathrm{in}-65)$ 항은 가산 항이고 기울기가 $>1$이므로 오일이 차가워질수록 $T_j-T_\mathrm{in}$을 \emph{줄인다}($Q_\mathrm{die}\to0$일 때 $T_\mathrm{in}\approx33~^\circ$C에서 비물리적인 $-1.7$~K 오프셋 포함). 반면 실제로는 더 차갑고 점도가 $2.5\times$인 AC-110은 $h$를 낮추고 $T_j-T_\mathrm{in}$을 넓힌다. 사이징점의 \code{jetc} CFD(다이당 47.3~W, 입구 37.6~$^\circ$C, $\mu(T)$; \cref{app:inv-loopcheck})는 \cref{eq:inv-tj}의 73.7~$^\circ$C에 대해 $T_j=75.4~^\circ$C를 준다. +1.7~K 오프셋은 CFD 대 CFD의 모델 형식 오차이며, 더 큰 CFD 절대 정확도와는 구별된다(\cref{app:inv-tjacc}는 이를 사이징점에서 $+3.4$--$+7.4$~K(약 $+3$--$+7$~K, 실제 $T_j$가 더 높음), 65~$^\circ$C / 113~W 앵커에서 $+7.8$--$+17$~K의 단측 낙관 편향으로 도출한다; \cref{sec:error}).
+이 식은 $R_\mathrm{DS(on)}(T_j)$와 함께 푼다. $1.053\,(T_\mathrm{in}-65)$ 항은 가산 항이고 기울기가 $>1$이다. 따라서 오일이 차가워질수록 $T_j-T_\mathrm{in}$을 \emph{줄이며}, $Q_\mathrm{die}\to0$일 때 $T_\mathrm{in}\approx33~^\circ$C에서 비물리적인 $-1.7$~K 오프셋도 생긴다. 물리적으로는 더 차갑고 점도가 $2.5\times$ 높은 AC-110이 $h$를 낮추고 $T_j-T_\mathrm{in}$을 넓힌다. 사이징점의 \code{jetc} CFD(다이당 47.3~W, 입구 37.6~$^\circ$C, $\mu(T)$; \cref{app:inv-loopcheck})는 \cref{eq:inv-tj}의 73.7~$^\circ$C에 대해 $T_j=75.4~^\circ$C를 준다. 이 +1.7~K 오프셋은 CFD 대 CFD의 모델 형식 오차이다. 이는 더 큰 절대 CFD 정확도와 구별되며, \cref{app:inv-tjacc}은 이를 단측 낙관 편향(실제 $T_j$가 더 높음)으로 도출한다. 이 편향은 사이징점에서 $+3.4$--$+7.4$~K(약 $+3$--$+7$~K), 65~$^\circ$C / 113~W 앵커에서 $+7.8$--$+17$~K이다(\cref{sec:error}).
 
 \paragraph{계산 예.}
-$V_\mathrm{dc}=650$~V에서 $V_\mathrm{ph}=206.8$~V rms, $\hat I=253.2$~A이다. 루프의 수렴 인버터 입구 37.6~$^\circ$C에서
-(\cref{eq:inv-tj}의 $T_j=73.4~^\circ$C, 복합 열전달 CFD는 75.4~$^\circ$C,
-\cref{app:inv-loopcheck}) $R_\mathrm{DS(on)}(T_j,\hat I/2)=3.09$~m$\Omega$로부터 도통 49.5~W, 스위칭
-$10^4\cdot(6.94+0.35)~\mathrm{mJ}\cdot1.110=80.9$~W(6.94와 0.35~mJ는 주기 평균한 1차 항과 2차 항
-$a\hat I/\pi$, $b\hat I^2/4$), 역회복 10.3~W, 즉 스위치당 140.6~W이다:
-\textbf{$Q_\mathrm{inv}=0.844$~kW}(843.8~W, $\eta=99.16$~\%, 다이당 46.9~W).
+$V_\mathrm{dc}=650$~V에서 $V_\mathrm{ph}=206.8$~V rms, $\hat I=253.2$~A이다. 루프의 수렴된 인버터 입구 온도는 37.6~$^\circ$C이며, 여기서 \cref{eq:inv-tj}의 $T_j=73.4~^\circ$C로 복합 열전달 CFD의 75.4~$^\circ$C와 비교된다(\cref{app:inv-loopcheck}). 이 조건에서 $R_\mathrm{DS(on)}(T_j,\hat I/2)=3.09$~m$\Omega$는 도통 49.5~W, 스위칭
+$10^4\cdot(6.94+0.35)~\mathrm{mJ}\cdot1.110=80.9$~W, 역회복 10.3~W, 즉 스위치당 140.6~W를 준다. 여기서 6.94와 0.35~mJ는 주기 평균한 1차 항과 2차 항
+$a\hat I/\pi$와 $b\hat I^2/4$이다. 그 결과는
+\textbf{$Q_\mathrm{inv}=0.844$~kW}(843.8~W, $\eta=99.16$~\%, 다이당 46.9~W)이다.
 
 \subsection{배터리 발열}\label{sec:loads-batt}
-배터리 모델은 따로 맞춘 두 부분으로 이루어진다(\cref{tab:terms-abbrev,app:models-batt}). \emph{Stage~1}은 발열 법칙 \cref{eq:bat-heat}이며, 각 측정 방전이 느린 C/10 방전보다 덜 내놓은 에너지(그 부족분이 발열)에 맞춘다. \emph{Stage~2}는 개방 회로 전압에서 옴 저항 $R_0$와 저항--커패시턴스 쌍 $R_1C_1$(분극)을 뺀 전압 모델로, 공급 에너지, 방전 시간, 표면 온도에 맞추며 전류를 구하는 데만 쓴다. 팩은 $P_\mathrm{dc}=P_\mathrm{ac}+Q_\mathrm{inv}$를 공급한다. 팩 개방 회로 전압 $V_\mathrm{ocv}$와 Stage~2의 정상 전압 강하 저항 $R$
+배터리 모델은 따로 맞춘 두 부분으로 이루어진다(\cref{tab:terms-abbrev,app:models-batt}). \emph{Stage~1}은 발열 법칙 \cref{eq:bat-heat}이며, 각 측정 방전이 느린 C/10 방전보다 덜 내놓은 에너지(그 부족분이 발열)에 맞춘다. \emph{Stage~2}는 개방 회로 전압에서 옴 저항 $R_0$와 저항--커패시턴스 쌍 $R_1C_1$(분극)을 뺀 전압 모델이다. 공급 에너지, 방전 시간, 표면 온도에 맞추며, 전류를 구하는 데만 쓴다. 팩은 $P_\mathrm{dc}=P_\mathrm{ac}+Q_\mathrm{inv}$를 공급한다. 팩 개방 회로 전압 $V_\mathrm{ocv}$와 Stage~2의 정상 전압 강하 저항 $R$
 (25~$^\circ$C에서 셀당 $R_0+R_1=1.69$~m$\Omega$)로부터 $P_\mathrm{dc}=I(V_\mathrm{ocv}-IR)$을 풀면
 \begin{equation}\label{eq:current}
 I=\frac{V_\mathrm{ocv}-\sqrt{V_\mathrm{ocv}^2-4RP_\mathrm{dc}}}{2R}.
 \end{equation}
-셀당 발열은 옴 항과 Butler--Volmer 과전압 항(전극 반응을 일으키는 데 필요한 추가 전압으로 전류의 $\mathrm{asinh}$처럼 증가)의 합이며 BYD Blade 2.0의 Batemo 방전 에너지 부족분에 맞추었다 \cite{batemo_blade2}. 공개된 정출력 방전 13건 중 거의 전 용량을 내놓는 70--563~A($P\le1.7$~kW)의 7건이 발열 값을 주며 7건 모두 4~\% 이내로 맞는다(C/10 기준 방전과 1.7~kW를 넘는 차단 방전 5건은 전압 하한에서 멈추므로 그 부족분은 발열이 아니다; \cref{app:models-batt}).
+셀당 발열은 옴 항과 Butler--Volmer 과전압 항의 합이다. 과전압은 전극 반응을 일으키는 데 필요한 추가 전압으로, 전류의 $\mathrm{asinh}$처럼 증가한다. 두 항 모두 BYD Blade 2.0의 Batemo 방전 에너지 부족분에 맞추었다 \cite{batemo_blade2}. 공개된 정출력 방전 13건 중 거의 전 용량을 내놓는 70--563~A(셀당 $P\le1.7$~kW)의 7건이 발열 값을 주며, 7건 모두 4~\% 이내로 맞는다. C/10 기준 방전과 1.7~kW를 넘는 차단 방전 5건은 전압 하한에서 멈추므로 그 부족분은 발열이 아니다(\cref{app:models-batt}):
 \begin{equation}\label{eq:bat-heat}
 q=\left(R_hI^2+bI\,\mathrm{asinh}\frac{I}{I_0}\right)\exp\!\left[\frac{E_a}{R_g}\left(\frac1T-\frac1{298.15}\right)\right],
 \end{equation}
-$R_h=0.0726$~m$\Omega$, $b=77.3$~mV, $I_0=59.6$~A, $E_a=20.4$~kJ/mol이고 $R_g$는 기체 상수, $T$는 켈빈 단위의 셀 온도이다. Arrhenius 계수(셀이 따뜻할수록 저항이 줄어듦)의 $E_a$는 \cite{wu2021}의 $-20$/25~$^\circ$C 실측 저항비에서 왔으며, 저항비이므로 같은 계수가 \cref{eq:current}의 $R$에도 적용된다. 셀 온도는 배터리 입구에
+$R_h=0.0726$~m$\Omega$, $b=77.3$~mV, $I_0=59.6$~A, $E_a=20.4$~kJ/mol이고 $R_g$는 기체 상수, $T$는 켈빈 단위의 셀 온도이다. Arrhenius 계수(셀이 따뜻할수록 저항이 줄어듦)의 $E_a$는 \cite{wu2021}의 $-20$/25~$^\circ$C 실측 저항비에서 왔다. 저항비이므로 같은 계수가 \cref{eq:current}의 $R$에도 적용된다. 셀 온도는 배터리 입구에
 2~K를 더한 32~$^\circ$C로 둔다(가정; 계수 0.828). 이는 사이징점에서 모델 자체의 열 경로가 주는 팩 평균 셀 온도 $30+7.6/2+4.05~\mathrm{kW}/(3.18~\mathrm{kW/K})\approx35~^\circ$C보다 낮으므로(\cref{app:models-batt}) 더 작은 Arrhenius 이득을 취한 것이다.
 
 \paragraph{계산 예.}
-$P_\mathrm{dc}=100.84$~kW, $V_\mathrm{ocv}=200\cdot3.269=653.8$~V(3.269~V는 가정한 일반 LFP 개방 회로 전압 표의 충전 상태 50~\% 값 3.27~V에 맞춤 오프셋 $-1.3$~mV를 더한 값; \code{component\_models.py}의 \code{OCV\_LFP}), $R=200\cdot1.69~\mathrm{m}\Omega\cdot0.828=0.280~\Omega$이므로
+$P_\mathrm{dc}=100.84$~kW, $V_\mathrm{ocv}=200\cdot3.269=653.8$~V이며, 여기서 3.269~V는 가정한 일반 LFP 개방 회로 전압 표의 충전 상태 50~\% 값 3.27~V에 맞춤 오프셋 $-1.3$~mV를 더한 값이다(\code{component\_models.py}의 \code{OCV\_LFP}). 그러면 $R=200\cdot1.69~\mathrm{m}\Omega\cdot0.828=0.280~\Omega$이므로
 $I=166.1$~A, 단자 전압은 607~V이다. 셀당 $q=(2.00+22.41)\cdot0.828=20.2$~W이므로
-\textbf{$Q_\mathrm{batt}=4.05$~kW}이다. 열역학적 정합성은 비가역 발열 $Q_\mathrm{irr}=I(V_\mathrm{ocv}-V_\mathrm{term})$을 요구하지만(LFP의 작은 가역 엔트로피 발열 제외), Stage~2의 유효 전압 강하 저항($R_0+R_1=1.69$~m$\Omega$, 고출력 차단을 포함한 방전 13건 전체에 맞춤, 에너지 정규화 평균 제곱근 오차(NRMSE) 5.6~\%, 최대 오차 42.9~Wh; \cref{tab:fit-scores})은 $I(V_\mathrm{ocv}-V_\mathrm{term})=7.73$~kW를 의미한다(\code{open\_items\_model.json}, \code{stage2\_voltage\_loss}). 두 값이 동시에 물리적일 수는 없다. Stage~1은 직접적인 에너지 수지 측정이므로 166~A에서의 Stage~2 전압 강하는 전류를 $\approx4$~\% 과대 추정하는(166.1 대 $\approx160$~A) 맞춤 인공물이다. 이는 전류에 대해서만 보수적이며 실측 에너지 수지와 모순되므로 그 전압 손실은 발열로 사용하지 않는다(\cref{sec:chain,app:models-batt}).
+\textbf{$Q_\mathrm{batt}=4.05$~kW}이다. 본 보고서는 Stage~1 발열 4.05~kW를 배터리 발열로 사용한다. Stage~2 전압 손실 7.73~kW는 전류만 결정하는 맞춤 인공물이다. 열역학적 정합성상 셀 발열은 (LFP의 작은 가역 엔트로피 발열을 제외하면) 비가역 발열 $Q_\mathrm{irr}=I(V_\mathrm{ocv}-V_\mathrm{term})$과 같아야 한다. Stage~2의 유효 전압 강하 저항($R_0+R_1=1.69$~m$\Omega$)은 고출력 차단을 포함한 방전 13건 전체에 맞춘 것으로, 에너지 정규화 평균 제곱근 오차(NRMSE)는 5.6~\%, 최대 오차는 42.9~Wh이다(\cref{tab:fit-scores}). 이는 $I(V_\mathrm{ocv}-V_\mathrm{term})=7.73$~kW를 의미한다(\code{open\_items\_model.json}, \code{stage2\_voltage\_loss}). Stage~1 발열(4.05~kW)과 Stage~2 전압 손실(7.73~kW)이 동시에 물리적일 수는 없다. Stage~1은 직접적인 에너지 수지 측정값이다. 166~A에서의 Stage~2 전압 강하는 전류를 $\approx4$~\% 과대 추정한다(166.1 대 $\approx160$~A). 이는 전류에 대해서만 보수적이다. 실측 에너지 수지와 모순되므로 그 전압 손실은 발열로 사용하지 않는다(\cref{sec:chain,app:models-batt}).
 
 \subsection{고전압 배선 발열(루프 모델에 미포함)}\label{sec:loads-hv}
-하니스를 가정하여 배선 발열을 추정하였다. 팩에서 인버터까지의 DC는 50~mm$^2$ 구리 $2\times3$~m, 인버터에서 모터까지의
-AC는 35~mm$^2$ $3\times1$~m, 팩 내부에는 20~$\mu\Omega$의 용접 접합 200개(일반값 10--50), 0.2~m$\Omega$ 접촉기 두 개,
-0.3~m$\Omega$ 퓨즈, 0.05~m$\Omega$ 커넥터 네 개를 두며 구리 온도는 90~$^\circ$C이다.
+하니스를 가정하여 배선 발열을 추정하였다. 팩에서 인버터까지의 DC 케이블은 50~mm$^2$ 구리 $2\times3$~m이다. 인버터에서 모터까지의 AC 케이블은 35~mm$^2$ $3\times1$~m이다. 팩 내부에는 20~$\mu\Omega$의 용접 접합 200개(일반값 10--50), 0.2~m$\Omega$ 접촉기 두 개,
+0.3~m$\Omega$ 퓨즈, 0.05~m$\Omega$ 커넥터 네 개를 둔다. 구리 온도는 90~$^\circ$C로 잡는다.
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{고전압 배선 발열 추정(가정 하니스; $I_\mathrm{dc}$는 25~$^\circ$C 팩 저항에서 평가하여 100~kW의 32~$^\circ$C 수렴 루프 전류 166.1~A보다 약간 크다; \code{sensitivities\_model.json}).}\label{tab:hv}
+\caption{고전압 배선 발열 추정(가정 하니스; $I_\mathrm{dc}$는 25~$^\circ$C 팩 저항에서 평가하여 100~kW의 32~$^\circ$C 수렴 루프 전류 166.1~A보다 약간 크다: 스크립트가 25~$^\circ$C로 고정하며 이유는 기록되어 있지 않지만 $169.0^2/166.1^2=1.036$이므로 모든 $I^2R$ 항목이 \SI{3.6}{\percent} 높아지는 작은 보수적 선택이다; \code{sensitivities\_model.json}).}\label{tab:hv}
 \begin{tabular}{lccccccc}
 \toprule 케이스 & $I_\mathrm{dc}$ [A] & $I_\mathrm{ac}$ [A rms] & DC 케이블 & AC 케이블 & 팩 부품 & 합계 & 루프 발열 대비 \\ \midrule
 55~kW & 89 & 98 & 21~W & 18~W & 39~W & 78~W & 1.3~\% \\
@@ -104,12 +98,11 @@ AC는 35~mm$^2$ $3\times1$~m, 팩 내부에는 20~$\mu\Omega$의 용접 접합 2
 \end{table}
 주행 중에는 이 발열이 치명적이지 않다. 케이블은 공기 중에 있고 팩 내부 몫만 침지 냉각유로 들어간다
 (100~kW에서 140~W, 배터리 발열의 3.5~\%). 이 발열은 \cref{tab:loads}의 부하에 포함되지 않는다. 비관 모델의 계수 1.10은
-발열 법칙의 불확도를 위해 도입한 것이며 이 배선 발열까지 포함한다고 보면 두 항목이 하나의 여유를 나누어 쓰게 된다.
-급속 충전(662~A)에서 팩 내부 발열은 셀 발열 33--37~kW에 대해 2.15~kW($+6$~\%)이며 충전 경로 자체가 설계 항목이 된다.
-입구에서 팩까지의 케이블($2\times2$~m)은 극당 95~mm$^2$ 도체 하나로는 406~W를 발생시키고 10~min에 단열로 186~K
-가열되며(실현 불가), $2\times95$~mm$^2$에서는 203~W와 46~K, $2\times120$~mm$^2$에서는 161~W와 29~K이다.
-따라서 662~A 경로에는 극당 약 $2\times95$--120~mm$^2$ 또는 수랭 입구와 케이블, 그리고 662~A를 10~min 견디는 정격의
-DC 입구, 접촉기, 퓨즈가 필요하다. 이는 미해결 과제이다.
+발열 법칙의 불확도를 위해 도입한 것이며 이 배선 발열까지 포함한다고 보면 두 항목이 하나의 여유를 나눠 쓴다.
+급속 충전(662~A)에서 팩 내부 발열은 셀 발열 33--37~kW에 대해 2.15~kW($+6$~\%)이다. 이를 셀 발열에 더하면 \cref{sec:battery-fc}의 선형 코어 상승에 따라 최고 코어가 약 \SI{1.0}{K} 올라 $\approx$47--\SI{49}{\celsius}가 된다. 이는 추정치이다(\cref{app:sys-aux}). 충전 경로 자체도 설계 항목이 된다.
+입구에서 팩까지의 케이블($2\times2$~m)은 극당 95~mm$^2$ 도체 하나로는 406~W를 발생시키고 10~min에 단열로 186~K 가열되므로 실현 불가능하다. $2\times95$~mm$^2$에서는 203~W와 46~K, $2\times120$~mm$^2$에서는 161~W와 29~K이다.
+따라서 662~A 경로에는 극당 약 $2\times95$--120~mm$^2$ 또는 액랭 입구와 케이블이 필요하다. 또한 662~A를 10~min 견디는 정격의
+DC 입구, 접촉기, 퓨즈도 필요하다. 이는 미해결 과제이다.
 
 \subsection{전 케이스의 열부하}\label{sec:loads-all}
 \begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
