@@ -1,0 +1,416 @@
+% Appendix: battery cooling design and CFD (worker w4). Case generator: tools/phase1/battery/cfd_case_batt_sb2.py;
+% manifold: calc/phase1/battery/batt_manifold{,_sb2}.py; post: calc/phase1/battery/cfd_batt_sb2_post.py.
+\section{배터리 냉각 설계와 CFD 상세}\label{app:battery}
+
+코드 경로는 저장소 루트 기준이며 \code{.venv/bin/python}으로 실행한다.
+
+\subsection{셀 선별}\label{app:battery-screen}
+
+{\raggedright\code{calc/phase1/battery/fastcharge\_cells.py} $\to$ \code{results/phase1/battery/fastcharge\_cells.json}. 셀 입력값은
+팀의 셀 정리표에서 가져와 공개 데이터시트와 실험실 데이터
+\cite{sdi94,batemo_4680,batdesign_4680,inr21700,ncr21700,byd_c102f,batemo_c102f,batemo_blade2,byd2026,lge63,batemo_e63b,batdesign_therm}로
+확인하였다. 직렬과 병렬 수, 선별용 발열은 다음과 같다.\par}
+\begin{equation}\label{eq:bat-sizing}\begin{gathered}
+N_s=\min\!\left[\mathrm{round}\frac{650}{V_{\mathrm{nom}}},\left\lfloor\frac{775}{V_{\max}}\right\rfloor\right],\quad
+N_p=\left\lceil\frac{\SI{61.2}{kWh}}{N_sV_{\mathrm{nom}}\,\mathrm{Cap}}\right\rceil,\\
+\dot Q_{\mathrm{cell}}=I_{\mathrm{cell}}^2\,(1.25\,\mathrm{DCIR}),\ \ I_{\mathrm{cell}}=4.8\,\mathrm{h^{-1}}\,\mathrm{Cap},
+\end{gathered}\end{equation}
+여기서 $V$의 단위는 볼트이고 \SI{61.2}{kWh}는 팩 에너지 하한이다. 요구값의 출처: 650~V는 인버터 등급의 공칭 버스 전압,
+775~V는 DOE 구동계 목표의 최대 운전 전압이다 \cite{doe2017,doe2024}. \SI{61.2}{kWh}는 첫 기준 팩(Samsung SDI 177S1P, D45)의
+에너지로 하한으로 유지한다. 4.8\,C($I=4.8\,\mathrm{h^{-1}}\times$용량, 10~min 유지)는 \cite{usabc2025}의 10분 급속 충전에
+대해 취한 충전률이다. 최고 출력 요구 153.1~kW는 DOE 최고 인버터 출력 150~kW를 가정한 인버터 효율 98\,\%로 나눈 값이다
+\cite{doe2024}. 셀 온도 한계 52와 65~\si{\celsius}는 \cite{usabc2020}과 \cite{usabc2025}의 값이다. DCIR은 셀의 직류 내부
+저항(25~\si{\celsius}, 초기 수명)이고 $k_\parallel$와 $k_\perp$는 전극층 방향과 그 수직 방향의 셀 열전도율이다. DCIR에 곱한
+계수 1.25는 충전 구간의 분극에 대한 가정 여유분이다. 내부 온도 상승은 정상 1차원
+상한이다(두께 $t$인 판상은 $q'''t^2/8k_\perp$, 원통형은 $q'''D^2/16k_\perp$).
+\cref{tab:bat-screen}의 마지막 세 행은 균일한 30~\si{\celsius}에서 시작하는 10분 충전의 집중 에너지 수지이다
+(\code{fastcharge\_cells.py}): 단열 상승은 $Q_\mathrm{cell}\cdot\SI{600}{s}/(mc_p)$, \emph{평균} 셀 온도를 $T_\mathrm{lim}$에
+유지하는 평균 제거 열량은 $Q_\mathrm{rem}=\max[0,\,Q_\mathrm{pack}-C_\mathrm{pack}(T_\mathrm{lim}-30)/\SI{600}{s}]$(내부 상승은
+따로 표시하며 빼지 않음), 유량은 가정한 오일 상승 5~K(첫 주행 기준의 4.4~K와 비슷)에 대해 32~\si{\celsius} AC-110으로
+$Q_\mathrm{rem}/(\rho c_p\cdot\SI{5}{K})$이다.
+\emph{발열 기준.} 선별 발열 $I^2(1.25\,\mathrm{DCIR})$은 우리가 검증할 수 없었던 팀 조사 DCIR 0.65~m$\Omega$로 Blade~2.0에서
+71.3~kW를 준다. \cref{app:models-batt}의 셀 모델은 30~\si{\celsius}에서 42.0~kW(D117 이전 33.3~kW, D119 이전 36.7~kW)를 준다. 둘 다 측정 범위 563~A를 넘어 외삽하고
+충전 방향 데이터가 없으므로, 아래 급속 충전 CFD는 71.3~kW를 최선 추정이 아닌 고발열 경계(모델의 약 1.9배)로 유지한다.
+\emph{LMFP 등급(민감도).} \cref{sec:battery}에서 언급한 두 번째 데이터 세트는 같은 Blade~2.0 셀(\cref{tab:bat-screen}의
+용량, 질량, 셀당 발열)에 시판 LMFP 등급의 전압, 즉 공칭 3.80~V, 최대 4.30~V, 방전 종지 2.50~V를 적용한 것으로,
+\code{calc/phase1/battery/fastcharge\_cells.py}에 입력된 값이다. 이 등급의 출처 문서는 기록에 없다.
+$N_s=\min[\mathrm{round}(650/3.80),\lfloor775/4.30\rfloor]=171$개 직렬, 1병렬(171S1P, 공칭 649.8~V, 최대 735.3~V,
+89.67~kWh)이며, $171\times\SI{2.48}{kg}=\SI{424.1}{kg}$, 4.8\,C에서 $171\times\SI{356.5}{W}=\SI{60.96}{kW}$이다
+(\code{results/phase1/battery/fastcharge\_cells.json}, \code{sensitivity\_short\_blade2\_lmfp\_3p8V}). 같은 셀 발열에서 셀
+수가 적으므로 팩 발열이 작고, 따라서 200S1P 세트가 보수적이며 전체에 걸쳐 이를 쓴다.
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{후보 셀 선별(일정 저항 발열 기준).}\label{tab:bat-screen}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & SDI \SI{94}{Ah} & Tesla 4680 & Tesla 21700 & BYD C102F & BYD Blade 2.0 & LGES E63\\\midrule
+형식 & 각형 & 원통형 & 원통형 & 블레이드 & 단블레이드 & 파우치\\
+치수 [mm] & 173/125/45 & \O46/80 & \O21/70 & 945/90.5/13.9 & 429/126/20 & 300/110/15\\
+용량 [Ah] / $V_{\mathrm{nom}}$ [V] & 94 / 3.68 & 23 / 3.70 & 4.9 / 3.65 & 140 / 3.24 & 138 / 3.25 & 61 / 3.70\\
+전압 범위 [V] & 2.70--4.15 & 2.50--4.20 & 2.50--4.20 & 2.00--3.80 & 2.50--3.65 & 2.50--4.20\\
+DCIR [m$\Omega$] & 0.99 & 5.50 & 14.0 & 1.35$^\dagger$ & 0.65$^\dagger$ & 1.25\\
+$c_p$ [J/(kg K)] & 945 & 975 & 910 & 1450 & 1420 & 1132\\
+$k_\parallel/k_\perp$ [W/(m K)] & 22/1.15 & 25/0.85 & 25/0.75 & 19.3/1.10 & 21/1.15 & 22/1.00\\
+최대 충전율 [C] & 1.5 & 2.5 & 2.0 & 1.5 & 8 (평균 5.8) & 1.5\\
+열폭주 개시$^\dagger$ [\si{\degreeCelsius}] & 210 & 210 & 175 & 270 & 270 & 210\\\midrule
+구성 & 177S1P & 176S5P & 178S20P & 201S1P & 200S1P & 176S2P\\
+에너지 [kWh] / 셀 질량 [kg] & 61.2 / 368 & 74.9 / 312 & 63.7 / 246 & 91.2 / 511 & 89.7 / 496 & 79.5 / 310\\
+최대 출력 [kW] (필요 153.1) & 122.5 & 262.1 & 191.0 & 182.3 & 1435 (594$^\ast$) & 158.9\\
+4.8\,C 발열, 셀 / 팩 [W / kW] & 252 / 44.6 & 84 / 73.7 & 9.7 / 34.5 & 762 / 153 & 357 / 71.3 & 134 / 47.2\\
+10분 단열 온도 상승 [K] & 76.9 & 145 & 92.5 & 124 & 60.7 & 80.7\\
+1-D 내부 온도 상승 [K] & 57.0 & 98.1 & 14.7 & 14.1 & 14.3 & 7.6\\
+$\le$52 / 65\,\si{\degreeCelsius} 유지를 위한 평균 제거열 [kW] & 31.8/24.3 & 62.6/56.0 & 26.3/21.4 & 126/110 & 45.5/30.2 & 34.3/26.7\\
+그 부하에서 오일 상승 \SI{5}{K}의 유량 [L/min] & 216/165 & 424/380 & 178/145 & 855/746 & 308/205 & 233/181\\\midrule
+4.8\,C 충족 / 2~mm 간극 개념에 적합 & 아니오 / 예 & 아니오 / 아니오 & 아니오 / 아니오 & 아니오 / 예 & 예 / 예 & 아니오 / 예\\
+\bottomrule\end{tabular}}\\[2pt]
+{\footnotesize $^\ast$\,Batemo 측정 최대 출력~\cite{batemo_blade2}(1435\,kW는 일정 $R$의 비물리적 상한 $V^2/4R$이며 사용하지 않는다). 셀별 데이터 출처:
+SDI~\cite{sdi94}; 4680~\cite{batdesign_4680,batemo_4680}; 21700~\cite{ncr21700,inr21700}; C102F~\cite{byd_c102f,batemo_c102f};
+Blade~2.0~\cite{batemo_blade2,byd2026}; E63~\cite{lge63,batemo_e63b}. $^\dagger$\,인용 출처에서 확인하지 못한 팀 조사값(BYD의 저항 두 값과
+열폭주 개시 행 전체).}
+\end{table}
+
+\SI{10}{L/min}에서는 모든 후보가 필요 제거열에서 오일 온도 상승 \SIrange{73}{427}{K}를 보이므로, 셀 종류와 무관하게 급속 충전에는
+전용 유로가 필요하다. 모든 선별 기준을 충족하는 것은 Blade~2.0뿐이다.
+
+\subsection{매니폴드 네트워크와 최적화}\label{app:battery-manifold}
+
+네트워크 모델(압력 강하 법칙, 헤더와 절점 방정식)은 매뉴얼 노트북 05 \S7에 있다. 이 네트워크는 한 열의 2-D CFD와 대조하였다(유량 분담은 0.0008 이내, 네트워크 $\Delta p$는 CFD보다 \SI{10.9}{\percent} 높으며 원인은 추적하지 않음; 매뉴얼 노트북 05 \S5).
+
+\subsubsection{설계 격자, 제약 조건, 선택}
+\code{calc/phase1/battery/batt\_manifold\_sb2.py} $\to$ \code{results/phase1/battery/batt\_manifold\_sb2.json}.
+\begin{itemize}
+\item 배치 $N_r\times n$: $3\times68$, $4\times51$, $5\times41$, $6\times34$; 열 매니폴드와 팩 매니폴드는 각각 U형 또는 Z형;
+열 헤더 변 15, 20, 25, 30~mm; 주 헤더 변 25--50~mm를 5~mm 간격(열 헤더보다 작지 않음); 슬롯
+$b\times s$: 없음, $1.5\times1.0$, $1.0\times2.0$, $1.5\times\{1.5,2.0,2.5,3.0\}$, $2.0\times\{1.5,2.0,2.5,3.0,4.0\}$~mm.
+주 헤더가 열 헤더보다 작지 않으므로 조합은 $4\times4\times23\times12=\num{4416}$개(배치
+4, 형식 쌍 4, 헤더 쌍 23, 슬롯 12)이며 이 중 \num{4339}개가 10과 \SI{120}{L/min} 모두에서 풀렸다(나머지는
+근 탐색에 실패하여 제외). 헤더 냉각유 체적:
+$V_h=2N_rn\,p_ga^2+2N_rp_rA^2$($a$, $A$: 열 헤더와 주 헤더의 변).
+\item 최악 조건 점검: 가장 약한 간극에 그 위치의 압력 차에서 $g-\SI{0.2}{mm}$와 슬롯 폭
+$b-\SI{0.05}{mm}$를 부여하며 그 유량 분율이 $f_{\mathrm{wc,tol}}$이다(결정론적 최악 공차 값; 셀 코어 점검에 쓰는 Monte Carlo 5번째 백분위 값은 $f_{\mathrm{p5}}$, \cref{sec:battery-manifold}). 다음 식에서 구한다.
+$\Delta p_{\mathrm{br}}(q;\,g-\SI{0.2}{mm},\,b-\SI{0.05}{mm})=\Delta p_{\mathrm{br}}(f_{\min}\bar q;\,g,\,b)$,
+$\bar q=Q/(N_rn)$.
+\item \sloppy 실현 가능(\num{1297}개): \SI{10}{L/min}에서 $f_{\mathrm{wc,tol},10}\ge0.868$이고 $\Delta p_{10}\le\SI{1}{kPa}$;
+\SI{120}{L/min}에서 $f_{\mathrm{wc,tol},120}\ge0.900$. 값 $0.868=\Delta T_{\mathrm{rise}}/(\Delta T_{\mathrm{rise}}+0.5)$,
+$\Delta T_{\mathrm{rise}}=\SI{3.29}{K}$이다. 즉 가장 약한 간극은 평균 오일 상승보다 최대 0.5~K 더 뜨거울 수 있다(평균 유량의
+비율 $f$인 간극의 상승은 $\Delta T_\mathrm{rise}/f$). 0.5~K는 선택한 균일도 예산이며 유도 근거는 기록되어 있지 않다.
+이는 선정 당시의 기준(\SI{10}{L/min}에서
+\SI{969}{W})이다. 현재의 \SI{55}{\kilo\watt} 발열 \SI{2.17}{kW}에서는 \SI{10}{L/min}의 온도 상승이 \SI{7.3}{K}이고
+같은 규칙은 $f_{\mathrm{wc,tol},10}\ge0.936$를 요구한다. 선정 설계(0.897)의 최악 초과 온도는 \SI{0.84}{K}로 \SI{0.5}{K} 기준을
+넘는다(\SI{11}{L/min}, \SI{25}{\celsius}, 상승 \SI{6.7}{K}, $f=0.906$: \SI{0.69}{K}; 루프 배터리 유량 \SI{18}{L/min}, \SI{40}{\celsius}, 상승 \SI{4.1}{K}, 재설계 전 단일 슬롯 Monte Carlo $f_{\mathrm{p5}}=0.923$: \SI{0.34}{K}; 재설계 입구에서 보수적인 D113 단일 귀환 헤더 기준 $f_{\mathrm{p5}}=0.912$이면 \SI{0.39}{K}, 0.916과 D114 귀환 헤더 두 개이면 \SI{0.37}{K}). \SI{100}{kW} 사이징점(상승 \SI{10.5}{K}, \SI{18}{L/min})에서는 초과 온도가 \SI{0.88}{K}($f_{\mathrm{p5}}=0.912$이면 \SI{1.02}{K}, 0.916이면 \SI{0.96}{K}), \SI{100}{kW}, \SI{25}{\celsius}(\SI{12.2}{K}, \SI{15.5}{L/min}, $f=0.918$)에서는 \SI{1.09}{K}로 \SI{0.5}{K} 예산을 넘는다. 이 예산은 선정 단계 기준이며 루프와 과도 결과의 코어 온도는 이미 $f_{\mathrm{wc}}$를 반영하므로 설계는 유지한다.
+\item 파레토 전선(설계 24개), 두 목적 함수 모두 최소화: $V_h$와 $\Delta p_{120}$(실현 가능 설계를 $V_h$로 정렬하고
+$\Delta p_{120}$를 \SI{1}{Pa}보다 크게 낮추면 유지). $f_{\mathrm{wc,tol}}$는 실현 가능 한계이며 목적 함수가
+아니다.
+\item 선택 규칙: $N_r\in\{4,5\}$(정확히 200셀), U형 팩, $f_{\mathrm{wc,tol},10}\ge0.878$,
+$f_{\mathrm{wc,tol},120}\ge0.91$, \SI{120}{L/min}의 펌프 동력(효율 50\,\%) $\le\SI{100}{W}$, 헤더 체적 최소.
+\end{itemize}
+두 유량 한계는 실현 가능 하한에 여유 0.01을 더한 값이다(0.868 + 0.01, 0.900 + 0.01; \code{batt\_manifold\_sb2.py}). 가정한
+펌프 효율 50\,\%에서 100~W 상한은 $\Delta p_{120}\le\SI{25}{kPa}$와 같다. 이 여유와 상한은 유도한 값이 아닌 설계 선택이다.
+120~L/min은 충전기 쪽 펌프에 가정한 급속 충전 유량이며(80--120~L/min, D58, D100) 오일 상승 목표가 아닌 설계 입력으로
+정하였다(\cref{tab:bat-screen}은 71.3~kW 경계에서 5~K 상승에 205--308~L/min을 준다).
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{셀 200개의 패키징(열 피치 \SI{456}{mm}, 간극 피치 \SI{22}{mm}).}\label{tab:bat-pack}
+\begin{tabular}{@{}lcccl@{}}\toprule
+$N_r\times n$ & 열당 셀 수 & 점유 면적 [m] & 면적 [m$^2$] & 비고\\\midrule
+$3\times68$ & 67, 67, 66 & $1.50\times1.37$ & 2.06 & 열 길이 불균일\\
+$4\times51$ & $4\times50$ & $1.12\times1.82$ & 2.04 & 선정: 스케이트보드형 바닥에 적합, 동일 모듈\\
+$5\times41$ & $5\times40$ & $0.90\times2.28$ & 2.05 & 긴 축간거리 필요\\
+$6\times34$ & $4\times33$, $2\times34$ & $0.75\times2.74$ & 2.06 & 너무 길고 불균일\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{설계 격자의 기준점. Z/U: 열 형식 / 팩 형식.}\label{tab:bat-pareto}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}\toprule
+설계 & 배치, 형식 & $a/A$ [mm] & 슬롯 [mm] & 헤더 [L] & $f_{\min}$($f_{\mathrm{wc,tol}}$) 10 & $\Delta p_{10}$ [Pa] & $f_{\min}$($f_{\mathrm{wc,tol}}$) 120 & $\Delta p_{120}$ [kPa]\\\midrule
+슬롯 없는 최선안(불합격) & $6\times34$ Z/U & 30/50 & 없음 & 21.76 & 0.446 (0.325) & 16 & 0.377 (0.275) & 0.59\\
+좁은 슬롯 & $4\times51$ Z/U & 15/30 & $1.5\times1.0$ & 5.30 & 0.937 (0.902) & 650 & 0.967 (0.934) & 58.3\\
+최소 체적 & $3\times68$ Z/U & 15/25 & $1.5\times1.0$ & 3.73 & 0.905 (0.871) & 812 & 0.946 (0.914) & 68.1\\
+대각 포트 & $4\times51$ Z/Z & 20/35 & $2.0\times1.5$ & 8.06 & 0.938 (0.907) & 190 & 0.928 (0.904) & 15.6\\
+낮은 $\Delta p$ & $3\times68$ Z/U & 25/40 & $2.0\times2.0$ & 9.99 & 0.905 (0.871) & 113 & 0.943 (0.918) & 9.0\\
+\textbf{선정}$^\dagger$ & $4\times51$ Z/U & 20/35 & $1.5\times1.5$ & 8.06 & 0.935 (0.897) & 269 & 0.967 (0.935) & 24.7\\
+\bottomrule\end{tabular}}
+{\footnotesize $^\dagger$여기서 선정한 것은 헤더 격자이다. 간극 입구는 이후 재설계되었고(\SI{16.8}{L}, \SI{25.2}{kPa}; \cref{app:battery-spread}) 귀환 쪽이 추가되었다(\SI{27.4}{L}, \SI{24.4}{kPa}; \cref{app:battery-return}).\par}
+\end{table}
+
+슬롯을 $1.5\times1.0$에서 $1.5\times1.5$~mm로 바꾸면 $\Delta p_{120}$가 58\,\% 줄어든다(슬롯 손실은 $q^2$에 비례하며
+\SI{120}{L/min}에서 $C_d=0.61$의 슬롯 법칙(매뉴얼 노트북 05 \S7)이 \SI{24.7}{kPa} 중 \SI{21.2}{kPa}를 차지하고 나머지 \SI{3.5}{kPa}는 헤더와 티이다. 반면 슬롯의 3-D CFD는 성긴 격자 \SI{15.4}{kPa} / 미세 \SI{16.1}{kPa}를 준다; \cref{app:battery-spread}). 선정 설계는 \SI{80}{L/min}에서
+\SI{11.2}{kPa}(\SI{29.8}{W}), $f_{\mathrm{wc,tol}}=0.935$이다. 대각 포트가 허용된다면 Z/Z 변형이 대안이다. 이 변형은 선택 규칙 밖에 있다(Z형 팩이며, $f_{\mathrm{wc,tol},120}=0.904$는 실현 가능 하한 0.900은 넘지만 선택 여유 0.91에는 못 미친다).
+
+\paragraph{이중 모드 운전을 위한 변경.} 이전 최적화(\code{batt\_manifold.py}, SDI 팩)는 주행 케이스만 다루었다(
+\SI{10}{L/min}, \SI{4.41}{K} 상승에 대해 $f_{\mathrm{wc,tol}}\ge0.898$, $V_h$ 최소). 선정 셀에 대해
+\code{batt\_manifold\_sb2.py}는 \SI{120}{L/min} 급속 충전 제약을 추가하고 마찰 급전환을
+망 모델의 매끄러운 마찰 혼합(매뉴얼 노트북 05 \S7)으로 바꾸며 격자를 더 높은 슬롯과 큰 헤더로 확장하고 주행 하한을 0.868(상승
+\SI{3.29}{K})로 옮긴다. 주행만 고려한 최적안은 $1.5\times\SI{1.0}{mm}$ 슬롯을 쓰며 급속 충전에서 \SI{58.3}{kPa}가 든다.
+
+\Needspace{12\baselineskip}
+\paragraph{선정 형상.}\Cref{tab:bat-geomdata}는 선정 매니폴드 치수를 요약한 것이다.
+\begin{table}[!htbp]\centering\footnotesize
+\caption{선정 매니폴드 형상(유량과 압력 강하는 \cref{tab:bat-manifold}).}\label{tab:bat-geomdata}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule
+항목 & 값\\\midrule
+배치 & $4\times51$ 간극($4\times50$ 셀), U형 팩 안의 Z형 열, 바닥 $1.12\times\SI{1.82}{m}$\\
+셀, 간극 & $429\times126\times\SI{20}{mm}$; 평판 간극 $g=\SI{2}{mm}$, 피치 \SI{22}{mm}, 유동은 \SI{126}{mm}를 상향\\
+간극당 입구(재설계, \cref{app:battery-spread}) & $0.4W$ 위치의 $1.50\times\SI{1.50}{mm}$ 리스트릭터(\SI{120}{L/min}에서 팩 $\Delta p$는 귀환 헤더 하나일 때 \SI{25.2}{kPa}, D114 헤더 두 개일 때 \SI{24.4}{kPa}) $\to$ $10\times\SI{10}{mm}$ 챔버 $\to$ \SI{1}{mm} 판의 $\varnothing\SI{2.0}{mm}$ 출구 다섯 개(높이 $+\SI{11}{mm}$)\\
+간극당 귀환(D114, \cref{app:battery-return}) & $2\times\SI{429}{mm}$ 간극 상단 전체 $\to$ 폭 방향 $10\times\SI{10}{mm}$ 수집기 $\to$ 세 번째 \SI{1}{mm} 판의 $W/4$, $3W/4$ 위치 $10\times\SI{20}{mm}$ 절개부(높이 $+\SI{11}{mm}$) $\to$ 대칭 Y에서 합쳐져 $20\times\SI{35}{mm}$ 줄기와 주 귀환 탭 하나가 되는 열 귀환 헤더 두 개(두 배출구는 약 \SI{4}{Pa} 이내로 일치)\\
+열 헤더(공급, 귀환) & 정사각 $a=\SI{20}{mm}$, 길이 \SI{1.12}{m}; 공급 하나($0.4W$), 귀환 둘($W/4$, $3W/4$)\\
+주 헤더 & 정사각 $A=\SI{35}{mm}$, 열 피치 \SI{456}{mm}, 포트는 한쪽 끝\\
+헤더 + 챔버 오일 & $V_{\mathrm{oil,man}}=\SI{27.36}{L}$, \SI{32}{\celsius}에서 \SI{22.19}{kg}(D114: 귀환 수집기 \SI{8.75}{L} + 두 번째 열 귀환 헤더 \SI{1.80}{L}, \SI{8.55}{kg}). D113 기준: $V_{\mathrm{oil,man}}=\SI{16.81}{L}$(헤더 오일 $V_h=\SI{8.06}{L}$ / \SI{6.54}{kg}만 + 챔버 \SI{8.75}{L} / \SI{32}{\celsius}에서 \SI{7.10}{kg}; \SI{40}{\celsius}에서 \SI{7.06}{kg}, \SI{-2.5}{\celsius}에서 \SI{7.26}{kg})\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{최종 의사 결정 행렬(U형 대 Z형 팩).} U형 팩은 이전 SDI 팩에서 결정하였다
+($4\times45$, $a=\SI{15}{mm}$, 슬롯 $1.5\times\SI{1.0}{mm}$; D1: U형 팩의 Z형 열, $A=\SI{30}{mm}$; D2: Z형 팩의
+Z형 열, $A=\SI{25}{mm}$; \code{batt\_manifold\_costmfg.py} $\to$ \code{results/phase1/battery/batt\_manifold\_costmfg.json}).
+기준별 점수는 값/최고값 또는 최고값/값이며 가중치는 가정이다. 수율 \SI{95}{\percent}의 공차는 단계마다 100회
+시행(시드 21; 간극 $\pm\SI{0.2}{mm}$, 슬롯 폭과 길이 각각 $\pm0.01$--\SI{0.05}{mm}, 균일 분포; 수율은
+$f_{\min}\ge0.898$인 비율)에서 구하였고, 허용 슬롯 퇴적은 $f_{\min}$의 중앙값이 0.898에 도달하는 값이다
+(\code{batt\_manifold\_ageing.py}). Z형 팩은 \SI{0.8}{m}의 추가 \SI{16}{mm} 회수관을 갖는다. $4\times51$ 설계
+자체는 새 가중 행렬이 아니라 위의 선택 규칙에서 나온다. U 대 Z 행렬은 Blade~2.0 팩에 대해 다시 평가하지 않았으며,
+\cref{tab:bat-pareto}의 Z/Z 변형은 헤더 체적이 같고 $\Delta p_{120}$이 더 낮아(15.6 대 24.7~kPa) 대안으로 유지한다.
+\begin{table}[!htbp]\centering\footnotesize
+\caption{의사 결정 행렬, D1(U형 팩) 대 D2(Z형 팩). 각 가중치를 $\times0.5$와 $\times1.5$로 바꾼 14개 변형 모두에서
+D1이 우세하다(차이 0.10--0.13).}\label{tab:bat-matrix}
+\begin{tabular}{@{}lccc@{}}\toprule
+기준(우수 방향) & 가중치 & D1 & D2\\\midrule
+$f_{\min}$, 신품(높을수록) & 0.15 & 0.948 & 0.937\\
+허용 무작위 슬롯 퇴적 [mm] (높을수록) & 0.25 & 0.033 & 0.027\\
+배터리 $\Delta p$ [Pa] (낮을수록) & 0.10 & 865 & 892\\
+냉각유 보유량, 헤더 $+$ 배관 [L] (낮을수록) & 0.10 & 5.25 & 4.97\\
+주 헤더 알루미늄 [kg] (낮을수록) & 0.10 & 0.82 & 0.69\\
+수율 \SI{95}{\percent}의 슬롯 공차 [mm] (높을수록) & 0.15 & 0.030 & 0.022\\
+조립: 한쪽 끝 포트 1.0, 대각 0.7 (가정) & 0.15 & 1.0 & 0.7\\\midrule
+가중 점수(가중치 합 1.0) & & \textbf{0.979} & 0.862\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Monte Carlo}
+200회 시행, 시드 2026, 균일 분포: $k_d\in[0.5,1.0]$, $k_c\in[1.0,2.6]$, $C_d\in[0.5,0.7]$, T 분기 $K\in[0.5,1.5]$,
+각 간극 $\SI{2}{mm}\pm\SI{0.2}{mm}$, 각 슬롯 폭 $b\pm\SI{0.03}{mm}$ 또는 $\pm\SI{0.05}{mm}$. 셀 간 발열 편차는
+표본에 넣지 않았다. 200회 모두 두 유량에서 풀렸으며 시행별 출력은 최약 간극 분율
+$f_{\min}$과 $\Delta p$이다. CFD 케이스는 각 유량의 중앙값(p50) $f_{\min}$을 사용한다.
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{재설계 전 단일 슬롯 매니폴드의 Monte Carlo(p5 / p50 / p95; \SI{1.50}{mm} 챔버 입구의 Monte Carlo는 \cref{tab:bat-search}에 있다). 수율: $f_{\min}\ge0.868$(주행)과
+$\ge0.900$(급속 충전)인 시행의 비율.}\label{tab:bat-mc}
+\begin{tabular}{@{}lccccc@{}}\toprule
+슬롯 공차 & 수율 주행 / 급속 & $f_{\min}$, 10~L/min & $\Delta p_{10}$ [Pa] & $f_{\min}$, 120~L/min & $\Delta p_{120}$ [kPa]\\\midrule
+$\pm\SI{0.03}{mm}$ & 100 / 100\,\% & 0.901/0.920/0.935 & 235/275/332 & 0.940/0.955/0.967 & 19.8/25.7/33.8\\
+$\pm\SI{0.05}{mm}$ & 100 / 100\,\% & 0.889/0.908/0.924 & 235/275/332 & 0.928/0.944/0.954 & 19.8/25.7/33.9\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{일반적인 냉각판과의 벤치마크}\label{app:battery-bench}
+\Cref{tab:bat-bench}는 \cite{boyd2022}의 냉각판 지표로 계산한 것이다(스크립트
+\code{calc/phase1/battery/benchmark\_battery.py}, 결과 \code{results/phase1/battery/benchmark\_battery.json}).
+지표는 모두 냉각 표면 기준이다: $\varepsilon=(T_\mathrm{out}-T_\mathrm{in})/(T_\mathrm{surf,max}-T_\mathrm{in})$,
+$R=(T_\mathrm{surf,max}-T_\mathrm{in})/Q$, 편차 $=T_\mathrm{surf,max}-T_\mathrm{surf,min}$, 냉각 동력 $\Delta p\dot V$.
+우리 경우에는 입구 대비 가장 뜨거운 셀 코어 상승도 함께 낸다.
+\begin{itemize}\itemsep0pt
+\item 주행 55~kW(정상): $Q=\SI{2166}{W}$는 \code{loop\_model.json}(\code{cont\_25})의 55~kW, 25~\si{\celsius} 배터리
+발열이며, AC-110 10~L/min, 30~\si{\celsius}이다. 오일 상승은 $Q/C$이고, 면과 코어 온도 단계는 969~W 매니폴드 점에서 $Q$에
+선형으로 환산한다(유량 고정의 층류 간극, 같은 분배): 가장 뜨거운 면 $=30+(33.67-30)\,Q/\SI{969}{W}$. 가장 차가운 면은 입구
+온도에 1-D 간극 입구 벽면 단계를 더한 값이므로 7.8~K 편차는 CFD 값이 아닌 추정이다. $\Delta p=\SI{268.6}{Pa}$(재설계 전 단일 슬롯; 챔버 입구에서는 \SI{274}{Pa}, D114 귀환 헤더 두 개에서는 약 \SI{260}{Pa})는
+매니폴드와 슬롯을 포함한다(간극만 \SI{3.06}{Pa}). 냉각 면적 $A=200\times2\times0.429\times\SI{0.126}{m}=\SI{21.6}{m^2}$.
+\item 급속 충전 4.8\,C: 두 행 모두 600~s 과도 CFD의 $t=\SI{600}{s}$ 값이다(매뉴얼 노트북 05 \S1--6; 120~L/min,
+30~\si{\celsius}, 최약 간극 유량 분율 0.955, 균일 입구 단면, 재설계 전 매니폴드). $Q$는 그 순간 냉각유로 들어가는 열을 팩 규모로 환산한 값이며(침지
+58\,860~W, 냉각판 22\,980~W; 발생 71.3~kW 중 나머지는 셀에 저장), 따라서 $\varepsilon$와 $R$은 순간값이다. $\Delta p$: 침지는
+매니폴드와 슬롯 포함 24.7~kPa(재설계 전; 챔버 입구에서는 25.2~kPa, 50.4~W; D114 귀환 헤더 두 개에서는 24.4~kPa, 48.8~W)(간극만 35~Pa, 0.07~W), 냉각판은 채널만 6.93~kPa. 과도 해석에서 표면 최솟값은 표본하지
+않았으므로 편차는 주지 않는다.
+\item Boyd 판: $A=\SI{0.25}{m^2}$에 1000~W; $R=\SI{7.0e-3}{K/W}$는 논문 자신의 $T_\mathrm{max}$와 $Q$에서 구했다(논문은
+이들과 맞지 않는 0.07을 인쇄).
+\end{itemize}
+$R$은 부품 전체의 값이며 면적으로 정규화하지 않았다. 냉각 면적당 $R''=RA$는 Boyd 판 $1.75\times10^{-3}$~m$^2$K/W,
+55~kW의 우리 침지 $8.2\times10^{-2}$, 4.8\,C에서 침지 $8.9\times10^{-3}$, 우리 냉각판 $2.3\times10^{-3}$
+($A=200\times0.429\times\SI{0.020}{m}=\SI{1.72}{m^2}$)이다. 즉 침지 팩의 낮은 $R$은 단위 면적당 더 나은 막 계수가 아니라
+86배 큰 젖음 면적에서 나온다.
+
+\subsection{폐기한 SDI 기준 설계에서 이어받은 결과}\label{app:battery-carry}
+
+첫 번째 팩(Samsung SDI \SI{94}{Ah}, 177S1P)은 \cref{app:battery-screen}의 이유로 폐기하였다. 다음 결과는
+셀에 의존하지 않는다(SDI 팩, \SI{55}{kW}, \SI{1.30}{kW}, \SI{10}{L/min}, \SI{30}{\degreeCelsius}).
+\begin{table}[!htbp]\centering\footnotesize
+\caption{이어받은 설계 결정.}\label{tab:bat-carry}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}X@{}}\toprule
+결정 & 기각안 & 판정 근거\\\midrule
+AC-110 액침 & 하부 콜드 플레이트(AC-110) & 입구 대비 내부 온도 \SI{7.26}{K} 대 \SI{9.38}{K}; 냉각유 측 $\Delta p$ 약 9분의 1\\
+평판 \SI{2}{mm} 간극 & \SI{4}{mm} 간극, 직선 또는 파형 휜~\cite{zhao2026}, 물결 벽~\cite{suresh2024} & $Re\approx1$에서 최선 형상의 이득 \SI{0.22}{K}(표면), \SI{0.01}{K}(내부); 파형 휜의 틈은 \SI{1}{mm} 입자 규칙 위반\\
+\SI{1}{mm}가 아닌 \SI{2}{mm} & \SI{1}{mm} 간극 & \SI{0.3}{K} 이득이나 $\pm\SI{0.2}{mm}$ 공차가 간극 유량을 $-49$ / $+73$\,\% 변화시킴\\
+간극당 보정 리스트릭터 & 크고 느린 헤더만 사용 & 헤더 \SI{20}{L}로도 최약 간극이 평균 유량의 0.74; 리스트릭터는 이후 챔버와 출구 다섯 개에 공급(\cref{app:battery-spread})\\
+U형 팩의 Z형 열 & Z형 팩의 Z형 열 & 균일성, 오염 수명, 슬롯 공차(행렬 점수 0.98 대 0.86)\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{급속 충전의 2차원 과도 모델}\label{app:battery-fd}
+
+모델 설정(영역, 격자, 경계 조건, 누셀트 법칙, 물성)은 매뉴얼 노트북 05 \S8에 있다.
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{급속 충전 스윕, \SI{600}{s}의 상태(\code{batt\_manifold\_sb2.json}, 키 \code{transient\_2d\_fastcharge}).
+$Ri=Gr/Re^2$(Richardson 수, 관성 대비 부력), $Gr=g\beta\Delta T_{wf}D_h^3/\nu^2$, $\beta=6.7\times10^{-4}$~K$^{-1}$
+(\code{calc/fluids.py}), $D_h=\SI{4}{mm}$, $\Delta T_{wf}=q''/h$는 전체 면 열유속 $q''=Q_\mathrm{cell}/(2WL)$에서의 벽--오일
+온도차; $Q_{\mathrm{oil}}$은 종료 시점에 오일로 들어가는 열.}\label{tab:bat-fd}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccccccc@{}}\toprule
+유량 [L/min] & $T_{\mathrm{in}}$ [\si{\degreeCelsius}] & 간극 [mm] & $Re$ & $h$ [W/(m$^2$\,K)] & $Ri$ & $\Delta p_{\mathrm{gap}}$ [Pa] & $\bar T$ [\si{\degreeCelsius}] & $T_{\mathrm{face,max}}$ [\si{\degreeCelsius}] & $T_{\mathrm{core,max}}$ [\si{\degreeCelsius}] & $T_{\mathrm{out}}$ [\si{\degreeCelsius}] & $Q_{\mathrm{oil}}$ [kW]\\\midrule
+120 & 30 & 2.0 & 4.16 & 290.4 & 2.51 & 35.1 & 55.0 & 53.2 & 61.2 & 47.1 & 56.6\\
+120 & 30 & 1.5 & 4.16 & 384.0 & 0.80 & 83.3 & 53.4 & 52.0 & 60.0 & 47.5 & 58.0\\
+120 & 30 & 1.0 & 4.16 & 571.3 & 0.16 & 281 & 51.7 & 50.7 & 58.7 & 47.9 & 59.2\\
+80 & 20 & 2.0 & 2.77 & 287.2 & 5.70 & 23.4 & 50.3 & 50.7 & 57.9 & 45.6 & 56.5\\
+120 & 20 & 2.0 & 4.16 & 290.4 & 2.51 & 35.1 & 46.1 & 44.4 & 52.8 & 37.9 & 59.3\\
+160 & 20 & 2.0 & 5.54 & 293.4 & 1.40 & 46.8 & 43.9 & 40.9 & 50.1 & 33.7 & 60.5\\
+\midrule
+\multicolumn{12}{@{}l}{하부 콜드 플레이트, \SI{30}{\degreeCelsius}: 하단 \SI{57.6}{\degreeCelsius}, 상단
+\SI{87.4}{\degreeCelsius}, 평균 \SI{78.5}{\degreeCelsius}; 높이 방향 정상 1-D 상승 $q'''L^2/2k_\parallel=\SI{124.7}{K}$.}\\
+\bottomrule\end{tabular}}
+\end{table}
+
+\paragraph{오차 예산 비고.}
+\noindent \cref{sec:error}의 보충 상세이다.
+\sloppy\begin{itemize}\itemsep0pt
+\item \emph{배터리 급속 충전 CFD.} 쿠란트 수 $\mathrm{Co}\approx16$(유동이 시간 간격마다 약 16개 셀을 지남)에서 격자/시간 간격 연구 없음; 외부 보정자(시간 간격 안의 PIMPLE 반복)를 3에서 20회로 늘리자 코어가 \SI{1.3}{\kelvin} 이동함(\cref{sec:battery-fc}). 영향: 급속 충전 CFD의 수치 불확도 $\pm\SIrange{2}{3}{\kelvin}$.
+\end{itemize}
+\par\fussy
+
+배터리 CFD 설정(케이스, 격자, 경계 조건, 수치 기법)은 매뉴얼 노트북 05 \S1--6에 있다.
+
+\subsection{간극 내 유동 확산과 입구 설계}\label{app:battery-spread}
+
+매니폴드 회로망(\cref{app:battery-manifold})과 단면 CFD(매뉴얼 노트북 05 \S1--6)는 $1.5\times\SI{1.5}{mm}$ 단일 슬롯이 \SI{429}{mm} 셀 폭을 균일하게 공급한다고 가정하였다. 이 가정을 2차원 Hele--Shaw 모델과 전폭 3차원 CFD로 시험한 결과 단일 슬롯은 4.8\,C 급속 충전에서 성립하지 않았고, 간극 입구를 재설계하였다(\code{gap\_spread\_model.py}, \code{batt\_manifold\_holes.py}, \code{batt\_inlet\_search.py}, \code{cfd\_case\_batt\_spread.py}, \code{cfd\_batt\_spread\_post.py}).
+
+\subsubsection{Hele--Shaw 간극 확산 모델}
+모델 방정식, 경계 조건, 열 결합, 검증은 매뉴얼 노트북 05 \S9에 있다.
+
+\emph{Hele--Shaw 결과와 관성 한계.} $204/200$ 상승 환산 후, 구동(\SI{4.05}{kW}, D117 이전 팩 발열이며 현재는 \SI{5.60}{kW}; 이 부록의 구동 계산은 \SI{4.05}{kW}를 유지하고 \SI{30}{\celsius} 초과 상승은 선형으로 $\times1.38$ 환산된다; \SI{18}{L/min})에서 중앙 슬롯은 평균의 $0.47\text{--}1.73\times$인 출구 유속과 Model~B 코어 \SI{43.2}{\degreeCelsius}(부력 포함 \SI{41.5}{\degreeCelsius}, 균일 공급 \SI{38.1}{\degreeCelsius}; \cref{tab:bat-hs,fig:bat-gap-spread})를 준다. 끝단 슬롯은 간극의 \SI{20.9}{\percent}를 평균 속도의 10\,\% 미만으로 남기고 코어를 \SI{69.3}{\degreeCelsius}(부력 포함 \SI{53.8}{\degreeCelsius})까지 올린다. $W/6$, $W/2$, $5W/6$에 둔 $1\times\SI{1}{mm}$ 슬롯 세 개는 Hele--Shaw 출구 유속을 평균의 $0.98\text{--}1.02\times$, 코어를 균일 공급의 \SI{0.5}{K} 이내로 유지한다. 그러나 Hele--Shaw 법칙(매뉴얼 노트북 05 \S9)에는 관성이 빠져 있다. 구동에서는 $v_{\mathrm{slot}}=\SI{0.65}{m/s}$($\mathrm{Re}_{\mathrm{slot}}=104$(AC-110 \SI{35}{\celsius}, Hele--Shaw 기준; CFD는 \SI{32}{\celsius}), 축소 간극 $\mathrm{Re}_r=0.006$, 관성 반경 \SI{10}{mm}, 한 줄 운동량·벽 마찰 제트 침투 $32\text{--}\SI{46}{mm}$)이지만, \SI{120}{L/min}에서는 $v_{\mathrm{slot}}=\SI{4.4}{m/s}$($\mathrm{Re}_{\mathrm{slot}}=691$, $\mathrm{Re}_r=0.038$, 관성 반경 \SI{26}{mm})이고 제트 침투가 슬롯 하나에서 $134\text{--}\SI{306}{mm}$($1\times\SI{1}{mm}$ 슬롯 세 개에서 $98\text{--}\SI{230}{mm}$)로 간극 높이 \SI{126}{mm}를 넘는다. 전폭 $429\times\SI{1.5}{mm}$ 슬롯은 슬롯 $\Delta p_{120}$을 \SI{0.9}{Pa}로 낮춘다(매니폴드 리스트릭터가 사라져 최약 간극이 평균 유량의 0.45로 떨어진다).
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Hele--Shaw 간극 확산 결과(\code{gap\_spread\_model.json}, \SI{0.5}{mm} 격자; 부력 계산은 \SI{1.5}{mm} 격자). 보고한 Model~B 온도는 \SI{30}{\celsius} 초과 상승을 $204/200$배 하였다(보정 전 균일 \SI{71.3}{kW}는 \SI{63.9}{\degreeCelsius}); 슬롯 $\Delta p_{120}$은 슬롯 법칙(매뉴얼 노트북 05 \S7; $C_d=0.61$).}\label{tab:bat-hs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}\toprule
+입구 & 출구 유속 / 평균 & 면적 $<10\,\%$ & \multicolumn{2}{c}{구동(\SI{4.05}{kW}, \SI{18}{L/min})} & \multicolumn{2}{c}{4.8\,C \SI{600}{s}(\SI{120}{L/min})} & 슬롯 $\Delta p_{120}$\\
+ & (부력 없음) & [\%] & Model~B [\si{\degreeCelsius}] & B+부력 [\si{\degreeCelsius}] & \SI{33.3}{kW} [\si{\degreeCelsius}] & \SI{71.3}{kW} [\si{\degreeCelsius}] & [kPa]\\\midrule
+균일(전폭) & 1.00 & 0 & 38.1 & 38.1 & 46.2 & 64.6 & 0.001\\
+중앙 슬롯($1.5\times\SI{1.5}{mm}$) & 0.47--1.73 & 0.8 & 43.2 & 41.5 & 51.8 & 76.8 & 21.2\\
+끝단 슬롯($1.5\times\SI{1.5}{mm}$) & 0.06--3.40 & 20.9 & 69.3 & 53.8 & 57.4 & 88.8 & 21.2\\
+슬롯 세 개($1.0\times\SI{1.0}{mm}$) & 0.98--1.02 & 0.2 & 38.2 & 38.1 & 46.4 & 65.1 & 12.4\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.95\textwidth]{gap_spread.png}
+\caption{중앙 또는 끝단 단일 슬롯에 대한 Hele--Shaw 유선과 보정 전($Q_p/204$) 간극 평균 오일 온도 상승: 구동(\SI{18}{L/min}, \SI{4.05}{kW}, 정상)과 4.8\,C(\SI{120}{L/min}, \SI{33.3}{kW}, \SI{600}{s}, Model~B)(\code{tools/phase1/battery/make\_gap\_spread\_fig.py}; $204/200$ 환산 코어는 \cref{tab:bat-hs}).}\label{fig:bat-gap-spread}
+\end{figure}
+
+\subsubsection{단일 슬롯과 슬롯 세 개의 3-D 층류 CFD 점검}
+{\raggedright\code{tools/phase1/battery/cfd\_case\_batt\_spread.py}(케이스 \code{cfd/battery/batt\_spread\_*})와 \code{calc/phase1/battery/cfd\_batt\_spread\_post.py} $\to$ \code{results/phase1/battery/cfd\_batt\_spread.json}; 그림 \code{tools/phase1/battery/make\_gap\_spread\_cfd\_fig.py} $\to$ \code{gap\_spread\_cfd.png}.\par}
+
+\emph{설정과 격자.} 해석 영역은 간극 두께의 절반($429\times126\times\SI{1}{mm}$, $z=\SI{1}{mm}$ 중앙면 대칭)이며, 각 슬롯은 $10\times6\times\SI{10}{mm}$ 공급 플레넘에서 \SI{1}{mm} 판을 관통하는 정사각 덕트이고, \SI{8}{mm} 출구 연장부는 $p=0$, 모든 벽은 \code{noSlip}, AC-110은 \SI{32}{\degreeCelsius}(일정 물성, 층류, $g=0$)이다. 성긴 격자 \code{c}: 면내 \SI{1.0}{mm}(슬롯 근처 \SI{0.375}{mm}), 반간극 방향 5개($1+4$, 전체 \SI{2}{mm} 간극에 10개), \num{0.37}--\num{0.45}{M} 격자; 미세 격자 \code{f}: \SI{0.6}{mm}(슬롯 근처 \SI{0.25}{mm}), 반간극 방향 7개($2+5$, 전체 간극에 14개), \num{1.45}--\num{1.63}{M} 격자(끝단 슬롯은 성긴 격자만). 구동, 슬롯 세 개, 끝단 슬롯은 \code{simpleFoam}이 수렴하였다. \SI{120}{L/min} 중앙 슬롯은 \code{simpleFoam}이 수렴하지 않아 \code{pimpleFoam}($\mathrm{Co}\le 2$)을 \SI{0.5}{s}까지(성긴 격자, \SI{0.3}{s} 이후 정상), 그리고 성긴 격자 해에서 출발해 \SI{0.3}{s}까지(미세, 제트 끝이 아직 흔들림) 돌렸다.
+
+{\sloppy\noindent\emph{열 후처리와 결과.} 온도는 두 방식으로 평가하였다. (i)~균일 벽 열유속의 정상 \code{scalarTransportFoam}(오일 전도만 있고 셀 전도가 없어 정체 영역에서 비물리적인 최고 상승이 나오며, 재순환 위치를 보여 주는 용도), (ii)~CFD 속도를 간극 두께 방향으로 평균하여 \code{gap\_spread\_model.py}의 \SI{1}{mm} 격자에 무발산 투영한 뒤 Model~B로 \SI{600}{s}를 계산(아래 값은 \SI{30}{\celsius} 초과 상승에 $204/200$ 환산 적용). 구동(\SI{18}{L/min})에서 CFD는 Hele--Shaw를 확인한다. 출구 분포의 RMS 차이는 평균의 $0.02\times$, 정상 코어는 성긴 격자 \SI{43.5}{\degreeCelsius} / 미세 \SI{43.5}{\degreeCelsius}(보정 전 \SI{43.2}{}/\SI{43.3}{\degreeCelsius}, Hele--Shaw \SI{43.2}{\degreeCelsius}; \cref{tab:bat-spread-cfd,fig:bat-gap-spread-cfd})이다. 그러나 \SI{120}{L/min}에서는 중앙 슬롯 제트가 출구로 곧장 빠져(출구 유속 최대 평균의 $58\times$/$83\times$, 옆쪽 역류 $-0.05$/$-0.52\times$) \SI{600}{s} 코어를 \SI{57.4}{\degreeCelsius}/\SI{60.0}{\degreeCelsius}(\SI{33.3}{kW}), \SI{88.7}{\degreeCelsius}/\SI{94.2}{\degreeCelsius}(\SI{71.3}{kW}; 성긴→미세 $+5.5\text{ K}$로 격자 수렴하지 않았으며, 미세 격자 기준 \SI{65}{\degreeCelsius} 허용 발열을 약 \SI{39}{kW}로 낮춤)까지 올린다. $1\times\SI{1}{mm}$ 슬롯 세 개는 \SIrange{72}{78}{mm}까지 제트를 뻗으며 \SI{48.0}{\degreeCelsius}/\SI{48.8}{\degreeCelsius}(\SI{33.3}{kW}), \SI{68.5}{\degreeCelsius}/\SI{70.3}{\degreeCelsius}(\SI{71.3}{kW}, \SI{65}{\degreeCelsius} 초과)를 준다. 모든 케이스에서 CFD 슬롯 $\Delta p$는 슬롯 법칙(매뉴얼 노트북 05 \S7)의 $0.73\text{--}0.85\times$이다($1.5\times\SI{1.5}{mm}$ 슬롯 하나에서 성긴 격자 \SI{15.4}{kPa} / 미세 \SI{16.1}{kPa} 대 \SI{21.2}{kPa}; 슬롯 세 개에서 \SI{9.5}{}/\SI{9.8}{kPa} 대 \SI{12.4}{kPa}). 이는 $C_d$가 $0.61$이 아니라 $\approx 0.70$임을 뜻한다.\par}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{3-D CFD 간극 확산 점검(\code{cfd\_batt\_spread.json}, 성긴 / 미세 격자; 끝단 슬롯은 성긴 격자만). \SI{120}{L/min}의 Model~B \SI{600}{s} 코어는 \SI{30}{\celsius} 초과 상승을 $204/200$배 하였다; 구동 행은 정상 코어.}\label{tab:bat-spread-cfd}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}\toprule
+케이스(\code{batt\_spread\_*}) & 출구 유속 / 평균 & 면적 $<10\,\%$ [\%] & 제트 $y_{10\,\%}$ [mm] & 슬롯 $\Delta p$ CFD / 법칙 [kPa] & \SI{33.3}{kW} [\si{\degreeCelsius}] & \SI{71.3}{kW} [\si{\degreeCelsius}]\\\midrule
+\code{centre\_drive\_c/f}(\SI{18}{L/min}) & 0.31--1.72 / 0.21--1.73 & 1.0 / 1.1 & 26 / 26 & 0.44 / 0.45 대 0.54 & \multicolumn{2}{c}{43.5 / 43.5(구동)}\\
+\code{centre\_fc\_ct/ft}(\SI{120}{L/min}) & $-0.05$--58 / $-0.52$--83 & 53 / 6.4 & 126 / 126 & 15.4 / 16.1 대 21.2 & 57.4 / 60.0 & 88.7 / 94.2\\
+\code{three\_fc\_c/f}(\SI{120}{L/min}) & 0.50--1.24 / 0.32--1.36 & 2.0 / 1.7 & 72 / 78 & 9.5 / 9.8 대 12.4 & 48.0 / 48.8 & 68.5 / 70.3\\
+\code{end\_fc\_c}(\SI{120}{L/min}) & 0.00--44(첫 1/10에 88\,\%) & 72 & 88(출구에서 1\,\%) & 16.4 대 21.2 & 57.6 & 89.0\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.95\textwidth]{gap_spread_cfd.png}
+\caption{간극 확산의 3-D 층류 CFD 점검: 간극 중앙면 속도(왼쪽), 정상 오일 전용 벽 온도 상승(가운데, 정체 영역에서는 비물리적), CFD 유동 위의 보정 전($Q_p/204$) Model~B 오일 상승(오른쪽; \code{tools/phase1/battery/make\_gap\_spread\_cfd\_fig.py}; $204/200$ 환산 코어는 \cref{tab:bat-spread-cfd}).}\label{fig:bat-gap-spread-cfd}
+\end{figure}
+
+\subsubsection{입구 재설계: 매니폴드 구멍, 297개 설계 탐색, 후보 CFD}
+{\raggedright\code{calc/phase1/battery/batt\_manifold\_holes.py} $\to$ \code{batt\_manifold\_holes.json}; \code{calc/phase1/battery/batt\_inlet\_search.py} $\to$ \code{batt\_inlet\_search.json}; CFD 케이스 \code{batt\_spread\_\{five,chamber,chamberoff,chamberbig\}\_fc\_*}; 그림 \code{tools/phase1/battery/make\_inlet\_redesign\_fig.py} $\to$ \code{inlet\_redesign.png}.\par}
+
+\emph{헤더 하나에 구멍 세 개가 실패하는 이유.} 기존 \SI{20}{mm} 단일 열 헤더에서 각 간극의 유량을 $N=3$개의 병렬 구멍으로 나누면 분기 저항이 줄어 간극 간 균형이 나빠진다(\cref{tab:bat-holes}). $C_d=0.61$에서 200회 Monte Carlo p5 최약 간극 유량은 18 / \SI{120}{L/min}에서 $0.922/0.939$($1\times\SI{1.5}{mm}$)에서 $0.886/0.904$($3\times\SI{1.0}{mm}$), $0.733/0.754$($3\times\SI{1.5}{mm}$)로 떨어진다. 구멍 위치마다 별도의 열/귀환/주 헤더 세트를 두면(\code{each}; 헤더 오일은 세 배, 헤더 유속은 $1.25/1.63$에서 $0.42/\SI{0.54}{m/s}$로 감소) $3\times\SI{1.0}{mm}$에서 $0.940/0.960$으로 회복된다. CFD로 보정한 $C_d=0.70$에서 재설계 전 단일 슬롯 매니폴드는 MC p5 $0.909/0.929$, \SI{120}{L/min}에서 \SI{19.8}{kPa}를 준다.
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{다중 구멍 매니폴드 균형 점검(\code{batt\_manifold\_holes.json}, Monte Carlo 200회, $C_d=0.61\pm0.10$, 상관된 구멍 오차 $\pm\SI{0.03}{mm}$).}\label{tab:bat-holes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}\toprule
+설계 & MC p5 최약 간극, 18 / \SI{120}{L/min} & 팩 $\Delta p_{120}$ [kPa] & 열 / 주 헤더 $v_{120}$ [m/s]\\\midrule
+재설계 전, $1\times\SI{1.5}{mm}$ & 0.922 / 0.939 & 24.7 & 1.25 / 1.63\\
+$3\times\SI{1.0}{mm}$, 헤더 하나 & 0.886 / 0.904 & 16.0 & 1.25 / 1.63\\
+$3\times\SI{1.0}{mm}$, 위치별 헤더 & 0.940 / 0.960 & 13.0 & 0.42 / 0.54\\
+$3\times\SI{1.5}{mm}$, 헤더 하나 & 0.733 / 0.754 & 6.1 & 1.25 / 1.63\\
+$3\times\SI{1.5}{mm}$, 위치별 헤더 & 0.873 / 0.938 & 3.0 & 0.42 / 0.54\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{297개 설계 탐색.} 네 가지 배치에 걸쳐 297개 조합을 선별하였다(\code{slot}: 재설계 전 기준; \code{each}: 구멍 위치마다 헤더 세트 하나, $N=2\text{--}5$; \code{plenum}: 높이 $8, 10, \SI{15}{mm}$의 전폭 공급/귀환 플레넘과 주 헤더 $35, \SI{50}{mm}$, $N=3\text{--}5$; \code{chamber}: 현재의 \SI{20}{mm} 열 헤더가 간극마다 보정된 정사각 리스트릭터 $r\in\{1.5,1.55,1.6,1.7,2.0\}\text{ mm}$ 하나를 거쳐 \SI{429}{mm} 폭을 따라 놓인 $10\times\SI{10}{mm}$ 챔버로 공급하고, 출구는 $N=3\text{--}5$개). 구멍은 \SI{1}{mm} 판의 정사각 또는 원형 $d\in\{1.0,1.2,1.5,2.0\}\text{ mm}$이다. 선별 조건은 $\Delta p_{120}\le\SI{24.7}{kPa}$($C_d=0.61$에서의 자체 선별 한계), 비연행 제트 침투 $<\SI{126}{mm}$, 결정론적 $f_{\mathrm{wc}}$($C_d=0.70$)가 현재 값과 $0.03$ 이내, 100회 Monte Carlo p5($C_d\in[0.60,0.80]$, $g\pm\SI{0.2}{mm}$, 편측 공구 오차 $\pm\SI{0.03}{mm}$)가 현재 값($0.909/0.929$) 이상이다. 297개 조합 중 49개가 초기 선별을 통과하고, 16개를 Monte Carlo와 Hele--Shaw Model~B로 평가하였으며(반올림한 최약 간극 유량 분율 \code{round(mc\_p5\_120, 3)}에서 평가하므로 \cref{tab:bat-search}의 코어는 균일 \cref{tab:bat-hs}보다 $\approx\SI{0.7}{K}$ 높다), 새 설계 3개가 모든 선별을 만족한다(\code{batt\_inlet\_search.json}의 네 번째 \code{meets} 행은 재설계 전 단일 슬롯으로, \SI{305.9}{mm}로 \SI{126}{mm} 제트 선별에 실패하지만 비교용으로 강제 표시한 것이다; \cref{tab:bat-search}). $204/200$ 환산 후 $(\text{core}_{71.3},\,V_{\mathrm{oil}},\,\Delta p_{120})$의 Pareto 전선은 \code{each} $5\times\varnothing\SI{1.2}{mm}$(\SI{65.0}{\degreeCelsius}, \SI{40.3}{L}, \SI{3.9}{kPa}), \code{chamber} $r=\SI{1.6}{mm}+5\times\varnothing\SI{1.2}{mm}$(\SI{65.2}{\degreeCelsius}, \SI{16.8}{L}, \SI{23.5}{kPa}), \code{chamber} $r=\SI{1.6}{mm}+4\times\SI{1.2}{mm}$ 정사각(\SI{65.3}{\degreeCelsius}, \SI{16.8}{L}, \SI{23.4}{kPa}), 재설계 전(\SI{77.6}{\degreeCelsius}, \SI{8.1}{L}, \SI{24.7}{kPa})로 이루어진다. 보관된 \code{batt\_inlet\_search.json}에서 \code{chamber} $r=\SI{1.50}{mm}+5\times\varnothing\SI{2.0}{mm}$ 설계는 실제로 $204/200$ 환산 후 \SI{65.2}{\degreeCelsius}(보정 전 $Q_p/204$로 \SI{64.555}{\degreeCelsius}, \SI{64.557}{\degreeCelsius}인 $r=\SI{1.6}{mm}+5\times\varnothing\SI{1.2}{mm}$보다 \SI{0.002}{K} 낮음)와 MC p5 $0.912/0.932$를 준다. 이 설계는 \SI{120}{L/min}에서의 팩 강하 \SI{25.2}{kPa}($C_d=0.61$에서 \SI{25,198}{Pa})가 자체 선별 한계 \SI{24.7}{kPa}(\code{DP\_MAX})보다 \SI{2}{\percent} 높다는 이유 하나로 선별 목록에서 빠졌다. 이 \SI{2}{\percent} 초과를 받아들이면 3-D CFD에서 출구 제트를 없애는 $\varnothing\SI{2.0}{mm}$ 출구를 쓸 수 있다.
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{선정한 입구 탐색 설계(\code{batt\_inlet\_search.json}; 리스트릭터 $1.50$/$1.6$~mm, Monte Carlo $C_d\in[0.60,0.80]$, Model~B 코어는 반올림한 MC p5 유량에서 평가하고 \SI{30}{\celsius} 초과 상승을 $204/200$배 함; 귀환 헤더 하나인 D113 입구 탐색 기준이며 \cref{app:battery-return}의 \SI{+10.55}{L} D114 귀환 쪽 이전).}\label{tab:bat-search}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}\toprule
+설계 & MC p5, 18 / \SI{120}{L/min} & $\Delta p_{120}$, $C_d=0.61$ [kPa] & 매니폴드 오일 [L] & Hele--Shaw \SI{600}{s} 코어, 71.3 / \SI{33.3}{kW} [\si{\degreeCelsius}]\\\midrule
+재설계 전($1\times\SI{1.5}{mm}$ 슬롯) & 0.910 / 0.930 & 24.7($C_d=0.70$에서 \SI{19.8}{}) & 8.1 & 77.6 / 52.2(제트 선별 실패)\\
+$5\times\varnothing\SI{1.2}{mm}$, 위치별 헤더 & 0.925 / 0.959 & 3.9 & 40.3 & 65.0 / 46.4\\
+$3\times\SI{1.0}{mm}$, 위치별 헤더 & 0.935 / 0.958 & 13.0 & 24.2 & 65.5 / 46.6(제트 선별 실패)\\
+$5\times\varnothing\SI{1.2}{mm}$, \SI{15}{mm} 플레넘 & 0.903 / 0.927(실패) & 3.9 & 66.9 & 65.3 / 46.5\\
+리스트릭터 \SI{1.6}{mm} + 챔버 + $5\times\varnothing\SI{1.2}{mm}$ & 0.914 / 0.932 & 23.5 & 16.8 & 65.2 / 46.5\\
+\textbf{리스트릭터 \SI{1.50}{mm} + 챔버 + $5\times\varnothing\SI{2.0}{mm}$} & \textbf{0.912 / 0.932} & \textbf{25.2(한계 대비 $+2\,\%$)} & \textbf{16.8} & \textbf{65.2 / 46.5}\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{다섯 후보의 CFD와 선정.} 다섯 후보를 같은 설정으로 \SI{120}{L/min}에서 3-D CFD로 계산하였다(원형 출구는 같은 면적의 정사각 \SI{1.063}{mm}, \SI{1.772}{mm}로 모델링; \code{five}는 반간극 방향 $5/7$개로 성긴 \num{0.51}{M} / 미세 \num{1.83}{M} 격자, 챔버 케이스 셋은 반간극 방향 $6/8$개로 성긴 \num{0.77}--\num{0.81}{M} / 미세 \num{2.47}--\num{2.48}{M} 격자; \cref{tab:bat-inlet-cfd,fig:bat-inlet-redesign}). \code{cfd\_batt\_spread\_post.py}에서 최약 간극 열은 고정 유량 계수 $f=0.93$(\code{F\_WEAK} $=0.93$, \code{chamberbig}과 \code{chamberoff}의 MC p5 $0.932$에 가까움; \code{five}는 MC p5 $=0.959$이지만 $f=1.0$에서 이미 \SI{65}{\degreeCelsius}를 넘음)을 쓴다. \SI{30}{\celsius} 초과 상승에 $204/200$ 환산을 적용하면 두 가지 물리 효과가 선정을 좌우한다.
+\begin{enumerate}\itemsep1pt
+\item \emph{$\varnothing\SI{1.2}{mm}$ 출구가 실패하는 이유.} $\varnothing\SI{1.2}{mm}$ 출구 다섯 개는 \SI{1.73}{m/s}로 토출하여(추정 제트 침투 \SI{122}{mm}, CFD에서 10\,\% 속도까지 \SIrange{44}{47}{mm}) \SI{600}{s} 코어를 Hele--Shaw보다 \SIrange{1}{2}{K} 높게 유지하고 \SI{65}{\degreeCelsius}를 넘는다: 균등 공급(\code{five})에서 성긴 격자 \SI{65.8}{\degreeCelsius} / 미세 \SI{66.8}{\degreeCelsius}, 어긋난 리스트릭터(\code{chamberoff})에서 \SI{66.5}{\degreeCelsius} / \SI{66.7}{\degreeCelsius}($f=0.93$에서 \SI{67.1}{}/\SI{67.3}{\degreeCelsius}).
+\item \emph{출구 바로 아래 리스트릭터의 $2.5\times$ 효과.} \SI{1.6}{mm} 리스트릭터를 가운데 출구 바로 아래(\code{chamber}, $x=W/2$)에 두면 리스트릭터 제트가 그 구멍으로 곧장 빠진다. 출구 유량은 평균의 $0.63$, $0.63$, $2.48$, $0.63$, $0.63$배(가운데 $2.48\times$)가 되어 코어를 \SI{69.4}{\degreeCelsius}($f=0.93$에서 \SI{70.2}{\degreeCelsius})까지 올린다. 리스트릭터를 두 출구 사이($x=0.4W$)로 옮기면 다섯 출구가 모두 $1.000\pm0.002$(\code{chamberoff}), $0.99\text{--}1.01$(\code{chamberbig})로 고르게 된다.
+\end{enumerate}
+어긋나게 둔 \SI{1.50}{mm} 리스트릭터, $10\times\SI{10}{mm}$ 챔버, $\varnothing\SI{2.0}{mm}$ 출구 다섯 개를 결합한 설계(\code{chamberbig})는 출구 제트를 없애고(\SI{0.62}{m/s}, 10\,\% 속도까지 \SI{30}{mm}) 공칭 간극 유량의 3-D CFD에서 \SI{65}{\degreeCelsius} 아래에 드는 유일한 후보이다: \SI{71.3}{kW}에서 \SI{64.8}{\degreeCelsius}(성긴 격자 \SI{64.81}{} / 미세 \SI{64.82}{\degreeCelsius}, \SI{65}{\degreeCelsius}까지 공칭 여유 \SI{0.2}{K}로 얇음; $f=0.93$에서 \SI{65.4}{\degreeCelsius}), \SI{33.3}{kW}에서 \SI{46.3}{\degreeCelsius}($f=0.93$에서 \SI{46.5}{\degreeCelsius}). 이 공칭 여유 \SI{0.2}{K}(최약 간극 $f=0.93$에서는 $-\SI{0.4}{K}$)는 CFD 유동 위의 2-D 셀 결합 Model~B에서 나온 것이며, 수치 격자 불확도는 성긴→미세 차이(\code{chamberbig}에서 열 \SI{0.01}{K}, 미세 격자 $\Delta p$ 변동 \SI{5.1}{\percent}, 성긴 격자는 0)로 보고, \SI{71.3}{kW} BoL 상한에서 평가한 값이다(\SI{33.3}{kW}에서의 \SI{46.3}{\degreeCelsius}는 D117 이전 셀 모델 발열이며, 현재 \SI{42.0}{kW}에서는 $\approx\SI{50.5}{\degreeCelsius}$). 이 입구는 \SI{1.50}{mm} 리스트릭터를 최소 유로로 유지하고(1\,mm 입자 규칙에 대한 여유 0.5\,mm; \SI{2.0}{mm} 출구는 여유 1.0\,mm), \SI{120}{L/min}에서 팩 $\Delta p$를 \SI{25.2}{kPa}(선별 한계 \SI{24.7}{kPa}보다 $2\,\%$ 높음)로 올리며, 오일 \SI{8.75}{L}(반올림 \SI{8.8}{L}; \SI{32}{\celsius}에서 \SI{7.10}{kg}, \SI{40}{\celsius}에서 \SI{7.06}{kg}, \SI{-2.5}{\celsius}에서 \SI{7.26}{kg})와 팩 높이 \SI{11}{mm}를 더한다. 리스트릭터로 들어가는 헤더 횡유동, 판·챔버의 비용과 질량, \SI{65}{\degreeCelsius}까지의 공칭 \SI{0.2}{K}(최약 간극 $-\SI{0.4}{K}$) 여유는 미해결로 남는다.
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{\SI{120}{L/min}에서 다섯 입구 후보의 3-D CFD(\code{cfd\_batt\_spread.json}, 성긴 / 미세 격자). Model~B 온도는 \SI{30}{\celsius} 초과 상승에 $204/200$ 환산을 적용하였다(\code{chamberbig}의 보정 전 $Q_p/204$ 값: \SI{71.3}{kW}에서 \SI{64.1}{\degreeCelsius}, \SI{33.3}{kW}에서 \SI{45.9}{\degreeCelsius}); 최약 간극 열은 고정 $f=0.93$(\code{F\_WEAK}).}\label{tab:bat-inlet-cfd}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}\toprule
+후보(\code{batt\_spread\_*}) & 다섯 출구 유량 / 평균 & \SI{71.3}{kW} [\si{\degreeCelsius}] & \SI{71.3}{kW}($f=0.93$) [\si{\degreeCelsius}] & \SI{33.3}{kW} [\si{\degreeCelsius}] & CFD $\Delta p$ [kPa]\\\midrule
+재설계 전, 중앙 단일 슬롯(\code{centre}) & -- & 88.7 / 94.2 & -- & 57.4 / 60.0 & 15.4 / 16.1\\
+$5\times\varnothing\SI{1.2}{mm}$, 균등 공급(\code{five}) & 경계 조건상 균등 & 65.8 / 66.8 & 66.4 / 67.4 & 46.7 / 47.2 & 2.9 / 3.0\\
+챔버, 가운데 출구 아래 리스트릭터(\code{chamber}) & 0.63, 0.63, 2.48, 0.63, 0.63 & 69.4 / -- & 70.2 / -- & 48.4 / -- & 13.2\\
+챔버, 어긋난 리스트릭터, $\varnothing\SI{1.2}{mm}$(\code{chamberoff}) & $1.000\pm0.002$ & 66.5 / 66.7 & 67.1 / 67.3 & 47.0 / 47.2 & 14.7 / 16.0\\
+\textbf{챔버, 어긋난 리스트릭터, $\varnothing\SI{2.0}{mm}$(\code{chamberbig})} & \textbf{0.99--1.01} & \textbf{64.8 / 64.8} & \textbf{65.4 / 65.4} & \textbf{46.3 / 46.3} & \textbf{16.0 / 17.1}\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.95\textwidth]{inlet_redesign.png}
+\caption{입구 재설계: $204/200$ 보정 Hele--Shaw \SI{600}{s} 코어 대 매니폴드 오일 체적에 대한 297개 설계 탐색(위)과, \SI{120}{L/min}에서 다섯 후보의 3-D CFD 속도와 보정 전($Q_p/204$) Model~B 오일 상승(아래; \code{tools/phase1/battery/make\_inlet\_redesign\_fig.py}; $204/200$ 환산 코어는 \cref{tab:bat-search,tab:bat-inlet-cfd}; 오일 체적과 $\Delta p$는 귀환 헤더 하나인 D113 기준이며 \SI{+10.55}{L} D114 귀환 쪽 이전).}\label{fig:bat-inlet-redesign}
+\end{figure}
+
+
+\subsubsection{귀환 쪽: 간극 상단 수집기(D114)}\label{app:battery-return}
+{\raggedright\noindent\emph{스크립트:} \code{calc/phase1/battery/batt\_return\_collector.py} $\to$ \code{results/phase1/battery/batt\_return\_collector.json}.\par}
+Hele--Shaw 모델, 3-D CFD, D113 탐색은 모두 $2\times\SI{429}{mm}$ 간극 상단 전체를 하나의 출구 압력으로 둔다. 그러나 설계에는 열을 따라 달리며 각 간극 상단과 한 점에서만 만나는 \SI{20}{mm} 열 귀환 헤더 하나만 정의되어 있어, 이 가정을 뒷받침하는 하드웨어가 없었다. D114는 각 간극 상단에 폭 $W$ 방향의 $10\times\SI{10}{mm}$ 정사각 수집기(입구 챔버의 거울상)를 두고, 수집기가 열 귀환 헤더와 만나는 곳에 $10\times\SI{20}{mm}$ 절개부가 있는 세 번째 \SI{1}{mm} 판으로 닫는다(\SI{120}{L/min}, $C_d=0.61$에서 \SI{0.7}{Pa}; $\varnothing\SI{2.0}{mm}$ 출구와 같은 크기의 구멍이면 \SI{2.8}{kPa}가 추가됨). 모델은 두 배출구를 같은 압력으로 둔다. 이를 위해 각 열의 열 귀환 헤더 두 개는 대칭 Y(같은 길이의 다리)에서 합쳐져 \SI{35}{mm} 주 귀환의 탭 하나로 이어져야 한다. 두 헤더를 $W/2$ 간격으로 따로 탭하면 \SI{120}{L/min}에서 두 배출구 사이에 \SIrange{110}{700}{Pa}(탭 사이의 주 헤더 마찰과 합류 손실)가 걸려, \SI{3}{Pa}의 수집기 예산을 크게 넘고 끝단 간극 수집기를 통한 횡유동과 상단 가장자리 역류를 일으킨다. Y 다리는 약 \SI{0.34}{L}($4\times2\times W/4$의 \SI{20}{mm} 덕트)를 담으며 보유량 표에는 넣지 않았다(0.6\,\%). 각 간극 열 위 수집기 압력은 배출구 기준 층류 정사각 덕트 마찰 $\mathrm{d}p/\mathrm{d}x=28.455\,\mu V/s^2$($fRe=56.91$~\cite{shah1978})에 헤더 법칙과 같은 $k_c=2.0$의 합류 손실 $k_c\rho(V_d^2-V^2)/2$(매뉴얼 노트북 05 \S7)를 더한 것이다. $V(x)$는 $x$ 너머 간극 유출에서 오는 수집기 속도이고 $V_d$는 배출구에서의 값이다. 같은 크기의 $\varnothing\SI{2.0}{mm}$ 출구 다섯 개가 있는 Hele--Shaw 간극 유동은 이 출구 압력으로 푼다. 출구 응답이 선형이므로 각 단계에서 연성 계를 직접 풀고 합류 항만 반복하며, 배출구 하나의 계산은 under-relaxation 반복을 정확히 재현한다. 열 계산은 Model~B로, 71.3 / \SI{33.3}{kW}에서 \SI{600}{s}(\SI{120}{L/min}, 최약 간극은 D113 p5 0.932)와 정상 구동(\SI{4.05}{kW}, \SI{18}{L/min}, 0.912)이며 $204/200$ 보정을 적용하였다. 수집기가 없을 때(균일 출구) 스크립트는 D113 탐색 코어(보정 전 \SI{64.555}{\degreeCelsius}, 단언 검사)를 재현한다.
+
+배출구가 둘이면 다섯 출구에 걸친 압력 편차는 \SI{120}{L/min}에서 출구 하나의 오리피스 $\Delta p$의 \SI{0.03}{\percent}, \SI{18}{L/min}에서 \SI{0.12}{\percent}이므로 균등 출구 공급이 유지된다. 배출구가 하나이면 수집기가 커야 한다. $s=\SI{10}{mm}$에서 수집기 압력이 \SI{11}{Pa} 변하고 코어는 \SI{0.4}{K} 오른다. $W/4$와 $3W/4$에서 배출하면 수집기 다리마다 유량과 길이가 모두 절반(간극 유량의 4분의 1이 $W/4$를 흐름)이 되어 수집기 $\Delta p$가 4분의 1로 줄어든다. $s=\SI{10}{mm}$에서 수집기 압력은 \SI{120}{L/min}에서 \SI{3.0}{Pa}(\SI{18}{L/min}에서 \SI{0.4}{Pa}) 변하며, 평균 간극 $\Delta p$는 \SI{52.5}{Pa}(\SI{7.7}{Pa})이다. 출구 유속은 평균의 0.84--$1.67\times$이고 코어는 \SI{0.05}{K} 오른다(\cref{tab:bat-return}).
+
+두 번째 열 귀환 헤더는 열 귀환 속도를 절반으로 줄인다. \cref{app:battery-manifold}의 네트워크(D113 탐색과 같은 Monte Carlo, 열 귀환 분기의 프로세스 내부 패치)에서 \SI{120}{L/min}의 팩 $\Delta p$는 Y 합류 전 \SI{25.2}{kPa}에서 \SI{24.4}{kPa}($C_d=0.61$)로 떨어진다. Y는 열마다 직렬 손실 $(q_s-q_l)+\zeta_c q_s+K_b q_l$에 다리 마찰을 더하고($q=\rho V^2/2$는 줄기와 다리의 값; 매끄러운 \SI{45}{\degree} Y에서 $\zeta_c,K_b=0.40,0.25$, 소형 T에서 1.0, 1.0), \SI{20}{mm} 귀환 티를 줄기로 대체한다. $20\times\SI{20}{mm}$ 줄기에서는 팩이 \SIrange{25.2}{25.7}{kPa}로 돌아가 이득을 잃는다. 확대한 $20\times\SI{35}{mm}$ 줄기는 $V_s\approx V_l$을 유지하여 \SIrange{24.2}{24.4}{kPa}(\SI{24.7}{kPa} 선별 한계 이내)를 주며, \SI{18}{L/min}에서는 \SIrange{0.3}{5.8}{Pa}가 더 든다(스크립트의 \code{y\_merge}). 따라서 줄기는 $20\times\SI{35}{mm}$이다. 대칭 공차: $3W/4$ 배출구가 $W/4$ 배출구보다 \SIrange{5}{20}{Pa} 높으면(예: Y 다리가 같지 않을 때) 수집기를 통한 횡유동이 \SI{71.3}{kW} 코어를 5, 10, \SI{20}{Pa}에서 각각 0.12--0.13, 0.24--0.27, \SIrange{0.52}{0.57}{K} 올린다(공칭 간극을 $f=0.944$로 둠; \code{drain\_mismatch}). 따라서 두 배출구는 \SI{120}{L/min}에서 약 \SI{4}{Pa} 이내, 즉 \SI{158}{Pa} 다리 동압의 약 \SI{3}{\percent} 이내로 유지해야 하며, 다리의 길이와 부속이 일치해야 한다. 이는 Monte Carlo에 포함되지 않았으며 미해결인 귀환 쪽 CFD와 시험 항목의 일부이다. Monte Carlo p5 최약 간극 유량은 18 / \SI{120}{L/min}에서 0.912 / 0.932에서 0.916 / 0.944로, 결정론적 $f_{\mathrm{wc}}$($C_d=0.70$)는 0.908 / 0.927에서 0.915 / 0.937로 오른다. 수집기가 있고 p5가 0.944일 때 Hele--Shaw 코어는 \SI{65.19}{\degreeCelsius}로, 0.932의 D113 균일 출구 \SI{65.25}{\degreeCelsius}보다 낮다. 따라서 최약 간극에 대한 D113 값($f=0.93$에서 $\SI{65.4}{\degreeCelsius}$)과 하류에서 쓰는 D113 균형 및 $\Delta p$ 값은 그대로 유효하며 이제 약간 보수적이다. 공칭 간극($f=1.0$)은 균형 이득을 받지 못한다. 수집기가 Hele--Shaw 코어를 \SI{0.05}{K} 올리므로(\SI{71.3}{kW}에서 \SI{64.68}{} $\to$ \SI{64.73}{\degreeCelsius}, \SI{33.3}{kW}에서 \SI{+0.02}{K}) \SI{64.8}{\degreeCelsius} CFD 값은 $\approx\SI{64.9}{\degreeCelsius}$가 되고, \SI{65}{\degreeCelsius}까지의 얇은 공칭 여유는 \SI{0.2}{K}에서 약 \SI{0.1}{K}로 좁아진다. D114의 비용: 수집기 오일 \SI{8.75}{L}와 두 번째 열 귀환 헤더 \SI{1.80}{L}($4\times\SI{1.12}{m}\times(\SI{20}{mm})^2$), 합계 \SI{10.55}{L}(\SI{32}{\celsius}에서 \SI{8.55}{kg}, \SI{40}{\celsius}에서 \SI{8.51}{kg}). 또한 세 번째 천공판과 팩 높이 \SI{11}{mm}가 추가되고 탱크는 공칭 \SI{7}{L}로 커진다(\cref{sec:comp-small}). 추가된 판과 수집기의 질량과 비용은 추정하지 않았고 수집기는 3-D CFD로 확인하지 않았다.
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{귀환 수집기: $204/200$ 보정 셀 코어 [\si{\degreeCelsius}]와 수집기 압력 변화, Hele--Shaw + Model~B, $\varnothing\SI{2.0}{mm}$ 출구 다섯 개, 최약 간극은 D113 p5(\code{batt\_return\_collector.json}). 굵게: 선정.}\label{tab:bat-return}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}\toprule
+간극 상단 & 수집기 $\Delta p$, 120 L/min [Pa] & \SI{71.3}{kW}, \SI{600}{s} & \SI{33.3}{kW}, \SI{600}{s} & 구동, 정상\\\midrule
+균일 출구(D113 가정) & 0 & 65.25 & 46.46 & 38.79\\
+수집기 $s=\SI{10}{mm}$, $W/2$에 배출구 하나 & 11.3 & 65.64 & 46.65 & 38.92\\
+수집기 $s=\SI{10}{mm}$, $0.4W$에 배출구 하나 & 15.5 & 65.79 & 46.71 & 39.01\\
+수집기 $s=\SI{15}{mm}$, $W/2$에 배출구 하나 & 2.4 & 65.33 & 46.50 & 38.82\\
+수집기 $s=\SI{8}{mm}$, $W/4$, $3W/4$에 배출구 & 6.8 & 65.39 & 46.53 & 38.82\\
+\textbf{수집기 $s=\SI{10}{mm}$, $W/4$, $3W/4$에 배출구} & \textbf{3.0} & \textbf{65.30} & \textbf{46.49} & \textbf{38.80}\\
+\quad 동일, 열 귀환 헤더 두 개(p5 0.944 / 0.916) & 3.0 & 65.19 & 46.44 & 38.77\\\bottomrule
+\end{tabularx}
+\end{table}

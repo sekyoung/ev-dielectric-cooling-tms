@@ -1,0 +1,16 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application chtMultiRegionSimpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 3000;
+deltaT 1; writeControl timeStep; writeInterval 1000; purgeWrite 1; writeFormat binary; writePrecision 8; timeFormat general;
+runTimeModifiable true;
+functions {
+  outletT { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation weightedAverage; fields (T); writeFields false; weightField phi; writeControl timeStep; writeInterval 50; log true; }
+  outletPhi { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation sum; fields (phi); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  inletP { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name inlet; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  outletP { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  coreTmax { type volFieldValue; libs (fieldFunctionObjects); region core; operation max; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  coreTmin { type volFieldValue; libs (fieldFunctionObjects); region core; operation min; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  coreTavg { type volFieldValue; libs (fieldFunctionObjects); region core; operation volAverage; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  canTmax { type volFieldValue; libs (fieldFunctionObjects); region can; operation max; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  canTmin { type volFieldValue; libs (fieldFunctionObjects); region can; operation min; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  timTmax { type volFieldValue; libs (fieldFunctionObjects); region tim; operation max; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+}

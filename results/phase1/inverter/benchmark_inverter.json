@@ -1,0 +1,157 @@
+{
+ "definition": "R''_j-f = A_die (T_j,max - T_in)/Q_die; PP = dp * V_dot per inverter heat exchanger",
+ "ours": {
+  "jetc_c24": [
+   {
+    "flow_inv_lpm": 5.01,
+    "dp_core_kPa": 0.2564729999999981,
+    "R_jf": 24.354164712389384,
+    "PP_inv_W": 0.021415495499999843
+   },
+   {
+    "flow_inv_lpm": 9.99,
+    "dp_core_kPa": 0.8589883333333419,
+    "R_jf": 19.358767182890865,
+    "PP_inv_W": 0.14302155750000142
+   },
+   {
+    "flow_inv_lpm": 20.01,
+    "dp_core_kPa": 3.0618306666666757,
+    "R_jf": 16.410242588495585,
+    "PP_inv_W": 1.0211205273333364
+   }
+  ],
+  "pins_c24": [
+   {
+    "flow_inv_lpm": 5.01,
+    "dp_core_kPa": 0.47963499999999476,
+    "R_jf": 25.221773525073747,
+    "PP_inv_W": 0.04004952249999956
+   },
+   {
+    "flow_inv_lpm": 9.99,
+    "dp_core_kPa": 1.380119833333345,
+    "R_jf": 20.326366039823018,
+    "PP_inv_W": 0.22978995225000193
+   },
+   {
+    "flow_inv_lpm": 20.01,
+    "dp_core_kPa": 4.553845166666666,
+    "R_jf": 17.80477337758114,
+    "PP_inv_W": 1.518707363083333
+   }
+  ],
+  "design_point_jetc": {
+   "flow_inv_lpm": 10.0,
+   "dp_core_kPa": 0.8589883333333419,
+   "dp_kPa": 4.658988333333342,
+   "R_jf": 19.358767182890865,
+   "PP_core_W": 0.14302155750000142,
+   "PP_inv_W": 0.7764980555555571
+  },
+  "design_point_pins": {
+   "flow_inv_lpm": 10.0,
+   "dp_core_kPa": 1.380119833333345,
+   "dp_kPa": 5.180119833333345,
+   "R_jf": 20.326366039823018,
+   "PP_core_W": 0.22978995225000193,
+   "PP_inv_W": 0.8633533055555576
+  }
+ },
+ "production": [
+  {
+   "name": "2012 Nissan LEAF",
+   "coolant": "WEG 50/50",
+   "T_in": 65,
+   "flow": 10,
+   "R_jf": 124,
+   "R_pkg": 103,
+   "PP": 0.9,
+   "src": "Moreno 2022 JEP Fig. 3, 6",
+   "evid": "NREL test + validated CFD; R read from fig.",
+   "kind": "production",
+   "jetc_vs_this_R": 0.15611909018460376,
+   "jetc_vs_this_PP": 0.8627756172839522
+  },
+  {
+   "name": "2014 Honda Accord HEV",
+   "coolant": "WEG 50/50",
+   "T_in": 65,
+   "flow": 10,
+   "R_jf": 69,
+   "R_pkg": 48,
+   "PP": 1.0,
+   "src": "Moreno 2022 JEP Fig. 3, 6",
+   "evid": "NREL test + validated CFD; R read from fig.",
+   "kind": "production",
+   "jetc_vs_this_R": 0.2805618432303024,
+   "jetc_vs_this_PP": 0.7764980555555571
+  },
+  {
+   "name": "2015 BMW i3",
+   "coolant": "WEG 50/50",
+   "T_in": 65,
+   "flow": 10,
+   "R_jf": 49.7,
+   "R_pkg": 30,
+   "PP": 1.6,
+   "src": "Moreno 2022 JEP Fig. 3; Moreno 2025 text",
+   "evid": "NREL test + validated CFD",
+   "kind": "production",
+   "jetc_vs_this_R": 0.3895124181668182,
+   "jetc_vs_this_PP": 0.4853112847222231
+  },
+  {
+   "name": "Cree 400 A SiC + Wieland CP3009",
+   "coolant": "WEG 50/50",
+   "T_in": 65,
+   "flow": 10,
+   "R_jf": 21.749999999999996,
+   "R_pkg": null,
+   "PP": 1.4999999999999998,
+   "src": "Moreno 2025 text + Fig. 6",
+   "evid": "NREL; back-calculated from stated % reductions",
+   "kind": "production",
+   "jetc_vs_this_R": 0.8900582612823388,
+   "jetc_vs_this_PP": 0.5176653703703714
+  },
+  {
+   "name": "Infineon HPD SiC FS03MR12A6MA1B",
+   "coolant": "WEG 50/50",
+   "T_in": 60,
+   "flow": 10,
+   "R_jf": null,
+   "R_pkg": null,
+   "PP": 1.0666666666666667,
+   "Rth_switch": 0.1,
+   "src": "Infineon datasheet v1.00",
+   "evid": "datasheet (typ.)",
+   "kind": "production"
+  }
+ ],
+ "nrel_ac110_prototype": {
+  "points": [
+   {
+    "flow": 1,
+    "R_jf": 24.4,
+    "PP": 0.004
+   },
+   {
+    "flow": 2,
+    "R_jf": 22.3,
+    "PP": 0.02
+   },
+   {
+    "flow": 4,
+    "R_jf": 20.5,
+    "PP": 0.12
+   }
+  ],
+  "model_6lpm": {
+   "R_jf": 17.4,
+   "PP": 0.3
+  },
+  "src": "Moreno 2025 Fig. 6 (read from fig.)",
+  "T_in": 70
+ }
+}

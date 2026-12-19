@@ -1,0 +1,15 @@
+\section{Power chain from battery to shaft}\label{sec:chain}
+This section answers how much battery power reaches the shaft. The three drive cases give 83.5--88.0~\%.
+The chain closes as $P_\mathrm{chem} = P_\mathrm{dc} + Q_\mathrm{batt}$, where the battery heat is the Stage~1 measured-energy value of \cref{sec:loads-batt}. \Cref{tab:chain} lists the cases, indexed by the inverter AC output $P_\mathrm{ac}$, with $P_\mathrm{mech}=50.6$, $90.0$ and \SI{135.4}{\kilo\watt} at the shaft (\cref{sec:basis}).
+\begin{table}[!htbp]\centering
+\caption{Power chain. $P_\mathrm{ac}$: inverter AC output; $P_\mathrm{mech}$: motor shaft output; $\eta = P_\mathrm{mech}/P_\mathrm{chem}$: chain efficiency.\protect\footnotemark}\label{tab:chain}
+\begin{tabular}{rrrrrr}\toprule
+$P_\mathrm{ac}$ [kW] & $P_\mathrm{dc}$ [kW] & Battery heat [kW] & $P_\mathrm{chem}$ [kW] & $P_\mathrm{mech}$ [kW] & Chain $\eta$ [\%]\\\midrule
+55 & 55.38 & 2.17 & 57.54 & 50.62 & 88.0\\
+100 & 100.85 & 5.60 & 106.45 & 90.01 & 84.6\\
+150 & 151.60 & 10.52 & 162.12 & 135.42 & 83.5\\\bottomrule
+\end{tabular}
+\end{table}
+\footnotetext{Model-consistency note (\cref{sec:loads-batt}): computing $V_\mathrm{ocv} I$ from Stage~2's fitted current ($654.3~\mathrm{V}\times 161.1~\mathrm{A} = \SI{105.4}{\kilo\watt}$ at \SI{100}{\kilo\watt}) falls \SI{1.0}{\kilo\watt} (\SI{1.0}{\percent}) short of $P_\mathrm{dc}+Q_\mathrm{batt}=\SI{106.4}{\kilo\watt}$. The gap exists because Stage~2's voltage-drop resistance is not constrained to Stage~1's measured energy shortfall.}
+The motor is the largest loss, so the assumed vehicle speed matters. At \SI{100}{\kilo\watt} and \SI{90}{\kilo\metre\per\hour} instead of
+\SI{120}{\kilo\metre\per\hour}, the motor efficiency is \SI{92.2}{\percent} and its loss \SI{7.8}{\kilo\watt} instead of \SI{10.0}{\kilo\watt} (\code{sensitivities\_model.json}).

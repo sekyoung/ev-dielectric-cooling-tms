@@ -1,0 +1,5 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvOptions; }
+slotPorosity { type explicitPorositySource; explicitPorositySourceCoeffs {
+  selectionMode cellZone; cellZone slots; type DarcyForchheimer;
+  DarcyForchheimerCoeffs { d (6.15111e+08 6.15111e+08 6.15111e+08); f (7.14957e+07 7.14957e+07 7.14957e+07);
+    coordinateSystem { type cartesian; origin (0 0 0); coordinateRotation { type axesRotation; e1 (1 0 0); e2 (0 1 0); } } } } }

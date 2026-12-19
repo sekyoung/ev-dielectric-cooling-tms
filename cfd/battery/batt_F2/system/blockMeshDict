@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class dictionary; object blockMeshDict; }
+convertToMeters 1;
+vertices ((0 -0.0005 0) (0.125 -0.0005 0) (0 0 0) (0.125 0 0) (0 0.002 0) (0.125 0.002 0) (0 0.0025 0) (0.125 0.0025 0) (0 -0.0005 0.0001) (0.125 -0.0005 0.0001) (0 0 0.0001) (0.125 0 0.0001) (0 0.002 0.0001) (0.125 0.002 0.0001) (0 0.0025 0.0001) (0.125 0.0025 0.0001));
+blocks (hex (0 1 3 2 8 9 11 10) canA (2500 10 1) simpleGrading (1 1 1) hex (2 3 5 4 10 11 13 12) fluid (2500 40 1) simpleGrading (1 1 1) hex (4 5 7 6 12 13 15 14) canB (2500 10 1) simpleGrading (1 1 1));
+edges ();
+boundary (
+  inlet { type patch; faces ((0 2 10 8) (2 4 12 10) (4 6 14 12)); }
+  outlet { type patch; faces ((1 3 11 9) (3 5 13 11) (5 7 15 13)); }
+  faceA { type wall; faces ((0 1 9 8)); }
+  faceB { type wall; faces ((6 14 15 7)); }
+  symZ0 { type symmetry; faces ((0 1 3 2) (2 3 5 4) (4 5 7 6)); }
+  symZ1 { type symmetry; faces ((8 9 11 10) (10 11 13 12) (12 13 15 14)); }
+);
+mergePatchPairs ();

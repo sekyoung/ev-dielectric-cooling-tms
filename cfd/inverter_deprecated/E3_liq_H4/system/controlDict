@@ -1,0 +1,19 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application simpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 3000;
+deltaT 1; writeControl timeStep; writeInterval 500; purgeWrite 1; writeFormat binary; writePrecision 8;
+timeFormat general; runTimeModifiable true;
+functions {
+  inletPhi { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name inlet; operation sum;
+       fields (phi); writeFields false; log true; writeControl timeStep; writeInterval 50; }
+  outletPhi { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name outlet; operation sum;
+       fields (phi); writeFields false; log true; writeControl timeStep; writeInterval 50; }
+  inletP { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name inlet; operation areaAverage;
+       fields (p); writeFields false; log true; writeControl timeStep; writeInterval 50; }
+  planes { type surfaces; libs (sampling); surfaceFormat raw; fields (U); writeControl writeTime;
+    surfaces {
+    xDieL { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0.0045 0 0); normal (1 0 0); } interpolate false; }
+    xDieR { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0.0095 0 0); normal (1 0 0); } interpolate false; }
+    zMid { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.002); normal (0 0 1); } interpolate false; }
+    } }
+  yPlus { type yPlus; libs (fieldFunctionObjects); writeControl writeTime; }
+}

@@ -1,0 +1,11 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+dimensions [0 0 0 1 0 0 0]; internalField uniform 303.15;
+boundaryField { #includeEtc "caseDicts/setConstraintTypes"
+  inlet0 { type fixedValue; value uniform 303.15; }
+  inlet1 { type fixedValue; value uniform 303.15; }
+  inlet2 { type fixedValue; value uniform 303.15; }
+  outlet { type inletOutlet; inletValue uniform 303.15; value uniform 303.15; }
+  walls { type zeroGradient; }
+  cellwall { type fixedGradient; gradient uniform 23709.1; }
+  symZ { type symmetryPlane; }
+}

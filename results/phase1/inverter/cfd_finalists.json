@@ -1,0 +1,239 @@
+{
+ "basis": {
+  "equal_flow_3.33": {
+   "Sung-type hybrid": {
+    "Tj": 234.8747318333334,
+    "spread": 0.5354140000000029,
+    "dp_kPa": 6.553423333333339,
+    "scores": {
+     "Tjmax": 1.0,
+     "uniformity": 4.785834399999999,
+     "dp": 2.3786306666666643,
+     "boiling": 5.0,
+     "clogging": 3,
+     "manufacturing": 3,
+     "insulation": 3,
+     "cost": 3
+    },
+    "total": 2.9739795306666665,
+    "win_share": 0.3608,
+    "win_share_thermal_only": 0.2468,
+    "feasible": false,
+    "win_share_feasible": 0.0,
+    "win_share_thermal_only_feasible": 0.0
+   },
+   "Jet-fed gyroid (jetc)": {
+    "Tj": 159.96781616666672,
+    "spread": 4.670702833333337,
+    "dp_kPa": 0.9104344999999885,
+    "scores": {
+     "Tjmax": 2.2025747066666623,
+     "uniformity": 3.1317188666666653,
+     "dp": 4.635826200000005,
+     "boiling": 5.0,
+     "clogging": 2,
+     "manufacturing": 2,
+     "insulation": 3,
+     "cost": 2
+    },
+    "total": 2.898288455833333,
+    "win_share": 0.1128,
+    "win_share_thermal_only": 0.7532,
+    "feasible": true,
+    "win_share_feasible": 0.2926,
+    "win_share_thermal_only_feasible": 1.0
+   },
+   "A + E (pins)": {
+    "Tj": 162.67327733333335,
+    "spread": 9.406789500000002,
+    "dp_kPa": 1.3475099999999947,
+    "scores": {
+     "Tjmax": 1.9861378133333325,
+     "uniformity": 1.237284199999999,
+     "dp": 4.460996000000002,
+     "boiling": 5.0,
+     "clogging": 2,
+     "manufacturing": 4,
+     "insulation": 3,
+     "cost": 4
+    },
+    "total": 3.1864081023333335,
+    "win_share": 0.5264,
+    "win_share_thermal_only": 0.0,
+    "feasible": true,
+    "win_share_feasible": 0.7074,
+    "win_share_thermal_only_feasible": 0.0
+   }
+  },
+  "equal_dp_3kPa": {
+   "Sung-type hybrid": {
+    "Tj": 267.0305847511603,
+    "spread": 0.5621027280745233,
+    "dp_kPa": 3.0,
+    "scores": {
+     "Tjmax": 1.0,
+     "uniformity": 4.775158908770191,
+     "dp": 3.8,
+     "boiling": 5.0,
+     "clogging": 3,
+     "manufacturing": 3,
+     "insulation": 3,
+     "cost": 3
+    },
+    "total": 3.0938885072454663,
+    "win_share": 0.4984,
+    "win_share_thermal_only": 0.4352,
+    "feasible": false,
+    "win_share_feasible": 0.0,
+    "win_share_thermal_only_feasible": 0.0
+   },
+   "Jet-fed gyroid (jetc)": {
+    "Tj": 148.68414781092687,
+    "spread": 4.704947549426716,
+    "dp_kPa": 3.0,
+    "scores": {
+     "Tjmax": 3.1052681751258504,
+     "uniformity": 3.1180209802293133,
+     "dp": 3.8,
+     "boiling": 5.0,
+     "clogging": 2,
+     "manufacturing": 2,
+     "insulation": 3,
+     "cost": 2
+    },
+    "total": 3.017901270533735,
+    "win_share": 0.0794,
+    "win_share_thermal_only": 0.5648,
+    "feasible": true,
+    "win_share_feasible": 0.2662,
+    "win_share_thermal_only_feasible": 1.0
+   },
+   "A + E (pins)": {
+    "Tj": 156.68382955205752,
+    "spread": 8.24673179286413,
+    "dp_kPa": 3.0,
+    "scores": {
+     "Tjmax": 2.4652936358353985,
+     "uniformity": 1.7013072828543478,
+     "dp": 3.8,
+     "boiling": 5.0,
+     "clogging": 2,
+     "manufacturing": 4,
+     "insulation": 3,
+     "cost": 4
+    },
+    "total": 3.271486016657642,
+    "win_share": 0.4222,
+    "win_share_thermal_only": 0.0,
+    "feasible": true,
+    "win_share_feasible": 0.7338,
+    "win_share_thermal_only_feasible": 0.0
+   }
+  },
+  "equal_dp_3kPa_c24": {
+   "Sung-type hybrid": {
+    "Tj": 241.48465072425205,
+    "spread": 0.4157842649906198,
+    "dp_kPa": 3.0,
+    "scores": {
+     "Tjmax": 1.0,
+     "uniformity": 4.833686294003752,
+     "dp": 3.8,
+     "boiling": 5.0,
+     "clogging": 3,
+     "manufacturing": 3,
+     "insulation": 3,
+     "cost": 3
+    },
+    "total": 3.098863334990319,
+    "win_share": 0.4484,
+    "win_share_thermal_only": 0.352,
+    "feasible": false,
+    "win_share_feasible": 0.0,
+    "win_share_thermal_only_feasible": 0.0
+   },
+   "Jet-fed gyroid (jetc)": {
+    "Tj": 139.3582101047205,
+    "spread": 4.342222542784681,
+    "dp_kPa": 3.0,
+    "scores": {
+     "Tjmax": 3.851343191622359,
+     "uniformity": 3.2631109828861278,
+     "dp": 3.8,
+     "boiling": 5.0,
+     "clogging": 2,
+     "manufacturing": 2,
+     "insulation": 3,
+     "cost": 2
+    },
+    "total": 3.188774861765072,
+    "win_share": 0.1302,
+    "win_share_thermal_only": 0.648,
+    "feasible": true,
+    "win_share_feasible": 0.3362,
+    "win_share_thermal_only_feasible": 1.0
+   },
+   "A + E (pins)": {
+    "Tj": 149.43223948751373,
+    "spread": 8.728124089362923,
+    "dp_kPa": 3.0,
+    "scores": {
+     "Tjmax": 3.0454208409989016,
+     "uniformity": 1.5087503642548308,
+     "dp": 3.8,
+     "boiling": 5.0,
+     "clogging": 2,
+     "manufacturing": 4,
+     "insulation": 3,
+     "cost": 4
+    },
+    "total": 3.378395709673927,
+    "win_share": 0.4214,
+    "win_share_thermal_only": 0.0,
+    "feasible": true,
+    "win_share_feasible": 0.6638,
+    "win_share_thermal_only_feasible": 0.0
+   }
+  }
+ },
+ "notes": "T_j = T_Cu,max + 3.6 K; spread from die-mean temperatures",
+ "total_dp_estimate": {
+  "cases_3.33": {
+   "jetc": {
+    "A_in_mm2": 7.35821522,
+    "A_out_mm2": 15.992807599999999,
+    "u_in": 1.8856474817815945,
+    "u_out": 0.8675774977746872,
+    "dp_static_kPa": 0.9104344999999885,
+    "dyn_kPa": 1.1124017677613889,
+    "dp_total_kPa": 2.0228362677613774,
+    "dp_manifold_kPa": [
+     2.321552549280115,
+     3.0271115739201777
+    ]
+   },
+   "pins": {
+    "A_in_mm2": 59.1709718,
+    "A_out_mm2": 101.99877,
+    "u_in": 0.4689799602040675,
+    "u_out": 0.27206210427831634,
+    "dp_static_kPa": 1.3475099999999947,
+    "dyn_kPa": 0.05791223092131815,
+    "dp_total_kPa": 1.405422230921313,
+    "dp_manifold_kPa": [
+     1.4347972692231792,
+     1.4784409038347714
+    ]
+   }
+  },
+  "K_in": 0.5,
+  "jetc_lead_at_3kPa_K_c16": {
+   "static": 7.968838922317801,
+   "total": 0.7297716211056553
+  },
+  "jetc_lead_at_3kPa_K_c24": {
+   "static": 9.913835633148153,
+   "total": 2.2586597015315704
+  }
+ }
+}

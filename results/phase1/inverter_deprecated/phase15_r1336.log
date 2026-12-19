@@ -1,0 +1,9 @@
+checks vs bulletin: {'psat_25C_MPa': 0.0736, 'bulletin_psat_MPa': 0.0737, 'rho_l_25C': 1364.68, 'bulletin_rho_l': 1370.0, 'hfg_nbp_kJ': 164.5656, 'bulletin_hfg_kJ': 166.0, 'mu_l_fit_25C_cP': 0.3865, 'bulletin_mu_l_cP': 0.3873}
+R245fa 65 C, A pins                CF 3 mm Tsat  65.0 C  p 5.32 bar  h_tp  17644  h_b  46184  CHF margin 1.43  0.67 L/min  dp   2.2 kPa  Tj(FD) 113.5 C
+R245fa 65 C, re-optimised pins     CF 3 mm Tsat  65.0 C  p 5.32 bar  h_tp  15217  h_b  49762  CHF margin 1.79  0.67 L/min  dp   6.4 kPa  Tj(FD) 112.1 C
+R1336mzz(Z) at DOE limit, A pins   CF 3 mm Tsat  63.8 C  p 2.74 bar  h_tp  12490  h_b  36678  CHF margin 1.17  0.72 L/min  dp   4.4 kPa  Tj(FD) 117.1 C
+R1336mzz(Z) at DOE limit, re-opt.  CF 3 mm Tsat  63.8 C  p 2.74 bar  h_tp  10878  h_b  39314  CHF margin 1.43  0.72 L/min  dp  12.4 kPa  Tj(FD) 115.5 C
+R245fa 65 C, A pins                DBC     Tsat  65.0 C  p 5.32 bar  h_tp  19456  h_b  49316  CHF margin 1.24  0.67 L/min  dp   2.2 kPa  Tj(FD) 121.3 C
+R245fa 65 C, re-optimised pins     DBC     Tsat  65.0 C  p 5.32 bar  h_tp  16868  h_b  53378  CHF margin 1.53  0.67 L/min  dp   6.4 kPa  Tj(FD) 119.8 C
+R1336mzz(Z) at DOE limit, A pins   DBC     Tsat  63.8 C  p 2.74 bar  h_tp  13545  h_b  38714  CHF margin 1.03  0.72 L/min  dp   4.4 kPa  Tj(FD) 125.3 C
+R1336mzz(Z) at DOE limit, re-opt.  DBC     Tsat  63.8 C  p 2.74 bar  h_tp  11814  h_b  41705  CHF margin 1.27  0.72 L/min  dp  12.4 kPa  Tj(FD) 123.6 C

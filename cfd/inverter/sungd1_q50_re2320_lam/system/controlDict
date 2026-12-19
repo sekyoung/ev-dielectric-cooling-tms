@@ -1,0 +1,13 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application chtMultiRegionSimpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 500;
+deltaT 1; writeControl timeStep; writeInterval 400; purgeWrite 1; writeFormat binary; writePrecision 8; timeFormat general;
+runTimeModifiable true;
+functions {
+  outletFlux { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; region fluid; regionType patch; name outlet; operation weightedSum; weightField phi; fields (T); writeControl timeStep; writeInterval 50; log true; }
+  outletPhi { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; region fluid; regionType patch; name outlet; operation sum; fields (phi); writeControl timeStep; writeInterval 50; log true; }
+  inletP { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; region fluid; regionType patch; name inlet; operation areaAverage; fields (p); writeControl timeStep; writeInterval 50; log true; }
+  outletP { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; region fluid; regionType patch; name outlet; operation areaAverage; fields (p); writeControl timeStep; writeInterval 50; log true; }
+  heaterT { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; region solid; regionType patch; name heater; operation areaAverage; fields (T); writeControl timeStep; writeInterval 50; log true; }
+  heaterA { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; region solid; regionType patch; name heater; operation areaIntegrate; fields (T); writeControl timeStep; writeInterval 50; log true; }
+  tcPlaneT { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; region solid; regionType sampledSurface; name tcPlane; operation areaAverage; fields (T); sampledSurfaceDict { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0 0.00508); normal (0 0 1); } interpolate true; } writeControl timeStep; writeInterval 50; log true; }
+}

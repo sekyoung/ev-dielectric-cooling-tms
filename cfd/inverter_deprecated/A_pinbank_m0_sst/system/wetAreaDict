@@ -1,0 +1,3 @@
+FoamFile { version 2.0; format ascii; class dictionary; object wetAreaDict; }
+type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; names ("pin.*" baseArr);
+operation areaIntegrate; fields (T); writeFields false; log true;

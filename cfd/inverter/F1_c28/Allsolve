@@ -1,0 +1,8 @@
+#!/bin/bash
+# solve-only on the existing mesh (11-10: mesh made by ./run_podman.sh mesh, checkMesh OK)
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+NP=${NP:-16}
+decomposePar -allRegions -force > log.decomposePar 2>&1
+mpirun -np $NP --use-hwthread-cpus chtMultiRegionSimpleFoam -parallel > log.cht 2>&1
+echo DONE

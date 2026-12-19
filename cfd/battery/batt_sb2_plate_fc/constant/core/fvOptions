@@ -1,0 +1,3 @@
+FoamFile { version 2.0; format ascii; class dictionary; object fvOptions; }
+coreHeat { type scalarSemiImplicitSource; selectionMode all; volumeMode absolute;
+  sources { h (178.252 0); } }

@@ -1,0 +1,108 @@
+{
+ "dp_max": 11114.626877561503,
+ "allowance_without_v5": 111114.6268775615,
+ "weights": {
+  "dp": 0.25,
+  "tight": 0.25,
+  "cold": 0.15,
+  "mass": 0.2,
+  "integ": 0.15
+ },
+ "qual_why": {
+  "tight": "A: FKM seat 'bubble tight'; B: 'zero leakage', cracking defined at 5 cc/min; C: Viton soft seat EN 12266-1 rate A only 'providing a differential pressure exists' (drive-mode reverse dp is only 0.3-0.9 kPa)",
+  "integ": "A, B: female NPT inline, any orientation, adapters to the 32 mm tube; C: wafer between two DN40 flanges (adds flanges and bolts, one size up from the 32 mm line)"
+ },
+ "cand": {
+  "A": {
+   "name": "Bonomi S250-1-1/4\" (inline spring disc, 316, FKM)",
+   "kv": 31.003460207612463,
+   "mass": 0.281232,
+   "t_min": -20.0,
+   "crack": 3447.5,
+   "tight": 4,
+   "integ": 4,
+   "dp120": 4384.529877993049,
+   "hx_allow_NO": 106730.09699956846,
+   "hx_allow_NC": 87286.15747922503,
+   "gates": {
+    "soft_seat_tight": true,
+    "dp_120": true,
+    "cold_soak": false
+   },
+   "feasible": false,
+   "scores": {
+    "dp": 3.8307920325351867,
+    "tight": 4,
+    "cold": 2.333333333333333,
+    "mass": 4.625024,
+    "integ": 4
+   },
+   "total": 3.8327028081337966
+  },
+  "B": {
+   "name": "Circle Seal 264A1-10PP (200 series poppet, Al, fluorosilicone)",
+   "kv": 20.069204152249135,
+   "mass": 0.7257600000000001,
+   "t_min": -62.0,
+   "crack": 6895.0,
+   "tight": 5,
+   "integ": 4,
+   "dp120": 10463.646666262988,
+   "hx_allow_NO": 100650.98021129852,
+   "hx_allow_NC": 81207.0406909551,
+   "gates": {
+    "soft_seat_tight": true,
+    "dp_120": true,
+    "cold_soak": true
+   },
+   "feasible": true,
+   "scores": {
+    "dp": 2.20969422232987,
+    "tight": 5,
+    "cold": 5.0,
+    "mass": 4.03232,
+    "integ": 4
+   },
+   "total": 3.9588875555824674
+  },
+  "C": {
+   "name": "Spirax Sarco DCV4 DN40 (wafer disc, CF3M, Viton seat)",
+   "kv": 26.0,
+   "mass": 2.3499999999999996,
+   "t_min": -25.0,
+   "crack": 2800.0,
+   "tight": 4,
+   "integ": 2,
+   "dp120": 6234.4288328911725,
+   "hx_allow_NO": 104880.19804467032,
+   "hx_allow_NC": 85436.2585243269,
+   "gates": {
+    "soft_seat_tight": true,
+    "dp_120": true,
+    "cold_soak": false
+   },
+   "feasible": false,
+   "scores": {
+    "dp": 3.337485644562354,
+    "tight": 4,
+    "cold": 3.0,
+    "mass": 1.8666666666666671,
+    "integ": 2
+   },
+   "total": 2.957704744473922
+  }
+ },
+ "dirichlet": {
+  "N": 5000,
+  "wins": {
+   "A": 0.334,
+   "B": 0.666,
+   "C": 0.0
+  },
+  "wins_feasible": {
+   "A": 0.0,
+   "B": 1.0,
+   "C": 0.0
+  }
+ }
+}

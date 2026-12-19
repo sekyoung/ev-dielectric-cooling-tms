@@ -1,0 +1,5 @@
+FoamFile { version 2.0; format ascii; class dictionary; object stackSecF; }
+type surfaces; libs (sampling); region fluid; writeControl writeTime; surfaceFormat vtk;
+formatOptions { vtk { format ascii; legacy true; precision 7; } }
+fields (T); interpolationScheme cell;
+surfaces { sec { type cuttingPlane; point (0 7.797007e-05 0); normal (0 1 0); interpolate false; } }

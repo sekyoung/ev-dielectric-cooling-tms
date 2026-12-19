@@ -1,0 +1,8 @@
+as_modelled  h=  4573 hb= 18431 T_b=108.2 T_s= 95.0 Pr/Pr_s=1.53 dp= 2588 Tj_dbc=155.3 Tj_cf3=144.8
+base         h=  4769 hb= 18994 T_b=107.2 T_s=107.2 Pr/Pr_s=1.81 dp= 2524 Tj_dbc=154.0 Tj_cf3=143.5
+sieder_tate  h=  4405 hb= 17939 T_b=109.2 T_s= 95.9 Pr/Pr_s=1.32 dp= 2583 Tj_dbc=156.4 Tj_cf3=145.9
+none         h=  4113 hb= 17066 T_b=111.1 T_s= 97.7 Pr/Pr_s=1.00 dp= 2752 Tj_dbc=158.7 Tj_cf3=148.1
+ranking check (lumped): {'A': '132.8 -> 135.7', 'C1': '156.8 -> 166.0', 'C2': '150.8 -> 158.8'}
+part1 {'Re_pin_max': 94.126, 'Re_channel_Dh': 731.496, 'Dh_channel_mm': 10.2, 'nu_cSt': 3.797, 'T_ref': 69.999, 'nu_ratio_AC110_over_WEG': 3.316, 'osman_jet_Re': (1400, 6250), 'lee_kim_Re_ch': (35, 172)}
+part2a {'T_in': 65.0, 'T_out': 71.6658, 'Pr_in': 57.5878, 'Pr_out': 50.4089, 'h_change_in_to_out': 0.0063}
+reproduction check (should be ~0): {'hb_vs_phase1': 0.0001, 'Tj_dbc_vs_report': np.float64(-0.0058), 'Tj_cf3_vs_report': np.float64(-0.0057)}

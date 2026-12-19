@@ -1,0 +1,53 @@
+# References of report/phase1/inverter/inverter_report.typ (Hayagriva format, rendered by Typst's bibliography, IEEE style).
+# Keys shared with report/phase2/total_design/total_design_refs.yml are copied with the same keys. Papers in refs/ are named in 'note'.
+# Only cited entries are printed. Started 2026-11-26 with the benchmark against production inverters.
+
+moreno2022jep:
+  type: article
+  title: "Electric-Drive Vehicle Power Electronics Thermal Management: Current Status, Challenges, and Future Directions"
+  author: ["Moreno, Gilberto", "Narumanchi, Sreekant", "Feng, Xuhui", "Anschel, Paul", "Myers, Steve", "Keller, Phil"]
+  date: 2022-03
+  page-range: "011004"
+  serial-number:
+    doi: "10.1115/1.4049815"
+  parent:
+    type: periodical
+    title: Journal of Electronic Packaging
+    volume: 144
+    issue: 1
+  note: "Fig. 3 (R'' breakdown per IGBT: 2012 LEAF, 2014 Accord, 2015 BMW i3), Fig. 6 (pumping power), Eq. 1; refs/Moreno_2022_JEP_EDV-power-electronics-thermal-management-review.pdf"
+
+moreno2025:
+  type: article
+  title: Dielectric Fluid Cooling of Power Electronics Modules
+  author: ["Moreno, Gilberto", "Narumanchi, Sreekant"]
+  date: 2025
+  parent:
+    type: periodical
+    title: IEEE Electronics Packaging Society, Thermal and Mechanical Technical Committee article
+  url: https://eps.ieee.org
+  note: "Fig. 6 (R'' vs pumping power in AC-110; BMW i3 and Cree WAB400M12BM3 on Wieland CP3009 in WEG); refs/Moreno_2025_IEEE-EPS_dielectric-fluid-cooling-power-modules-driveline-fluids.pdf"
+
+infineon_hpd_sic:
+  type: report
+  title: "FS03MR12A6MA1B HybridPACK Drive module with CoolSiC automotive MOSFET, datasheet rev. 1.00"
+  author: Infineon Technologies AG
+  organization: Infineon Technologies AG
+  date: 2021-03-23
+  url: https://www.infineon.com/assets/row/public/documents/10/49/infineon-fs03mr12a6ma1b-datasheet-en.pdf
+  note: "Table 2 (Δp 64 mbar at 10 L/min WEG 50/50, 60 °C), Table 4 (R_thJF 0.100 / 0.108 K/W per MOSFET); refs/datasheets/Infineon_FS03MR12A6MA1B_HPD-SiC_datasheet.pdf"
+
+eepower_hpd_sic:
+  type: web
+  title: Infineon Releases a SiC Six-Pack Power Module for EV Traction Inverters
+  author: EE Power
+  url: https://eepower.com/new-industry-products/infineon-sic-six-pack-power-module-for-ev-traction-inverters/
+  note: "8 chips per switch in the 400 A version (trade press); web, not in refs/"
+
+doe2017:
+  type: report
+  title: Electrical and Electronics Technical Team Roadmap
+  author: U.S. DRIVE
+  organization: U.S. Department of Energy
+  date: 2017-10
+  note: "App. A (comparison basis: 100 kW, Δp ≤ 2 psi, ≤ 10 L/min, 1 mm particles); refs/USDRIVE_2017_EETT-Roadmap.pdf"

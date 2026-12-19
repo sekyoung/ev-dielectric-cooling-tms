@@ -1,0 +1,4 @@
+FoamFile { version 2.0; format ascii; class dictionary; object stackLineF; }
+type sets; libs (sampling); region fluid; writeControl writeTime; setFormat raw; fields (T);
+interpolationScheme cell;
+sets { prof { type uniform; axis z; start (0.02317709 5.214735e-05 -0.0029999); end (0.02317709 5.214735e-05 0.0059999); nPoints 1400; } }

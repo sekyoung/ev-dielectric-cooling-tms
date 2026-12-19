@@ -1,0 +1,6 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions (
+  { name fluidCells; type cellSet; action new; source zoneToCell; zones (solid); }
+  { name fluidCells; type cellSet; action invert; }
+  { name fluid; type cellZoneSet; action new; source setToCellZone; set fluidCells; }
+);

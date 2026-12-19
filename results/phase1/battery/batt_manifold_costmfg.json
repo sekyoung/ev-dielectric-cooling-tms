@@ -1,0 +1,210 @@
+{
+ "designs": {
+  "D1": {
+   "f_min": 0.9478529911797444,
+   "f_wc": 0.9109987910145887,
+   "dp": 864.5073405861231,
+   "V_headers_L": 5.247000000000001,
+   "extra_pipe_m": 0.0,
+   "V_pipe_L": 0.0,
+   "V_total_L": 5.247000000000001,
+   "coolant_kg": 4.255777516647083,
+   "al_main_kg": 0.8164800000000006,
+   "tol_scan_mm": [
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05
+   ],
+   "yield_scan": [
+    1.0,
+    1.0,
+    0.97,
+    0.5,
+    0.05
+   ],
+   "f_min_p5_scan": [
+    0.9321752018700936,
+    0.9163801706305268,
+    0.9002025240242612,
+    0.8846964146960448,
+    0.8693661870343493
+   ],
+   "tol95_mm": 0.030425531914893618,
+   "deposit_allow_mm": 0.03312151928394508,
+   "assembly": 1.0
+  },
+  "D2": {
+   "f_min": 0.9365348183235643,
+   "f_wc": 0.9000662381656683,
+   "dp": 891.9834554505085,
+   "V_headers_L": 4.807,
+   "extra_pipe_m": 0.8,
+   "V_pipe_L": 0.1608495438637974,
+   "V_total_L": 4.967849543863798,
+   "coolant_kg": 4.029361996352394,
+   "al_main_kg": 0.6868799999999998,
+   "tol_scan_mm": [
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05
+   ],
+   "yield_scan": [
+    1.0,
+    1.0,
+    0.77,
+    0.19,
+    0.01
+   ],
+   "f_min_p5_scan": [
+    0.9206967265206382,
+    0.9046818249810081,
+    0.8899944902346593,
+    0.8750238207885925,
+    0.8593921441789527
+   ],
+   "tol95_mm": 0.022173913043478263,
+   "deposit_allow_mm": 0.026838121486998663,
+   "assembly": 0.7
+  }
+ },
+ "criteria": [
+  {
+   "name": "uniformity, new (f_min)",
+   "weight": 0.15,
+   "key": "f_min",
+   "higher_is_better": true
+  },
+  {
+   "name": "endurance (allowed slot deposit)",
+   "weight": 0.25,
+   "key": "deposit_allow_mm",
+   "higher_is_better": true
+  },
+  {
+   "name": "battery dp / pump power",
+   "weight": 0.1,
+   "key": "dp",
+   "higher_is_better": false
+  },
+  {
+   "name": "cost: coolant inventory",
+   "weight": 0.1,
+   "key": "V_total_L",
+   "higher_is_better": false
+  },
+  {
+   "name": "cost: main-header aluminium (extra Z hose counted under assembly)",
+   "weight": 0.1,
+   "key": "al_main_kg",
+   "higher_is_better": false
+  },
+  {
+   "name": "manufacturing: slot tolerance at 95 % yield",
+   "weight": 0.15,
+   "key": "tol95_mm",
+   "higher_is_better": true
+  },
+  {
+   "name": "assembly (ports, parts)",
+   "weight": 0.15,
+   "key": "assembly",
+   "higher_is_better": true
+  }
+ ],
+ "score": {
+  "D1": 0.9788067924720155,
+  "D2": 0.8620206212736131
+ },
+ "winner": "D1",
+ "sensitivity": [
+  {
+   "criterion": "uniformity, new (f_min)",
+   "factor": 0.5,
+   "winner": "D1",
+   "margin": 0.12528714297647725
+  },
+  {
+   "criterion": "uniformity, new (f_min)",
+   "factor": 1.5,
+   "winner": "D1",
+   "margin": 0.10947138152889602
+  },
+  {
+   "criterion": "endurance (allowed slot deposit)",
+   "factor": 0.5,
+   "winner": "D1",
+   "margin": 0.10636885068673141
+  },
+  {
+   "criterion": "endurance (allowed slot deposit)",
+   "factor": 1.5,
+   "winner": "D1",
+   "margin": 0.12488853159636859
+  },
+  {
+   "criterion": "battery dp / pump power",
+   "factor": 0.5,
+   "winner": "D1",
+   "margin": 0.12131158069901415
+  },
+  {
+   "criterion": "battery dp / pump power",
+   "factor": 1.5,
+   "winner": "D1",
+   "margin": 0.1126917530788012
+  },
+  {
+   "criterion": "cost: coolant inventory",
+   "factor": 0.5,
+   "winner": "D1",
+   "margin": 0.12573291265882813
+  },
+  {
+   "criterion": "cost: coolant inventory",
+   "factor": 1.5,
+   "winner": "D1",
+   "margin": 0.10869150035325514
+  },
+  {
+   "criterion": "cost: main-header aluminium (extra Z hose counted under assembly)",
+   "factor": 0.5,
+   "winner": "D1",
+   "margin": 0.13128703066832648
+  },
+  {
+   "criterion": "cost: main-header aluminium (extra Z hose counted under assembly)",
+   "factor": 1.5,
+   "winner": "D1",
+   "margin": 0.10366634596370883
+  },
+  {
+   "criterion": "manufacturing: slot tolerance at 95 % yield",
+   "factor": 0.5,
+   "winner": "D1",
+   "margin": 0.10426555909429303
+  },
+  {
+   "criterion": "manufacturing: slot tolerance at 95 % yield",
+   "factor": 1.5,
+   "winner": "D1",
+   "margin": 0.1275597211484496
+  },
+  {
+   "criterion": "assembly (ports, parts)",
+   "factor": 0.5,
+   "winner": "D1",
+   "margin": 0.10193099589016463
+  },
+  {
+   "criterion": "assembly (ports, parts)",
+   "factor": 1.5,
+   "winner": "D1",
+   "margin": 0.1295685313473509
+  }
+ ],
+ "winner_kept": 1.0
+}

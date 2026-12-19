@@ -1,0 +1,11 @@
+#!/bin/bash
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+set -e
+NP=${NP:-6}
+blockMesh > log.blockMesh 2>&1
+rm -rf 0 processor* && cp -r 0.orig 0
+mapFields coarse -consistent -sourceTime latestTime > log.mapFields 2>&1
+decomposePar -force > log.decomposePar 2>&1
+mpirun -np $NP --use-hwthread-cpus pimpleFoam -parallel > log.flow 2>&1
+bash ./Allsolve

@@ -1,0 +1,64 @@
+{
+ "batt_CPA_f919": {
+  "kind": "CPA",
+  "plate": true,
+  "FF": 0.919,
+  "iterations": 3000.0,
+  "cells": 278640,
+  "bulk_rise": 4.793718000000013,
+  "energy_err": -0.0004970806334650968,
+  "surface_max": 6.291146000000026,
+  "core_max": 9.380569000000037,
+  "core_spread": 4.917981999999995,
+  "dp": 67.95900000000256,
+  "Tmax_change_last10pct": 0.0005560000000173204
+ },
+ "batt_cP2": {
+  "kind": "P2",
+  "plate": false,
+  "FF": 0.919,
+  "iterations": 4000.0,
+  "cells": 187500,
+  "bulk_rise": 4.785580000000039,
+  "energy_err": -0.007797605281069764,
+  "surface_max": 4.904591000000039,
+  "core_max": 7.258892000000003,
+  "core_spread": 4.685193999999967,
+  "dp": 7.9320000000006985,
+  "Tmax_change_last10pct": 1.7000000013922545e-05
+ },
+ "batt_cP4": {
+  "kind": "P4",
+  "plate": false,
+  "FF": 0.919,
+  "iterations": 4000.0,
+  "cells": 212500,
+  "bulk_rise": 4.757481000000041,
+  "energy_err": -0.013623428251716141,
+  "surface_max": 5.139409999999998,
+  "core_max": 7.618338000000051,
+  "core_spread": 4.40085700000003,
+  "dp": 1.0059999999939464,
+  "Tmax_change_last10pct": 2.99999999811007e-05
+ },
+ "batt_cR4": {
+  "kind": "R4",
+  "plate": false,
+  "FF": 0.919,
+  "iterations": 4000.0,
+  "cells": 1062500,
+  "bulk_rise": 4.732164000000012,
+  "energy_err": -0.018872473809176005,
+  "surface_max": 4.750265000000013,
+  "core_max": 7.251198000000045,
+  "core_spread": 4.570268999999996,
+  "dp": 12.02499999999418,
+  "Tmax_change_last10pct": 7.799999997359919e-05
+ },
+ "estimate_P2_1D": {
+  "bulk_rise": 4.794247007616973,
+  "surface_max": 4.999376007616973,
+  "core_max": 8.183465358062746,
+  "note": "face CFD (even split) scaled to FF + 1-D core, k_z 0.6"
+ }
+}

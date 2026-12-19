@@ -1,0 +1,6 @@
+#!/bin/bash
+# solve-only restart on the existing decomposed mesh (11-10: p_rgh PCG after a GAMG coarsest-level FPE)
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+mpirun -np ${NP:-16} --use-hwthread-cpus chtMultiRegionSimpleFoam -parallel > log.cht 2>&1
+echo DONE

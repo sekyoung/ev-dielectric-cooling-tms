@@ -1,0 +1,5 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+dimensions [0 0 0 1 0 0 0]; internalField uniform 303.15;
+boundaryField { ".*" { type zeroGradient; } #includeEtc "caseDicts/setConstraintTypes"
+  "canA_to_.*" { type compressible::turbulentTemperatureCoupledBaffleMixed; Tnbr T; kappaMethod solidThermo; value uniform 303.15; }
+   }

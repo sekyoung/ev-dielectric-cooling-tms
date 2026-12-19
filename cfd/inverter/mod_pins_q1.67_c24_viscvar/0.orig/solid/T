@@ -1,0 +1,8 @@
+FoamFile { version 2.0; format ascii; class volScalarField; object T; }
+dimensions [0 0 0 1 0 0 0]; internalField uniform 368.15;
+boundaryField { ".*" { type zeroGradient; } #includeEtc "caseDicts/setConstraintTypes"
+  heater1 { type externalWallHeatFluxTemperature; mode flux; q uniform 4.52e+06; kappaMethod solidThermo; value uniform 368.15; }
+  heater2 { type externalWallHeatFluxTemperature; mode flux; q uniform 4.52e+06; kappaMethod solidThermo; value uniform 368.15; }
+  heater3 { type externalWallHeatFluxTemperature; mode flux; q uniform 4.52e+06; kappaMethod solidThermo; value uniform 368.15; }
+  heater4 { type externalWallHeatFluxTemperature; mode flux; q uniform 4.52e+06; kappaMethod solidThermo; value uniform 368.15; }
+  solid_to_fluid { type compressible::turbulentTemperatureCoupledBaffleMixed; Tnbr T; kappaMethod solidThermo; value uniform 368.15; } }

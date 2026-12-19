@@ -1,0 +1,225 @@
+{
+ "T_req": 99.6618416979865,
+ "T_low": 53.59570530135647,
+ "weights": {
+  "radiator": 0.25,
+  "t_margin": 0.15,
+  "mass": 0.15,
+  "dp": 0.1,
+  "failsafe": 0.15,
+  "control": 0.1,
+  "compat": 0.1
+ },
+ "qual_why": {
+  "failsafe": "A: no electrics, but a failed element sits in the bypass position (assumed); B: fail-safe position selectable -> 'through the radiator'; C: no holding current -> stays where it was on power loss",
+  "control": "A: fixed set point, no override; B: on/off with position feedback; C: proportional with OBD II diagnosis",
+  "compat": "A: metal body, Viton seals listed (FKM is the AC-110 basis); B, C: plastic body, seal material not stated"
+ },
+ "cand": {
+  "A": {
+   "name": "AMOT model E 1/2\" EF, element 150",
+   "kv": 4.0,
+   "mass": 7.5,
+   "t_max": 104.0,
+   "crack": 60.0,
+   "full": 71.0,
+   "failsafe": 2,
+   "control": 1,
+   "compat": 4,
+   "points": {
+    "peak_25": {
+     "T_mot_out": 78.55526358414842,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "peak_40": {
+     "T_mot_out": 91.94320311610207,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "cont_25": {
+     "T_mot_out": 53.59570530135647,
+     "open": 0.0,
+     "above_rating": false
+    },
+    "cont_40": {
+     "T_mot_out": 99.6618416979865,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "p150_25": {
+     "T_mot_out": 90.92544534806785,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "p150_40": {
+     "T_mot_out": 99.00812784948745,
+     "open": 1.0,
+     "above_rating": false
+    }
+   },
+   "n_points_above_rating": 0,
+   "extra_comp_W": 1029.564924904971,
+   "dp_cold10": 4573.357429675904,
+   "dp_warm": 321.08887901756333,
+   "cold_flow": 7.2388088258147905,
+   "gates": {
+    "temperature": true,
+    "radiator_full_open": false,
+    "failsafe_radiator": false
+   },
+   "feasible": false,
+   "scores": {
+    "radiator": 1.0,
+    "t_margin": 2.4338158302013495,
+    "mass": 1.25,
+    "dp": 3.1706570281296385,
+    "failsafe": 2,
+    "control": 1,
+    "compat": 4
+   },
+   "total": 1.9196380773431663
+  },
+  "B": {
+   "name": "Rheinmetall 3-way switching valve, position feedback (High Flow CSV)",
+   "kv": 3.3541019662496847,
+   "mass": 0.5,
+   "t_max": 140.0,
+   "crack": null,
+   "full": null,
+   "failsafe": 5,
+   "control": 3,
+   "compat": 2,
+   "points": {
+    "peak_25": {
+     "T_mot_out": 78.55526358414842,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "peak_40": {
+     "T_mot_out": 91.94320311610207,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "cont_25": {
+     "T_mot_out": 53.59570530135647,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "cont_40": {
+     "T_mot_out": 99.6618416979865,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "p150_25": {
+     "T_mot_out": 90.92544534806785,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "p150_40": {
+     "T_mot_out": 99.00812784948745,
+     "open": 1.0,
+     "above_rating": false
+    }
+   },
+   "n_points_above_rating": 0,
+   "extra_comp_W": 0.0,
+   "dp_cold10": 6504.330566650176,
+   "dp_warm": 456.6597390472013,
+   "cold_flow": 7.202769310927595,
+   "gates": {
+    "temperature": true,
+    "radiator_full_open": true,
+    "failsafe_radiator": true
+   },
+   "feasible": true,
+   "scores": {
+    "radiator": 5.0,
+    "t_margin": 5.0,
+    "mass": 4.75,
+    "dp": 2.3982677733399296,
+    "failsafe": 5,
+    "control": 3,
+    "compat": 2
+   },
+   "total": 4.202326777333993
+  },
+  "C": {
+   "name": "Rheinmetall proportional coolant valve (V1 part)",
+   "kv": 6.08511063404532,
+   "mass": 0.5,
+   "t_max": 90.0,
+   "crack": null,
+   "full": null,
+   "failsafe": 2,
+   "control": 5,
+   "compat": 2,
+   "points": {
+    "peak_25": {
+     "T_mot_out": 78.55526358414842,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "peak_40": {
+     "T_mot_out": 91.94320311610207,
+     "open": 1.0,
+     "above_rating": true
+    },
+    "cont_25": {
+     "T_mot_out": 53.59570530135647,
+     "open": 1.0,
+     "above_rating": false
+    },
+    "cont_40": {
+     "T_mot_out": 99.6618416979865,
+     "open": 1.0,
+     "above_rating": true
+    },
+    "p150_25": {
+     "T_mot_out": 90.92544534806785,
+     "open": 1.0,
+     "above_rating": true
+    },
+    "p150_40": {
+     "T_mot_out": 99.00812784948745,
+     "open": 1.0,
+     "above_rating": true
+    }
+   },
+   "n_points_above_rating": 4,
+   "extra_comp_W": 0.0,
+   "dp_cold10": 1976.1420992426747,
+   "dp_warm": 138.74210821746567,
+   "cold_flow": 7.288352342784688,
+   "gates": {
+    "temperature": false,
+    "radiator_full_open": true,
+    "failsafe_radiator": false
+   },
+   "feasible": false,
+   "scores": {
+    "radiator": 5.0,
+    "t_margin": 1.0338158302013496,
+    "mass": 4.75,
+    "dp": 4.20954316030293,
+    "failsafe": 2,
+    "control": 5,
+    "compat": 2
+   },
+   "total": 3.5385266905604955
+  }
+ },
+ "dirichlet": {
+  "N": 5000,
+  "wins": {
+   "A": 0.0102,
+   "B": 0.6994,
+   "C": 0.2904
+  },
+  "wins_feasible": {
+   "A": 0.0,
+   "B": 1.0,
+   "C": 0.0
+  }
+ }
+}

@@ -1,0 +1,24 @@
+\begin{abstract}
+We design dielectric-fluid cooling for the silicon carbide (SiC) switches of an electric-vehicle traction inverter and extend it to an
+integrated thermal management system for the traction drive. We compared coolers for the switches
+and selected a jet-fed gyroid lattice (\code{jetc}) on a ceramic-free copper package. At the 10~L/min inverter flow cap of the U.S. Department of Energy (DOE)
+all three feasible designs keep more than 70~K margin to the 150~$^\circ$C junction limit.
+The weighted matrix ranks a machined pin-fin design first on judged manufacturing and cost scores; we keep the lattice for
+its development potential, not for a thermal lead.
+
+In the main design one loop of the hydrocarbon coolant AmpCool AC-110 cools the immersed battery, the inverter and an
+oil-sprayed motor, with a radiator, a 12~kW-class chiller on a separate refrigerant loop and a motor-branch boost pump.
+Component values come from models fitted to public data of the selected parts; where no such data exist (chiller oil side, strainer, compressor efficiency) the assumption is stated. Full-width computational fluid dynamics (CFD) showed that a single
+inlet slot per battery gap jets through at 4.8\,C fast charge, so each gap is fed through a restrictor, a chamber and five
+exits, which holds the nominal hottest core at 64.8~$^\circ$C (65.4~$^\circ$C in the weakest gap) on the 71.3~kW constant-resistance bound.
+
+With the default models all six drive cases (55, 100 and 150~kW at 25 and 40~$^\circ$C ambient) hold the
+30~$^\circ$C battery inlet. At the 100~kW, 40~$^\circ$C sizing point the junction temperature is 76.6~$^\circ$C, the
+auxiliary power (compressor and pumps) 3.70~kW and the chiller margin 7.7~\%. With the full battery heat, 150~kW at 40~$^\circ$C is a
+time-limited event, not a steady state. Two separate loops would need 1.40~kW at the sizing point, but they fail the steady 150~kW bound at
+40~$^\circ$C (default models), run the inverter 13--35~K hotter at 40~$^\circ$C and add one hydraulic part and 4.2~kg.
+
+All results are computed, not measured. With every model set pessimistic at once, the 100~kW, 40~$^\circ$C case
+exceeds the 52~$^\circ$C cell-core limit by 1.7~K; we keep the design because a steady 100~kW is
+already a conservative reading of a peak rating. Full-system manufacturing and original-equipment-manufacturer cost remain open.
+\end{abstract}

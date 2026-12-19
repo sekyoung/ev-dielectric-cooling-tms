@@ -1,0 +1,11 @@
+#!/bin/bash
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+set -e
+blockMesh > log.blockMesh 2>&1
+decomposePar -force > log.decomposePar 2>&1
+mpirun -np 16 --use-hwthread-cpus snappyHexMesh -parallel -overwrite > log.snappyHexMesh 2>&1
+mpirun -np 16 --use-hwthread-cpus checkMesh -parallel > log.checkMesh 2>&1 || true
+for p in processor*; do rm -rf $p/0; cp -r 0.orig $p/0; done
+mpirun -np 16 --use-hwthread-cpus simpleFoam -parallel > log.simpleFoam 2>&1
+echo DONE

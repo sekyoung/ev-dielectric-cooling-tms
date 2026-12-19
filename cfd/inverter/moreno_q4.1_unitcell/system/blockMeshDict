@@ -1,0 +1,47 @@
+FoamFile { version 2.0; format ascii; class dictionary; object blockMeshDict; }
+convertToMeters 1;
+vertices (
+  (0 0 -0.002)
+  (0.000875 0 -0.002)
+  (0.005 0 -0.002)
+  (0 0.005 -0.002)
+  (0.000875 0.005 -0.002)
+  (0.005 0.005 -0.002)
+  (0 0 0)
+  (0.000875 0 0)
+  (0.005 0 0)
+  (0 0.005 0)
+  (0.000875 0.005 0)
+  (0.005 0.005 0)
+  (0 0 0.004)
+  (0.000875 0 0.004)
+  (0.005 0 0.004)
+  (0 0.005 0.004)
+  (0.000875 0.005 0.004)
+  (0.005 0.005 0.004)
+  (0 0 0.005)
+  (0.000875 0 0.005)
+  (0.005 0 0.005)
+  (0 0.005 0.005)
+  (0.000875 0.005 0.005)
+  (0.005 0.005 0.005)
+);
+blocks (
+  hex (0 1 4 3 6 7 10 9) (10 200 10) simpleGrading (1 1 1)
+  hex (1 2 5 4 7 8 11 10) (41 200 10) simpleGrading (1 1 1)
+  hex (6 7 10 9 12 13 16 15) (10 200 40) simpleGrading (1 1 1)
+  hex (7 8 11 10 13 14 17 16) (41 200 40) simpleGrading (1 1 1)
+  hex (12 13 16 15 18 19 22 21) (10 200 10) simpleGrading (1 1 1)
+);
+boundary (
+  symX0 { type symmetry; faces ((0 6 9 3) (6 12 15 9) (12 18 21 15)); }
+  symY0 { type symmetry; faces ((0 1 7 6) (1 2 8 7) (6 7 13 12) (7 8 14 13) (12 13 19 18)); }
+  symY1 { type symmetry; faces ((3 9 10 4) (4 10 11 5) (9 15 16 10) (10 16 17 11) (15 21 22 16)); }
+  bottom { type wall; faces ((0 3 4 1) (1 4 5 2)); }
+  baseEnd { type wall; faces ((2 5 11 8)); }
+  outlet { type patch; faces ((8 11 17 14)); }
+  cover { type wall; faces ((13 14 17 16)); }
+  slotWall { type wall; faces ((13 16 22 19)); }
+  inlet { type patch; faces ((18 19 22 21)); }
+);
+mergePatchPairs ();

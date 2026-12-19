@@ -1,0 +1,12 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application simpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 2500; deltaT 1;
+writeControl timeStep; writeInterval 500; purgeWrite 2;
+writeFormat ascii; writePrecision 8; timeFormat general; runTimeModifiable true;
+functions {
+  p_inlet0 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name inlet0; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 10; log false; }
+  p_inlet1 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name inlet1; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 10; log false; }
+  p_inlet2 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name inlet2; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 10; log false; }
+  p_inlet3 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name inlet3; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 10; log false; }
+  p_inlet4 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name inlet4; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 10; log false; }
+  probes { type probes; libs (sampling); fields (U p); probeLocations ((0.0429 0.01 0.0009) (0.0429 0.063 0.0009) (0.0429 0.122 0.0009) (0.1029 0.01 0.0009) (0.1029 0.063 0.0009) (0.1029 0.122 0.0009)); writeControl timeStep; writeInterval 10; log false; }
+}

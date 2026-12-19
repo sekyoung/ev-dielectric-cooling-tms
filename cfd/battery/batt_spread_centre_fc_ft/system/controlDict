@@ -1,0 +1,9 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application pimpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 0.3; deltaT 5e-05;
+writeControl adjustableRunTime; writeInterval 0.05; purgeWrite 2;
+writeFormat ascii; writePrecision 8; timeFormat general; runTimeModifiable true;
+adjustTimeStep yes; maxCo 2.0; maxDeltaT 5e-4;
+functions {
+  p_inlet0 { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name inlet0; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 10; log false; }
+  probes { type probes; libs (sampling); fields (U p); probeLocations ((0.2145 0.01 0.0009) (0.2145 0.063 0.0009) (0.2145 0.122 0.0009) (0.2745 0.01 0.0009) (0.2745 0.063 0.0009) (0.2745 0.122 0.0009)); writeControl timeStep; writeInterval 10; log false; }
+}

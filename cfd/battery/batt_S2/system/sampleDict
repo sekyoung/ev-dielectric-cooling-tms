@@ -1,0 +1,8 @@
+FoamFile { version 2.0; format ascii; class dictionary; object sampleDict; }
+application chtMultiRegionSimpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 2500; deltaT 1;
+writeControl timeStep; writeInterval 500; writeFormat binary; writePrecision 8; timeFormat general;
+functions {
+  planes { type surfaces; libs (sampling); region fluid; surfaceFormat raw; fields (U T); interpolationScheme cellPoint;
+    surfaces { zmid { type cuttingPlane; point (0 0 0.00005); normal (0 0 1); interpolate true; } }
+  }
+}

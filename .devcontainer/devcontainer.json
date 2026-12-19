@@ -1,0 +1,19 @@
+{
+  "name": "thermoproject (Python 3.14 + OpenFOAM v2406 + TeX Live)",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "sudofoam",
+  "postCreateCommand": "python3.14 -m venv .venv && .venv/bin/pip install -q -r requirements.txt -r manual/requirements-notebooks.txt",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "myriad-dreamin.tinymist",
+        "james-yu.latex-workshop",
+        "tomoki1207.pdf",
+        "bierner.markdown-mermaid"
+      ],
+      "settings": { "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python" }
+    }
+  }
+}

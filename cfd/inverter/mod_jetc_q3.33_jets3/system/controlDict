@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application chtMultiRegionSimpleFoam; startFrom latestTime; startTime 0; stopAt endTime;
+endTime 500; deltaT 1; writeControl timeStep; writeInterval 250; purgeWrite 1; writeFormat binary; writePrecision 8;
+timeFormat general; runTimeModifiable true;
+functions {
+  outletFlux { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region fluid; regionType patch; name outlet; operation weightedSum; weightField phi; fields (T); }
+  inletFlux { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region fluid; regionType patch; name inlet; operation weightedSum; weightField phi; fields (T); }
+  inletP { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region fluid; regionType patch; name inlet; operation areaAverage; fields (p); }
+  outletP { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region fluid; regionType patch; name outlet; operation areaAverage; fields (p); }
+  die1Tmax { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region solid; regionType patch; name heater1; operation max; fields (T); }
+  die1Tavg { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region solid; regionType patch; name heater1; operation areaAverage; fields (T); }
+  die2Tmax { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region solid; regionType patch; name heater2; operation max; fields (T); }
+  die2Tavg { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region solid; regionType patch; name heater2; operation areaAverage; fields (T); }
+}

@@ -1,0 +1,23 @@
+cont_25   M0: ok aux 120 W (pumps 32) Tj 50 mot 54 dTbat 4.8 V 10 dp 41 kPa 3308 rpm | S: FAIL aux 92 W (pumps 45) Tj 50 mot 51 dTbat 4.8 V 10 dp 81 kPa 3463 rpm | P: OVER RELIEF aux 338 W (pumps 236) Tj 45 mot 48 dTbat 8.0 V 24 dp 223 kPa 8422 rpm | M1: ok aux 108 W (pumps 40) Tj 50 mot 54 dTbat 9.6 V 13 dp 44 kPa 3319 rpm
+          S fails: motor_dp
+          P fails: p_relief
+cont_40   M0: ok aux 1358 W (pumps 70) Tj 48 mot 51 dTbat 2.7 V 18 dp 84 kPa 3475 rpm | S: FAIL aux 910 W (pumps 44) Tj 50 mot 51 dTbat 4.8 V 10 dp 78 kPa 3452 rpm | P: OVER RELIEF aux 2027 W (pumps 236) Tj 45 mot 48 dTbat 8.0 V 24 dp 224 kPa 8425 rpm | M1: ok aux 462 W (pumps 40) Tj 59 mot 62 dTbat 9.6 V 13 dp 45 kPa 3323 rpm
+          S fails: motor_dp
+          P fails: p_relief
+peak_25   M0: ok aux 785 W (pumps 48) Tj 75 mot 80 dTbat 9.4 V 14 dp 55 kPa 3363 rpm | S: FAIL aux 333 W (pumps 43) Tj 80 mot 78 dTbat 13.7 V 10 dp 77 kPa 3449 rpm | P: OVER RELIEF aux 1329 W (pumps 480) Tj 65 mot 69 dTbat 9.1 V 33 dp 355 kPa 11767 rpm | M1: none
+          S fails: bat_out
+          P fails: p_relief
+peak_40   M0: ok aux 3025 W (pumps 70) Tj 73 mot 77 dTbat 7.6 V 18 dp 85 kPa 3477 rpm | S: FAIL aux 1573 W (pumps 43) Tj 80 mot 78 dTbat 13.7 V 10 dp 75 kPa 3439 rpm | P: OVER RELIEF aux 4802 W (pumps 487) Tj 65 mot 69 dTbat 9.1 V 33 dp 361 kPa 11791 rpm | M1: none
+          S fails: bat_out
+          P fails: p_relief
+p150_25   M0: ok aux 873 W (pumps 57) Tj 100 mot 91 dTbat 3.0 V 16 dp 67 kPa 3410 rpm | S: ok aux 413 W (pumps 43) Tj 102 mot 85 dTbat 4.8 V 10 dp 77 kPa 3449 rpm | P: OVER RELIEF aux 1180 W (pumps 233) Tj 96 mot 87 dTbat 8.0 V 24 dp 220 kPa 8408 rpm | M1: ok aux 267 W (pumps 43) Tj 110 mot 97 dTbat 9.6 V 14 dp 47 kPa 3331 rpm
+          P fails: p_relief
+p150_40   M0: ok aux 3140 W (pumps 71) Tj 100 mot 89 dTbat 2.7 V 18 dp 89 kPa 3492 rpm | S: ok aux 1772 W (pumps 43) Tj 102 mot 85 dTbat 4.8 V 10 dp 75 kPa 3440 rpm | P: OVER RELIEF aux 4250 W (pumps 234) Tj 96 mot 87 dTbat 8.0 V 24 dp 221 kPa 8412 rpm | M1: ok aux 873 W (pumps 47) Tj 122 mot 100 dTbat 9.6 V 14 dp 51 kPa 3347 rpm
+          P fails: p_relief
+turbo_25  M0: ok aux 827 W (pumps 134) Tj 88 mot 91 dTbat 2.4 V 20 dp 131 kPa 6806 rpm | S: FAIL aux 982 W (pumps 201) Tj 88 mot 58 dTbat 2.4 V 20 dp 237 kPa 7217 rpm | P: OVER RELIEF aux 1684 W (pumps 525) Tj 85 mot 87 dTbat 8.0 V 34 dp 381 kPa 12182 rpm | M1: ok aux 465 W (pumps 123) Tj 94 mot 86 dTbat 4.8 V 20 dp 112 kPa 6735 rpm
+          S fails: p_relief, motor_dp
+          P fails: p_relief
+turbo_40  M0: ok aux 2795 W (pumps 164) Tj 87 mot 90 dTbat 2.1 V 23 dp 164 kPa 6933 rpm | S: FAIL aux 3613 W (pumps 201) Tj 88 mot 58 dTbat 2.4 V 20 dp 237 kPa 7214 rpm | P: OVER RELIEF aux 5629 W (pumps 534) Tj 85 mot 87 dTbat 8.0 V 34 dp 388 kPa 12211 rpm | M1: ok aux 1350 W (pumps 121) Tj 102 mot 92 dTbat 4.8 V 20 dp 109 kPa 6721 rpm
+          S fails: p_relief, motor_dp
+          P fails: p_relief
+-> results/phase2/total_design/flowpath_model.json

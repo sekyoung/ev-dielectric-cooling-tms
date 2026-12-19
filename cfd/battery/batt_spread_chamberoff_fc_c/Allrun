@@ -1,0 +1,12 @@
+#!/bin/bash
+source /usr/lib/openfoam/openfoam2406/etc/bashrc
+cd "$(dirname "$0")"
+set -e
+NP=${NP:-6}
+blockMesh > log.blockMesh 2>&1
+rm -rf 0 processor* && cp -r 0.orig 0
+checkMesh > log.checkMesh 2>&1 || true
+decomposePar -force > log.decomposePar 2>&1
+mpirun -np $NP --use-hwthread-cpus potentialFoam -initialiseUBCs -parallel > log.potential 2>&1
+mpirun -np $NP --use-hwthread-cpus simpleFoam -parallel > log.flow 2>&1
+bash ./Allsolve

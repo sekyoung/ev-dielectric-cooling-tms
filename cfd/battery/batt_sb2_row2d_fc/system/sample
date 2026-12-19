@@ -1,0 +1,5 @@
+FoamFile { version 2.0; format ascii; class dictionary; object sample; }
+type sets; libs (sampling); interpolationScheme cell; setFormat raw; fields (U p);
+sets ( gapsMid { type midPoint; axis x; start (0 0.068 0.0005); end (1.122 0.068 0.0005); }
+       supplyMid { type midPoint; axis x; start (0 0.0025 0.0005); end (1.122 0.0025 0.0005); }
+       returnMid { type midPoint; axis x; start (0 0.1335 0.0005); end (1.122 0.1335 0.0005); } );

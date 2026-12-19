@@ -1,0 +1,6140 @@
+{
+ "nodes": {
+  "calc/cfdpaths.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/cfdpaths.py"
+  },
+  "calc/fluids.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/fluids.py"
+  },
+  "refs/datasheets/AmpCool_AC-1XX_TDS_2026-06.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/AmpCool_AC-1XX_TDS_2026-06.pdf"
+  },
+  "calc/phase1/battery/batt_inlet_search.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "calc/phase1/battery/batt_manifold.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "calc/phase1/battery/batt_manifold_sb2.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "calc/phase1/battery/gap_spread_model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "results/phase1/battery/batt_inlet_search.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "results/phase1/battery/cfd_batt.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "results/phase1/battery/batt_manifold.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/batt_manifold_ageing.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "results/phase1/battery/batt_manifold_ageing.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/batt_manifold_costmfg.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "results/phase1/battery/batt_manifold_costmfg.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/batt_manifold_holes.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "results/phase1/battery/cfd_batt_spread.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "results/phase1/battery/batt_manifold_holes.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "results/phase1/battery/batt_manifold_sb2.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/batt_manifold_val2d.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "results/phase1/battery/batt_manifold_val2d.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/batt_p150.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "calc/phase1/battery/cfd_batt_sb2_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "calc/phase2/total_design/loop_model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/total_design"
+  },
+  "calc/phase2/total_design/p150_duration_model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/total_design"
+  },
+  "results/phase2/total_design/loop_model.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/total_design"
+  },
+  "results/phase1/battery/batt_p150.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/batt_return_collector.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "results/phase1/battery/batt_return_collector.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/batt_sameop_score.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "results/phase1/battery/cfd_batt_sameop.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "results/phase1/battery/batt_sameop_score.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/batt_surface_score.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "results/phase1/battery/batt_surface_score.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/benchmark_battery.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "calc/phase1/total_design_deprecated/phase2_loop.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/total_design_deprecated"
+  },
+  "results/phase1/battery/cfd_batt_sb2.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "results/phase1/battery/benchmark_battery.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/cfd_batt_plate_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "results/phase1/battery/cfd_batt_plate.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/battery/cfd_batt_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "calc/phase1/battery/cfd_batt_sameop_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "calc/phase1/battery/cfd_batt_spread_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "calc/phase1/battery/fastcharge_cells.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/battery"
+  },
+  "results/phase1/battery/fastcharge_cells.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "results/phase1/battery/gap_spread_model.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/battery"
+  },
+  "calc/phase1/cooling/radiator_catalogue.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/cooling"
+  },
+  "results/phase1/cooling/radiator_catalogue.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/cooling"
+  },
+  "refs/datasheets/Hydac_OK-ELD_E5805-3-08-16.html": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/Hydac_OK-ELD_E5805-3-08-16.html"
+  },
+  "calc/phase1/inverter/ae_gap_check.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter"
+  },
+  "calc/phase1/inverter_deprecated/fd_conduction.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/phase1_fd.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter/cfd_module.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter"
+  },
+  "results/phase1/inverter/ae_gap_check.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter"
+  },
+  "results/phase1/inverter_deprecated/phase1.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter/benchmark_inverter.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter"
+  },
+  "results/phase1/inverter/benchmark_inverter.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter"
+  },
+  "calc/phase1/inverter/cfd_F_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter"
+  },
+  "calc/phase1/inverter_deprecated/cht_check.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter/cfd_repro_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter"
+  },
+  "results/phase1/inverter_deprecated/cht_check.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter/cfd_F.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter"
+  },
+  "calc/phase1/inverter/cfd_finalists_matrix.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter"
+  },
+  "results/phase1/inverter/cfd_finalists.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter"
+  },
+  "calc/phase1/inverter/cfd_leekim_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter"
+  },
+  "results/phase1/inverter/cfd_leekim.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter"
+  },
+  "calc/phase1/inverter/cfd_module_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter"
+  },
+  "results/phase1/inverter/cfd_repro.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter"
+  },
+  "calc/phase1/inverter/cfd_sung_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter"
+  },
+  "results/phase1/inverter/cfd_sung.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter"
+  },
+  "calc/phase1/inverter/cfd_you_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter"
+  },
+  "results/phase1/inverter/cfd_you.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter"
+  },
+  "calc/phase1/inverter/inv_basis_check.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter"
+  },
+  "results/phase1/total_design_deprecated/phase2_loop.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/total_design_deprecated"
+  },
+  "results/phase1/inverter/inv_basis_check.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter"
+  },
+  "calc/phase1/inverter_deprecated/cfd_C1_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/osman_thesis_check.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/cfd_C1.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/cfd_E3_post.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/e2_hybrid_chf.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/e3_e4_slots.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/e5_height.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/cfd_E3.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/cfd_compare.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/correlations.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/cfd_regime.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/cfd_A_pinbank_m0.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/regime_cfd.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/cfd_A_pinbank_m0_sst.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/stack.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/phase15_twophase.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/e2_hybrid_chf.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/e3_e4_slots.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/e5_height.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/e6_lanes.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/e6_lanes.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/elliptic_check.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/elliptic_check.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/estimates_tbd.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/estimates_tbd.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/fd_correct.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/run_phase1.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/final_matrix.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/phase15_twophase.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/final_matrix.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/osman_thesis_check.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/cfd_A_pinbank_m1.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "refs/Osman_2021_GaTech-MS-thesis_jet-impingement-enhanced-surfaces-SiC.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Osman_2021_GaTech-MS-thesis_jet-impingement-enhanced-surfaces-SiC.pdf"
+  },
+  "calc/phase1/inverter_deprecated/osman_unitcell_check.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/osman_unitcell_check.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/phase15_dp.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/phase15_r1336.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/phase15_dp.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/phase15_r1336.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "refs/datasheets/Chemours_2018_Opteon-SF33_TDS.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/Chemours_2018_Opteon-SF33_TDS.pdf"
+  },
+  "refs/datasheets/3M_Novec649_TDS_de.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/3M_Novec649_TDS_de.pdf"
+  },
+  "calc/phase1/inverter_deprecated/pr1_checks.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/pr1_checks.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/pr1_qa_checks.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/pr1_qa_checks.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/regime_check.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/regime_check.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/sens_AE_fd.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/sens_AE_fd.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "calc/phase1/inverter_deprecated/tpms_check.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/tpms_check.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "refs/Kemerli-Moreno_2025_JHMT_TPMS-gyroid-lattice-AC110-dielectric-cooling.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Kemerli-Moreno_2025_JHMT_TPMS-gyroid-lattice-AC110-dielectric-cooling.pdf"
+  },
+  "calc/phase1/inverter_deprecated/wavy_check.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/inverter_deprecated"
+  },
+  "results/phase1/inverter_deprecated/wavy_check.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/inverter_deprecated"
+  },
+  "refs/Chamanroy-Khoshvaght_2019_IJTS_wavy-miniature-heat-sink-wavy-pin-fins.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Chamanroy-Khoshvaght_2019_IJTS_wavy-miniature-heat-sink-wavy-pin-fins.pdf"
+  },
+  "calc/phase1/motor/motor_jacket_check.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/motor"
+  },
+  "results/phase1/motor/motor_jacket_check.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/motor"
+  },
+  "calc/phase1/small_parts/small_parts.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/small_parts"
+  },
+  "refs/datasheets/HYDAC_LF_InlineFilter_E12-E15.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/HYDAC_LF_InlineFilter_E12-E15.pdf"
+  },
+  "refs/datasheets/Rheinmetall_CoolantValves_page.html": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/Rheinmetall_CoolantValves_page.html"
+  },
+  "refs/datasheets/CircleSeal_CheckValves_Catalog.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/CircleSeal_CheckValves_Catalog.pdf"
+  },
+  "calc/phase1/small_parts/v3_selection.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/small_parts"
+  },
+  "results/phase1/small_parts/v3_selection.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/small_parts"
+  },
+  "refs/datasheets/AMOT_ModelE_ThermostaticValve_0820rev16.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/AMOT_ModelE_ThermostaticValve_0820rev16.pdf"
+  },
+  "refs/datasheets/Rheinmetall_ProportionalCoolantValve_page_de.html": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/Rheinmetall_ProportionalCoolantValve_page_de.html"
+  },
+  "calc/phase1/small_parts/v5_selection.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/small_parts"
+  },
+  "results/phase1/small_parts/v5_selection.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/small_parts"
+  },
+  "refs/datasheets/Bonomi_S250_InlineSpringCheck.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/Bonomi_S250_InlineSpringCheck.pdf"
+  },
+  "refs/datasheets/SpiraxSarco_DCV4_DiscCheck_TI-P134-04.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/SpiraxSarco_DCV4_DiscCheck_TI-P134-04.pdf"
+  },
+  "calc/phase1/total_design_deprecated/fc_cooling_options.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/total_design_deprecated"
+  },
+  "results/phase1/total_design_deprecated/fc_hx_sizing.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/total_design_deprecated"
+  },
+  "results/phase1/total_design_deprecated/fc_cooling_options.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/total_design_deprecated"
+  },
+  "calc/phase1/total_design_deprecated/fc_hx_sizing.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/total_design_deprecated"
+  },
+  "refs/Martin_1996_CEP_chevron-plate-HX.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Martin_1996_CEP_chevron-plate-HX.pdf"
+  },
+  "refs/datasheets/SWEP_B427_datasheet.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/SWEP_B427_datasheet.pdf"
+  },
+  "calc/phase1/total_design_deprecated/power_chain.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/total_design_deprecated"
+  },
+  "results/phase1/total_design_deprecated/separate_baseline.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/total_design_deprecated"
+  },
+  "results/phase1/total_design_deprecated/power_chain.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/total_design_deprecated"
+  },
+  "calc/phase1/total_design_deprecated/review_checks.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/total_design_deprecated"
+  },
+  "results/phase1/total_design_deprecated/review_checks.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/total_design_deprecated"
+  },
+  "calc/phase1/total_design_deprecated/separate_baseline.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/total_design_deprecated"
+  },
+  "calc/phase1/total_design_deprecated/turbo_duration.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase1/total_design_deprecated"
+  },
+  "results/phase1/total_design_deprecated/turbo_duration.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase1/total_design_deprecated"
+  },
+  "refs/datasheets/BorgWarner_HVH250_ProductSheet.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/BorgWarner_HVH250_ProductSheet.pdf"
+  },
+  "calc/phase2/component_remodel/component_models.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/component_remodel"
+  },
+  "results/phase2/component_remodel/component_models.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/component_remodel"
+  },
+  "results/phase2/component_remodel/concentric200_chart.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/component_remodel"
+  },
+  "report/phase1/motor/photos/hvh250_map.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/motor"
+  },
+  "refs/datasheets/Remy_HVH250_090_115_Specs_2010.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/Remy_HVH250_090_115_Specs_2010.pdf"
+  },
+  "refs/datasheets/Batemo_CellExplorer_BYD-Blade-2-0.html": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/Batemo_CellExplorer_BYD-Blade-2-0.html"
+  },
+  "refs/datasheets/Concentric_200Series_eOP_Datasheet.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/Concentric_200Series_eOP_Datasheet.pdf"
+  },
+  "refs/datasheets/Remy_HVH250-090-SOM_DataSheet.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/Remy_HVH250-090-SOM_DataSheet.pdf"
+  },
+  "calc/phase2/component_remodel/digitise_concentric200.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/component_remodel"
+  },
+  "calc/phase2/component_remodel/family_priors.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/component_remodel"
+  },
+  "results/phase2/component_remodel/family_priors.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/component_remodel"
+  },
+  "refs/Schumacher_2024_ApplSci_gerotor-eop-cold-start.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Schumacher_2024_ApplSci_gerotor-eop-cold-start.pdf"
+  },
+  "refs/datasheets/EMP_OP80_QuickStartGuide.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/datasheets/EMP_OP80_QuickStartGuide.pdf"
+  },
+  "calc/phase2/component_remodel/model_conservatism.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/component_remodel"
+  },
+  "calc/phase2/total_design/reliability_model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/total_design"
+  },
+  "results/phase2/component_remodel/model_conservatism.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/component_remodel"
+  },
+  "calc/phase2/component_remodel/model_summary.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/component_remodel"
+  },
+  "results/phase2/component_remodel/model_summary.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/component_remodel"
+  },
+  "calc/phase2/total_design/coldstart_model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/total_design"
+  },
+  "results/phase2/total_design/coldstart_model.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/total_design"
+  },
+  "calc/phase2/total_design/flowpath_model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/total_design"
+  },
+  "results/phase2/total_design/flowpath_model.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/total_design"
+  },
+  "calc/phase2/total_design/inverter_manifold_model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/total_design"
+  },
+  "results/phase2/total_design/inverter_manifold_model.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/total_design"
+  },
+  "calc/phase2/total_design/open_items_model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/total_design"
+  },
+  "results/phase2/total_design/open_items_model.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/total_design"
+  },
+  "results/phase2/total_design/p150_duration_model.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/total_design"
+  },
+  "results/phase2/total_design/reliability_model.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/total_design"
+  },
+  "calc/phase2/total_design/sensitivities_model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/total_design"
+  },
+  "results/phase2/total_design/sensitivities_model.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/total_design"
+  },
+  "calc/phase2/total_design/separate_model.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/phase2/total_design"
+  },
+  "results/phase2/total_design/separate_model.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/total_design"
+  },
+  "calc/projpaths.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "calc/projpaths.py"
+  },
+  "tools/autostop.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/autostop.py"
+  },
+  "tools/build_notes.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/build_notes.py"
+  },
+  "tools/check_pdf_layout.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/check_pdf_layout.py"
+  },
+  "tools/check_report_numbers.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/check_report_numbers.py"
+  },
+  "tools/crop_paper_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/crop_paper_figs.py"
+  },
+  "tools/make_project_map.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/make_project_map.py"
+  },
+  "tools/make_release.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/make_release.py"
+  },
+  "tools/make_summary.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/make_summary.py"
+  },
+  "refs/Osman_2024_JEP_SiC-modular-manifold-embedded-heat-sink.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Osman_2024_JEP_SiC-modular-manifold-embedded-heat-sink.pdf"
+  },
+  "refs/Lee-Kim_2024_IJHMT_manifold-microchannel-pin-fins.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Lee-Kim_2024_IJHMT_manifold-microchannel-pin-fins.pdf"
+  },
+  "refs/Waye_2014_NREL_jet-impingement-microfinned-inverter.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Waye_2014_NREL_jet-impingement-microfinned-inverter.pdf"
+  },
+  "refs/Moreno_2025_IEEE-EPS_dielectric-fluid-cooling-power-modules-driveline-fluids.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Moreno_2025_IEEE-EPS_dielectric-fluid-cooling-power-modules-driveline-fluids.pdf"
+  },
+  "refs/Sung-Mudawar_2008_IJHMT_single-phase-hybrid-microchannel-microjet.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Sung-Mudawar_2008_IJHMT_single-phase-hybrid-microchannel-microjet.pdf"
+  },
+  "refs/Sung-Mudawar_2008_IJHMT_low-temp-hybrid-microchannel-microjet-1ph-2ph.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Sung-Mudawar_2008_IJHMT_low-temp-hybrid-microchannel-microjet-1ph-2ph.pdf"
+  },
+  "refs/Roe_2022_JPS_immersion-cooling-li-ion-batteries-review.pdf": {
+   "kind": "source",
+   "exists": true,
+   "area": "refs/Roe_2022_JPS_immersion-cooling-li-ion-batteries-review.pdf"
+  },
+  "tools/make_tikz_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/make_tikz_figs.py"
+  },
+  "figs/phase1/total_design_deprecated/fig20_loop_pid.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/total_design_deprecated"
+  },
+  "figs/phase1/total_design_deprecated/fig21_integrated_vs_separate.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/total_design_deprecated"
+  },
+  "figs/phase1/total_design_deprecated/fig22_i3_separate.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/total_design_deprecated"
+  },
+  "tools/md2tex_ko.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/md2tex_ko.py"
+  },
+  "tools/md2typ.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/md2typ.py"
+  },
+  "tools/phase1/battery/cfd_case_batt.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "tools/phase1/battery/cfd_case_batt_cell.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "tools/phase1/battery/cfd_case_batt_plate.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "tools/phase1/battery/cfd_case_batt_ripple.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "tools/phase1/battery/cfd_case_batt_row2d.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "tools/phase1/battery/cfd_case_batt_sb2.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "tools/phase1/battery/cfd_case_batt_spread.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "tools/phase1/battery/make_batt_benchmark_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "figs/phase1/battery/fig26_battery_benchmark.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/battery"
+  },
+  "tools/phase1/battery/make_batt_cfd_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "report/phase1/battery/figs/batt_sameop_compare.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "tools/phase1/battery/make_batt_final_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "report/phase1/battery/figs/batt_final_thermal.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "tools/phase1/battery/make_batt_sb2_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "report/phase1/battery/figs/batt_sb2_final_thermal.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "report/phase1/battery/figs/batt_sb2_sameop_gap_fc.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "report/phase1/battery/figs/batt_sb2_sameop_plate_fc.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "report/phase1/battery/figs/batt_sb2_p150_thermal.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "report/phase1/battery/figs/batt_sb2_row2d.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "tools/phase1/battery/make_cfd_setup_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "figs/phase1/battery/fig19_cfd_setup.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/battery"
+  },
+  "figs/phase1/battery/fig19_cfd_setup_v.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/battery"
+  },
+  "tools/phase1/battery/make_gap_spread_cfd_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "report/phase1/battery/gap_spread_cfd.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "tools/phase1/battery/make_gap_spread_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "report/phase1/battery/gap_spread.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "tools/phase1/battery/make_inlet_redesign_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "report/phase1/battery/inlet_redesign.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "report/phase1/battery/figs/batt_inlet_compare.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "tools/phase1/battery/make_manifold_diagram.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "report/phase1/battery/figs/manifold_UZ.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "tools/phase1/battery/make_ripple_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "figs/phase1/battery/fig18_ripple.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/battery"
+  },
+  "figs/phase1/battery/fig18_ripple_v.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/battery"
+  },
+  "tools/phase1/battery/make_row_geometry_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "report/phase1/battery/figs/row_geometry.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "tools/phase1/battery/make_sb2_row_geometry_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "report/phase1/battery/figs/sb2_row_geometry.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/battery"
+  },
+  "tools/phase1/battery/make_wavy_fin_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/battery"
+  },
+  "figs/phase1/battery/fig17_wavy_fin.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/battery"
+  },
+  "tools/phase1/cooling/make_chiller_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/cooling"
+  },
+  "report/phase1/cooling/ch1_duty.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/cooling"
+  },
+  "report/phase1/cooling/ch2_fc_time.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/cooling"
+  },
+  "report/phase1/cooling/ch4_fc_hx_v2.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/cooling"
+  },
+  "report/phase1/cooling/ch5_fc_options.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/cooling"
+  },
+  "report/phase1/cooling/ch6_fc_options_scores.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/cooling"
+  },
+  "report/phase1/cooling/ch7_fc_two_track.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/cooling"
+  },
+  "report/phase1/cooling/ch3_fc_budget.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/cooling"
+  },
+  "report/phase1/cooling/photos/fc_swep_b427.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/cooling"
+  },
+  "tools/phase1/inverter/cfd_case_F.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter/cfd_case_leekim.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter/cfd_case_module.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter/cfd_case_moreno.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter/cfd_case_osman.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter/cfd_case_sung.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter/cfd_case_you.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter/make_benchmark_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "figs/phase1/inverter/fig25_inverter_benchmark.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter"
+  },
+  "tools/phase1/inverter/make_case_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter/make_fig_gallery.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter/make_iso_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter/make_jetc_views_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "figs/phase1/inverter/fig23_jetc_views.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter"
+  },
+  "tools/phase1/inverter/make_pkgE_basis_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "figs/phase1/inverter/fig24_pkgE_basis.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter"
+  },
+  "tools/phase1/inverter/make_stack_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter"
+  },
+  "tools/phase1/inverter_deprecated/cfd_case_A.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/cfd_case_A_checks.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/cfd_case_A_cht.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/cfd_case_C1.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/cfd_case_E3.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_cfd_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "figs/phase1/inverter_deprecated/fig7_cfd_A.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_corr_sketches.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_e7_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "figs/phase1/inverter_deprecated/fig13_e7_design.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "figs/phase1/inverter_deprecated/fig1_basis.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter_deprecated"
+  },
+  "figs/phase1/inverter_deprecated/fig2_candidates.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter_deprecated"
+  },
+  "figs/phase1/inverter_deprecated/fig6_selected_design.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_final_matrix_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "figs/phase1/inverter_deprecated/fig12_final_matrix.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_gyroid_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "figs/phase1/inverter_deprecated/fig_gyroid.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_phase15_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "figs/phase1/inverter_deprecated/fig8_phase15_r1336.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_phase15b_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_process_numbers.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_results_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_sens_AE_table.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_tables.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_tables_1109.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "tools/phase1/inverter_deprecated/make_validation_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/inverter_deprecated"
+  },
+  "figs/phase1/inverter_deprecated/fig15_validation.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/inverter_deprecated"
+  },
+  "tools/phase1/small_parts/make_small_parts_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/small_parts"
+  },
+  "report/phase1/small_parts/sp1_layout.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/sp2_dp_curves.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/sp3_head.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/sp4_v3_elements.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/sp5_v3_candidates.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/sp6_v3_scores.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/sp7_v3_final.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/sp8_v5_candidates.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/sp9_v5_scores.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/sp10_v5_final.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/photos/v3_rheinmetall_3way_csv.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/photos/v5_circleseal_200.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/photos/v3_amot_model_e.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/photos/v3_rheinmetall_pcv.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/photos/v5_bonomi_s250.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "report/phase1/small_parts/photos/v5_spirax_dcv4.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/small_parts"
+  },
+  "tools/phase1/total_design_deprecated/make_phase2_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/total_design_deprecated"
+  },
+  "figs/phase1/total_design_deprecated/fig16_loop_split.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase1/total_design_deprecated"
+  },
+  "tools/phase1/total_design_deprecated/make_turbo_duration_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase1/total_design_deprecated"
+  },
+  "report/phase1/total_design_deprecated/td_turbo_duration.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/total_design_deprecated"
+  },
+  "tools/phase2/component_remodel/make_component_fit_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase2/component_remodel"
+  },
+  "report/phase2/component_remodel/cm_validation.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase2/component_remodel"
+  },
+  "tools/phase2/component_remodel/make_family_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase2/component_remodel"
+  },
+  "report/phase2/component_remodel/fp_family.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase2/component_remodel"
+  },
+  "tools/phase2/total_design/make_separate_pid_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase2/total_design"
+  },
+  "report/phase2/total_design/td_separate.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase2/total_design"
+  },
+  "tools/phase2/total_design/make_td_loop_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase2/total_design"
+  },
+  "report/phase2/total_design/td_loop.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase2/total_design"
+  },
+  "tools/phase2/total_design/make_td_pid_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/phase2/total_design"
+  },
+  "figs/phase2/total_design/fig27_td_loop_pid.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/phase2/total_design"
+  },
+  "tools/refs_index.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/refs_index.py"
+  },
+  "tools/team_brief/make_gyroid_point_fig.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/make_gyroid_point_fig.py"
+  },
+  "figs/team_brief/fig14_gyroid_point.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "figs/team_brief/fig14_gyroid_point.png"
+  },
+  "tools/team_brief/make_phase15_tables.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/make_phase15_tables.py"
+  },
+  "tools/team_brief/make_phase2_tables.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/make_phase2_tables.py"
+  },
+  "tools/team_brief/make_pr4_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/make_pr4_figs.py"
+  },
+  "report/team_brief/2026_11_30_PR4/figs/pr4_power_chain.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_11_30_PR4"
+  },
+  "report/team_brief/2026_11_30_PR4/figs/pr4_pump_head.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_11_30_PR4"
+  },
+  "report/team_brief/2026_11_30_PR4/figs/pr4_limits.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_11_30_PR4"
+  },
+  "tools/team_brief/make_pr5_diagrams.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/make_pr5_diagrams.py"
+  },
+  "tools/team_brief/make_pr5_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/make_pr5_figs.py"
+  },
+  "report/team_brief/2026_12_8_PR5/figs/pr5_s07_radiator_fit.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_8_PR5"
+  },
+  "report/team_brief/2026_12_8_PR5/figs/pr5_s07b_ac110_nu.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_8_PR5"
+  },
+  "report/team_brief/2026_12_8_PR5/figs/pr5_robust.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_8_PR5"
+  },
+  "report/team_brief/2026_12_8_PR5/figs/pr5_s12b_rjf.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_8_PR5"
+  },
+  "report/team_brief/2026_12_8_PR5/figs/pr5_s12c_cost.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_8_PR5"
+  },
+  "tools/team_brief/make_pr6_figs.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/make_pr6_figs.py"
+  },
+  "tools/team_brief/pr6_inlet_section.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/pr6_inlet_section.py"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s02_journey.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s03_fluid.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s04_matrix.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s05_battery.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s06_loop.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s07_sankey.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s08_tradeoff.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s09_evidence.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s10_materials.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "results/phase2/total_design/flowpath_model_dT15.json": {
+   "kind": "result",
+   "exists": true,
+   "area": "results/phase2/total_design"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s05_battery_full.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s04_matrix_full.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s08_tradeoff_full.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s09_evidence_full.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s10_materials_full.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "tools/team_brief/make_pr6_figs_ko.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/make_pr6_figs_ko.py"
+  },
+  "tools/team_brief/make_pr6_hero.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/make_pr6_hero.py"
+  },
+  "tools/team_brief/pr6_figs_ko_table.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/team_brief/pr6_figs_ko_table.py"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_title_hero.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s06_loop_temp.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s11_conclusion.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "report/team_brief/2026_12_16_PR6/figs/pr6_s11_conclusion_full.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/team_brief/2026_12_16_PR6"
+  },
+  "tools/yml2bib.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "tools/yml2bib.py"
+  },
+  "manual/build_manual.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "manual/build_manual.py"
+  },
+  "manual/check_notebook_code.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "manual/check_notebook_code.py"
+  },
+  "manual/notebooks/cfd_run.py": {
+   "kind": "script",
+   "exists": true,
+   "area": "manual/notebooks/cfd_run.py"
+  },
+  "report/final_report/sections/00_abstract.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/01_terminology.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/02_basis.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/03_architecture.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/03a_inverter.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/03b_battery.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/03c_components.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/04_heat_loads.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/05_loop_model.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/06_pressure_pumps.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/07_fast_charge.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/08_p150.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/09_power_chain.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/10_error.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/11_cold_start.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/12_materials.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/13_cost.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/14_separate_summary.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/15_conclusion.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/A_separate_loop.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/B_flow_paths.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/C_inverter_selection.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/phase1/inverter/figs/cfd_cases/mod_jetc_q3.33_iso.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/inverter"
+  },
+  "report/final_report/sections/D_inverter_cfd.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/phase1/inverter/figs/cfd_cases/mod_jetc_q3.33_die_xz.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/inverter"
+  },
+  "report/phase1/inverter/figs/cfd_cases/mod_pins_q3.33_die_xz.png": {
+   "kind": "figure",
+   "exists": true,
+   "area": "report/phase1/inverter"
+  },
+  "report/final_report/sections/E_battery_design.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/F_component_models.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/G_history_repro.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "report/final_report/sections/H_system_models.tex": {
+   "kind": "section",
+   "exists": true,
+   "area": "report/final_report/sections"
+  },
+  "manual/notebooks/01_component_models.ipynb": {
+   "kind": "notebook",
+   "exists": true,
+   "area": "manual/notebooks/01_component_models.ipynb"
+  },
+  "manual/notebooks/02_loop_model.ipynb": {
+   "kind": "notebook",
+   "exists": true,
+   "area": "manual/notebooks/02_loop_model.ipynb"
+  },
+  "manual/notebooks/03_checks_and_transients.ipynb": {
+   "kind": "notebook",
+   "exists": true,
+   "area": "manual/notebooks/03_checks_and_transients.ipynb"
+  },
+  "manual/notebooks/04_inverter_cfd.ipynb": {
+   "kind": "notebook",
+   "exists": true,
+   "area": "manual/notebooks/04_inverter_cfd.ipynb"
+  },
+  "manual/notebooks/05_battery.ipynb": {
+   "kind": "notebook",
+   "exists": true,
+   "area": "manual/notebooks/05_battery.ipynb"
+  }
+ },
+ "edges": [
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/battery/batt_manifold_val2d.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/battery/batt_p150.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/battery/cfd_batt_plate_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/battery/cfd_batt_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/battery/cfd_batt_sameop_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/battery/cfd_batt_sb2_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/battery/cfd_batt_spread_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter/cfd_F_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter/cfd_finalists_matrix.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter/cfd_leekim_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter/cfd_module_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter/cfd_repro_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter/cfd_sung_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter/cfd_you_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter_deprecated/cfd_C1_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter_deprecated/cfd_E3_post.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter_deprecated/cfd_regime.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/autostop.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/battery/cfd_case_batt_sb2.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/battery/cfd_case_batt_spread.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/battery/make_batt_cfd_figs.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/battery/make_batt_final_fig.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/battery/make_batt_sb2_figs.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/battery/make_ripple_fig.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/battery/make_wavy_fin_fig.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter/cfd_case_F.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter/cfd_case_leekim.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter/cfd_case_module.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter/cfd_case_moreno.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter/cfd_case_sung.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter/cfd_case_you.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter/make_case_figs.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter/make_iso_fig.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter/make_stack_fig.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter_deprecated/cfd_case_A_checks.py",
+   "imports"
+  ],
+  [
+   "calc/cfdpaths.py",
+   "tools/phase1/inverter_deprecated/cfd_case_E3.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/battery/batt_manifold.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/battery/batt_manifold_sb2.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/battery/batt_p150.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/battery/fastcharge_cells.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/battery/gap_spread_model.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/inverter/ae_gap_check.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/inverter_deprecated/estimates_tbd.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/inverter_deprecated/model.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/inverter_deprecated/regime_check.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/inverter_deprecated/wavy_check.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/motor/motor_jacket_check.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/small_parts/small_parts.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/total_design_deprecated/fc_hx_sizing.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/total_design_deprecated/power_chain.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/total_design_deprecated/review_checks.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase1/total_design_deprecated/turbo_duration.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase2/component_remodel/component_models.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase2/component_remodel/family_priors.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase2/component_remodel/model_conservatism.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase2/total_design/coldstart_model.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase2/total_design/inverter_manifold_model.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase2/total_design/open_items_model.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase2/total_design/p150_duration_model.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "calc/phase2/total_design/sensitivities_model.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/battery/cfd_case_batt.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/battery/cfd_case_batt_cell.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/battery/cfd_case_batt_plate.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/battery/cfd_case_batt_ripple.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/battery/cfd_case_batt_sb2.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/battery/cfd_case_batt_spread.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/inverter/cfd_case_F.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/inverter/cfd_case_module.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/inverter_deprecated/cfd_case_A.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/inverter_deprecated/cfd_case_A_cht.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/inverter_deprecated/cfd_case_C1.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/inverter_deprecated/make_process_numbers.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/team_brief/make_phase2_tables.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/team_brief/make_pr5_diagrams.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/team_brief/make_pr5_figs.py",
+   "imports"
+  ],
+  [
+   "calc/fluids.py",
+   "tools/team_brief/make_pr6_figs.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_inlet_search.py",
+   "calc/phase1/battery/batt_return_collector.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_inlet_search.py",
+   "results/phase1/battery/batt_inlet_search.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/batt_inlet_search.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/batt_manifold_ageing.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/batt_manifold_costmfg.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/batt_manifold_holes.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/batt_manifold_sb2.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/batt_manifold_val2d.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/batt_p150.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/batt_return_collector.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/cfd_batt_sb2_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/cfd_batt_spread_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase1/battery/gap_spread_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "calc/phase2/total_design/p150_duration_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "results/phase1/battery/batt_manifold.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "tools/phase1/battery/cfd_case_batt_row2d.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "tools/phase1/battery/cfd_case_batt_sb2.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold.py",
+   "tools/phase1/battery/make_batt_final_fig.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold_ageing.py",
+   "results/phase1/battery/batt_manifold_ageing.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold_costmfg.py",
+   "results/phase1/battery/batt_manifold_costmfg.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold_holes.py",
+   "results/phase1/battery/batt_manifold_holes.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold_sb2.py",
+   "calc/phase1/battery/batt_inlet_search.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold_sb2.py",
+   "calc/phase1/battery/batt_manifold_holes.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold_sb2.py",
+   "calc/phase1/battery/batt_p150.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold_sb2.py",
+   "calc/phase1/battery/cfd_batt_sb2_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold_sb2.py",
+   "calc/phase2/total_design/p150_duration_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold_sb2.py",
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/batt_manifold_val2d.py",
+   "results/phase1/battery/batt_manifold_val2d.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/batt_p150.py",
+   "results/phase1/battery/batt_p150.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/batt_return_collector.py",
+   "results/phase1/battery/batt_return_collector.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/batt_sameop_score.py",
+   "results/phase1/battery/batt_sameop_score.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/batt_surface_score.py",
+   "results/phase1/battery/batt_surface_score.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/benchmark_battery.py",
+   "results/phase1/battery/benchmark_battery.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/cfd_batt_plate_post.py",
+   "results/phase1/battery/cfd_batt_plate.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/cfd_batt_post.py",
+   "results/phase1/battery/cfd_batt.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/cfd_batt_sameop_post.py",
+   "results/phase1/battery/cfd_batt_sameop.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/cfd_batt_sb2_post.py",
+   "calc/phase1/battery/batt_p150.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/cfd_batt_sb2_post.py",
+   "results/phase1/battery/cfd_batt_sb2.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/cfd_batt_spread_post.py",
+   "results/phase1/battery/cfd_batt_spread.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/fastcharge_cells.py",
+   "results/phase1/battery/fastcharge_cells.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/gap_spread_model.py",
+   "calc/phase1/battery/batt_inlet_search.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/gap_spread_model.py",
+   "calc/phase1/battery/batt_return_collector.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/gap_spread_model.py",
+   "calc/phase1/battery/cfd_batt_spread_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/battery/gap_spread_model.py",
+   "manual/notebooks/05_battery.ipynb",
+   "walked through in"
+  ],
+  [
+   "calc/phase1/battery/gap_spread_model.py",
+   "results/phase1/battery/gap_spread_model.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/battery/gap_spread_model.py",
+   "tools/phase1/battery/make_gap_spread_fig.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/cooling/radiator_catalogue.py",
+   "results/phase1/cooling/radiator_catalogue.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter/ae_gap_check.py",
+   "results/phase1/inverter/ae_gap_check.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter/benchmark_inverter.py",
+   "results/phase1/inverter/benchmark_inverter.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter/cfd_F_post.py",
+   "results/phase1/inverter/cfd_F.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter/cfd_finalists_matrix.py",
+   "results/phase1/inverter/cfd_finalists.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter/cfd_leekim_post.py",
+   "results/phase1/inverter/cfd_leekim.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter/cfd_module_post.py",
+   "results/phase1/inverter/cfd_module.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter/cfd_repro_post.py",
+   "calc/phase1/inverter/cfd_F_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter/cfd_repro_post.py",
+   "results/phase1/inverter/cfd_repro.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter/cfd_sung_post.py",
+   "results/phase1/inverter/cfd_sung.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter/cfd_you_post.py",
+   "results/phase1/inverter/cfd_you.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter/inv_basis_check.py",
+   "results/phase1/inverter/inv_basis_check.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/cfd_C1_post.py",
+   "results/phase1/inverter_deprecated/cfd_C1.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/cfd_E3_post.py",
+   "results/phase1/inverter_deprecated/cfd_E3.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/cfd_compare.py",
+   "calc/phase1/inverter_deprecated/cfd_regime.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/cfd_compare.py",
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/cfd_regime.py",
+   "results/phase1/inverter_deprecated/regime_cfd.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "calc/phase1/inverter/cfd_F_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "calc/phase1/inverter_deprecated/cfd_C1_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "calc/phase1/inverter_deprecated/cfd_E3_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "results/phase1/inverter_deprecated/cht_check.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/cfd_compare.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/e3_e4_slots.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/e5_height.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/e6_lanes.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/phase15_dp.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/regime_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "calc/phase1/inverter_deprecated/wavy_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/correlations.py",
+   "tools/phase1/inverter_deprecated/make_process_numbers.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "calc/phase1/inverter_deprecated/cfd_E3_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "calc/phase1/inverter_deprecated/e3_e4_slots.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "calc/phase1/inverter_deprecated/e5_height.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "calc/phase1/inverter_deprecated/e6_lanes.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "calc/phase1/inverter_deprecated/estimates_tbd.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "results/phase1/inverter_deprecated/e2_hybrid_chf.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "tools/phase1/inverter_deprecated/make_e7_fig.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/e3_e4_slots.py",
+   "results/phase1/inverter_deprecated/e3_e4_slots.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/e5_height.py",
+   "results/phase1/inverter_deprecated/e5_height.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/e6_lanes.py",
+   "results/phase1/inverter_deprecated/e6_lanes.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "results/phase1/inverter_deprecated/elliptic_check.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "tools/phase1/inverter_deprecated/cfd_case_A.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/estimates_tbd.py",
+   "results/phase1/inverter_deprecated/estimates_tbd.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter/ae_gap_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter/cfd_F_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/cfd_C1_post.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/e3_e4_slots.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/e5_height.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/e6_lanes.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/estimates_tbd.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/fd_correct.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/final_matrix.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/osman_thesis_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/pr1_checks.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/pr1_qa_checks.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/regime_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/sens_AE_fd.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "calc/phase1/inverter_deprecated/tpms_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "tools/phase1/inverter_deprecated/make_process_numbers.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/fd_correct.py",
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/final_matrix.py",
+   "calc/phase1/inverter_deprecated/osman_thesis_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/final_matrix.py",
+   "results/phase1/inverter_deprecated/final_matrix.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter/ae_gap_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/e3_e4_slots.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/e5_height.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/e6_lanes.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/osman_thesis_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/osman_unitcell_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/phase15_dp.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/pr1_checks.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/regime_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/run_phase1.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "calc/phase1/inverter_deprecated/sens_AE_fd.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "tools/phase1/inverter/cfd_case_osman.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "tools/phase1/inverter_deprecated/make_process_numbers.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/model.py",
+   "tools/phase1/inverter_deprecated/make_validation_fig.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/osman_thesis_check.py",
+   "results/phase1/inverter_deprecated/osman_thesis_check.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/osman_unitcell_check.py",
+   "results/phase1/inverter_deprecated/osman_unitcell_check.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/phase15_dp.py",
+   "results/phase1/inverter_deprecated/phase15_dp.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "calc/phase1/inverter_deprecated/phase15_dp.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "results/phase1/inverter_deprecated/phase15_r1336.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "tools/phase1/inverter_deprecated/cfd_case_E3.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "calc/phase1/inverter_deprecated/phase15_dp.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "calc/phase1/inverter_deprecated/pr1_qa_checks.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "results/phase1/inverter_deprecated/phase15_twophase.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/pr1_checks.py",
+   "results/phase1/inverter_deprecated/pr1_checks.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/pr1_qa_checks.py",
+   "results/phase1/inverter_deprecated/pr1_qa_checks.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/regime_check.py",
+   "results/phase1/inverter_deprecated/regime_check.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/run_phase1.py",
+   "calc/phase1/inverter_deprecated/fd_correct.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/run_phase1.py",
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/run_phase1.py",
+   "calc/phase1/inverter_deprecated/pr1_qa_checks.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/run_phase1.py",
+   "calc/phase1/inverter_deprecated/sens_AE_fd.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/run_phase1.py",
+   "results/phase1/inverter_deprecated/phase1.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/run_phase1.py",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/sens_AE_fd.py",
+   "results/phase1/inverter_deprecated/sens_AE_fd.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "calc/phase1/inverter_deprecated/e2_hybrid_chf.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "calc/phase1/inverter_deprecated/e5_height.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "calc/phase1/inverter_deprecated/e6_lanes.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "calc/phase1/inverter_deprecated/model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "calc/phase1/inverter_deprecated/regime_check.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "calc/phase1/inverter_deprecated/run_phase1.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "tools/phase1/inverter/make_pkgE_basis_fig.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "tools/phase1/inverter_deprecated/make_figs.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "tools/phase1/inverter_deprecated/make_process_numbers.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/stack.py",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/tpms_check.py",
+   "results/phase1/inverter_deprecated/tpms_check.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/tpms_check.py",
+   "tools/phase1/inverter/cfd_case_F.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/tpms_check.py",
+   "tools/phase1/inverter/cfd_case_module.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/inverter_deprecated/wavy_check.py",
+   "results/phase1/inverter_deprecated/wavy_check.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/motor/motor_jacket_check.py",
+   "results/phase1/motor/motor_jacket_check.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "calc/phase1/small_parts/v3_selection.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "calc/phase1/small_parts/v5_selection.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "calc/phase1/total_design_deprecated/fc_hx_sizing.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "calc/phase1/total_design_deprecated/power_chain.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "calc/phase1/total_design_deprecated/separate_baseline.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "calc/phase2/total_design/coldstart_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "calc/phase2/total_design/flowpath_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "calc/phase2/total_design/loop_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "calc/phase2/total_design/separate_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/small_parts.py",
+   "tools/team_brief/make_pr4_figs.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/small_parts/v3_selection.py",
+   "results/phase1/small_parts/v3_selection.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/small_parts/v5_selection.py",
+   "results/phase1/small_parts/v5_selection.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/fc_cooling_options.py",
+   "results/phase1/total_design_deprecated/fc_cooling_options.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/fc_hx_sizing.py",
+   "results/phase1/total_design_deprecated/fc_hx_sizing.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase1/battery/benchmark_battery.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase1/cooling/radiator_catalogue.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase1/total_design_deprecated/separate_baseline.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase1/total_design_deprecated/turbo_duration.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase2/component_remodel/family_priors.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase2/component_remodel/model_conservatism.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase2/total_design/coldstart_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase2/total_design/flowpath_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase2/total_design/loop_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase2/total_design/p150_duration_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase2/total_design/reliability_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "calc/phase2/total_design/separate_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/power_chain.py",
+   "results/phase1/total_design_deprecated/power_chain.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/review_checks.py",
+   "results/phase1/total_design_deprecated/review_checks.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/separate_baseline.py",
+   "results/phase1/total_design_deprecated/separate_baseline.json",
+   "writes"
+  ],
+  [
+   "calc/phase1/total_design_deprecated/turbo_duration.py",
+   "results/phase1/total_design_deprecated/turbo_duration.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "calc/phase2/component_remodel/family_priors.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "calc/phase2/component_remodel/model_conservatism.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "calc/phase2/component_remodel/model_summary.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "calc/phase2/total_design/coldstart_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "calc/phase2/total_design/flowpath_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "calc/phase2/total_design/loop_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "calc/phase2/total_design/open_items_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "calc/phase2/total_design/reliability_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "calc/phase2/total_design/sensitivities_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "calc/phase2/total_design/separate_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "manual/notebooks/01_component_models.ipynb",
+   "walked through in"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "report/phase1/motor/photos/hvh250_map.png",
+   "draws"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "results/phase2/component_remodel/component_models.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "tools/phase2/component_remodel/make_component_fit_figs.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "tools/phase2/total_design/make_td_pid_fig.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/component_models.py",
+   "tools/team_brief/make_pr6_figs.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/digitise_concentric200.py",
+   "results/phase2/component_remodel/concentric200_chart.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/component_remodel/family_priors.py",
+   "results/phase2/component_remodel/family_priors.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/component_remodel/model_conservatism.py",
+   "calc/phase2/total_design/p150_duration_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/component_remodel/model_conservatism.py",
+   "results/phase2/component_remodel/model_conservatism.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/component_remodel/model_summary.py",
+   "results/phase2/component_remodel/model_summary.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/total_design/coldstart_model.py",
+   "results/phase2/total_design/coldstart_model.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/total_design/flowpath_model.py",
+   "results/phase2/total_design/flowpath_model.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/total_design/inverter_manifold_model.py",
+   "results/phase2/total_design/inverter_manifold_model.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "calc/phase1/battery/batt_p150.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "calc/phase2/component_remodel/family_priors.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "calc/phase2/component_remodel/model_conservatism.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "calc/phase2/total_design/coldstart_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "calc/phase2/total_design/flowpath_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "calc/phase2/total_design/open_items_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "calc/phase2/total_design/p150_duration_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "calc/phase2/total_design/reliability_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "calc/phase2/total_design/sensitivities_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "calc/phase2/total_design/separate_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "manual/notebooks/02_loop_model.ipynb",
+   "walked through in"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "results/phase2/total_design/loop_model.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "tools/phase2/component_remodel/make_component_fit_figs.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/loop_model.py",
+   "tools/phase2/total_design/make_td_pid_fig.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/open_items_model.py",
+   "results/phase2/total_design/open_items_model.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/total_design/p150_duration_model.py",
+   "calc/phase1/battery/batt_p150.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/p150_duration_model.py",
+   "calc/phase2/component_remodel/model_conservatism.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/p150_duration_model.py",
+   "calc/phase2/component_remodel/model_summary.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/p150_duration_model.py",
+   "calc/phase2/total_design/coldstart_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/p150_duration_model.py",
+   "calc/phase2/total_design/reliability_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/p150_duration_model.py",
+   "calc/phase2/total_design/sensitivities_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/p150_duration_model.py",
+   "results/phase2/total_design/p150_duration_model.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/total_design/reliability_model.py",
+   "calc/phase2/component_remodel/model_conservatism.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/reliability_model.py",
+   "calc/phase2/total_design/sensitivities_model.py",
+   "imports"
+  ],
+  [
+   "calc/phase2/total_design/reliability_model.py",
+   "results/phase2/total_design/reliability_model.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/total_design/sensitivities_model.py",
+   "results/phase2/total_design/sensitivities_model.json",
+   "writes"
+  ],
+  [
+   "calc/phase2/total_design/separate_model.py",
+   "results/phase2/total_design/separate_model.json",
+   "writes"
+  ],
+  [
+   "figs/phase1/battery/fig26_battery_benchmark.png",
+   "report/final_report/sections/03b_battery.tex",
+   "shown in"
+  ],
+  [
+   "figs/phase1/inverter/fig23_jetc_views.png",
+   "report/final_report/sections/03a_inverter.tex",
+   "shown in"
+  ],
+  [
+   "figs/phase1/inverter/fig24_pkgE_basis.png",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "shown in"
+  ],
+  [
+   "figs/phase1/inverter/fig25_inverter_benchmark.png",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "shown in"
+  ],
+  [
+   "figs/phase1/inverter_deprecated/fig2_candidates.png",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "shown in"
+  ],
+  [
+   "figs/phase2/total_design/fig27_td_loop_pid.png",
+   "report/final_report/sections/03_architecture.tex",
+   "shown in"
+  ],
+  [
+   "refs/Chamanroy-Khoshvaght_2019_IJTS_wavy-miniature-heat-sink-wavy-pin-fins.pdf",
+   "calc/phase1/inverter_deprecated/wavy_check.py",
+   "fitted from"
+  ],
+  [
+   "refs/Kemerli-Moreno_2025_JHMT_TPMS-gyroid-lattice-AC110-dielectric-cooling.pdf",
+   "calc/phase1/inverter_deprecated/tpms_check.py",
+   "fitted from"
+  ],
+  [
+   "refs/Lee-Kim_2024_IJHMT_manifold-microchannel-pin-fins.pdf",
+   "tools/make_summary.py",
+   "fitted from"
+  ],
+  [
+   "refs/Martin_1996_CEP_chevron-plate-HX.pdf",
+   "calc/phase1/total_design_deprecated/fc_hx_sizing.py",
+   "fitted from"
+  ],
+  [
+   "refs/Moreno_2025_IEEE-EPS_dielectric-fluid-cooling-power-modules-driveline-fluids.pdf",
+   "tools/make_summary.py",
+   "fitted from"
+  ],
+  [
+   "refs/Osman_2021_GaTech-MS-thesis_jet-impingement-enhanced-surfaces-SiC.pdf",
+   "calc/phase1/inverter_deprecated/osman_thesis_check.py",
+   "fitted from"
+  ],
+  [
+   "refs/Osman_2024_JEP_SiC-modular-manifold-embedded-heat-sink.pdf",
+   "tools/make_summary.py",
+   "fitted from"
+  ],
+  [
+   "refs/Roe_2022_JPS_immersion-cooling-li-ion-batteries-review.pdf",
+   "tools/make_summary.py",
+   "fitted from"
+  ],
+  [
+   "refs/Schumacher_2024_ApplSci_gerotor-eop-cold-start.pdf",
+   "calc/phase2/component_remodel/family_priors.py",
+   "fitted from"
+  ],
+  [
+   "refs/Sung-Mudawar_2008_IJHMT_low-temp-hybrid-microchannel-microjet-1ph-2ph.pdf",
+   "tools/make_summary.py",
+   "fitted from"
+  ],
+  [
+   "refs/Sung-Mudawar_2008_IJHMT_single-phase-hybrid-microchannel-microjet.pdf",
+   "tools/make_summary.py",
+   "fitted from"
+  ],
+  [
+   "refs/Waye_2014_NREL_jet-impingement-microfinned-inverter.pdf",
+   "tools/make_summary.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/3M_Novec649_TDS_de.pdf",
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/AMOT_ModelE_ThermostaticValve_0820rev16.pdf",
+   "calc/phase1/small_parts/v3_selection.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/AmpCool_AC-1XX_TDS_2026-06.pdf",
+   "calc/fluids.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/AmpCool_AC-1XX_TDS_2026-06.pdf",
+   "calc/phase2/component_remodel/family_priors.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Batemo_CellExplorer_BYD-Blade-2-0.html",
+   "calc/phase2/component_remodel/component_models.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Bonomi_S250_InlineSpringCheck.pdf",
+   "calc/phase1/small_parts/v5_selection.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/BorgWarner_HVH250_ProductSheet.pdf",
+   "calc/phase1/total_design_deprecated/turbo_duration.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Chemours_2018_Opteon-SF33_TDS.pdf",
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/CircleSeal_CheckValves_Catalog.pdf",
+   "calc/phase1/small_parts/small_parts.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/CircleSeal_CheckValves_Catalog.pdf",
+   "calc/phase1/small_parts/v5_selection.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Concentric_200Series_eOP_Datasheet.pdf",
+   "calc/phase2/component_remodel/component_models.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Concentric_200Series_eOP_Datasheet.pdf",
+   "calc/phase2/component_remodel/digitise_concentric200.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/EMP_OP80_QuickStartGuide.pdf",
+   "calc/phase2/component_remodel/family_priors.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/HYDAC_LF_InlineFilter_E12-E15.pdf",
+   "calc/phase1/small_parts/small_parts.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Hydac_OK-ELD_E5805-3-08-16.html",
+   "calc/phase1/cooling/radiator_catalogue.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Hydac_OK-ELD_E5805-3-08-16.html",
+   "calc/phase2/component_remodel/component_models.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Hydac_OK-ELD_E5805-3-08-16.html",
+   "calc/phase2/component_remodel/family_priors.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Remy_HVH250-090-SOM_DataSheet.pdf",
+   "calc/phase2/component_remodel/component_models.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Remy_HVH250_090_115_Specs_2010.pdf",
+   "calc/phase2/component_remodel/component_models.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Rheinmetall_CoolantValves_page.html",
+   "calc/phase1/small_parts/small_parts.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Rheinmetall_CoolantValves_page.html",
+   "calc/phase1/small_parts/v3_selection.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/Rheinmetall_ProportionalCoolantValve_page_de.html",
+   "calc/phase1/small_parts/v3_selection.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/SWEP_B427_datasheet.pdf",
+   "calc/phase1/total_design_deprecated/fc_hx_sizing.py",
+   "fitted from"
+  ],
+  [
+   "refs/datasheets/SpiraxSarco_DCV4_DiscCheck_TI-P134-04.pdf",
+   "calc/phase1/small_parts/v5_selection.py",
+   "fitted from"
+  ],
+  [
+   "report/phase1/battery/figs/batt_inlet_compare.png",
+   "report/final_report/sections/03b_battery.tex",
+   "shown in"
+  ],
+  [
+   "report/phase1/battery/figs/batt_sb2_final_thermal.png",
+   "report/final_report/sections/03b_battery.tex",
+   "shown in"
+  ],
+  [
+   "report/phase1/battery/figs/batt_sb2_p150_thermal.png",
+   "report/final_report/sections/03b_battery.tex",
+   "shown in"
+  ],
+  [
+   "report/phase1/battery/figs/sb2_row_geometry.png",
+   "report/final_report/sections/03b_battery.tex",
+   "shown in"
+  ],
+  [
+   "report/phase1/battery/gap_spread.png",
+   "report/final_report/sections/E_battery_design.tex",
+   "shown in"
+  ],
+  [
+   "report/phase1/battery/gap_spread_cfd.png",
+   "report/final_report/sections/E_battery_design.tex",
+   "shown in"
+  ],
+  [
+   "report/phase1/battery/inlet_redesign.png",
+   "report/final_report/sections/E_battery_design.tex",
+   "shown in"
+  ],
+  [
+   "report/phase1/inverter/figs/cfd_cases/mod_jetc_q3.33_die_xz.png",
+   "report/final_report/sections/D_inverter_cfd.tex",
+   "shown in"
+  ],
+  [
+   "report/phase1/inverter/figs/cfd_cases/mod_jetc_q3.33_iso.png",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "shown in"
+  ],
+  [
+   "report/phase1/inverter/figs/cfd_cases/mod_pins_q3.33_die_xz.png",
+   "report/final_report/sections/D_inverter_cfd.tex",
+   "shown in"
+  ],
+  [
+   "report/phase1/motor/photos/hvh250_map.png",
+   "calc/phase2/component_remodel/component_models.py",
+   "reads"
+  ],
+  [
+   "report/phase2/component_remodel/cm_validation.png",
+   "report/final_report/sections/F_component_models.tex",
+   "shown in"
+  ],
+  [
+   "report/phase2/total_design/td_loop.png",
+   "report/final_report/sections/03_architecture.tex",
+   "shown in"
+  ],
+  [
+   "report/phase2/total_design/td_separate.png",
+   "report/final_report/sections/A_separate_loop.tex",
+   "shown in"
+  ],
+  [
+   "results/phase1/battery/batt_inlet_search.json",
+   "calc/phase1/battery/batt_return_collector.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_inlet_search.json",
+   "calc/phase2/total_design/separate_model.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_inlet_search.json",
+   "report/final_report/sections/03b_battery.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/batt_inlet_search.json",
+   "report/final_report/sections/E_battery_design.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/batt_inlet_search.json",
+   "tools/phase1/battery/make_inlet_redesign_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_inlet_search.json",
+   "tools/phase1/battery/make_sb2_row_geometry_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_inlet_search.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_inlet_search.json",
+   "tools/team_brief/pr6_inlet_section.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold.json",
+   "calc/phase1/battery/batt_manifold_costmfg.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold.json",
+   "calc/phase1/battery/batt_surface_score.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold.json",
+   "calc/phase1/battery/cfd_batt_sameop_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold.json",
+   "tools/phase1/battery/cfd_case_batt_cell.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold.json",
+   "tools/phase1/battery/make_batt_final_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold.json",
+   "tools/phase1/battery/make_manifold_diagram.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold.json",
+   "tools/phase1/battery/make_row_geometry_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_ageing.json",
+   "calc/phase1/battery/batt_manifold_costmfg.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_costmfg.json",
+   "report/final_report/sections/E_battery_design.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_holes.json",
+   "report/final_report/sections/03b_battery.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_holes.json",
+   "report/final_report/sections/E_battery_design.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "calc/phase1/battery/batt_p150.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "calc/phase1/battery/benchmark_battery.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "calc/phase1/battery/cfd_batt_sb2_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "calc/phase2/component_remodel/component_models.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "calc/phase2/total_design/p150_duration_model.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "manual/notebooks/05_battery.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "report/final_report/sections/03b_battery.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "report/final_report/sections/E_battery_design.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "tools/make_project_map.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "tools/phase1/battery/make_sb2_row_geometry_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_manifold_sb2.json",
+   "tools/team_brief/pr6_inlet_section.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_p150.json",
+   "manual/notebooks/05_battery.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/battery/batt_p150.json",
+   "tools/phase1/battery/cfd_case_batt_sb2.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_p150.json",
+   "tools/phase1/battery/make_batt_sb2_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_return_collector.json",
+   "calc/phase2/total_design/separate_model.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/batt_return_collector.json",
+   "report/final_report/sections/E_battery_design.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/benchmark_battery.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/battery/benchmark_battery.json",
+   "report/final_report/sections/E_battery_design.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/benchmark_battery.json",
+   "tools/phase1/battery/make_batt_benchmark_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt.json",
+   "calc/phase1/battery/batt_manifold.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt.json",
+   "calc/phase1/battery/batt_surface_score.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt.json",
+   "calc/phase1/battery/cfd_batt_plate_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt.json",
+   "calc/phase1/battery/cfd_batt_sameop_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt.json",
+   "tools/phase1/battery/make_ripple_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt.json",
+   "tools/team_brief/make_phase2_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_sameop.json",
+   "calc/phase1/battery/batt_sameop_score.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_sameop.json",
+   "tools/phase1/battery/make_batt_cfd_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_sb2.json",
+   "calc/phase1/battery/benchmark_battery.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_sb2.json",
+   "calc/phase1/total_design_deprecated/fc_cooling_options.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_sb2.json",
+   "manual/notebooks/05_battery.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_sb2.json",
+   "report/final_report/sections/03b_battery.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_sb2.json",
+   "tools/phase1/battery/make_batt_sb2_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_sb2.json",
+   "tools/team_brief/make_pr4_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_sb2.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_spread.json",
+   "calc/phase1/battery/batt_manifold_holes.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_spread.json",
+   "report/final_report/sections/03b_battery.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_spread.json",
+   "report/final_report/sections/E_battery_design.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/cfd_batt_spread.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/fastcharge_cells.json",
+   "report/final_report/sections/E_battery_design.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/battery/fastcharge_cells.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/battery/gap_spread_model.json",
+   "manual/notebooks/05_battery.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/battery/gap_spread_model.json",
+   "report/final_report/sections/E_battery_design.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/cooling/radiator_catalogue.json",
+   "calc/phase2/component_remodel/component_models.py",
+   "reads"
+  ],
+  [
+   "results/phase1/cooling/radiator_catalogue.json",
+   "tools/make_project_map.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/ae_gap_check.json",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter/benchmark_inverter.json",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter/benchmark_inverter.json",
+   "tools/phase1/inverter/make_benchmark_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/benchmark_inverter.json",
+   "tools/team_brief/make_pr5_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_F.json",
+   "calc/phase1/inverter_deprecated/final_matrix.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_F.json",
+   "report/final_report/sections/D_inverter_cfd.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter/cfd_F.json",
+   "tools/phase1/inverter_deprecated/make_tables_1109.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_finalists.json",
+   "manual/notebooks/04_inverter_cfd.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/inverter/cfd_finalists.json",
+   "report/final_report/sections/03a_inverter.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter/cfd_finalists.json",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter/cfd_finalists.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "calc/phase1/inverter/ae_gap_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "calc/phase1/inverter/benchmark_inverter.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "calc/phase1/inverter/cfd_finalists_matrix.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "calc/phase1/inverter/inv_basis_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "calc/phase2/component_remodel/component_models.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "calc/phase2/total_design/inverter_manifold_model.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "manual/notebooks/04_inverter_cfd.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "report/final_report/sections/D_inverter_cfd.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "tools/make_project_map.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "tools/phase1/inverter/make_fig_gallery.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "tools/phase1/inverter/make_pkgE_basis_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_module.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/cfd_repro.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter/inv_basis_check.json",
+   "manual/notebooks/04_inverter_cfd.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/inverter/inv_basis_check.json",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter/inv_basis_check.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cfd_A_pinbank_m0.json",
+   "calc/phase1/inverter_deprecated/cfd_regime.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cfd_A_pinbank_m0.json",
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cfd_A_pinbank_m0_sst.json",
+   "calc/phase1/inverter_deprecated/cfd_regime.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cfd_A_pinbank_m1.json",
+   "calc/phase1/inverter_deprecated/osman_thesis_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cfd_A_pinbank_m1.json",
+   "tools/phase1/inverter_deprecated/make_validation_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cfd_C1.json",
+   "calc/phase1/inverter_deprecated/final_matrix.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cfd_E3.json",
+   "calc/phase1/inverter_deprecated/final_matrix.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cfd_E3.json",
+   "tools/phase1/inverter_deprecated/make_e7_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cfd_E3.json",
+   "tools/phase1/inverter_deprecated/make_tables_1109.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cht_check.json",
+   "calc/phase1/inverter/cfd_F_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cht_check.json",
+   "calc/phase1/inverter_deprecated/cfd_C1_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cht_check.json",
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cht_check.json",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/cht_check.json",
+   "tools/team_brief/make_phase15_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/e3_e4_slots.json",
+   "calc/phase1/inverter_deprecated/cfd_E3_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/e5_height.json",
+   "calc/phase1/inverter_deprecated/cfd_E3_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/e5_height.json",
+   "calc/phase1/inverter_deprecated/final_matrix.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/e5_height.json",
+   "tools/phase1/inverter_deprecated/make_e7_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/elliptic_check.json",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/estimates_tbd.json",
+   "calc/phase1/inverter_deprecated/final_matrix.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/estimates_tbd.json",
+   "tools/phase1/inverter_deprecated/make_tables_1109.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/final_matrix.json",
+   "calc/phase1/inverter_deprecated/sens_AE_fd.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/final_matrix.json",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter_deprecated/final_matrix.json",
+   "tools/phase1/inverter_deprecated/make_e7_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/final_matrix.json",
+   "tools/phase1/inverter_deprecated/make_final_matrix_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/final_matrix.json",
+   "tools/team_brief/make_gyroid_point_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/osman_thesis_check.json",
+   "calc/phase1/inverter_deprecated/cfd_C1_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/osman_thesis_check.json",
+   "tools/phase1/inverter_deprecated/make_validation_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/osman_unitcell_check.json",
+   "tools/phase1/inverter_deprecated/make_validation_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter/ae_gap_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/cfd_C1_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/fd_conduction.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/fd_correct.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/osman_thesis_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/osman_unitcell_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/phase15_r1336.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/pr1_checks.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/pr1_qa_checks.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/regime_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/sens_AE_fd.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/tpms_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "calc/phase1/inverter_deprecated/wavy_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "tools/phase1/inverter_deprecated/make_results_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1.json",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase15_dp.json",
+   "tools/team_brief/make_phase15_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase15_r1336.json",
+   "tools/phase1/inverter_deprecated/make_phase15_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase15_r1336.json",
+   "tools/team_brief/make_phase15_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase15_twophase.json",
+   "calc/phase1/inverter_deprecated/final_matrix.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase15_twophase.json",
+   "calc/phase1/inverter_deprecated/phase15_dp.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase15_twophase.json",
+   "calc/phase1/inverter_deprecated/pr1_qa_checks.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase15_twophase.json",
+   "report/final_report/sections/C_inverter_selection.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase15_twophase.json",
+   "tools/phase1/inverter_deprecated/make_phase15b_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase15_twophase.json",
+   "tools/team_brief/make_phase15_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "calc/phase1/inverter/ae_gap_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "calc/phase1/inverter/cfd_F_post.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "calc/phase1/inverter_deprecated/cht_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "calc/phase1/inverter_deprecated/elliptic_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "calc/phase1/inverter_deprecated/final_matrix.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "calc/phase1/inverter_deprecated/osman_thesis_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "calc/phase1/inverter_deprecated/phase15_twophase.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "calc/phase1/inverter_deprecated/pr1_qa_checks.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "calc/phase1/inverter_deprecated/regime_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "calc/phase1/inverter_deprecated/tpms_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "tools/phase1/inverter_deprecated/make_phase15_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "tools/phase1/inverter_deprecated/make_results_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/phase1_fd.json",
+   "tools/team_brief/make_phase15_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/pr1_qa_checks.json",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/pr1_qa_checks.json",
+   "tools/team_brief/make_phase15_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/regime_cfd.json",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/regime_check.json",
+   "tools/phase1/inverter_deprecated/make_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/sens_AE_fd.json",
+   "calc/phase1/total_design_deprecated/phase2_loop.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/sens_AE_fd.json",
+   "calc/phase2/component_remodel/component_models.py",
+   "reads"
+  ],
+  [
+   "results/phase1/inverter_deprecated/sens_AE_fd.json",
+   "manual/notebooks/01_component_models.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/inverter_deprecated/sens_AE_fd.json",
+   "report/final_report/sections/04_heat_loads.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter_deprecated/sens_AE_fd.json",
+   "report/final_report/sections/D_inverter_cfd.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter_deprecated/sens_AE_fd.json",
+   "report/final_report/sections/F_component_models.tex",
+   "cited in"
+  ],
+  [
+   "results/phase1/inverter_deprecated/sens_AE_fd.json",
+   "tools/phase1/inverter_deprecated/make_sens_AE_table.py",
+   "reads"
+  ],
+  [
+   "results/phase1/motor/motor_jacket_check.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/motor/motor_jacket_check.json",
+   "tools/team_brief/make_phase2_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/small_parts/v3_selection.json",
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/small_parts/v5_selection.json",
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/fc_cooling_options.json",
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/fc_hx_sizing.json",
+   "calc/phase1/total_design_deprecated/fc_cooling_options.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/fc_hx_sizing.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/total_design_deprecated/fc_hx_sizing.json",
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "calc/phase1/inverter/inv_basis_check.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "calc/phase1/small_parts/v3_selection.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "calc/phase1/small_parts/v5_selection.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "calc/phase1/total_design_deprecated/fc_hx_sizing.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "calc/phase1/total_design_deprecated/power_chain.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "calc/phase1/total_design_deprecated/review_checks.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "calc/phase2/total_design/loop_model.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "manual/notebooks/02_loop_model.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "tools/make_tikz_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "tools/phase1/total_design_deprecated/make_phase2_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "tools/team_brief/make_phase2_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/phase2_loop.json",
+   "tools/team_brief/make_pr4_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/power_chain.json",
+   "calc/phase2/total_design/coldstart_model.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/power_chain.json",
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/power_chain.json",
+   "tools/team_brief/make_pr4_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/separate_baseline.json",
+   "calc/phase1/total_design_deprecated/power_chain.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/separate_baseline.json",
+   "calc/phase1/total_design_deprecated/review_checks.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/separate_baseline.json",
+   "tools/team_brief/make_phase2_tables.py",
+   "reads"
+  ],
+  [
+   "results/phase1/total_design_deprecated/turbo_duration.json",
+   "tools/phase1/total_design_deprecated/make_turbo_duration_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "calc/phase2/component_remodel/component_models.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "calc/phase2/component_remodel/model_conservatism.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "calc/phase2/component_remodel/model_summary.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "calc/phase2/total_design/open_items_model.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "manual/notebooks/01_component_models.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "manual/notebooks/02_loop_model.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "report/final_report/sections/F_component_models.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "tools/make_project_map.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "tools/phase2/component_remodel/make_component_fit_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "tools/phase2/component_remodel/make_family_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "tools/phase2/total_design/make_td_pid_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/component_models.json",
+   "tools/team_brief/make_pr5_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/concentric200_chart.json",
+   "calc/phase2/component_remodel/component_models.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/concentric200_chart.json",
+   "calc/phase2/component_remodel/model_summary.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/concentric200_chart.json",
+   "manual/notebooks/01_component_models.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/component_remodel/concentric200_chart.json",
+   "tools/phase2/component_remodel/make_component_fit_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/concentric200_chart.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/family_priors.json",
+   "manual/notebooks/01_component_models.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/component_remodel/family_priors.json",
+   "report/final_report/sections/F_component_models.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/component_remodel/family_priors.json",
+   "tools/phase2/component_remodel/make_family_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/family_priors.json",
+   "tools/team_brief/make_pr5_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/model_conservatism.json",
+   "manual/notebooks/01_component_models.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/component_remodel/model_conservatism.json",
+   "report/final_report/sections/03a_inverter.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/component_remodel/model_conservatism.json",
+   "report/final_report/sections/06_pressure_pumps.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/component_remodel/model_conservatism.json",
+   "report/final_report/sections/10_error.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/component_remodel/model_conservatism.json",
+   "report/final_report/sections/F_component_models.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/component_remodel/model_conservatism.json",
+   "report/final_report/sections/H_system_models.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/component_remodel/model_conservatism.json",
+   "tools/phase2/component_remodel/make_component_fit_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/model_conservatism.json",
+   "tools/team_brief/make_pr5_diagrams.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/model_conservatism.json",
+   "tools/team_brief/make_pr5_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/model_summary.json",
+   "manual/notebooks/01_component_models.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/component_remodel/model_summary.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/component_remodel/model_summary.json",
+   "tools/team_brief/make_pr5_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/component_remodel/model_summary.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/coldstart_model.json",
+   "calc/phase2/total_design/open_items_model.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/coldstart_model.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/coldstart_model.json",
+   "report/final_report/sections/11_cold_start.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/coldstart_model.json",
+   "tools/team_brief/make_pr5_diagrams.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/flowpath_model.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/flowpath_model.json",
+   "report/final_report/sections/A_separate_loop.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/flowpath_model.json",
+   "report/final_report/sections/B_flow_paths.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/flowpath_model_dT15.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/flowpath_model_dT15.json",
+   "report/final_report/sections/B_flow_paths.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/flowpath_model_dT15.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/inverter_manifold_model.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "calc/phase1/battery/batt_p150.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "calc/phase1/battery/benchmark_battery.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "calc/phase1/inverter/inv_basis_check.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "calc/phase2/component_remodel/model_conservatism.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "calc/phase2/component_remodel/model_summary.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "calc/phase2/total_design/inverter_manifold_model.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "calc/phase2/total_design/open_items_model.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "calc/phase2/total_design/p150_duration_model.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "calc/phase2/total_design/sensitivities_model.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "calc/phase2/total_design/separate_model.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "manual/notebooks/01_component_models.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "manual/notebooks/02_loop_model.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "report/final_report/sections/03_architecture.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "report/final_report/sections/03a_inverter.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "report/final_report/sections/03b_battery.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "report/final_report/sections/04_heat_loads.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "report/final_report/sections/05_loop_model.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "report/final_report/sections/06_pressure_pumps.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "report/final_report/sections/D_inverter_cfd.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "report/final_report/sections/E_battery_design.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "report/final_report/sections/H_system_models.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "tools/check_report_numbers.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "tools/phase2/component_remodel/make_component_fit_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "tools/phase2/total_design/make_td_loop_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "tools/phase2/total_design/make_td_pid_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "tools/team_brief/make_pr5_diagrams.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "tools/team_brief/make_pr5_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/loop_model.json",
+   "tools/team_brief/make_pr6_hero.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/open_items_model.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/open_items_model.json",
+   "report/final_report/sections/04_heat_loads.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/open_items_model.json",
+   "report/final_report/sections/F_component_models.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/p150_duration_model.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/p150_duration_model.json",
+   "report/final_report/sections/08_p150.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/p150_duration_model.json",
+   "report/final_report/sections/H_system_models.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/p150_duration_model.json",
+   "tools/team_brief/make_pr5_diagrams.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/reliability_model.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/reliability_model.json",
+   "report/final_report/sections/12_materials.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/reliability_model.json",
+   "report/final_report/sections/H_system_models.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/sensitivities_model.json",
+   "manual/notebooks/03_checks_and_transients.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/sensitivities_model.json",
+   "report/final_report/sections/04_heat_loads.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/sensitivities_model.json",
+   "report/final_report/sections/09_power_chain.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/sensitivities_model.json",
+   "report/final_report/sections/H_system_models.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/separate_model.json",
+   "manual/notebooks/02_loop_model.ipynb",
+   "loaded in"
+  ],
+  [
+   "results/phase2/total_design/separate_model.json",
+   "report/final_report/sections/A_separate_loop.tex",
+   "cited in"
+  ],
+  [
+   "results/phase2/total_design/separate_model.json",
+   "tools/phase2/total_design/make_separate_pid_fig.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/separate_model.json",
+   "tools/team_brief/make_pr6_figs.py",
+   "reads"
+  ],
+  [
+   "results/phase2/total_design/separate_model.json",
+   "tools/team_brief/make_pr6_hero.py",
+   "reads"
+  ],
+  [
+   "tools/make_project_map.py",
+   "report/phase1/motor/photos/hvh250_map.png",
+   "draws"
+  ],
+  [
+   "tools/make_tikz_figs.py",
+   "figs/phase1/total_design_deprecated/fig20_loop_pid.png",
+   "draws"
+  ],
+  [
+   "tools/make_tikz_figs.py",
+   "figs/phase1/total_design_deprecated/fig21_integrated_vs_separate.png",
+   "draws"
+  ],
+  [
+   "tools/make_tikz_figs.py",
+   "figs/phase1/total_design_deprecated/fig22_i3_separate.png",
+   "draws"
+  ],
+  [
+   "tools/md2typ.py",
+   "manual/build_manual.py",
+   "imports"
+  ],
+  [
+   "tools/phase1/battery/cfd_case_batt_sb2.py",
+   "tools/phase1/battery/cfd_case_batt_spread.py",
+   "imports"
+  ],
+  [
+   "tools/phase1/battery/make_batt_benchmark_fig.py",
+   "figs/phase1/battery/fig26_battery_benchmark.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_batt_cfd_figs.py",
+   "report/phase1/battery/figs/batt_sameop_compare.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_batt_cfd_figs.py",
+   "tools/phase1/battery/make_batt_final_fig.py",
+   "imports"
+  ],
+  [
+   "tools/phase1/battery/make_batt_cfd_figs.py",
+   "tools/phase1/battery/make_batt_sb2_figs.py",
+   "imports"
+  ],
+  [
+   "tools/phase1/battery/make_batt_final_fig.py",
+   "report/phase1/battery/figs/batt_final_thermal.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_batt_sb2_figs.py",
+   "manual/notebooks/05_battery.ipynb",
+   "walked through in"
+  ],
+  [
+   "tools/phase1/battery/make_batt_sb2_figs.py",
+   "report/phase1/battery/figs/batt_sb2_final_thermal.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_batt_sb2_figs.py",
+   "report/phase1/battery/figs/batt_sb2_p150_thermal.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_batt_sb2_figs.py",
+   "report/phase1/battery/figs/batt_sb2_row2d.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_batt_sb2_figs.py",
+   "report/phase1/battery/figs/batt_sb2_sameop_gap_fc.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_batt_sb2_figs.py",
+   "report/phase1/battery/figs/batt_sb2_sameop_plate_fc.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_cfd_setup_fig.py",
+   "figs/phase1/battery/fig19_cfd_setup.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_cfd_setup_fig.py",
+   "figs/phase1/battery/fig19_cfd_setup_v.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_gap_spread_cfd_fig.py",
+   "report/phase1/battery/gap_spread_cfd.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_gap_spread_fig.py",
+   "manual/notebooks/05_battery.ipynb",
+   "walked through in"
+  ],
+  [
+   "tools/phase1/battery/make_gap_spread_fig.py",
+   "report/phase1/battery/gap_spread.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_inlet_redesign_fig.py",
+   "report/phase1/battery/figs/batt_inlet_compare.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_inlet_redesign_fig.py",
+   "report/phase1/battery/inlet_redesign.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_manifold_diagram.py",
+   "report/phase1/battery/figs/manifold_UZ.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_ripple_fig.py",
+   "figs/phase1/battery/fig18_ripple.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_ripple_fig.py",
+   "figs/phase1/battery/fig18_ripple_v.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_row_geometry_fig.py",
+   "report/phase1/battery/figs/row_geometry.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_sb2_row_geometry_fig.py",
+   "report/phase1/battery/figs/sb2_row_geometry.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/battery/make_wavy_fin_fig.py",
+   "figs/phase1/battery/fig17_wavy_fin.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "report/phase1/cooling/ch1_duty.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "report/phase1/cooling/ch2_fc_time.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "report/phase1/cooling/ch3_fc_budget.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "report/phase1/cooling/ch4_fc_hx_v2.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "report/phase1/cooling/ch5_fc_options.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "report/phase1/cooling/ch6_fc_options_scores.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "report/phase1/cooling/ch7_fc_two_track.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/cooling/make_chiller_figs.py",
+   "report/phase1/cooling/photos/fc_swep_b427.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter/make_benchmark_fig.py",
+   "figs/phase1/inverter/fig25_inverter_benchmark.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter/make_iso_fig.py",
+   "manual/notebooks/04_inverter_cfd.ipynb",
+   "walked through in"
+  ],
+  [
+   "tools/phase1/inverter/make_jetc_views_fig.py",
+   "figs/phase1/inverter/fig23_jetc_views.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter/make_jetc_views_fig.py",
+   "manual/notebooks/04_inverter_cfd.ipynb",
+   "walked through in"
+  ],
+  [
+   "tools/phase1/inverter/make_pkgE_basis_fig.py",
+   "figs/phase1/inverter/fig24_pkgE_basis.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter_deprecated/make_cfd_fig.py",
+   "figs/phase1/inverter_deprecated/fig7_cfd_A.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter_deprecated/make_e7_fig.py",
+   "figs/phase1/inverter_deprecated/fig13_e7_design.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter_deprecated/make_figs.py",
+   "figs/phase1/inverter_deprecated/fig1_basis.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter_deprecated/make_figs.py",
+   "figs/phase1/inverter_deprecated/fig2_candidates.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter_deprecated/make_figs.py",
+   "figs/phase1/inverter_deprecated/fig6_selected_design.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter_deprecated/make_final_matrix_fig.py",
+   "figs/phase1/inverter_deprecated/fig12_final_matrix.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter_deprecated/make_gyroid_fig.py",
+   "figs/phase1/inverter_deprecated/fig_gyroid.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter_deprecated/make_phase15_figs.py",
+   "figs/phase1/inverter_deprecated/fig8_phase15_r1336.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/inverter_deprecated/make_validation_fig.py",
+   "figs/phase1/inverter_deprecated/fig15_validation.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/photos/v3_amot_model_e.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/photos/v3_rheinmetall_3way_csv.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/photos/v3_rheinmetall_pcv.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/photos/v5_bonomi_s250.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/photos/v5_circleseal_200.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/photos/v5_spirax_dcv4.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/sp10_v5_final.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/sp1_layout.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/sp2_dp_curves.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/sp3_head.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/sp4_v3_elements.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/sp5_v3_candidates.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/sp6_v3_scores.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/sp7_v3_final.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/sp8_v5_candidates.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "report/phase1/small_parts/sp9_v5_scores.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/small_parts/make_small_parts_figs.py",
+   "tools/team_brief/make_pr4_figs.py",
+   "imports"
+  ],
+  [
+   "tools/phase1/total_design_deprecated/make_phase2_figs.py",
+   "figs/phase1/total_design_deprecated/fig16_loop_split.png",
+   "draws"
+  ],
+  [
+   "tools/phase1/total_design_deprecated/make_turbo_duration_fig.py",
+   "report/phase1/total_design_deprecated/td_turbo_duration.png",
+   "draws"
+  ],
+  [
+   "tools/phase2/component_remodel/make_component_fit_figs.py",
+   "manual/notebooks/01_component_models.ipynb",
+   "walked through in"
+  ],
+  [
+   "tools/phase2/component_remodel/make_component_fit_figs.py",
+   "report/phase1/motor/photos/hvh250_map.png",
+   "draws"
+  ],
+  [
+   "tools/phase2/component_remodel/make_component_fit_figs.py",
+   "report/phase2/component_remodel/cm_validation.png",
+   "draws"
+  ],
+  [
+   "tools/phase2/component_remodel/make_family_figs.py",
+   "manual/notebooks/01_component_models.ipynb",
+   "walked through in"
+  ],
+  [
+   "tools/phase2/component_remodel/make_family_figs.py",
+   "report/phase2/component_remodel/fp_family.png",
+   "draws"
+  ],
+  [
+   "tools/phase2/total_design/make_separate_pid_fig.py",
+   "manual/notebooks/02_loop_model.ipynb",
+   "walked through in"
+  ],
+  [
+   "tools/phase2/total_design/make_separate_pid_fig.py",
+   "report/phase2/total_design/td_separate.png",
+   "draws"
+  ],
+  [
+   "tools/phase2/total_design/make_td_loop_fig.py",
+   "manual/notebooks/02_loop_model.ipynb",
+   "walked through in"
+  ],
+  [
+   "tools/phase2/total_design/make_td_loop_fig.py",
+   "report/phase2/total_design/td_loop.png",
+   "draws"
+  ],
+  [
+   "tools/phase2/total_design/make_td_pid_fig.py",
+   "figs/phase2/total_design/fig27_td_loop_pid.png",
+   "draws"
+  ],
+  [
+   "tools/phase2/total_design/make_td_pid_fig.py",
+   "manual/notebooks/02_loop_model.ipynb",
+   "walked through in"
+  ],
+  [
+   "tools/team_brief/make_gyroid_point_fig.py",
+   "figs/team_brief/fig14_gyroid_point.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr4_figs.py",
+   "report/team_brief/2026_11_30_PR4/figs/pr4_limits.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr4_figs.py",
+   "report/team_brief/2026_11_30_PR4/figs/pr4_power_chain.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr4_figs.py",
+   "report/team_brief/2026_11_30_PR4/figs/pr4_pump_head.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr5_figs.py",
+   "report/team_brief/2026_12_8_PR5/figs/pr5_robust.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr5_figs.py",
+   "report/team_brief/2026_12_8_PR5/figs/pr5_s07_radiator_fit.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr5_figs.py",
+   "report/team_brief/2026_12_8_PR5/figs/pr5_s07b_ac110_nu.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr5_figs.py",
+   "report/team_brief/2026_12_8_PR5/figs/pr5_s12b_rjf.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr5_figs.py",
+   "report/team_brief/2026_12_8_PR5/figs/pr5_s12c_cost.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s02_journey.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s03_fluid.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s04_matrix.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s04_matrix_full.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s05_battery.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s05_battery_full.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s06_loop.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s07_sankey.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s08_tradeoff.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s08_tradeoff_full.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s09_evidence.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s09_evidence_full.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s10_materials.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s10_materials_full.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_figs.py",
+   "tools/team_brief/make_pr6_figs_ko.py",
+   "imports"
+  ],
+  [
+   "tools/team_brief/make_pr6_hero.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s06_loop_temp.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_hero.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s11_conclusion.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_hero.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_s11_conclusion_full.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_hero.py",
+   "report/team_brief/2026_12_16_PR6/figs/pr6_title_hero.png",
+   "draws"
+  ],
+  [
+   "tools/team_brief/make_pr6_hero.py",
+   "tools/team_brief/make_pr6_figs_ko.py",
+   "imports"
+  ],
+  [
+   "tools/team_brief/pr6_figs_ko_table.py",
+   "tools/team_brief/make_pr6_figs_ko.py",
+   "imports"
+  ],
+  [
+   "tools/team_brief/pr6_inlet_section.py",
+   "tools/team_brief/make_pr6_figs.py",
+   "imports"
+  ]
+ ],
+ "unresolved": {
+  "calc/phase1/battery/benchmark_battery.py": "result names built at run time",
+  "calc/phase1/inverter_deprecated/cfd_C1_post.py": "result names built at run time",
+  "calc/phase1/inverter_deprecated/estimates_tbd.py": "result names built at run time",
+  "calc/phase1/inverter_deprecated/final_matrix.py": "result names built at run time",
+  "calc/phase1/total_design_deprecated/phase2_loop.py": "result names built at run time",
+  "calc/phase1/total_design_deprecated/power_chain.py": "result names built at run time",
+  "calc/phase1/total_design_deprecated/review_checks.py": "result names built at run time",
+  "tools/make_project_map.py": "result names built at run time",
+  "tools/phase1/inverter_deprecated/make_e7_fig.py": "result names built at run time",
+  "tools/phase1/inverter_deprecated/make_process_numbers.py": "result names built at run time",
+  "tools/phase1/inverter_deprecated/make_tables_1109.py": "result names built at run time",
+  "tools/phase1/inverter_deprecated/make_validation_fig.py": "result names built at run time"
+ }
+}

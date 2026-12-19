@@ -1,0 +1,10 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions (
+  { name fluidCells; type cellSet; action new; source zoneToCell; zones (pins); }
+  { name fluidCells; type cellSet; action invert; }
+  { name fluid; type cellZoneSet; action new; source setToCellZone; set fluidCells; }
+  { name inletFaces; type faceSet; action new; source patchToFace; patch cover; }
+  { name inletFaces; type faceSet; action subset; source cylinderToFace; p1 (0 0 0.0059775); p2 (0 0 0.0060225); radius 0.00125; }
+  { name outletFaces; type faceSet; action new; source patchToFace; patch cover; }
+  { name outletFaces; type faceSet; action subset; source boxToFace; boxes ((0.007 -1 0.0059775) (1 1 0.0060225)); }
+);

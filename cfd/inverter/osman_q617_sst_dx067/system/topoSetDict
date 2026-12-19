@@ -1,0 +1,18 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions (
+  { name solidCells; type cellSet; action new; source zoneToCell; zones (pins); }
+  { name solidCells; type cellSet; action add; source boxToCell; boxes ((-1 -1 -1) (1 1 0)); }
+  { name solid; type cellZoneSet; action new; source setToCellZone; set solidCells; }
+  { name pins; type cellZoneSet; action remove; }
+  { name fluidCells; type cellSet; action new; source cellToCell; set solidCells; }
+  { name fluidCells; type cellSet; action invert; }
+  { name fluid; type cellZoneSet; action new; source setToCellZone; set fluidCells; }
+  { name inletFaces; type faceSet; action new; source patchToFace; patch cover; }
+  { name inletFaces; type faceSet; action subset; source cylinderToFace; p1 (0 0 0.00399166667); p2 (0 0 0.00400833333); radius 0.00119; }
+  { name inletFaces; type faceSet; action delete; source cellToFace; set solidCells; option all; }
+  { name outletFaces; type faceSet; action new; source patchToFace; patch cover; }
+  { name outletFaces; type faceSet; action subset; source boxToFace; boxes ((0.0072 -1 0.00399166667) (1 1 0.00400833333)); }
+  { name outletFaces; type faceSet; action delete; source cellToFace; set solidCells; option all; }
+  { name heaterFaces; type faceSet; action new; source patchToFace; patch bottom; }
+  { name heaterFaces; type faceSet; action subset; source boxToFace; boxes ((-1 -1 -0.000808333333) (0.0025 0.0025 -0.000791666667)); }
+);

@@ -1,0 +1,1517 @@
+# Key report numbers and the result JSON they come from; checked by tools/check_report_numbers.py (run by
+# calc/phase2/run_all.sh). Add an entry when a number is quoted in the abstract, conclusion or a headline table.
+# A number that prints with <= 2 significant digits ("56", "4.2", "100") needs `near` (and `near_ko` when the literal is
+# language-bound): a short text that must stand within 80 characters of it in every listed file.
+
+[[n]]
+id = "sizing.W_aux_kW"
+json = "loop_model.json"
+path = "best.peak_40.W_aux"
+scale = 0.001
+digits = 2
+files = ["00_abstract"]
+
+[[n]]
+id = "sizing.Tj"
+json = "loop_model.json"
+path = "best.peak_40.Tj_inv"
+digits = 1
+files = ["00_abstract", "15_conclusion"]
+
+[[n]]
+id = "sizing.Q_batt_kW"
+json = "loop_model.json"
+path = "best.peak_40.Q_batt"
+scale = 0.001
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "cases.cont_25.W_aux"
+json = "loop_model.json"
+path = "best.cont_25.W_aux"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_25.Tj"
+json = "loop_model.json"
+path = "best.cont_25.Tj_inv"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_25.T_mot_out"
+json = "loop_model.json"
+path = "best.cont_25.T_mot_out"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_25.Q_rad_kW"
+json = "loop_model.json"
+path = "best.cont_25.Q_rad"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_25.Q_ch_kW"
+json = "loop_model.json"
+path = "best.cont_25.Q_ch"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_25.Q_chmax_kW"
+json = "loop_model.json"
+path = "best.cont_25.Q_ch_max"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_25.T_evap"
+json = "loop_model.json"
+path = "best.cont_25.T_evap"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_25.W_comp"
+json = "loop_model.json"
+path = "best.cont_25.W_comp"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_25.Q_batt_kW"
+json = "loop_model.json"
+path = "best.cont_25.Q_batt"
+scale = 0.001
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "cases.cont_40.W_aux"
+json = "loop_model.json"
+path = "best.cont_40.W_aux"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_40.Tj"
+json = "loop_model.json"
+path = "best.cont_40.Tj_inv"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_40.T_mot_out"
+json = "loop_model.json"
+path = "best.cont_40.T_mot_out"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_40.Q_rad_kW"
+json = "loop_model.json"
+path = "best.cont_40.Q_rad"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_40.Q_ch_kW"
+json = "loop_model.json"
+path = "best.cont_40.Q_ch"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_40.Q_chmax_kW"
+json = "loop_model.json"
+path = "best.cont_40.Q_ch_max"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_40.T_evap"
+json = "loop_model.json"
+path = "best.cont_40.T_evap"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_40.W_comp"
+json = "loop_model.json"
+path = "best.cont_40.W_comp"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.cont_40.Q_batt_kW"
+json = "loop_model.json"
+path = "best.cont_40.Q_batt"
+scale = 0.001
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "cases.peak_25.W_aux"
+json = "loop_model.json"
+path = "best.peak_25.W_aux"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_25.Tj"
+json = "loop_model.json"
+path = "best.peak_25.Tj_inv"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_25.T_mot_out"
+json = "loop_model.json"
+path = "best.peak_25.T_mot_out"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_25.Q_rad_kW"
+json = "loop_model.json"
+path = "best.peak_25.Q_rad"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_25.Q_ch_kW"
+json = "loop_model.json"
+path = "best.peak_25.Q_ch"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_25.Q_chmax_kW"
+json = "loop_model.json"
+path = "best.peak_25.Q_ch_max"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_25.T_evap"
+json = "loop_model.json"
+path = "best.peak_25.T_evap"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_25.W_comp"
+json = "loop_model.json"
+path = "best.peak_25.W_comp"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_25.Q_batt_kW"
+json = "loop_model.json"
+path = "best.peak_25.Q_batt"
+scale = 0.001
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "cases.peak_40.W_aux"
+json = "loop_model.json"
+path = "best.peak_40.W_aux"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_40.Tj"
+json = "loop_model.json"
+path = "best.peak_40.Tj_inv"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_40.T_mot_out"
+json = "loop_model.json"
+path = "best.peak_40.T_mot_out"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_40.Q_rad_kW"
+json = "loop_model.json"
+path = "best.peak_40.Q_rad"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_40.Q_ch_kW"
+json = "loop_model.json"
+path = "best.peak_40.Q_ch"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_40.Q_chmax_kW"
+json = "loop_model.json"
+path = "best.peak_40.Q_ch_max"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_40.T_evap"
+json = "loop_model.json"
+path = "best.peak_40.T_evap"
+digits = 1
+files = ["05_loop_model"]
+near = "T_\\mathrm{evap}"
+
+[[n]]
+id = "cases.peak_40.W_comp"
+json = "loop_model.json"
+path = "best.peak_40.W_comp"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.peak_40.Q_batt_kW"
+json = "loop_model.json"
+path = "best.peak_40.Q_batt"
+scale = 0.001
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "cases.p150_25.W_aux"
+json = "loop_model.json"
+path = "best.p150_25.W_aux"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_25.Tj"
+json = "loop_model.json"
+path = "best.p150_25.Tj_inv"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_25.T_mot_out"
+json = "loop_model.json"
+path = "best.p150_25.T_mot_out"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_25.Q_rad_kW"
+json = "loop_model.json"
+path = "best.p150_25.Q_rad"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_25.Q_ch_kW"
+json = "loop_model.json"
+path = "best.p150_25.Q_ch"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_25.Q_chmax_kW"
+json = "loop_model.json"
+path = "best.p150_25.Q_ch_max"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_25.T_evap"
+json = "loop_model.json"
+path = "best.p150_25.T_evap"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_25.W_comp"
+json = "loop_model.json"
+path = "best.p150_25.W_comp"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_25.Q_batt_kW"
+json = "loop_model.json"
+path = "best.p150_25.Q_batt"
+scale = 0.001
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "cases.p150_40.W_aux"
+json = "loop_model.json"
+path = "best.p150_40.W_aux"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_40.Tj"
+json = "loop_model.json"
+path = "best.p150_40.Tj_inv"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_40.T_mot_out"
+json = "loop_model.json"
+path = "best.p150_40.T_mot_out"
+digits = 1
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_40.Q_rad_kW"
+json = "loop_model.json"
+path = "best.p150_40.Q_rad"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_40.Q_ch_kW"
+json = "loop_model.json"
+path = "best.p150_40.Q_ch"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_40.Q_chmax_kW"
+json = "loop_model.json"
+path = "best.p150_40.Q_ch_max"
+scale = 0.001
+digits = 2
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_40.T_evap"
+json = "loop_model.json"
+path = "best.p150_40.T_evap"
+digits = 1
+files = ["05_loop_model"]
+near = "150~kW"
+
+[[n]]
+id = "cases.p150_40.W_comp"
+json = "loop_model.json"
+path = "best.p150_40.W_comp"
+digits = 0
+files = ["05_loop_model"]
+
+[[n]]
+id = "cases.p150_40.Q_batt_kW"
+json = "loop_model.json"
+path = "best.p150_40.Q_batt"
+scale = 0.001
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "sizing.W_aux_W"
+json = "loop_model.json"
+path = "best.peak_40.W_aux"
+digits = 0
+files = ["15_conclusion"]
+
+[[n]]
+id = "sizing.T_mot_out"
+json = "loop_model.json"
+path = "best.peak_40.T_mot_out"
+digits = 0
+files = ["15_conclusion"]
+near = "motor outlet"
+near_ko = "모터 출구"
+
+[[n]]
+id = "sizing.chiller_margin_pct"
+json = "model_conservatism.json"
+path = "chiller.margin_sizing"
+scale = 100
+digits = 1
+near = "margin"
+near_ko = "여유"
+files = ["00_abstract", "15_conclusion"]
+
+[[n]]
+id = "pess.peak_25.T_bat_in_held"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_25.T_bat_in"
+digits = 1
+files = ["15_conclusion", "10_error"]
+
+[[n]]
+id = "pess.peak_25.T_core_wg"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_25.T_core_wg"
+digits = 1
+files = ["15_conclusion", "10_error"]
+
+[[n]]
+id = "pess.peak_40.T_bat_in_held"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.T_bat_in"
+digits = 1
+files = ["15_conclusion", "10_error"]
+
+[[n]]
+id = "pess.peak_40.T_core_wg"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.T_core_wg"
+digits = 1
+files = ["15_conclusion", "10_error"]
+
+[[n]]
+id = "pess.peak_40.T_core_hot"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.T_core_hot"
+digits = 1
+files = ["10_error"]
+
+[[n]]
+id = "pess.peak_40.over_limit_K"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.T_core_wg"
+scale = 1
+offset = -52
+digits = 1
+files = ["00_abstract", "15_conclusion", "10_error"]
+near = "52"
+
+[[n]]
+id = "pess.peak_40.T_mot_out"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.T_mot_out"
+digits = 1
+files = ["15_conclusion", "10_error"]
+
+[[n]]
+id = "pess.peak_40.bat_rise"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.bat_rise"
+digits = 1
+files = ["15_conclusion"]
+
+[[n]]
+id = "pess.peak_40.Tj"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.Tj"
+digits = 0
+files = ["15_conclusion", "10_error"]
+near = "T_j"
+
+[[n]]
+id = "pess.peak_25.core_default_note"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_25.T_core_wg"
+digits = 1
+files = ["10_error"]
+
+[[n]]
+id = "pess.p150_40.short_kW"
+json = "model_conservatism.json"
+path = "pessimistic.p150_40.short"
+scale = 0.001
+digits = 2
+files = ["10_error"]
+
+[[n]]
+id = "pess.p150_25.short_kW"
+json = "model_conservatism.json"
+path = "pessimistic.p150_25.short"
+scale = 0.001
+digits = 1
+files = ["10_error"]
+near = "short"
+near_ko = "부족"
+
+[[n]]
+id = "pess.p150_40.rise60_K"
+json = "model_conservatism.json"
+path = "pessimistic_p150_notes.p150_40_60s_coolant_rise_K"
+digits = 1
+files = ["10_error"]
+near = "oil rise"
+near_ko = "평균 오일"
+
+[[n]]
+id = "pess.p150.Tj"
+json = "model_conservatism.json"
+path = "pessimistic.p150_25.Tj"
+digits = 1
+files = ["10_error"]
+
+[[n]]
+id = "pess.cont_25.Tj"
+json = "model_conservatism.json"
+path = "pessimistic.cont_25.Tj"
+digits = 0
+files = ["10_error"]
+near = "target held"
+near_ko = "목표 유지"
+
+[[n]]
+id = "pess.cont_25.T_mot_out"
+json = "model_conservatism.json"
+path = "pessimistic.cont_25.T_mot_out"
+digits = 0
+files = ["10_error"]
+near = "target held"
+near_ko = "목표 유지"
+
+[[n]]
+id = "pess.cont_40.Tj"
+json = "model_conservatism.json"
+path = "pessimistic.cont_40.Tj"
+digits = 0
+files = ["10_error"]
+near = "target held"
+near_ko = "목표 유지"
+
+[[n]]
+id = "pess.cont_40.T_mot_out"
+json = "model_conservatism.json"
+path = "pessimistic.cont_40.T_mot_out"
+digits = 0
+files = ["10_error"]
+near = "target held"
+near_ko = "목표 유지"
+
+[[n]]
+id = "p150.25.Tj_end"
+json = "p150_duration_model.json"
+path = "cases.25.t_end.Tj"
+digits = 1
+files = ["08_p150"]
+
+[[n]]
+id = "p150.25.Tj_60s"
+json = "p150_duration_model.json"
+path = "cases.25.t60.Tj"
+digits = 1
+files = ["08_p150"]
+
+[[n]]
+id = "p150.25.T_mot_out_60s"
+json = "p150_duration_model.json"
+path = "cases.25.t60.T_mot_out"
+digits = 1
+files = ["08_p150"]
+
+[[n]]
+id = "p150.25.T_mot_out_end"
+json = "p150_duration_model.json"
+path = "cases.25.t_end.T_mot_out"
+digits = 1
+files = ["08_p150"]
+
+[[n]]
+id = "p150.40.Tj_end"
+json = "p150_duration_model.json"
+path = "cases.40.t_end.Tj"
+digits = 1
+files = ["08_p150"]
+
+[[n]]
+id = "p150.40.Tj_60s"
+json = "p150_duration_model.json"
+path = "cases.40.t60.Tj"
+digits = 1
+files = ["08_p150"]
+
+[[n]]
+id = "p150.40.T_mot_out_60s"
+json = "p150_duration_model.json"
+path = "cases.40.t60.T_mot_out"
+digits = 1
+files = ["08_p150"]
+
+[[n]]
+id = "p150.40.T_mot_out_end"
+json = "p150_duration_model.json"
+path = "cases.40.t_end.T_mot_out"
+digits = 1
+files = ["08_p150"]
+
+[[n]]
+id = "p150.40.T_b_end"
+json = "p150_duration_model.json"
+path = "cases.40.t_end.T_b"
+digits = 1
+files = ["08_p150"]
+
+[[n]]
+id = "p150.40.Tj_end_c"
+json = "p150_duration_model.json"
+path = "cases.40.t_end.Tj"
+digits = 1
+files = ["15_conclusion"]
+
+[[n]]
+id = "p150.40.T_b_end_c"
+json = "p150_duration_model.json"
+path = "cases.40.t_end.T_b"
+digits = 1
+files = ["15_conclusion"]
+
+[[n]]
+id = "p150.tau_cell_s"
+json = "p150_duration_model.json"
+path = "tau_cell_s"
+digits = 0
+files = ["08_p150"]
+
+[[n]]
+id = "p150.40.chiller_sat_min"
+json = "p150_duration_model.json"
+path = "cases.40.chiller_sat_s"
+scale = 0.016666666666666666
+digits = 1
+files = ["08_p150", "15_conclusion"]
+near = "target"
+near_ko = "칠러"
+
+[[n]]
+id = "sep.cont_25.aux_int"
+json = "separate_model.json"
+path = "points.cont_25.integrated.aux"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.cont_25.aux_sep"
+json = "separate_model.json"
+path = "points.cont_25.separate.aux"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.cont_25.Tj_sep"
+json = "separate_model.json"
+path = "points.cont_25.separate.Tj"
+digits = 0
+files = ["A_separate_loop"]
+near = "55\\,kW, 25\\,°C"
+
+[[n]]
+id = "sep.cont_25.T_mot_out_sep"
+json = "separate_model.json"
+path = "points.cont_25.separate.drive.T_mot_out"
+digits = 0
+files = ["A_separate_loop"]
+near = "55\\,kW, 25\\,°C"
+
+[[n]]
+id = "sep.cont_40.aux_int"
+json = "separate_model.json"
+path = "points.cont_40.integrated.aux"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.cont_40.aux_sep"
+json = "separate_model.json"
+path = "points.cont_40.separate.aux"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.cont_40.Tj_sep"
+json = "separate_model.json"
+path = "points.cont_40.separate.Tj"
+digits = 0
+files = ["A_separate_loop"]
+near = "55\\,kW, 40\\,°C"
+
+[[n]]
+id = "sep.cont_40.T_mot_out_sep"
+json = "separate_model.json"
+path = "points.cont_40.separate.drive.T_mot_out"
+digits = 0
+files = ["A_separate_loop"]
+near = "55\\,kW, 40\\,°C"
+
+[[n]]
+id = "sep.peak_25.aux_int"
+json = "separate_model.json"
+path = "points.peak_25.integrated.aux"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.peak_25.aux_sep"
+json = "separate_model.json"
+path = "points.peak_25.separate.aux"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.peak_25.Tj_sep"
+json = "separate_model.json"
+path = "points.peak_25.separate.Tj"
+digits = 0
+files = ["A_separate_loop"]
+near = "100\\,kW, 25\\,°C"
+
+[[n]]
+id = "sep.peak_25.T_mot_out_sep"
+json = "separate_model.json"
+path = "points.peak_25.separate.drive.T_mot_out"
+digits = 0
+files = ["A_separate_loop"]
+near = "100\\,kW, 25\\,°C"
+
+[[n]]
+id = "sep.peak_40.aux_int"
+json = "separate_model.json"
+path = "points.peak_40.integrated.aux"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.peak_40.aux_sep"
+json = "separate_model.json"
+path = "points.peak_40.separate.aux"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.peak_40.Tj_sep"
+json = "separate_model.json"
+path = "points.peak_40.separate.Tj"
+digits = 0
+files = ["A_separate_loop"]
+near = "100\\,kW, 40\\,°C"
+
+[[n]]
+id = "sep.peak_40.T_mot_out_sep"
+json = "separate_model.json"
+path = "points.peak_40.separate.drive.T_mot_out"
+digits = 0
+files = ["A_separate_loop"]
+near = "100\\,kW, 40\\,°C"
+
+[[n]]
+id = "sep.p150_25.aux_int"
+json = "separate_model.json"
+path = "points.p150_25.integrated.aux"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.p150_25.aux_sep"
+json = "separate_model.json"
+path = "points.p150_25.separate.aux"
+digits = 0
+files = ["A_separate_loop"]
+near = "150\\,kW, 25\\,°C"
+
+[[n]]
+id = "sep.p150_25.Tj_sep"
+json = "separate_model.json"
+path = "points.p150_25.separate.Tj"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.p150_25.T_mot_out_sep"
+json = "separate_model.json"
+path = "points.p150_25.separate.drive.T_mot_out"
+digits = 0
+files = ["A_separate_loop"]
+near = "150\\,kW, 25\\,°C"
+
+[[n]]
+id = "sep.p150_40.aux_int"
+json = "separate_model.json"
+path = "points.p150_40.integrated.aux"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.p150_40.aux_sep"
+json = "separate_model.json"
+path = "points.p150_40.separate.aux"
+digits = 0
+files = ["A_separate_loop"]
+near = "150\\,kW, 40\\,°C"
+
+[[n]]
+id = "sep.p150_40.Tj_sep"
+json = "separate_model.json"
+path = "points.p150_40.separate.Tj"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.p150_40.T_mot_out_sep"
+json = "separate_model.json"
+path = "points.p150_40.separate.drive.T_mot_out"
+digits = 0
+files = ["A_separate_loop"]
+
+[[n]]
+id = "sep.peak_40.aux_sep_kW"
+json = "separate_model.json"
+path = "points.peak_40.separate.aux"
+scale = 0.001
+digits = 2
+files = ["00_abstract"]
+
+[[n]]
+id = "sep.peak_40.aux_sep_W"
+json = "separate_model.json"
+path = "points.peak_40.separate.aux"
+digits = 0
+files = ["14_separate_summary"]
+
+[[n]]
+id = "sep.peak_40.aux_int_W"
+json = "separate_model.json"
+path = "points.peak_40.integrated.aux"
+digits = 0
+files = ["14_separate_summary"]
+
+[[n]]
+id = "sep.peak_40.Tj_sep_sum"
+json = "separate_model.json"
+path = "points.peak_40.separate.Tj"
+digits = 0
+files = ["14_separate_summary"]
+near = "T_j"
+
+[[n]]
+id = "sep.peak_40.T_mot_out_sep_sum"
+json = "separate_model.json"
+path = "points.peak_40.separate.drive.T_mot_out"
+digits = 0
+files = ["14_separate_summary"]
+near = "Motor oil outlet"
+near_ko = "모터 오일 출구"
+
+[[n]]
+id = "sep.cont_25.aux_sep_c"
+json = "separate_model.json"
+path = "points.cont_25.separate.aux"
+digits = 0
+files = ["15_conclusion"]
+
+[[n]]
+id = "sep.cont_25.aux_int_c"
+json = "separate_model.json"
+path = "points.cont_25.integrated.aux"
+digits = 0
+files = ["15_conclusion"]
+
+[[n]]
+id = "sep.p150_40.T_mot_out_sep_c"
+json = "separate_model.json"
+path = "points.p150_40.separate.drive.T_mot_out"
+digits = 0
+files = ["15_conclusion", "14_separate_summary"]
+
+[[n]]
+id = "sep.parts.n_int"
+json = "separate_model.json"
+path = "parts.integrated.n_parts"
+digits = 0
+files = ["14_separate_summary"]
+near = "P1"
+
+[[n]]
+id = "sep.parts.n_sep"
+json = "separate_model.json"
+path = "parts.separate.n_parts"
+digits = 0
+files = ["14_separate_summary"]
+near = "P1"
+
+[[n]]
+id = "sep.parts.dwet_kg"
+json = "separate_model.json"
+path = "parts.added_valves.delta_wet_kg"
+digits = 1
+files = ["00_abstract", "15_conclusion", "14_separate_summary"]
+near = ["kg", "\\kilogram"]
+
+[[n]]
+id = "sep.parts.ddry_kg"
+json = "separate_model.json"
+path = "parts.added_valves.delta_dry_kg"
+digits = 1
+files = ["15_conclusion", "14_separate_summary"]
+near = "\\kilogram"
+
+[[n]]
+id = "cold.C_pack_kJK"
+json = "coldstart_model.json"
+path = "C_pack"
+scale = 0.001
+digits = 1
+files = ["11_cold_start"]
+
+[[n]]
+id = "cold.C_oil_kJK"
+json = "coldstart_model.json"
+path = "C_cool"
+scale = 0.001
+digits = 1
+files = ["11_cold_start"]
+
+[[n]]
+id = "cold.W_pump_W"
+json = "coldstart_model.json"
+path = "W_pump"
+digits = 0
+files = ["11_cold_start"]
+
+[[n]]
+id = "cold.default.V_cell_at_Pneed"
+json = "coldstart_model.json"
+path = "cutoff_sensitivity.V_cell_at_Pneed_V"
+digits = 2
+files = ["11_cold_start"]
+
+[[n]]
+id = "cold.default.warmup_min"
+json = "coldstart_model.json"
+path = "cases.base (winding +40 K, Tj +30 K).warmup_min"
+digits = 1
+files = ["11_cold_start"]
+
+[[n]]
+id = "cold.default.P_max_kW"
+json = "coldstart_model.json"
+path = "cases.base (winding +40 K, Tj +30 K).P_max_m20"
+scale = 0.001
+digits = 1
+files = ["11_cold_start"]
+
+[[n]]
+id = "cold.default.Q_batt_m20_kW"
+json = "coldstart_model.json"
+path = "cases.base (winding +40 K, Tj +30 K).heat_m20.Q_batt"
+scale = 0.001
+digits = 1
+files = ["11_cold_start"]
+
+[[n]]
+id = "cold.default.Q_batt_15_kW"
+json = "coldstart_model.json"
+path = "cases.base (winding +40 K, Tj +30 K).heat_15.Q_batt"
+scale = 0.001
+digits = 1
+files = ["11_cold_start"]
+near = "\\kilo\\watt"
+
+[[n]]
+id = "cold.heater.warmup_min"
+json = "coldstart_model.json"
+path = "cases.cabin heater 7 kW.warmup_min"
+digits = 1
+files = ["11_cold_start"]
+
+[[n]]
+id = "cold.winding20.warmup_min"
+json = "coldstart_model.json"
+path = "cases.winding +20 K.warmup_min"
+digits = 1
+files = ["11_cold_start"]
+
+[[n]]
+id = "cold.winding60.warmup_min"
+json = "coldstart_model.json"
+path = "cases.winding +60 K.warmup_min"
+digits = 1
+files = ["11_cold_start"]
+
+[[n]]
+id = "loads.cont_25.n_motor"
+json = "loop_model.json"
+path = "best.cont_25.n_motor"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "loads.cont_25.eta_mot_pct"
+json = "loop_model.json"
+path = "best.cont_25.eta_mot"
+scale = 100
+digits = 1
+files = ["04_heat_loads"]
+
+[[n]]
+id = "loads.cont_25.eta_inv_pct"
+json = "loop_model.json"
+path = "best.cont_25.eta_inv"
+scale = 100
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "loads.peak_40.n_motor"
+json = "loop_model.json"
+path = "best.peak_40.n_motor"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "loads.peak_40.eta_mot_pct"
+json = "loop_model.json"
+path = "best.peak_40.eta_mot"
+scale = 100
+digits = 1
+files = ["04_heat_loads"]
+
+[[n]]
+id = "loads.peak_40.eta_inv_pct"
+json = "loop_model.json"
+path = "best.peak_40.eta_inv"
+scale = 100
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "loads.p150_40.n_motor"
+json = "loop_model.json"
+path = "best.p150_40.n_motor"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "loads.p150_40.eta_mot_pct"
+json = "loop_model.json"
+path = "best.p150_40.eta_mot"
+scale = 100
+digits = 1
+files = ["04_heat_loads"]
+
+[[n]]
+id = "loads.p150_40.eta_inv_pct"
+json = "loop_model.json"
+path = "best.p150_40.eta_inv"
+scale = 100
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "loads.p150_batt_full_kW"
+json = "batt_p150.json"
+path = "inputs.Q_pack_W"
+scale = 0.001
+digits = 2
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.55.I_dc"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.55kW.I_dc_A"
+digits = 0
+files = ["04_heat_loads"]
+near = "55~kW"
+
+[[n]]
+id = "hv.55.Q_pack_W"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.55kW.Q_pack_parts_W"
+digits = 0
+files = ["04_heat_loads"]
+near = "55~kW"
+
+[[n]]
+id = "hv.55.Q_total_W"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.55kW.Q_total_W"
+digits = 0
+files = ["04_heat_loads"]
+near = "55~kW"
+
+[[n]]
+id = "hv.55.frac_pct"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.55kW.frac_of_loop_heat"
+scale = 100
+digits = 1
+files = ["04_heat_loads"]
+near = "55~kW"
+
+[[n]]
+id = "hv.100.I_dc"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.100kW.I_dc_A"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.100.Q_pack_W"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.100kW.Q_pack_parts_W"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.100.Q_total_W"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.100kW.Q_total_W"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.100.frac_pct"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.100kW.frac_of_loop_heat"
+scale = 100
+digits = 1
+files = ["04_heat_loads"]
+near = "100~kW"
+
+[[n]]
+id = "hv.150.I_dc"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.150kW.I_dc_A"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.150.Q_pack_W"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.150kW.Q_pack_parts_W"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.150.Q_total_W"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.150kW.Q_total_W"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.150.frac_pct"
+json = "sensitivities_model.json"
+path = "hv_wiring.drive.150kW.frac_of_loop_heat"
+scale = 100
+digits = 1
+files = ["04_heat_loads"]
+near = "150~kW"
+
+[[n]]
+id = "hv.fc.Q_pack_kW"
+json = "sensitivities_model.json"
+path = "hv_wiring.fast_charge_662A.Q_pack_parts_W"
+scale = 0.001
+digits = 2
+files = ["04_heat_loads", "07_fast_charge"]
+
+[[n]]
+id = "hv.fc.cable_1x95_W"
+json = "sensitivities_model.json"
+path = "hv_wiring.fast_charge_662A.cables.1x95mm2.Q_W"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.fc.cable_2x95_W"
+json = "sensitivities_model.json"
+path = "hv_wiring.fast_charge_662A.cables.2x95mm2.Q_W"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.fc.cable_2x120_W"
+json = "sensitivities_model.json"
+path = "hv_wiring.fast_charge_662A.cables.2x120mm2.Q_W"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.fc.cable_1x95_dT"
+json = "sensitivities_model.json"
+path = "hv_wiring.fast_charge_662A.cables.1x95mm2.dT_adiabatic_600s_K"
+digits = 0
+files = ["04_heat_loads"]
+
+[[n]]
+id = "hv.fc.cable_2x95_dT"
+json = "sensitivities_model.json"
+path = "hv_wiring.fast_charge_662A.cables.2x95mm2.dT_adiabatic_600s_K"
+digits = 0
+files = ["04_heat_loads"]
+near = "2\\times95"
+
+[[n]]
+id = "hv.fc.cable_2x120_dT"
+json = "sensitivities_model.json"
+path = "hv_wiring.fast_charge_662A.cables.2x120mm2.dT_adiabatic_600s_K"
+digits = 0
+files = ["04_heat_loads"]
+near = "2\\times120"
+
+[[n]]
+id = "dp.peak_40.battery_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.battery"
+scale = 0.001
+digits = 2
+files = ["06_pressure_pumps"]
+near = "kPa"
+
+[[n]]
+id = "dp.peak_40.inverter_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.inverter"
+scale = 0.001
+digits = 2
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "dp.peak_40.piping_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.piping"
+scale = 0.001
+digits = 1
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "dp.peak_40.filter_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.filter"
+scale = 0.001
+digits = 1
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "dp.peak_40.strainer_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.strainer"
+scale = 0.001
+digits = 2
+files = ["06_pressure_pumps"]
+near = "kPa"
+
+[[n]]
+id = "dp.peak_40.motor_spray_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.motor_spray"
+scale = 0.001
+digits = 1
+files = ["06_pressure_pumps"]
+near = "14.7"
+
+[[n]]
+id = "dp.peak_40.branch_motor_rad_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.branch_motor_rad"
+scale = 0.001
+digits = 1
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "dp.peak_40.branch_chiller_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.branch_chiller"
+scale = 0.001
+digits = 1
+files = ["06_pressure_pumps"]
+near = "chiller"
+near_ko = "칠러"
+
+[[n]]
+id = "dp.peak_40.chiller_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.chiller"
+scale = 0.001
+digits = 1
+files = ["06_pressure_pumps"]
+near = "kPa"
+
+[[n]]
+id = "dp.peak_40.iso_valve_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.iso_valve"
+scale = 0.001
+digits = 2
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "dp.peak_40.check_valve_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.check_valve"
+scale = 0.001
+digits = 2
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "dp.peak_40.total_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.total"
+scale = 0.001
+digits = 1
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "dp.peak_40.boost_kPa"
+json = "loop_model.json"
+path = "best.peak_40.dp.boost"
+scale = 0.001
+digits = 1
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "pump.P1.n_rpm"
+json = "loop_model.json"
+path = "best.peak_40.pump.n"
+digits = 0
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "pump.P1.P_el_W"
+json = "loop_model.json"
+path = "best.peak_40.pump.P_el"
+digits = 1
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "pump.P1.eta_vol"
+json = "loop_model.json"
+path = "best.peak_40.pump.eta_vol"
+digits = 2
+files = ["06_pressure_pumps"]
+near = "volumetric"
+near_ko = "체적"
+
+[[n]]
+id = "pump.P1.eta_hm"
+json = "loop_model.json"
+path = "best.peak_40.pump.eta_hm"
+digits = 2
+files = ["06_pressure_pumps"]
+near = "hydromechanical"
+near_ko = "수력"
+
+[[n]]
+id = "pump.P1.suction_T"
+json = "loop_model.json"
+path = "best.peak_40.pump_suction.T_in"
+digits = 1
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "pump.P2.n_rpm"
+json = "loop_model.json"
+path = "best.peak_40.boost.n"
+digits = 0
+files = ["06_pressure_pumps"]
+
+[[n]]
+id = "pump.P2.P_el_W"
+json = "loop_model.json"
+path = "best.peak_40.boost.P_el"
+digits = 0
+files = ["06_pressure_pumps"]
+near = "14--"
+
+[[n]]
+id = "pump.P2.cont25.P_el_W"
+json = "loop_model.json"
+path = "best.cont_25.boost.P_el"
+digits = 1
+files = ["06_pressure_pumps"]
+near = "P2"
+
+[[n]]
+id = "fc.Q_pack_kW"
+json = "fastcharge_cells.json"
+path = "cells.4.Q_pack_fc_kW"
+digits = 1
+files = ["07_fast_charge", "15_conclusion"]
+
+[[n]]
+id = "fc.Q_cell_W"
+json = "fastcharge_cells.json"
+path = "cells.4.Q_cell_fc_W"
+digits = 1
+files = ["07_fast_charge"]
+
+[[n]]
+id = "fc.I_cell_A"
+json = "fastcharge_cells.json"
+path = "cells.4.I_cell_fc_A"
+digits = 0
+files = ["07_fast_charge"]
+
+[[n]]
+id = "fc.DCIR_mOhm"
+json = "fastcharge_cells.json"
+path = "cells.4.DCIR_mOhm"
+digits = 2
+files = ["07_fast_charge"]
+near = "\\milli\\ohm"
+
+[[n]]
+id = "shaft.100_40.chiller_margin_pct"
+json = "sensitivities_model.json"
+path = "shaft_power.100kW_shaft.40.chiller_margin"
+scale = 100
+digits = 1
+files = ["15_conclusion"]
+near = "margin"
+near_ko = "여유"
+
+[[n]]
+id = "shaft.100_40.W_aux_kW"
+json = "sensitivities_model.json"
+path = "shaft_power.100kW_shaft.40.W_aux"
+scale = 0.001
+digits = 2
+files = ["15_conclusion"]
+
+[[n]]
+id = "shaft.150_40.shortfall_kW"
+json = "sensitivities_model.json"
+path = "shaft_power.150kW_shaft.40.shortfall_W"
+scale = 0.001
+digits = 2
+files = ["15_conclusion"]
+near = "short"
+near_ko = "부족"
+
+[[n]]
+id = "shaft.150_40.held_T_bat_in"
+json = "sensitivities_model.json"
+path = "shaft_power.150kW_shaft.40.held.T_bat_in"
+digits = 1
+files = ["15_conclusion"]
+
+[[n]]
+id = "cp.dT_air_max"
+json = "sensitivities_model.json"
+path = "condenser_preheat.dT_air_max_30C_K"
+digits = 1
+files = ["15_conclusion"]
+near = "preheat"
+near_ko = "예열"
+

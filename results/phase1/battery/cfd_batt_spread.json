@@ -1,0 +1,899 @@
+{
+ "batt_spread_centre_drive_c": {
+  "mesh": "c",
+  "inlet": "centre",
+  "flow": "drive",
+  "cells": 387580,
+  "iterations": 5500,
+  "mass_balance": 1.0000011194925946,
+  "outlet_share_10bins": [
+   0.0512,
+   0.0645,
+   0.0889,
+   0.13,
+   0.1653,
+   0.1653,
+   0.13,
+   0.0889,
+   0.0645,
+   0.0512
+  ],
+  "outlet_flux_min_over_mean": 0.30915977861340005,
+  "outlet_flux_max_over_mean": 1.7237818596570003,
+  "area_below_10pct": 0.010149862364818425,
+  "jet_height_mm_v_10pct": 25.500000000000004,
+  "jet_height_mm_v_1pct": 68.5,
+  "centreline_v_over_mean": {
+   "10mm": 324.9631101288001,
+   "30mm": 16.831951696560008,
+   "63mm": 4.121409483048001,
+   "100mm": 2.7666519429120005,
+   "125mm": 2.534341800276
+  },
+  "steady_uniform_flux_rise_K": {
+   "4.05kW": {
+    "oil_cell_max": 57.085244179523144,
+    "oil_gapmean_max": 56.793999903576434,
+    "face_max": 57.25358523401332,
+    "face_area_mean": 9.368546963824693
+   }
+  },
+  "energy_balance": 0.9971314900836079,
+  "slot_dp_cfd_Pa": 435.5312126480234,
+  "slot_dp_cfd_swing": 7.449181538573864e-09,
+  "slot_dp_law_Pa": 535.5471132896754,
+  "core_600s": {},
+  "core_steady_drive": 43.22185129136036,
+  "outlet_profile_rms_vs_HeleShaw": 0.019560802791161406,
+  "hele_shaw": {
+   "min": 0.4696867517861756,
+   "max": 1.734950227140379
+  }
+ },
+ "batt_spread_centre_drive_f": {
+  "mesh": "f",
+  "inlet": "centre",
+  "flow": "drive",
+  "cells": 1446540,
+  "iterations": 4500,
+  "mass_balance": 1.000000061010215,
+  "outlet_share_10bins": [
+   0.0511,
+   0.0635,
+   0.0912,
+   0.1288,
+   0.1654,
+   0.1654,
+   0.1288,
+   0.0912,
+   0.0635,
+   0.0511
+  ],
+  "outlet_flux_min_over_mean": 0.21337657704792004,
+  "outlet_flux_max_over_mean": 1.7296083328953005,
+  "area_below_10pct": 0.010608974893160227,
+  "jet_height_mm_v_10pct": 25.689,
+  "jet_height_mm_v_1pct": 69.407,
+  "centreline_v_over_mean": {
+   "10mm": 348.2336057772001,
+   "30mm": 18.551289387434533,
+   "63mm": 4.219490200380261,
+   "100mm": 2.8094584037978367,
+   "125mm": 2.5702734148013895
+  },
+  "steady_uniform_flux_rise_K": {
+   "4.05kW": {
+    "oil_cell_max": 58.28398737727912,
+    "oil_gapmean_max": 57.91395341865358,
+    "face_max": 58.3681579045242,
+    "face_area_mean": 9.485291717229702
+   }
+  },
+  "energy_balance": 0.9981578384669795,
+  "slot_dp_cfd_Pa": 453.7536637456955,
+  "slot_dp_cfd_swing": 0.007306641469109946,
+  "slot_dp_law_Pa": 535.5471132896754,
+  "core_600s": {},
+  "core_steady_drive": 43.257480304855264,
+  "outlet_profile_rms_vs_HeleShaw": 0.020491369920156162,
+  "hele_shaw": {
+   "min": 0.4696867517861756,
+   "max": 1.734950227140379
+  }
+ },
+ "batt_spread_centre_fc_ct": {
+  "mesh": "c",
+  "inlet": "centre",
+  "flow": "fc",
+  "cells": 387580,
+  "iterations": 5500,
+  "mass_balance": 1.0001251570345757,
+  "outlet_share_10bins": [
+   -0.0044,
+   -0.0048,
+   -0.0032,
+   0.0123,
+   0.4914,
+   0.5078,
+   0.0128,
+   -0.003,
+   -0.0047,
+   -0.0043
+  ],
+  "outlet_flux_min_over_mean": -0.04831913257850251,
+  "outlet_flux_max_over_mean": 58.230429356385,
+  "area_below_10pct": 0.5296596625623445,
+  "jet_height_mm_v_10pct": 126.0,
+  "jet_height_mm_v_1pct": 126.0,
+  "centreline_v_over_mean": {
+   "10mm": 458.034830253,
+   "30mm": 379.03634464410004,
+   "63mm": 282.2767187526,
+   "100mm": 165.09388432679998,
+   "125mm": 93.94796435310002
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 1401.8121,
+    "oil_gapmean_max": 1396.6983749999997,
+    "face_max": 1404.7757338728766,
+    "face_area_mean": 219.2169465458805
+   },
+   "33.3kW": {
+    "oil_cell_max": 654.7032669004208,
+    "oil_gapmean_max": 652.3149493338007,
+    "face_max": 656.0874044595622,
+    "face_area_mean": 102.38323029421908
+   }
+  },
+  "energy_balance": 0.9941395861550844,
+  "slot_dp_cfd_Pa": 15414.55476285574,
+  "slot_dp_cfd_swing": 0.0008063018820168733,
+  "slot_dp_law_Pa": 21158.93270392367,
+  "core_600s": {
+   "fc_bound": 87.58028826171946,
+   "fc_model": 56.89233659345993
+  },
+  "outlet_profile_rms_vs_HeleShaw": 5.4845687582274465,
+  "hele_shaw": {
+   "min": 0.4696867517861754,
+   "max": 1.7349502271403792,
+   "core_600s_fc_bound": 75.84539255019318,
+   "core_600s_fc_model": 51.411663000285
+  }
+ },
+ "batt_spread_centre_fc_ft": {
+  "mesh": "f",
+  "inlet": "centre",
+  "flow": "fc",
+  "cells": 1446540,
+  "iterations": 4500,
+  "mass_balance": 1.0000446014911608,
+  "outlet_share_10bins": [
+   -0.0202,
+   -0.0252,
+   -0.0363,
+   -0.0488,
+   0.748,
+   0.497,
+   -0.0408,
+   -0.0324,
+   -0.0229,
+   -0.0185
+  ],
+  "outlet_flux_min_over_mean": -0.52134816690099,
+  "outlet_flux_max_over_mean": 82.87974415749599,
+  "area_below_10pct": 0.06378155920663674,
+  "jet_height_mm_v_10pct": 126.0,
+  "jet_height_mm_v_1pct": 126.0,
+  "centreline_v_over_mean": {
+   "10mm": 531.6791066730001,
+   "30mm": 452.19659212607695,
+   "63mm": 336.9099363366444,
+   "100mm": 203.28745694657889,
+   "125mm": 138.05054640711006
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 503.87427,
+    "oil_gapmean_max": 497.350982,
+    "face_max": 505.35608693643826,
+    "face_area_mean": 79.18370907610023
+   },
+   "33.3kW": {
+    "oil_cell_max": 235.3297782748948,
+    "oil_gapmean_max": 232.28313745582045,
+    "face_max": 236.02184705446552,
+    "face_area_mean": 36.98201279430768
+   }
+  },
+  "energy_balance": 0.9962985092564314,
+  "slot_dp_cfd_Pa": 16114.052554679187,
+  "slot_dp_cfd_swing": 0.0035370237317231073,
+  "slot_dp_law_Pa": 21158.93270392367,
+  "core_600s": {
+   "fc_bound": 92.98249279906061,
+   "fc_model": 59.415385837412856
+  },
+  "outlet_profile_rms_vs_HeleShaw": 7.3638699215987184,
+  "hele_shaw": {
+   "min": 0.4696867517861754,
+   "max": 1.7349502271403792,
+   "core_600s_fc_bound": 75.84539255019318,
+   "core_600s_fc_model": 51.411663000285
+  }
+ },
+ "batt_spread_chamber_fc_c": {
+  "mesh": "c",
+  "inlet": "chamber",
+  "flow": "fc",
+  "cells": 767496,
+  "iterations": 5500,
+  "mass_balance": 0.9990666411627969,
+  "outlet_share_10bins": [
+   0.0535,
+   0.0543,
+   0.0581,
+   0.0912,
+   0.2447,
+   0.2438,
+   0.0891,
+   0.058,
+   0.0536,
+   0.0537
+  ],
+  "outlet_flux_min_over_mean": 0.3362297979728391,
+  "outlet_flux_max_over_mean": 3.585502921328746,
+  "area_below_10pct": 0.02559270082633697,
+  "jet_height_mm_v_10pct": 25.500000000000004,
+  "jet_height_mm_v_1pct": 42.5,
+  "centreline_v_over_mean": {
+   "10mm": 72.90380004336,
+   "30mm": 5.391978512778001,
+   "63mm": 0.9056613826259999,
+   "100mm": 0.800756872344,
+   "125mm": 0.7968297362454
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 615.22289,
+    "oil_gapmean_max": 609.5426698919598,
+    "face_max": 617.5937970983011,
+    "face_area_mean": 32.336278346138734
+   },
+   "33.3kW": {
+    "oil_cell_max": 287.3341127208976,
+    "oil_gapmean_max": 284.6812188976474,
+    "face_max": 288.44142276821077,
+    "face_area_mean": 15.102357207944175
+   }
+  },
+  "energy_balance": 0.9991719237895085,
+  "slot_dp_cfd_Pa": 13198.757838055448,
+  "slot_dp_cfd_swing": 3.892973165236476e-05,
+  "slot_dp_law_Pa": 19996.393965653773,
+  "exit_flow_over_mean": [
+   0.629,
+   0.631,
+   2.48,
+   0.631,
+   0.629
+  ],
+  "core_600s": {
+   "fc_bound": 68.67415495422988,
+   "fc_model": 48.06240336571019
+  },
+  "core_600s_weakest_gap": {
+   "fc_bound": 69.38427699081107,
+   "fc_model": 48.39405923973717
+  },
+  "outlet_profile_rms_vs_HeleShaw": 0.6827513519050346,
+  "hele_shaw": {
+   "min": 0.8032418963517761,
+   "max": 1.2723798858830502,
+   "core_600s_fc_bound": 66.53280806172968,
+   "core_600s_fc_model": 47.06230727145464
+  }
+ },
+ "batt_spread_chamberbig_fc_c": {
+  "mesh": "c",
+  "inlet": "chamberbig",
+  "flow": "fc",
+  "cells": 808464,
+  "iterations": 5500,
+  "mass_balance": 1.0000007319139588,
+  "outlet_share_10bins": [
+   0.0996,
+   0.1014,
+   0.1002,
+   0.1006,
+   0.0994,
+   0.1002,
+   0.0994,
+   0.1003,
+   0.0995,
+   0.0993
+  ],
+  "outlet_flux_min_over_mean": 0.6197731129781334,
+  "outlet_flux_max_over_mean": 1.012655724622542,
+  "area_below_10pct": 0.011045724549564238,
+  "jet_height_mm_v_10pct": 29.500000000000004,
+  "jet_height_mm_v_1pct": 126.0,
+  "centreline_v_over_mean": {
+   "10mm": 56.25945318708,
+   "30mm": 4.867960447350001,
+   "63mm": 1.6018708099680001,
+   "100mm": 1.501711504722,
+   "125mm": 1.495771487496
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 109.52293000000003,
+    "oil_gapmean_max": 102.54405582500002,
+    "face_max": 110.87434704603167,
+    "face_area_mean": 23.862021776688472
+   },
+   "33.3kW": {
+    "oil_cell_max": 51.1516629593268,
+    "oil_gapmean_max": 47.892244866374476,
+    "face_max": 51.782829686295294,
+    "face_area_mean": 11.144534714778766
+   }
+  },
+  "energy_balance": 0.9973480961222699,
+  "slot_dp_cfd_Pa": 16026.100217984784,
+  "slot_dp_cfd_swing": 5.3647052118877354e-06,
+  "slot_dp_law_Pa": 21631.826935254852,
+  "exit_flow_over_mean": [
+   1.007,
+   1.011,
+   1.0,
+   0.993,
+   0.99
+  ],
+  "core_600s": {
+   "fc_bound": 64.12505763522266,
+   "fc_model": 45.93778989133588
+  },
+  "core_600s_weakest_gap": {
+   "fc_bound": 64.67529151315892,
+   "fc_model": 46.194771492111435
+  },
+  "outlet_profile_rms_vs_HeleShaw": 0.026598008345454918,
+  "hele_shaw": {
+   "min": 0.9918938811082432,
+   "max": 1.0066895520655779,
+   "core_600s_fc_bound": 64.06238446003081,
+   "core_600s_fc_model": 45.908518969400774
+  }
+ },
+ "batt_spread_chamberbig_fc_f": {
+  "mesh": "f",
+  "inlet": "chamberbig",
+  "flow": "fc",
+  "cells": 2465910,
+  "iterations": 4500,
+  "mass_balance": 1.0000003733345635,
+  "outlet_share_10bins": [
+   0.0997,
+   0.1014,
+   0.1004,
+   0.1005,
+   0.0996,
+   0.1,
+   0.0994,
+   0.1001,
+   0.0997,
+   0.0991
+  ],
+  "outlet_flux_min_over_mean": 0.43090564185531716,
+  "outlet_flux_max_over_mean": 1.0141574470317576,
+  "area_below_10pct": 0.012169351753321676,
+  "jet_height_mm_v_10pct": 29.881,
+  "jet_height_mm_v_1pct": 126.0,
+  "centreline_v_over_mean": {
+   "10mm": 57.981500268119994,
+   "30mm": 5.160268954438739,
+   "63mm": 1.6167636636613423,
+   "100mm": 1.5125476882853088,
+   "125mm": 1.5063600496509315
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 119.89821,
+    "oil_gapmean_max": 113.13656826000002,
+    "face_max": 121.24962704603165,
+    "face_area_mean": 24.255177399600672
+   },
+   "33.3kW": {
+    "oil_cell_max": 55.997340715287514,
+    "oil_gapmean_max": 52.839379005021044,
+    "face_max": 56.62850744225601,
+    "face_area_mean": 11.328154381580678
+   }
+  },
+  "energy_balance": 0.9983711906196029,
+  "slot_dp_cfd_Pa": 17102.050555931426,
+  "slot_dp_cfd_swing": 0.05099203420964478,
+  "slot_dp_law_Pa": 21631.826935254852,
+  "exit_flow_over_mean": [
+   1.008,
+   1.01,
+   1.0,
+   0.992,
+   0.991
+  ],
+  "core_600s": {
+   "fc_bound": 64.1391739987381,
+   "fc_model": 45.94438280725557
+  },
+  "core_600s_weakest_gap": {
+   "fc_bound": 64.6877607730189,
+   "fc_model": 46.200595143630885
+  },
+  "outlet_profile_rms_vs_HeleShaw": 0.03279442650611703,
+  "hele_shaw": {
+   "min": 0.9922750235181744,
+   "max": 1.0067270438649771,
+   "core_600s_fc_bound": 64.05844677402462,
+   "core_600s_fc_model": 45.90667990987795
+  }
+ },
+ "batt_spread_chamberoff_fc_c": {
+  "mesh": "c",
+  "inlet": "chamberoff",
+  "flow": "fc",
+  "cells": 808342,
+  "iterations": 5500,
+  "mass_balance": 1.0000000335857393,
+  "outlet_share_10bins": [
+   0.0993,
+   0.101,
+   0.0998,
+   0.1,
+   0.0991,
+   0.1003,
+   0.0996,
+   0.1007,
+   0.1001,
+   0.1001
+  ],
+  "outlet_flux_min_over_mean": 0.6245073210451193,
+  "outlet_flux_max_over_mean": 1.0123569946120612,
+  "area_below_10pct": 0.015188119360383261,
+  "jet_height_mm_v_10pct": 44.5,
+  "jet_height_mm_v_1pct": 101.5,
+  "centreline_v_over_mean": {
+   "10mm": 141.7292564688,
+   "30mm": 55.72357390314001,
+   "63mm": 2.234390074488,
+   "100mm": 1.521154671894,
+   "125mm": 1.491075335178
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 124.64320000000004,
+    "oil_gapmean_max": 118.7900660332321,
+    "face_max": 127.01410709830117,
+    "face_area_mean": 27.71536356344202
+   },
+   "33.3kW": {
+    "oil_cell_max": 58.2134440392707,
+    "oil_gapmean_max": 55.479792411032655,
+    "face_max": 59.32075408658385,
+    "face_area_mean": 12.94420205697923
+   }
+  },
+  "energy_balance": 0.9971005054200781,
+  "slot_dp_cfd_Pa": 14736.223180680681,
+  "slot_dp_cfd_swing": 1.5356274427357404e-06,
+  "slot_dp_law_Pa": 19996.393965653773,
+  "exit_flow_over_mean": [
+   1.001,
+   1.001,
+   1.0,
+   0.999,
+   0.999
+  ],
+  "core_600s": {
+   "fc_bound": 65.7603371764323,
+   "fc_model": 46.70153194915205
+  },
+  "core_600s_weakest_gap": {
+   "fc_bound": 66.33036474563498,
+   "fc_model": 46.96775800882171
+  },
+  "outlet_profile_rms_vs_HeleShaw": 0.026921891804297587,
+  "hele_shaw": {
+   "min": 0.9986326158714898,
+   "max": 1.001248719597025,
+   "core_600s_fc_bound": 64.00336833494082,
+   "core_600s_fc_model": 45.88095603860844
+  }
+ },
+ "batt_spread_chamberoff_fc_f": {
+  "mesh": "f",
+  "inlet": "chamberoff",
+  "flow": "fc",
+  "cells": 2478044,
+  "iterations": 4500,
+  "mass_balance": 1.0000006797441192,
+  "outlet_share_10bins": [
+   0.0997,
+   0.1006,
+   0.1003,
+   0.0996,
+   0.0995,
+   0.0999,
+   0.1,
+   0.1003,
+   0.1005,
+   0.0995
+  ],
+  "outlet_flux_min_over_mean": 0.4343130574137411,
+  "outlet_flux_max_over_mean": 1.0142574469003547,
+  "area_below_10pct": 0.012525697714097792,
+  "jet_height_mm_v_10pct": 46.65,
+  "jet_height_mm_v_1pct": 111.32800000000002,
+  "centreline_v_over_mean": {
+   "10mm": 145.3489576110002,
+   "30mm": 63.2187364896806,
+   "63mm": 2.473845896649005,
+   "100mm": 1.543819602538187,
+   "125mm": 1.5072372449458198
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 129.91431,
+    "oil_gapmean_max": 124.18494704700002,
+    "face_max": 132.28521709830113,
+    "face_area_mean": 30.55147464629998
+   },
+   "33.3kW": {
+    "oil_cell_max": 60.67526680224403,
+    "oil_gapmean_max": 57.99942127160028,
+    "face_max": 61.78257684955719,
+    "face_area_mean": 14.268781286420607
+   }
+  },
+  "energy_balance": 0.9982665035104459,
+  "slot_dp_cfd_Pa": 15986.831003308971,
+  "slot_dp_cfd_swing": 0.039102951077742844,
+  "slot_dp_law_Pa": 19996.393965653773,
+  "exit_flow_over_mean": [
+   1.001,
+   1.002,
+   0.999,
+   0.999,
+   0.999
+  ],
+  "core_600s": {
+   "fc_bound": 66.00936528096877,
+   "fc_model": 46.81783820274307
+  },
+  "core_600s_weakest_gap": {
+   "fc_bound": 66.59360386218727,
+   "fc_model": 47.09070138303127
+  },
+  "outlet_profile_rms_vs_HeleShaw": 0.033180830508990546,
+  "hele_shaw": {
+   "min": 0.9984867969999569,
+   "max": 1.0014133990666447,
+   "core_600s_fc_bound": 64.00460576751784,
+   "core_600s_fc_model": 45.881533969952706
+  }
+ },
+ "batt_spread_end_fc_c": {
+  "mesh": "c",
+  "inlet": "end",
+  "flow": "fc",
+  "cells": 374438,
+  "iterations": 5500,
+  "mass_balance": 1.0017249147503762,
+  "outlet_share_10bins": [
+   0.8829,
+   0.0724,
+   0.0228,
+   0.0098,
+   0.0051,
+   0.0029,
+   0.0017,
+   0.0011,
+   0.0007,
+   0.0006
+  ],
+  "outlet_flux_min_over_mean": 0.003541256525664,
+  "outlet_flux_max_over_mean": 43.507654519972505,
+  "area_below_10pct": 0.7208499826874972,
+  "jet_height_mm_v_10pct": 87.50000000000001,
+  "jet_height_mm_v_1pct": 126.0,
+  "centreline_v_over_mean": {
+   "10mm": 359.83984350599997,
+   "30mm": 357.8892715827,
+   "63mm": 142.1740784178,
+   "100mm": 10.988630147781,
+   "125mm": 6.598908255654
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 8937.5658,
+    "oil_gapmean_max": 8932.365825,
+    "face_max": 8940.529433872876,
+    "face_area_mean": 1332.3132550884052
+   },
+   "33.3kW": {
+    "oil_cell_max": 4174.2067481065915,
+    "oil_gapmean_max": 4171.778148281907,
+    "face_max": 4175.5908856657325,
+    "face_area_mean": 622.2444795854683
+   }
+  },
+  "energy_balance": 0.9900735968899675,
+  "slot_dp_cfd_Pa": 16375.643010817143,
+  "slot_dp_cfd_swing": 5.066932551783357e-06,
+  "slot_dp_law_Pa": 21158.93270392367,
+  "core_600s": {
+   "fc_bound": 87.84975855363824,
+   "fc_model": 57.018190180020305
+  },
+  "outlet_profile_rms_vs_HeleShaw": 4.162397054087834,
+  "hele_shaw": {
+   "min": 0.06479044771326747,
+   "max": 3.4048937157369794,
+   "core_600s_fc_bound": 87.61360731584769,
+   "core_600s_fc_model": 56.90789794693714
+  }
+ },
+ "batt_spread_five_fc_c": {
+  "mesh": "c",
+  "inlet": "five",
+  "flow": "fc",
+  "cells": 514765,
+  "iterations": 5500,
+  "mass_balance": 1.0000001912021064,
+  "outlet_share_10bins": [
+   0.0989,
+   0.1007,
+   0.0998,
+   0.1005,
+   0.0997,
+   0.1005,
+   0.0997,
+   0.1006,
+   0.0999,
+   0.0997
+  ],
+  "outlet_flux_min_over_mean": 0.6274689583046364,
+  "outlet_flux_max_over_mean": 1.0080423112271133,
+  "area_below_10pct": 0.017734008934929088,
+  "jet_height_mm_v_10pct": 43.50000000000001,
+  "jet_height_mm_v_1pct": 86.50000000000001,
+  "centreline_v_over_mean": {
+   "10mm": 144.0182899584,
+   "30mm": 54.95458743918,
+   "63mm": 2.047565424762,
+   "100mm": 1.457703515268,
+   "125mm": 1.4318456003280002
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 129.74710000000005,
+    "oil_gapmean_max": 126.84593935765875,
+    "face_max": 135.30094987777045,
+    "face_area_mean": 26.27012079521238
+   },
+   "33.3kW": {
+    "oil_cell_max": 60.59717293127631,
+    "oil_gapmean_max": 59.242212911781714,
+    "face_max": 63.19104671710737,
+    "face_area_mean": 12.269214901550802
+   }
+  },
+  "energy_balance": 0.997359619016449,
+  "slot_dp_cfd_Pa": 2913.4753080325386,
+  "slot_dp_cfd_swing": 1.475462360841215e-07,
+  "slot_dp_law_Pa": 3651.622112990569,
+  "core_600s": {
+   "fc_bound": 65.119230096832,
+   "fc_model": 46.402108867093766
+  },
+  "core_600s_weakest_gap": {
+   "fc_bound": 65.6671816199466,
+   "fc_model": 46.65802451533745
+  },
+  "outlet_profile_rms_vs_HeleShaw": 0.026339583784324626,
+  "hele_shaw": {
+   "min": 0.999535271839189,
+   "max": 1.0004756058254394,
+   "core_600s_fc_bound": 63.9958404395823,
+   "core_600s_fc_model": 45.87744020529235
+  }
+ },
+ "batt_spread_five_fc_f": {
+  "mesh": "f",
+  "inlet": "five",
+  "flow": "fc",
+  "cells": 1826900,
+  "iterations": 4500,
+  "mass_balance": 1.0000005773120546,
+  "outlet_share_10bins": [
+   0.0992,
+   0.1003,
+   0.1002,
+   0.1001,
+   0.1001,
+   0.1001,
+   0.1001,
+   0.1002,
+   0.1003,
+   0.0992
+  ],
+  "outlet_flux_min_over_mean": 0.4333607251026253,
+  "outlet_flux_max_over_mean": 1.0100680200156544,
+  "area_below_10pct": 0.013039742146285414,
+  "jet_height_mm_v_10pct": 46.051,
+  "jet_height_mm_v_1pct": 103.54200000000002,
+  "centreline_v_over_mean": {
+   "10mm": 146.33669381759998,
+   "30mm": 64.46136960998054,
+   "63mm": 2.416375511872287,
+   "100mm": 1.5273418730944806,
+   "125mm": 1.491671182312067
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 133.81802000000005,
+    "oil_gapmean_max": 128.45617517550002,
+    "face_max": 136.59494493888525,
+    "face_area_mean": 29.87566471995576
+   },
+   "33.3kW": {
+    "oil_cell_max": 62.498458148667616,
+    "oil_gapmean_max": 59.99425853217602,
+    "face_max": 63.79539504158315,
+    "face_area_mean": 13.953150563457598
+   }
+  },
+  "energy_balance": 0.998321879033798,
+  "slot_dp_cfd_Pa": 3002.7254542273495,
+  "slot_dp_cfd_swing": 0.004381182276953185,
+  "slot_dp_law_Pa": 3651.622112990569,
+  "core_600s": {
+   "fc_bound": 66.04940237632628,
+   "fc_model": 46.8365371547126
+  },
+  "core_600s_weakest_gap": {
+   "fc_bound": 66.64723854020002,
+   "fc_model": 47.11575095915833
+  },
+  "outlet_profile_rms_vs_HeleShaw": 0.03297541093476304,
+  "hele_shaw": {
+   "min": 0.999535271839189,
+   "max": 1.0004756058254394,
+   "core_600s_fc_bound": 63.9958404395823,
+   "core_600s_fc_model": 45.87744020529235
+  }
+ },
+ "batt_spread_three_fc_c": {
+  "mesh": "c",
+  "inlet": "three",
+  "flow": "fc",
+  "cells": 452515,
+  "iterations": 5500,
+  "mass_balance": 1.0000087016978563,
+  "outlet_share_10bins": [
+   0.0876,
+   0.1187,
+   0.0996,
+   0.083,
+   0.1106,
+   0.1115,
+   0.083,
+   0.0996,
+   0.1187,
+   0.0876
+  ],
+  "outlet_flux_min_over_mean": 0.5033222456476499,
+  "outlet_flux_max_over_mean": 1.2422181106763999,
+  "area_below_10pct": 0.020168772351753246,
+  "jet_height_mm_v_10pct": 71.50000000000001,
+  "jet_height_mm_v_1pct": 95.5,
+  "centreline_v_over_mean": {
+   "10mm": 290.3155665696,
+   "30mm": 173.610390096,
+   "63mm": 52.57032122628,
+   "100mm": 2.408848494624,
+   "125mm": 1.7515236513060002
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 188.99959,
+    "oil_gapmean_max": 186.426395,
+    "face_max": 194.92685774575284,
+    "face_area_mean": 36.05013500000715
+   },
+   "33.3kW": {
+    "oil_cell_max": 88.27049575035063,
+    "oil_gapmean_max": 87.06870902524544,
+    "face_max": 91.0387708686335,
+    "face_area_mean": 16.836879319778934
+   }
+  },
+  "energy_balance": 0.9974145659357303,
+  "slot_dp_cfd_Pa": 9507.98333575341,
+  "slot_dp_cfd_swing": 1.5090623148032864e-05,
+  "slot_dp_law_Pa": 12426.644888175244,
+  "core_600s": {
+   "fc_bound": 67.78367564190023,
+   "fc_model": 47.64651330819905
+  },
+  "outlet_profile_rms_vs_HeleShaw": 0.14826796270887005,
+  "hele_shaw": {
+   "min": 0.9842868989817144,
+   "max": 1.0158420123380312,
+   "core_600s_fc_bound": 64.43181406810885,
+   "core_600s_fc_model": 46.081057622261795
+  }
+ },
+ "batt_spread_three_fc_f": {
+  "mesh": "f",
+  "inlet": "three",
+  "flow": "fc",
+  "cells": 1633020,
+  "iterations": 4500,
+  "mass_balance": 1.0000072621502456,
+  "outlet_share_10bins": [
+   0.083,
+   0.1273,
+   0.0989,
+   0.0753,
+   0.1155,
+   0.1155,
+   0.0753,
+   0.0989,
+   0.1273,
+   0.083
+  ],
+  "outlet_flux_min_over_mean": 0.31761012053628,
+  "outlet_flux_max_over_mean": 1.3575797108874001,
+  "area_below_10pct": 0.016577980855981566,
+  "jet_height_mm_v_10pct": 78.39,
+  "jet_height_mm_v_1pct": 104.141,
+  "centreline_v_over_mean": {
+   "10mm": 290.28460559670003,
+   "30mm": 191.08839364057565,
+   "63mm": 73.98473922884403,
+   "100mm": 3.3271016021873474,
+   "125mm": 2.009453955620965
+  },
+  "steady_uniform_flux_rise_K": {
+   "71.3kW": {
+    "oil_cell_max": 195.5756,
+    "oil_gapmean_max": 190.4127745,
+    "face_max": 198.53923387287642,
+    "face_area_mean": 43.24380428639603
+   },
+   "33.3kW": {
+    "oil_cell_max": 91.34175988779803,
+    "oil_gapmean_max": 88.93051039060309,
+    "face_max": 92.72589744693947,
+    "face_area_mean": 20.19661546615691
+   }
+  },
+  "energy_balance": 0.998354202079577,
+  "slot_dp_cfd_Pa": 9792.60635446162,
+  "slot_dp_cfd_swing": 0.010828646635748992,
+  "slot_dp_law_Pa": 12426.644888175244,
+  "core_600s": {
+   "fc_bound": 69.55324909982807,
+   "fc_model": 48.47297608728628
+  },
+  "outlet_profile_rms_vs_HeleShaw": 0.2154287626795107,
+  "hele_shaw": {
+   "min": 0.9842868989817144,
+   "max": 1.0158420123380312,
+   "core_600s_fc_bound": 64.43181406810885,
+   "core_600s_fc_model": 46.081057622261795
+  }
+ }
+}

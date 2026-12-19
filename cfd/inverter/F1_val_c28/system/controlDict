@@ -1,0 +1,14 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application chtMultiRegionSimpleFoam; startFrom latestTime; startTime 0; stopAt writeNow;
+endTime 4000; deltaT 1; writeControl timeStep; writeInterval 500; purgeWrite 1; writeFormat binary; writePrecision 8;
+timeFormat general; runTimeModifiable true;
+functions {
+  outletFlux { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region fluid; regionType patch; name outlet; operation weightedSum; weightField phi; fields (T); }
+  inletFlux { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region fluid; regionType patch; name inlet; operation weightedSum; weightField phi; fields (T); }
+  outletPhi { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region fluid; regionType patch; name outlet; operation sum; fields (phi); }
+  inletP { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region fluid; regionType patch; name inlet; operation areaAverage; fields (p); }
+  outletP { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region fluid; regionType patch; name outlet; operation areaAverage; fields (p); }
+  wallQ { type wallHeatFlux; libs (fieldFunctionObjects); region fluid; writeControl timeStep; writeInterval 50; log true; }
+  heatedT { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region solid; regionType patch; name heated; operation areaAverage; fields (T); }
+  rootT { type surfaceFieldValue; libs (fieldFunctionObjects); writeFields false; log true; writeControl timeStep; writeInterval 50; region solid; regionType sampledSurface; name rootPlane; operation areaAverage; fields (T); sampledSurfaceDict { type cuttingPlane; planeType pointAndNormal; pointAndNormalDict { point (0 0 -1e-06); normal (0 0 1); } interpolate true; } }
+}

@@ -1,0 +1,11 @@
+P1 Tj 144.8 (CHT 147.2) spread 8.5;  A1 Tj 155.3
+A2-R-1336mzz(Z)  Tsat  63.8 p 2.74 bar  h_tp  13545  Tj  125.3  spread  4.4 K  dp  4.45 kPa  0.72 L/min  CHF mean 1.03 local(min) 0.57  x@peak worst die 0.305 (void 0.97)  x max on dies 0.34
+A2-Novec 649     Tsat  65.0 p 1.71 bar  h_tp   8572  Tj  134.6  spread  5.3 K  dp 13.63 kPa  1.11 L/min  CHF mean 0.73 local(min) 0.43  x@peak worst die 0.297 (void 0.97)  x max on dies 0.33
+M2-R-1336mzz(Z)  Tsat  63.8 p 2.74 bar  h_tp  11814  Tj  123.6  spread  4.2 K  dp  0.67 kPa  0.72 L/min  CHF mean 1.27 local(min) 0.69  x@peak worst die 0.019 (void 0.57)  x max on dies 0.16
+M2-Novec 649     Tsat  65.0 p 1.71 bar  h_tp   7651  Tj  132.9  spread  5.1 K  dp  1.88 kPa  1.11 L/min  CHF mean 0.86 local(min) 0.50  x@peak worst die 0.017 (void 0.55)  x max on dies 0.15
+baseline totals: {'P1': 3.48, 'A1': 3.33, 'A2-Z': 2.8, 'A2-N': 0.0, 'M2-Z': 3.16, 'M2-N': 0.0}
+  baseline (Phase 1 weights x0.85 + boiling 0.15): winner P1 {'P1': 3.48, 'A1': 3.33, 'A2-Z': 2.8, 'A2-N': 0.0, 'M2-Z': 3.16, 'M2-N': 0.0}
+  Phase 1 weights only: winner P1 {'P1': 3.21, 'A1': 3.04, 'A2-Z': 3.09, 'A2-N': 0.0, 'M2-Z': 3.03, 'M2-N': 0.0}
+  thermal-first: winner M2-Z {'P1': 3.46, 'A1': 3.06, 'A2-Z': 3.59, 'A2-N': 0.0, 'M2-Z': 3.83, 'M2-N': 0.0}
+  boiling-safety-first: winner P1 {'P1': 3.75, 'A1': 3.63, 'A2-Z': 2.5, 'A2-N': 0.0, 'M2-Z': 3.29, 'M2-N': 0.0}
+random-weight win share: {'P1': '42%', 'A1': '29%', 'A2-Z': '2%', 'A2-N': '0%', 'M2-Z': '28%', 'M2-N': '0%'}

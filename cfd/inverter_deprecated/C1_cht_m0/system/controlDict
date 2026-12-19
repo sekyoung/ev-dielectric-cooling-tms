@@ -1,0 +1,11 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application chtMultiRegionSimpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 3000;
+deltaT 1; writeControl timeStep; writeInterval 500; purgeWrite 1; writeFormat binary; writePrecision 8; timeFormat general;
+runTimeModifiable true;
+functions {
+  outletFlux { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation weightedSum; weightField phi; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  outletPhi { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation sum; fields (phi); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  inletP { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name inlet; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  wetArea { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; names (baseArr fluid_to_pins); operation areaIntegrate; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  wallQ { type wallHeatFlux; libs (fieldFunctionObjects); region fluid; patches (baseArr fluid_to_pins); writeControl writeTime; log true; }
+}

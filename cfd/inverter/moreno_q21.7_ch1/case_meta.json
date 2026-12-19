@@ -1,0 +1,30 @@
+{
+ "paper": "Moreno 2022 TPEL",
+ "mode": "device",
+ "fluid": {
+  "rho": 761.0,
+  "cp": 2326.0,
+  "k": 0.13,
+  "mu": 0.0025,
+  "name": "AC-100 (fluid B)"
+ },
+ "flow_total_lpm": 21.7,
+ "Q_quarter": 7.534722222222222e-06,
+ "v_slot": 1.722222222222222,
+ "Re_slot": 1834.8555555555556,
+ "Pr": 44.73076923076923,
+ "q": 500000.0,
+ "T_in": 343.15,
+ "k_cu": 390.0,
+ "fin": 0.00025,
+ "channel": 0.001,
+ "pitch": 0.00125,
+ "fins_per_device": 8,
+ "slot_half": 0.000875,
+ "X1": 0.005,
+ "Y1": 0.005,
+ "t_base": 0.002,
+ "H_fin": 0.004,
+ "heater_quarter": 0.0025,
+ "cells": 530000
+}

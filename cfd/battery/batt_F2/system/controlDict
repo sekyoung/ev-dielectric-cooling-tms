@@ -1,0 +1,16 @@
+FoamFile { version 2.0; format ascii; class dictionary; object controlDict; }
+application chtMultiRegionSimpleFoam; startFrom latestTime; startTime 0; stopAt endTime; endTime 2500;
+deltaT 1; writeControl timeStep; writeInterval 500; purgeWrite 1; writeFormat binary; writePrecision 8; timeFormat general;
+runTimeModifiable true;
+functions {
+  outletT { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation weightedAverage; weightField phi; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  outletPhi { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation sum; fields (phi); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  inletP { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name inlet; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  outletP { type surfaceFieldValue; libs (fieldFunctionObjects); region fluid; regionType patch; name outlet; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  faceAT { type surfaceFieldValue; libs (fieldFunctionObjects); region canA; regionType patch; name faceA; operation areaAverage; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  faceATmax { type surfaceFieldValue; libs (fieldFunctionObjects); region canA; regionType patch; name faceA; operation max; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  faceATmin { type surfaceFieldValue; libs (fieldFunctionObjects); region canA; regionType patch; name faceA; operation min; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  faceBT { type surfaceFieldValue; libs (fieldFunctionObjects); region canB; regionType patch; name faceB; operation areaAverage; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  faceBTmax { type surfaceFieldValue; libs (fieldFunctionObjects); region canB; regionType patch; name faceB; operation max; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+  faceBTmin { type surfaceFieldValue; libs (fieldFunctionObjects); region canB; regionType patch; name faceB; operation min; fields (T); writeFields false; writeControl timeStep; writeInterval 50; log true; }
+}
