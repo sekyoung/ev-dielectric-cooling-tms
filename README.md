@@ -52,7 +52,7 @@ CFD와 시스템 모델 설정은 모두 보고서 부록 D, E, G, H에 있다.
 스크립트 다섯 개(`calc/phase2/component_remodel/`의 `digitise_concentric200.py`, `component_models.py`, `family_priors.py`,
 `model_conservatism.py`, `model_summary.py`)는 데이터시트, 논문 또는 사진을 직접 읽는다. `refs/` 없이 실행하면
 "not found: keeping the stored ….json"을 출력하고 끝나며, `run_all.sh`도 같은 방식으로 건너뛴다(결과는 `results/`에 있으므로
-계산 사슬은 이들 없이 돈다). 노트북 04와 05는 OpenFOAM과 CFD 솔버 출력이 필요한데 이것은 포함하지 않았다.
+계산 사슬은 이들 없이 돈다). 노트북 04와 05는 OpenFOAM과 CFD 솔버 출력이 필요하지만 공개판에는 넣지 않았다.
 해당 OpenFOAM 셀은 메시지를 출력하고 건너뛴다.
 
 ## 라이선스

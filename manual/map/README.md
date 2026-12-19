@@ -1,6 +1,6 @@
 # 프로젝트 지도 (2026-12-18)
 
-무엇이 무엇을 입력으로 받는지 보여 주는, 서로 연결된 대화형 다이어그램 네 개. 먼저 `overview_ko.html`을 연다. 이 파일의 노드가 나머지로 연결된다.
+서로 연결된 대화형 다이어그램 네 개로, 무엇이 무엇을 입력으로 받는지 보여 준다. 먼저 `overview_ko.html`을 연다. 이 파일의 노드에서 나머지 다이어그램으로 이동할 수 있다.
 
 | 파일 | 내용 |
 |---|---|
@@ -16,6 +16,6 @@
 1. `.venv/bin/python tools/make_project_map.py`가 `project_graph.json`(사실 자료)을 다시 만든다.
 2. 구조가 바뀌었으면 `manual/map/.archify/<type>-<name>-*/candidate.json`의 후보를 고친다. 한글판 후보는 `manual/map/.archify/<name>_ko-*/candidate.json`이다.
 3. 각각에 대해: `node ~/.claude/skills/archify/bin/archify.mjs finalize <architecture|dataflow|tree|architecture> <candidate.json> manual/map/<name>.html --repo-root . --quality showcase --json`
-   (overview: architecture, calc_chain: dataflow, folders: tree, report_map: architecture; 한글판은 출력 이름에 `_ko`를 붙인다). 소스 인용은 커밋 `7da82674`에 고정되어 있으며, 이후 커밋이 있으면 `meta.repository.revision`과 줄 범위를 갱신한다.
+   (overview: architecture, calc_chain: dataflow, folders: tree, report_map: architecture; 한글판은 출력 이름에 `_ko`를 붙인다). 소스 인용은 커밋 `7da82674`에 고정되어 있다. 이후 커밋이 있으면 `meta.repository.revision`과 줄 범위를 갱신한다.
 
-후보는 그래프에서 생성하지 않고 손으로 쓰므로 새 스크립트나 폴더는 후보에 직접 추가해야 한다. `report_trace_ko.md`는 1단계에서 생성한다(영문판 `report_trace.md`도 같다). 브라우저 검사에는 Chrome이나 Chromium이 필요하다(`ARCHIFY_CHROME=<path>`).
+후보는 그래프에서 생성하지 않고 직접 작성하므로 새 스크립트나 폴더는 후보에 직접 추가해야 한다. `report_trace_ko.md`는 1단계에서 생성한다(영문판 `report_trace.md`도 마찬가지이다). 브라우저 검사에는 Chrome이나 Chromium이 필요하다(`ARCHIFY_CHROME=<path>`).
