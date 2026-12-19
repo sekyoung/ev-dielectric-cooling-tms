@@ -111,7 +111,7 @@ $R_\mathrm{DS(on)}$은 대표값이다. 최대값($\times1.345$)은 수렴 입�
 76.6에서 81.4~\si{\celsius}로 올린다.
 \paragraph{루프 운전점 점검, 주파수 및 온 저항.}
 \noindent \cref{sec:inv-loop}의 보충 상세이다.
-\noindent 150\,\si{\celsius} 접합 온도 목표는 성립하는 모든 기본 및 비관 운전점에서 만족한다. (150\,kW의 비관 항목은 \cref{sec:inv-loop}와 같이 인버터 단독 평가이다.) 사이징점(100\,kW, 40\,\si{\celsius})에서 스케일링 법칙은 $T_j=76.6\,\si{\celsius}$, 복합 열전달 CFD는 $75.4\,\si{\celsius}$를 준다(\cref{app:inv-loopcheck}). CFD는 47.3\,W/die와 입구 37.6\,\si{\celsius}에서, 루프는 40.5\,\si{\celsius}에서 47.1\,W/die로 계산하였으므로 동일 조건 차이는 73.7\,\si{\celsius} 대비 $+1.7$\,K이다. CFD 검증 편향은 단측 낙관 편향으로 사이징점에서 $+3$--$+7$\,K(65\,\si{\celsius} / 113\,W 앵커에서 $+8$--$+17$\,K; \cref{app:inv-tjacc,sec:error})이다. 20\,kHz에서는 150\,kW 손실이 2.84\,kW로 늘고, Phase~1의 최악 입구 온도 65\,\si{\celsius}에서 $T_j$는 186\,\si{\celsius}에 이른다. 따라서 150\,\si{\celsius} 설계 목표에 대해 스위칭 주파수는 약 12.1\,kHz로 제한된다(소자 최대 175\,\si{\celsius} 기준 17.7\,kHz). Phase~2 루프 입구 32.7\,\si{\celsius}(D117 이전의 150\,kW 입구이며 현재는 34.1\,\si{\celsius}이고 표는 다시 계산하지 않았다)에서는 20\,kHz에 141.6\,\si{\celsius}이고 150\,\si{\celsius} 목표에는 21.9\,kHz에서 도달한다(\cref{tab:inv-fsw}). 전형값 대신 데이터시트 최대 $R_\mathrm{DS(on)}$을 쓰면 수렴한 40.5\,\si{\celsius} 입구에서 100\,kW 발열은 0.848에서 0.96\,kW로, $T_j$는 76.6에서 81.4\,\si{\celsius}로 오른다.
+\noindent 150\,\si{\celsius} 접합 온도 목표는 성립하는 모든 기본 및 비관 운전점에서 만족한다. (150\,kW의 비관 항목은 \cref{sec:inv-loop}과 같이 인버터 단독 평가이다.) 사이징점(100\,kW, 40\,\si{\celsius})에서 스케일링 법칙은 $T_j=76.6\,\si{\celsius}$, 복합 열전달 CFD는 $75.4\,\si{\celsius}$를 준다(\cref{app:inv-loopcheck}). CFD는 47.3\,W/die와 입구 37.6\,\si{\celsius}에서, 루프는 40.5\,\si{\celsius}에서 47.1\,W/die로 계산하였으므로 동일 조건 차이는 73.7\,\si{\celsius} 대비 $+1.7$\,K이다. CFD 검증 편향은 단측 낙관 편향으로 사이징점에서 $+3$--$+7$\,K(65\,\si{\celsius} / 113\,W 앵커에서 $+8$--$+17$\,K; \cref{app:inv-tjacc,sec:error})이다. 20\,kHz에서는 150\,kW 손실이 2.84\,kW로 늘고, Phase~1의 최악 입구 온도 65\,\si{\celsius}에서 $T_j$는 186\,\si{\celsius}에 이른다. 따라서 150\,\si{\celsius} 설계 목표에 대해 스위칭 주파수는 약 12.1\,kHz로 제한된다(소자 최대 175\,\si{\celsius} 기준 17.7\,kHz). Phase~2 루프 입구 32.7\,\si{\celsius}(D117 이전의 150\,kW 입구이며 현재는 34.1\,\si{\celsius}이고 표는 다시 계산하지 않았다)에서는 20\,kHz에 141.6\,\si{\celsius}이고 150\,\si{\celsius} 목표에는 21.9\,kHz에서 도달한다(\cref{tab:inv-fsw}). 전형값 대신 데이터시트 최대 $R_\mathrm{DS(on)}$을 쓰면 수렴한 40.5\,\si{\celsius} 입구에서 100\,kW 발열은 0.848에서 0.96\,kW로, $T_j$는 76.6에서 81.4\,\si{\celsius}로 오른다.
 
 \paragraph{스위칭 주파수 한계.} \cref{sec:inv-loop}의 20~kHz 값과 주파수 한계는 150~kW, 650~V에서 위 절차의 단계 (3)--(4)를
 $f_\mathrm{sw}$를 변수로 하여 푼 것이다. 주어진 입구 온도에서 $R_\mathrm{DS(on)}$과 $T_j$를 위와 같이 반복하고, $T_j$가
@@ -127,11 +127,11 @@ $f_\mathrm{sw}$에 비례하고, 도통 항은 $R_\mathrm{DS(on)}(T_j)$를 통�
 기준 & 65 & 10 & 153.5 / 124.2 / 15.4 & 1.76 & 97.7 & 140.8\\
 150~\si{\celsius} 목표 & 65 & 12.1 & 161.1 / 150.4 / 18.6 & 1.98 & 110.0 & 150.0\\
  & 65 & 15 & 172.4 / 186.3 / 23.1 & 2.29 & 127.3 & 162.9\\
-175~\si{\celsius} 소자 최대 & 65 & 17.7 & 183.9 / 219.7 / 27.2 & 2.59 & 143.6 & 175.0\\
+175~\si{\celsius} 정격 참고$^a$ & 65 & 17.7 & 183.9 / 219.7 / 27.2 & 2.59 & 143.6 & 175.0\\
  & 65 & 20 & 194.6 / 248.4 / 30.8 & 2.84 & 157.9 & 185.6\\
 루프 입구 & 32.7 & 20 & 154.2 / 248.4 / 30.8 & 2.60 & 144.5 & 141.6\\
 150~\si{\celsius} 목표, 루프 입구 & 32.7 & 21.9 & 161.1 / 272.5 / 33.8 & 2.80 & 155.8 & 150.0\\\bottomrule
-\end{tabular}
+\end{tabular}\par\smallskip{\footnotesize $^a$ 데이터시트 전류 정격 조건이며 허용 한계가 아니다(운전 $T_\mathrm{vj,op}\le150$~\si{\celsius}).}
 \end{table}
 
 \subsection{배터리 발열, 전압, 열 경로}\label{app:models-batt}
@@ -139,7 +139,7 @@ $f_\mathrm{sw}$에 비례하고, 도통 항은 $R_\mathrm{DS(on)}(T_j)$를 통�
 13회(에너지, 지속 시간, 최고 표면 온도), 용량 140.88~Ah, 질량 2.50~kg. 점은
 정확한 SVG 좌표에서 얻었으며(에너지: 65~px 오프셋, 153.143~px/kW, 150~Wh에서 366~px, 100~Wh당 86.857~px; 온도:
 20~\si{\celsius}에서 366~px, 6.08~px/K; 지속 시간: 100~s에서 366~px, 십진당 101.333~px), 인쇄된 값이
-정확히 재현된다. 용량과 질량은 Batemo의 측정값이다. \cref{tab:bat-screen}은 팀 워크북의 공칭 138~Ah를 쓰며,
+정확히 재현된다. 용량과 질량은 Batemo의 측정값이다. \cref{tab:bat-screen}는 팀 워크북의 공칭 138~Ah를 쓰며,
 과도 모델의 팩 열용량은 셀 표의 셀당 2.48~kg을 쓴다(매뉴얼 노트북 03 \S1; 2.50~kg이면 시정수가 221~s 대신 223~s).
 맞춤은 두 단계이다. \emph{1단계}(발열)는 발열 법칙을 측정된 에너지 부족분에 맞추며 루프가 쓰는 발열이다.
 \emph{2단계}(전압)는 발열을 고정한 채 등가 회로를 에너지, 지속 시간, 표면 온도에 맞추며 팩 전류를 정한다.
@@ -191,8 +191,8 @@ $T(y)-T_s=q'''(t_\mathrm{half}^2-y^2)/(2k_\perp)$를 주며, 그 평균은 표�
 $q'''t_\mathrm{half}^2/(2k_\perp)$ 높다. 즉 평균에서 중심까지 $q'''t_\mathrm{half}^2/(6k_\perp)$가 더해진다. 면 열유속
 $q''=q'''t_\mathrm{half}$당 이는 저항 $t_\mathrm{half}/(3k_\perp A)$와 $t_\mathrm{half}/(6k_\perp A)$이며,
 $k_\perp=1.15$~W\,m$^{-1}$K$^{-1}$에서
-$UA_\mathrm{mean}=[1/5.55+0.010/(3\cdot1.15\cdot21.6)]^{-1}=3.18$~kW/K(셀 평균 온도까지),
-$UA_\mathrm{core}=[1/3.18+0.010/(6\cdot1.15\cdot21.6)]^{-1}=2.62$~kW/K(내부까지)이고 셀 시정수는
+$UA_\mathrm{mean}=[1/5550+0.010/(3\cdot1.15\cdot21.6)]^{-1}=3181$~W/K=3.18~kW/K(셀 평균 온도까지),
+$UA_\mathrm{core}=[1/3181+0.010/(6\cdot1.15\cdot21.6)]^{-1}=2621$~W/K=2.62~kW/K(내부까지)이고 셀 시정수는
 $C_\mathrm{pack}/UA_\mathrm{mean}=704.3/3.18=221$~s이다.
 \paragraph{보수성.} 발열은 에너지 수지에서 $-0.5$--$+1.2$\,\% 벗어나고, 단열 표면 온도 상승 하한
 $q\ge mc\,\Delta T_s/t$의 1.2--2.0배이다($\Delta T_s$는 길이 $t$인 실행의 측정 표면 온도 상승; 표면이 셀 평균보다
@@ -228,7 +228,7 @@ UA=\frac{A}{1/h+t_\mathrm{pl}/k_\mathrm{pl}+1/h_\mathrm{ref}},\\
 Valeo 수치가 아니다. 따라서 0.60~mm 간극은 공개값이 아니라 모델이 추정한 값이다. 물--글리콜 물성은 일정한
 65~\si{\celsius} 값(\code{calc/fluids.py})이므로 35~\si{\celsius} 정격 입구에서 점도가 약 2배 과소 평가된다: 보정된 간극은
 작은 쪽으로, AC-110 $\Delta p$는 높은 쪽으로 나온다. 온도 의존 물--글리콜 물성으로 다시 보정하지는 않았다(B16이 Valeo에
-AC-110 정격을 요청). 등급(D81)은 6.5~kW AC-110 요구를 만족하는 가장 작은 정격(11~kW)보다 한 단계 위이다. 이 6.5~kW는 프로토타입 칠러 사양(D68)으로, 프로토타입 사이징점(6.0~L/min, 입구 50.4~\si{\celsius}, $T_\mathrm{evap}=5$~\si{\celsius})에서 평가한 값이다. 이 점에서 9, 10, 11, 12~kW 등급은 AC-110에서 각각 5.57, 6.08, 6.51, 6.87~kW를 낸다(\code{component\_models.py} docstring). 즉 현재 루프의 열부하가 아니다. 현재 사이징점 칠러 부하 8.64~kW(\cref{tab:worked})에 대해서는 등급 선택을 직접 확인한다. 루프에 쓰는 1.0~mm, 77판 팩은 루프의 $T_\mathrm{evap}$에서 $Q_\mathrm{max}=9.31$~kW로 부하보다 7.7\,\% 크다(\cref{tab:worked}). 루프는
+AC-110 정격을 요청). 등급(D81)은 6.5~kW AC-110 요구를 만족하는 가장 작은 정격(11~kW)보다 한 단계 위이다. 이 6.5~kW는 프로토타입 칠러 사양(D68)으로, 프로토타입 사이징점(6.0~L/min, 입구 50.4~\si{\celsius}, $T_\mathrm{evap}=5$~\si{\celsius})에서 평가한 값이다. 이 점에서 9, 10, 11, 12~kW 등급은 AC-110에서 각각 5.57, 6.08, 6.51, 6.87~kW를 낸다(\code{component\_models.py} docstring). 즉 현재 루프의 열부하가 아니다. 현재 사이징점 칠러 부하 8.64~kW(\cref{tab:worked})에 대해서는 등급 선택을 직접 확인한다. 루프에 쓰는 1.0~mm, 77판 팩은 루프의 $T_\mathrm{evap}$에서 $T_\mathrm{evap}$ 하한 0~\si{\celsius}에서 $Q_\mathrm{max}=9.31$~kW이다. 루프는 3.2~\si{\celsius}에서 8.64~kW 부하로 운전하며 용량이 부하보다 7.7\,\% 크다(\cref{tab:worked}). 루프는
 용량이 같은(사이징점에서 AC-110 용량이 같은) 1.0~mm, 77판 팩을 쓴다(\code{calc/phase2/total\_design/open\_items\_model.py}; D98; 판 간극별 비교는 \cref{tab:gap}).
 (5) 압축기: $\mathrm{COP}=\eta_{II}\,T_\mathrm{evap}/(T_c-T_\mathrm{evap})$(온도는 K), 응축 온도
 $T_c=T_\mathrm{amb}+15$~K(\cref{eq:chiller-model}). 15~K 응축기 접근 온도차와 COP 두 점(외기 25에서 3.5,
@@ -342,7 +342,7 @@ $C_Q=\exp[-0.165(\log_{10}B)^{3.15}]$, $C_H=1-(1-C_Q)(Q/Q_\mathrm{bep})^{0.75}$,
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
 모델 & 기본값이 보수적인가? & 비관 설정 & 포괄 범위(근거)\\\midrule
 모터 & 지도 B 대비 예; 두 지도 사이 & 기본 $\times1.344$($=\text{BW}\times1.81$, 지도 A 수준) & 다른 공개 지도(데이터 경계)\\
-인버터 & 스위칭 에너지는 예; 대표 $R_\mathrm{DS(on)}$은 아니오 & $R_\mathrm{DS(on)}\times1.345$, 스위칭 에너지 $\times1.3$(다이오드 회복 에너지는 환산하지 않음, 스위치 손실의 약 2\,\%) & 데이터시트의 최대/대표 $R_\mathrm{DS(on)}$ 3.70/2.75(데이터 경계); 가정한 $m$, $\cos\varphi$, 전압 지수(판단)\\
+인버터 & 스위칭 에너지는 예; 대표 $R_\mathrm{DS(on)}$은 아니오 & $R_\mathrm{DS(on)}\times1.345$, 스위칭 에너지 $\times1.3$(다이오드 회복 에너지는 환산하지 않음, 스위치 손실의 약 5--7\,\%) & 데이터시트의 최대/대표 $R_\mathrm{DS(on)}$ 3.70/2.75(데이터 경계); 가정한 $m$, $\cos\varphi$, 전압 지수(판단)\\
 배터리 발열 & 25~\si{\celsius}, $\le563$~A에서 예; D119 이후 고온 셀 감면 없음 & $\times1.10$(기본 모델이 이미 25~\si{\celsius} 초과의 Arrhenius 감면을 쓰지 않음) & 662~A 외삽(LFP에서 $\approx3$\,\%, 매뉴얼 노트북 01 \S2)과 외삽한 기준 실행 발열의 불확도(판단 여유; 기준 발열 자체는 D117 이후 기본값에 들어 있음)\\
 칠러 & 아니오(등급 보정) & 용량 $\times0.8$, $\Delta p\times1.3$, COP $\times0.8$ & 용량: 등급 보정, 벽 점도($-4$--$-5$\,\%), 냉매 $h$($-10$\,\%)(B16까지 판단); $\Delta p$: 판단; COP: 40~\si{\celsius} 측정 히트 펌프 2.01 대 2.47(데이터, \cite{song2023})\\
 라디에이터 & 예(계열 하한) & $UA\times0.9$ & 하한 위의 추가 여유(판단; 데이터 근거 없음)\\
@@ -352,7 +352,7 @@ AC-110 점도 & 70~\si{\celsius} 부근에서 약간 낮음 & $\times1.12$ & 공
 \end{table}
 \begin{table}[!htbp]\centering\footnotesize
 \caption{루프를 통한 비관 세트(\code{results/phase2/component\_remodel/model\_conservatism.json});
-괄호 안은 기본값. \cref{tab:cases}와 같이 150~kW 행은 30~s 펄스의 배터리 발열, 즉 150~kW 전체가 아닌 55~kW 배터리 발열을
+괄호 안은 기본값. \cref{tab:cases}과 같이 150~kW 행은 30~s 펄스의 배터리 발열, 즉 150~kW 전체가 아닌 55~kW 배터리 발열을
 담는다(\cref{sec:p150}).}\label{tab:pess-loop}
 \begin{tabularx}{\textwidth}{@{}lrrr>{\raggedright\arraybackslash}X@{}}\toprule
 케이스 & 루프 발열 [kW] & 보조 [W] & $T_j$ [\si{\celsius}] & 유지 가능한 배터리 입구(목표 30~\si{\celsius})\\\midrule

@@ -7802,8 +7802,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="04-%EC%9D%B8%EB%B2%84%ED%84%B0-CFD:-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%9E%AC%ED%98%84">04 인버터 CFD: 설정과 재현<a class="anchor-link" href="#04-%EC%9D%B8%EB%B2%84%ED%84%B0-CFD:-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%9E%AC%ED%98%84">¶</a></h1><p>이 노트북은 보고서의 인버터 CFD로 들어가는 입구이다. 예전 보충 자료 S1("인버터 CFD: 설정과 재현")이 담던 설정 기록을 싣고, <code>cfd/inverter/</code>의 케이스 폴더, <code>tools/phase1/inverter/</code>의 생성기, <code>calc/phase1/inverter/</code>의 후처리 스크립트, <code>results/phase1/inverter/</code>에 저장된 결과를 안내한다. 모든 케이스의 딕셔너리는 Python 생성기가 쓰고, 직접 고친 것은 없다.</p>
-<p><strong>여기서 다시 돌릴 수 있는 것.</strong> 이 결과를 낸 솔버 실행에는 약 160 h가 걸렸다(가장 큰 핀 격자는 6코어에서 각각 5.4-5.6 h). 이 실행은 다시 돌리지 <strong>않는다</strong>. 노트북이 실제로 돌리는 것은 세 가지이다. (§1) 선정된 <code>jetc</code> 케이스의 성긴 사본으로 하는 격자 생성 파이프라인 점검, (§10) 저장된 <code>postProcessing/</code> 데이터와 로그를 읽는 후처리 스크립트, 저장된 케이스 딕셔너리, 로그, 결과 JSON을 읽어 수치를 대조하는 코드 셀이다.</p>
+<h1 id="04-%EC%9D%B8%EB%B2%84%ED%84%B0-CFD:-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%9E%AC%ED%98%84">04 인버터 CFD: 설정과 재현<a class="anchor-link" href="#04-%EC%9D%B8%EB%B2%84%ED%84%B0-CFD:-%EC%84%A4%EC%A0%95%EA%B3%BC-%EC%9E%AC%ED%98%84">¶</a></h1><p>이 노트북은 보고서의 인버터 CFD로 들어가는 입구이다. 예전 보충 자료 S1("인버터 CFD: 설정과 재현")의 설정 기록을 실었고, <code>cfd/inverter/</code>의 케이스 폴더, <code>tools/phase1/inverter/</code>의 생성기, <code>calc/phase1/inverter/</code>의 후처리 스크립트, <code>results/phase1/inverter/</code>에 저장된 결과를 안내한다. 모든 케이스의 딕셔너리는 Python 생성기가 쓰며, 직접 고친 것은 없다.</p>
+<p><strong>여기서 다시 돌릴 수 있는 것.</strong> 이 결과를 낸 솔버 실행은 모두 합쳐 약 160 h가 걸렸고(가장 큰 핀 격자는 6코어에서 각각 5.4-5.6 h) 다시 돌리지 <strong>않는다</strong>. 노트북이 실제로 돌리는 것은 세 가지이다. (§1) 선정된 <code>jetc</code> 케이스의 성긴 사본으로 격자 생성 파이프라인을 점검하고, (§10) 저장된 <code>postProcessing/</code> 데이터와 로그에 후처리 스크립트를 돌리며, 저장된 케이스 딕셔너리, 로그, 결과 JSON을 읽어 수치를 대조하는 코드 셀을 실행한다.</p>
 <p><strong>케이스 하나를 직접 돌리는 방법</strong>(수 시간; devcontainer와 같은 OpenFOAM v2406):</p>
 <div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>cfd/inverter/mod_jetc_q3.33<span class="w">      </span><span class="c1"># any case folder; read case_meta.json first</span>
 <span class="nv">NP</span><span class="o">=</span><span class="m">16</span><span class="w"> </span>./Allrun<span class="w">                      </span><span class="c1"># mesh + solve; NP = number of MPI ranks (6 or 16 were used)</span>
@@ -7940,14 +7940,14 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="1-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EC%99%80-%EA%B2%A9%EC%9E%90-%EC%83%9D%EC%84%B1-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8">1 소프트웨어와 격자 생성 파이프라인<a class="anchor-link" href="#1-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EC%99%80-%EA%B2%A9%EC%9E%90-%EC%83%9D%EC%84%B1-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>케이스 폴더: <a href="../../cfd/inverter/mod_jetc_q3.33"><code>cfd/inverter/mod_jetc_q3.33</code></a>(선정된 공급 방식, 모듈당 3.33 L/min, 표준 격자); 그 <a href="../../cfd/inverter/mod_jetc_q3.33/Allrun"><code>Allrun</code></a>, <a href="../../cfd/inverter/mod_jetc_q3.33/case_meta.json"><code>case_meta.json</code></a>, <code>system/</code>, <code>constant/</code>, <code>0.orig/</code>, <code>log.*</code>, <code>postProcessing/</code></li>
+<li>케이스 폴더: <a href="../../cfd/inverter/mod_jetc_q3.33"><code>cfd/inverter/mod_jetc_q3.33</code></a>(선정된 공급 방식, 모듈당 3.33 L/min, 표준 격자). 폴더 안의 <a href="../../cfd/inverter/mod_jetc_q3.33/Allrun"><code>Allrun</code></a>, <a href="../../cfd/inverter/mod_jetc_q3.33/case_meta.json"><code>case_meta.json</code></a>, <code>system/</code>, <code>constant/</code>, <code>0.orig/</code>, <code>log.*</code>, <code>postProcessing/</code></li>
 <li>생성기: <a href="../../tools/phase1/inverter/cfd_case_module.py"><code>tools/phase1/inverter/cfd_case_module.py</code></a>(모든 모듈 케이스); 논문 케이스 <code>cfd_case_osman.py</code>, <code>cfd_case_moreno.py</code>, <code>cfd_case_you.py</code>, <code>cfd_case_sung.py</code>, <code>cfd_case_leekim.py</code>, <code>cfd_case_F.py</code>는 같은 폴더에 있다</li>
 <li>고정한 라이브러리 버전: <a href="../../requirements.txt"><code>requirements.txt</code></a></li>
 </ul>
-<p>모든 케이스는 OpenFOAM v2406(ESI/OpenCFD)으로 풀었다. 컨테이너 이미지 <code>docker.io/opencfd/openfoam-default:2406</code>을 podman으로 실행했고, 솔버는 <code>chtMultiRegionSimpleFoam</code>이다. 모든 딕셔너리는 <code>tools/phase1/inverter/</code>의 Python 생성기가 쓰며 직접 고친 것은 없다. 곡면 처리와 데이터 환산에는 <code>requirements.txt</code>에 고정한 버전(NumPy 2.5.4, SciPy 1.18.1, scikit-image 0.26.0, CoolProp 8.0.0)의 Python을 쓴다. 모든 케이스의 파이프라인(스크립트 <code>Allrun</code>)은 다음과 같다.
+<p>모든 케이스는 OpenFOAM v2406(ESI/OpenCFD)으로 풀었다. 컨테이너 이미지 <code>docker.io/opencfd/openfoam-default:2406</code>을 podman으로 실행했고, 솔버는 <code>chtMultiRegionSimpleFoam</code>이다. 모든 딕셔너리는 <code>tools/phase1/inverter/</code>의 Python 생성기가 쓰며 직접 고친 것은 없다. 표면 생성과 데이터 환산에는 <code>requirements.txt</code>에 고정한 버전(NumPy 2.5.4, SciPy 1.18.1, scikit-image 0.26.0, CoolProp 8.0.0)의 Python을 쓴다. 모든 케이스의 파이프라인(스크립트 <code>Allrun</code>)은 다음과 같다.
 <code>blockMesh</code> → (<code>snappyHexMesh</code>) → <code>topoSet</code> → (<code>createPatch</code>) → <code>splitMeshRegions -cellZonesOnly</code> → <code>checkMesh</code>(두 영역 모두)
 → <code>decomposePar</code>(scotch, 6 또는 16 코어) → 병렬 <code>chtMultiRegionSimpleFoam</code>.</p>
-<p><strong>파이프라인 점검(아래).</strong> 코드 셀은 같은 생성기로 <code>jetc</code> 모듈 케이스를 성긴 배경 격자(자이로이드 한 주기당 16개 대신 8개, 즉 셀 수가 약 1/8)로 <code>/tmp</code> 아래의 임시 사본에 다시 만든다. 이어서 <code>Allrun</code>의 격자 절반(<code>./Allrun mesh</code>: <code>blockMesh</code>, <code>snappyHexMesh</code>, <code>topoSet</code>, <code>createPatch</code>, <code>splitMeshRegions</code>, <code>checkMesh</code>)을 실행하고 <code>checkMesh</code> 요약을 출력한다. OpenFOAM이 설치되어 있지 않으면(devcontainer에는 있다) 메시지를 남기고 건너뛴다. <code>cfd/</code> 안의 것은 건드리지 않는다.</p>
+<p><strong>파이프라인 점검(아래).</strong> 코드 셀은 같은 생성기로 <code>jetc</code> 모듈 케이스의 임시 사본을 <code>/tmp</code> 아래에 다시 만든다. 이때 배경 격자는 성기게 잡는다(자이로이드 한 주기당 16개 대신 8개이므로 셀 수는 약 1/8). 이어서 <code>Allrun</code>의 격자 생성 절반(<code>./Allrun mesh</code>: <code>blockMesh</code>, <code>snappyHexMesh</code>, <code>topoSet</code>, <code>createPatch</code>, <code>splitMeshRegions</code>, <code>checkMesh</code>)을 실행해 <code>checkMesh</code> 요약을 출력한다. OpenFOAM이 설치되어 있지 않으면(devcontainer에는 있다) 메시지를 남기고 건너뛴다. <code>cfd/</code> 안의 것은 건드리지 않는다.</p>
 </div>
 </div>
 </div>
@@ -8113,8 +8113,8 @@ $$</p>
 <p>유체-고체 계면에서는 온도와 법선 방향 열유속이 연속이다
 (양쪽 모두 <code>compressible::turbulentTemperatureCoupledBaffleMixed</code>). 모듈 케이스와 마이크로채널 케이스는 층류이다
 ($\mu_t=0$). 난류인 논문 재현 케이스는 표준 $k$-$\varepsilon$ 모델(Launder and Spalding 1974)
-($C_\mu=0.09$, $C_1=1.44$, $C_2=1.92$, $\sigma_k=1.0$, $\sigma_\varepsilon=1.3$; 벽함수는 $\kappa=0.41$,
-$E=9.8$) 또는 SST $k$-$\omega$(Menter 1994)(저 Re 벽 처리, 벽 거리는 <code>meshWave</code>)를 쓴다. 입구
+($C_\mu=0.09$, $C_1=1.44$, $C_2=1.92$, $\sigma_k=1.0$, $\sigma_\varepsilon=1.3$; 벽 함수는 $\kappa=0.41$,
+$E=9.8$) 또는 SST $k$-$\omega$(Menter 1994)(저 Re 벽 처리, 벽 거리는 <code>meshWave</code>로 구한다)를 쓴다. 입구
 난류는 $k=\tfrac32(IU)^2$, $\varepsilon=C_\mu^{3/4}k^{3/2}/\ell$, $\omega=k^{1/2}/(C_\mu^{1/4}\ell)$이며
 $I=5$ %, $\ell=0.07D_h$이다($D_h$: 제트 지름; 자이로이드는 $0.4a$). $I$를 15 %로 올리면 결과가
 $+0.5$ % 바뀌었다.</p>
@@ -8216,8 +8216,8 @@ boundaryField { ".*" { type kqRWallFunction; value uniform 0.00721297; } #includ
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3-%EB%AA%A8%EB%93%88-%EC%BC%80%EC%9D%B4%EC%8A%A4:-%ED%98%95%EC%83%81%EA%B3%BC-%ED%95%B4%EC%84%9D-%EC%98%81%EC%97%AD">3 모듈 케이스: 형상과 해석 영역<a class="anchor-link" href="#3-%EB%AA%A8%EB%93%88-%EC%BC%80%EC%9D%B4%EC%8A%A4:-%ED%98%95%EC%83%81%EA%B3%BC-%ED%95%B4%EC%84%9D-%EC%98%81%EC%97%AD">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>생성기: <a href="../../tools/phase1/inverter/cfd_case_module.py"><code>tools/phase1/inverter/cfd_case_module.py</code></a>(형상, STL, 모든 딕셔너리); 격자 유로 점검 <a href="../../calc/phase1/inverter_deprecated/tpms_check.py"><code>calc/phase1/inverter_deprecated/tpms_check.py</code></a></li>
-<li>케이스: <a href="../../cfd/inverter/mod_jetc_q3.33"><code>mod_jetc_q3.33</code></a>(선정된 <code>jetc</code>), <a href="../../cfd/inverter/mod_jet_q3.33"><code>mod_jet_q3.33</code></a>, <a href="../../cfd/inverter/mod_par_q3.33"><code>mod_par_q3.33</code></a>, <a href="../../cfd/inverter/mod_sung_q3.33_jets3"><code>mod_sung_q3.33_jets3</code></a>, <a href="../../cfd/inverter/mod_pins_q3.33"><code>mod_pins_q3.33</code></a>; 각각 <code>case_meta.json</code>(해석 영역, 다이, 슬롯, 공극률, STL 삼각형 수)과 <code>system/blockMeshDict</code>, <code>system/topoSetDict</code>가 있다</li>
+<li>생성기: <a href="../../tools/phase1/inverter/cfd_case_module.py"><code>tools/phase1/inverter/cfd_case_module.py</code></a>(형상, STL, 모든 딕셔너리); 격자 통로 점검 <a href="../../calc/phase1/inverter_deprecated/tpms_check.py"><code>calc/phase1/inverter_deprecated/tpms_check.py</code></a></li>
+<li>케이스: <a href="../../cfd/inverter/mod_jetc_q3.33"><code>mod_jetc_q3.33</code></a>(선정된 <code>jetc</code>),  <a href="../../cfd/inverter/mod_jet_q3.33"><code>mod_jet_q3.33</code></a>, <a href="../../cfd/inverter/mod_par_q3.33"><code>mod_par_q3.33</code></a>, <a href="../../cfd/inverter/mod_sung_q3.33_jets3"><code>mod_sung_q3.33_jets3</code></a>, <a href="../../cfd/inverter/mod_pins_q3.33"><code>mod_pins_q3.33</code></a>. 케이스마다 <code>case_meta.json</code>(해석 영역, 다이, 슬롯, 공극률, STL 삼각형 수)과 <code>system/blockMeshDict</code>, <code>system/topoSetDict</code>가 있다</li>
 <li>그림: <a href="../../figs/phase1/inverter/fig23_jetc_views.png"><code>figs/phase1/inverter/fig23_jetc_views.png</code></a>, <a href="../../report/phase1/inverter/figs/cfd_cases"><code>report/phase1/inverter/figs/cfd_cases/</code></a>(<code>tools/phase1/inverter/make_case_figs.py</code>, <code>make_iso_fig.py</code>, <code>make_jetc_views_fig.py</code>로 만듦)</li>
 </ul>
 <p>모든 최종 후보는 인버터 모듈 하나를 공통으로 쓰고 히트싱크만 바꾼다
@@ -8232,24 +8232,22 @@ $t=0.18$ mm, $k=300$ W/(m K)(가정), Ag 소결층은 $t=0.05$ mm, $k=247$ W/(m 
 <li>두 다이 열(고압측과 저압측 스위치, 전위가 다르다)은 $x&lt;15$ mm와 $x&gt;15$ mm에 놓인다.
 Phase 1 전도 모델은 확산판을 $x=14$-16 mm에 2 mm 간극을 둔 두 도체로 나누었다
 (<code>calc/phase1/inverter_deprecated/fd_conduction.py</code>). CFD 판은 연속이다. 슬롯 공급 사분면
-해석 영역에서는 $x=15$ mm가 대칭면이므로 열이 이 면을 지나지 않아 결과가 분할된 확산판과 같다(2 mm 간극이
-없애는 면당 1 mm의 구리 제외). A + E의 단부 공급 반쪽 영역에서는 $x=15$ mm를 가로질러 열이 흐를 수 있어
+해석 영역에서는 $x=15$ mm가 대칭면이므로 열이 이 면을 지나지 않아 결과가 분할된 확산판과 같다(2 mm 간극 때문에 면마다 없어지는 구리 1 mm는 제외). A + E의 단부 공급 반쪽 영역에서는 $x=15$ mm를 가로질러 열이 흐를 수 있어
 A + E에 약간 유리하다. 인쇄한 격자와 덮개를 전기적으로 어떻게 나눌지는 모델링하지 않았다.</li>
 <li>해석 영역 좌표 $y'=y-17$ mm: 0(대칭, 가운데 다이 중심)에서 17 mm(측벽)까지; $z$는 $-3$ mm에서
-유체 높이 $H$까지(격자와 핀은 4 mm, 핀은 6 mm). 단부 공급 설계(<code>par</code>, <code>pins</code>): $x=0$-30 mm,
+유체 높이 $H$까지(격자와 휜은 4 mm, 핀은 6 mm). 단부 공급 설계(<code>par</code>, <code>pins</code>): $x=0$-30 mm,
 반쪽 모듈, 유량 $\dot V/2$. 슬롯 공급 설계(<code>jet</code>, <code>jetc</code>, <code>sung</code>): $x=0$-15 mm이고 양 끝이 대칭,
 사분면 모듈, 유량 $\dot V/4$. $x=15$ mm 면은 모듈의 실제 거울면이고, $x=0$(모듈 바깥 가장자리) 면은 가정이다.
-가장자리를 마찰 없는 단열벽으로 보고 0.5 mm 출구 띠를 그 면에서 거울상으로 두는 것이며, 실제 모듈 끝의 벽 마찰과
-가장자리 열손실은 무시한다. 자이로이드 자체는 이 면들에 대해 거울 대칭이 아니므로 <code>symmetry</code> 조건은 거울상이 아닌
+가장자리를 마찰 없는 단열벽으로 보고 0.5 mm 출구 띠를 그 면에서 거울상으로 둔 것이다. 따라서 실제 모듈 끝의 벽 마찰과 가장자리 열손실은 무시한다. 자이로이드 자체는 이 면들에 대해 거울 대칭이 아니므로 <code>symmetry</code> 조건은 거울상이 아닌
 격자에도 거울상 유동을 강제한다. 두 영향 모두 정량화하지 않았고(전체 모듈 계산이 없다), 둘 다 <code>jet</code>과 <code>jetc</code>에
 똑같이 적용된다.</li>
 <li><code>jet</code>/<code>jetc</code>: 덮개의 입구 슬롯은 $x=6.5$-7.5 mm에서 $y'$ 방향 다이 길이만큼 걸쳐 있고, 출구는
 $x=0$과 15 mm에서 전체 폭에 걸친 0.5 mm 덮개 띠이다. <code>jetc</code>는 각 슬롯 아래 1 mm 기둥($y'$ 방향 $\pm0.5$ mm 확장)에서
 $z&gt;1$ mm인 격자 고체를 모두 없앤다.</li>
-<li><code>sung</code>: $x$ 방향 직선 구리 핀, 1.83 mm 피치에 1 mm 채널, $H=4$ mm, 채널과 다이마다
+<li><code>sung</code>: $x$ 방향 직선 구리 휜, 1.83 mm 피치에 1 mm 채널, $H=4$ mm, 채널과 다이마다
 $1\times1$ mm 입구 구멍 세 개; 유체는 상자로 정의한다.</li>
 <li><code>pins</code>: 엇갈린 원형 핀 $d=0.75$ mm, $S_T=1.75$ mm($y'$), $S_L=1.52$ mm($x$), 중심은
-$x=iS_L$($i=0\ldots19$), $y'=jS_T$이고 홀수 행은 $S_T/2$만큼 이동; 핀 끝은 덮개에 닿고, 플레넘은 없다.</li>
+$x=iS_L$($i=0\ldots19$), $y'=jS_T$이고 홀수 행은 $S_T/2$만큼 이동한다. 핀 끝은 덮개에 닿으며 플레넘은 없다.</li>
 <li>자이로이드: $k=2\pi/a$, $a=2.5$ mm로</li>
 </ul>
 <p>$$
@@ -8257,16 +8255,14 @@ f=\sin kx\cos ky+\sin ky\cos kz+\sin kz\cos kx,\qquad\text{solid where } f&gt;c(
 $$</p>
 <p>이며 $c(\varphi)$는 한 주기에 걸친 $f$의 $\varphi$ 분위수이고,
 $\varphi(z)=0.5+0.3\,\mathrm{clip}(z/H,0,1)$이 국소 공극률이다. 이 등위면을
-$a/40=62.5$ µm 복셀 격자에서 샘플링한다. 마칭 큐브로 삼각화하고 정점을 합친 뒤,
-바깥 법선이 되도록 방향을 맞추고(부호 있는 부피로 확인) 헤더가 "solid"로 시작하지 않는 이진 STL로 쓴다.
-격자를 만든 <code>jetc</code>의 격자층 공극률: 0.646; STL: 1 696 788 삼각형. $\varphi(z)$의 해석적 평균은
-0.650이고 슬롯 기둥을 비우면 올라가지만, 격자를 만든 값이 그래도 약간 낮은 것은
+$a/40=62.5$ µm 복셀 격자에서 샘플링한다. 마칭 큐브로 삼각화하고 정점을 합친 다음 법선이 바깥을 향하도록 방향을 맞춘다(부호 있는 부피로 확인). 이를 헤더가 "solid"로 시작하지 않는 이진 STL로 쓴다.
+계산 격자로 만든 <code>jetc</code>의 격자층 공극률은 0.646이고 STL은 삼각형 1 696 788개이다. $\varphi(z)$의 해석적 평균은 0.650이며 슬롯 기둥을 비우면 더 올라간다. 그래도 격자로 만든 값이 약간 낮은 것은
 <code>topoSet</code>이 격자 안에 갇힌 유체 포켓을 고체로 옮기고 스냅이 계면을 셀 일부만큼 움직이기 때문이다
 (둘을 나눈 내역은 보관하지 않았다).</p>
 <ul>
 <li>격자의 최소 통로(보고서 격자 표의 "통과 구"): 가장 조밀한 공극률 0.5(뿌리부)의 균일 자이로이드를
 통과할 수 있는 가장 큰 구이다. $3\times3\times3$ 주기 타일에서 유체 복셀의 유클리드 거리 변환을 구하고,
-거리 $\ge r$인 점들의 집합이 타일을 관통하는 반지름 $r$을 이분법으로 찾았다
+거리가 $r$ 이상인 점들의 집합이 타일을 계속 관통하는 가장 큰 반지름 $r$을 이분법으로 찾았다
 (<code>calc/phase1/inverter_deprecated/tpms_check.py</code>,
 <code>tpms_check.json</code>). $a=1.6$ mm에서 0.650 mm가 나온다. 등위면은 자기 닮음이어서 통로가
 $a$에 비례하므로 $a=2.5$ mm에서는 $0.650\cdot2.5/1.6=1.02$ mm이다. <code>jetc</code>의 비운 슬롯 기둥은 통로를 넓힐 뿐이다.</li>
@@ -8396,7 +8392,7 @@ actions (
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.1-%EC%84%A0%EC%A0%95%ED%95%9C-%EB%AA%A8%EB%93%88%EC%9D%84-%EA%B7%B8%EB%A6%AC%EB%8A%94-%EB%B0%A9%EB%B2%95:-make_jetc_views_fig.py">3.1 선정한 모듈을 그리는 방법: <code>make_jetc_views_fig.py</code><a class="anchor-link" href="#3.1-%EC%84%A0%EC%A0%95%ED%95%9C-%EB%AA%A8%EB%93%88%EC%9D%84-%EA%B7%B8%EB%A6%AC%EB%8A%94-%EB%B0%A9%EB%B2%95:-make_jetc_views_fig.py">¶</a></h3><p>그림 23은 선정한 인버터 냉각기(<code>jetc</code>: 구리 패키지 E 위의 제트 공급 자이로이드)를 세 가지 시점으로 보인다. (a) 병렬로 공급되는 모듈 세 개의 등각도, (b) 모듈 한 층의 평면도, (c) 가운데 다이를 지나는 단면 A–A. 모듈 형상은 <code>cfd_case_module.py</code>의 CFD 형상이다. 매니폴드(헤더, 핑거, 라이저, 피치)는 Osman et al. 2024, Fig. 2를 따른 개념이며 설계가 아니다. 아래 셀이 곧 스크립트이며, 그림은 마지막 셀 뒤에 나온다.</p>
+<h3 id="3.1-%EC%84%A0%EC%A0%95%ED%95%9C-%EB%AA%A8%EB%93%88%EC%9D%84-%EA%B7%B8%EB%A6%AC%EB%8A%94-%EB%B0%A9%EB%B2%95:-make_jetc_views_fig.py">3.1 선정한 모듈을 그리는 방법: <code>make_jetc_views_fig.py</code><a class="anchor-link" href="#3.1-%EC%84%A0%EC%A0%95%ED%95%9C-%EB%AA%A8%EB%93%88%EC%9D%84-%EA%B7%B8%EB%A6%AC%EB%8A%94-%EB%B0%A9%EB%B2%95:-make_jetc_views_fig.py">¶</a></h3><p>그림 23은 선정한 인버터 냉각기(<code>jetc</code>: 구리 패키지 E 위의 제트 공급 자이로이드)를 세 가지 시점으로 보인다. (a) 병렬로 공급되는 모듈 세 개의 등각도, (b) 모듈 한 층의 평면도, (c) 가운데 다이를 지나는 단면 A–A. 모듈 형상은 <code>cfd_case_module.py</code>의 CFD 형상이다. 매니폴드(헤더, 핑거, 라이저, 피치)는 Osman et al. 2024, Fig. 2를 참고한 개념이며 설계가 아니다. 아래 셀이 곧 스크립트이며, 그림은 마지막 셀 뒤에 나온다.</p>
 <p><strong>블록 1: 헤더와 import.</strong> <code>Poly3DCollection</code>이 (a)의 3차원 상자를 그린다.</p>
 </div>
 </div>
@@ -8605,7 +8601,7 @@ actions (
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>블록 6: 시점 (a), 입구 라이저, 유동 화살표, 카메라, 설명문.</strong> 화살표는 유동 방향을 나타내고, <code>view_init(elev=20, azim=-58)</code>이 카메라를 정한다. 글상자는 각 층이 담은 것을 나열하고 본체, 헤더, 라이저, 피치가 개념임을 밝힌다.</p>
+<p><strong>블록 6: 시점 (a), 입구 라이저, 유동 화살표, 카메라, 설명문.</strong> 화살표는 유동 방향을 나타내고, <code>view_init(elev=20, azim=-58)</code>이 카메라를 정한다. 설명 글상자는 각 층의 구성을 나열하고, 본체, 헤더, 라이저, 피치가 개념임을 밝힌다.</p>
 </div>
 </div>
 </div>
@@ -8781,7 +8777,7 @@ actions (
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>블록 9: 시점 (c), 자이로이드 단면.</strong> CFD 생성기의 격자는 다음 식의 등위면 $f&gt;c(\varphi)$이다.</p>
 <p>$$f=\sin kx\cos ky+\sin ky\cos kz+\sin kz\cos kx,\qquad k=\frac{2\pi}{a},\ a=2.5\ \mathrm{mm},$$</p>
-<p>여기서 $c(\varphi)$는 한 주기에 걸친 $f$의 $\varphi$ 분위수이고 공극률은 높이에 따라 선형으로 커진다. $\varphi(z)=0.5+0.3\,z/H$($H=4$ mm). 코드는 주기 격자에서 $f$를 샘플링해 정렬하고 분위수 함수 <code>c_of_phi</code>를 얻는다. 이어서 단면 $y'=0$(가운데 다이 중심, 여기서 $\sin kx+\sin kz\cos kx$로 줄어든다)을 1201 × 161 격자에서 계산하고, $x=15$ mm에 대해 거울상으로 대칭시킨 뒤(CFD 사분면 영역) $z=1$ mm 위에서 각 슬롯 아래의 고체를 없앤다(<code>jetc</code>의 비운 제트 기둥).</p>
+<p>여기서 $c(\varphi)$는 한 주기에 걸친 $f$의 $\varphi$ 분위수이고 공극률은 높이에 따라 선형으로 커진다. $\varphi(z)=0.5+0.3\,z/H$($H=4$ mm). 코드는 주기 격자에서 $f$를 샘플링해 정렬하고 분위수 함수 <code>c_of_phi</code>를 얻는다. 이어서 단면 $y'=0$(가운데 다이 중심, 여기서 $\sin kx+\sin kz\cos kx$로 줄어든다)을 1201 × 161 격자에서 계산한다. 이를 $x=15$ mm에 대해 거울상으로 대칭시키고(CFD 사분면 영역) $z=1$ mm 위에서 각 슬롯 아래의 고체를 없앤다(<code>jetc</code>의 비운 제트 기둥).</p>
 </div>
 </div>
 </div>
@@ -8906,7 +8902,7 @@ actions (
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>블록 11: 시점 (c), 유동 화살표, 라벨, 제목.</strong> 파란 화살표는 각 슬롯 아래 비운 기둥으로 위쪽 제트가 들어가 옆으로 퍼지는 모습이고, 빨간 화살표는 출구 띠로 나가는 모습이다. 라벨은 층 이름과 치수(격자 4 mm, Cu 3 mm), 기준 조건(65 °C의 AC-110, 모듈당 3.33 L/min)을 적는다.</p>
+<p><strong>블록 11: 시점 (c), 유동 화살표, 라벨, 제목.</strong> 파란 화살표는 각 슬롯 아래 비운 기둥에서 위로 분사된 제트가 옆으로 퍼지는 모습이고, 빨간 화살표는 출구 띠로 빠져나가는 모습이다. 라벨은 층 이름과 치수(격자 4 mm, Cu 3 mm), 기준 조건(65 °C의 AC-110, 모듈당 3.33 L/min)을 적는다.</p>
 </div>
 </div>
 </div>
@@ -9209,7 +9205,7 @@ python tools/phase1/inverter/make_iso_fig.py mod_jetc_q3.33 --plot-only   # plot
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>블록 5: 샘플링.</strong> <code>--plot-only</code>가 아니면 필요한 경우 시각을 재구성하고(<code>reconstructPar -allRegions</code>) OpenFOAM v2406 컨테이너에서 <code>figIso</code> 함수 객체를 로컬 또는 원격 머신에서 실행한다.</p>
+<p><strong>블록 5: 샘플링.</strong> <code>--plot-only</code>가 아니면 필요하면 해당 시각을 재구성하고(<code>reconstructPar -allRegions</code>) OpenFOAM v2406 컨테이너에서 <code>figIso</code> 함수 객체를 실행한다(로컬 또는 원격 머신).</p>
 </div>
 </div>
 </div>
@@ -9295,7 +9291,7 @@ python tools/phase1/inverter/make_iso_fig.py mod_jetc_q3.33 --plot-only   # plot
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>블록 7: 색과 음영.</strong> 면은 mm, 벽면 온도는 °C로 하고, 면 법선 $\mathbf n$은 두 모서리의 외적으로 구하며, 고정한 조명 방향에 대해 램버트식 음영 $0.55+0.45\,|\mathbf n\cdot\mathbf l|$을 준다. 색 지도 <code>inferno</code>는 $T$의 1번째와 99.5번째 백분위수 사이로 맞춰, 뜨거운 면 몇 개가 눈금을 흐리지 않게 한다.</p>
+<p><strong>블록 7: 색과 음영.</strong> 면 좌표는 mm, 벽면 온도는 °C 단위이다. 면 법선 $\mathbf n$은 두 모서리의 외적으로 구하고, 고정한 조명 방향에 대해 램버트식 음영 $0.55+0.45\,|\mathbf n\cdot\mathbf l|$을 준다. 색 지도 <code>inferno</code>는 $T$의 1번째와 99.5번째 백분위수 사이로 맞춘다. 뜨거운 면 몇 개 때문에 눈금이 흐려지는 것을 막기 위해서이다.</p>
 </div>
 </div>
 </div>
@@ -9331,7 +9327,7 @@ python tools/phase1/inverter/make_iso_fig.py mod_jetc_q3.33 --plot-only   # plot
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>블록 8: 3차원 그림.</strong> 면을 <code>Poly3DCollection</code> 하나로 그린다. 가장 큰 방향의 25 %보다 훨씬 얇은 방향은 보이도록 늘린다(제목에 명시). 축 라벨과 눈금.</p>
+<p><strong>블록 8: 3차원 그림.</strong> 면을 <code>Poly3DCollection</code> 하나로 그린다. 가장 큰 방향의 25 %보다 훨씬 얇은 방향은 잘 보이도록 늘리고 제목에 밝힌다. 축 라벨과 눈금을 붙인다.</p>
 </div>
 </div>
 </div>
@@ -9372,7 +9368,7 @@ python tools/phase1/inverter/make_iso_fig.py mod_jetc_q3.33 --plot-only   # plot
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>블록 9: 다이와 슬롯 덧그림(모듈 케이스).</strong> 청록 점선 사각형은 확산판 바닥($z=0$)의 SiC 다이 자리이다. 파랑은 덮개($z=4$ mm)의 비운 제트 슬롯 입구와 그것을 다이 평면에 투영한 점선 및 수직 모서리이며, 슬롯이 다이 위 가운데에 놓였음을 보인다.</p>
+<p><strong>블록 9: 다이와 슬롯 덧그림(모듈 케이스).</strong> 청록 점선 사각형은 확산판 바닥($z=0$)의 SiC 다이 자리이다. 파랑은 덮개($z=4$ mm)의 비운 제트 슬롯 입구와 이를 다이 평면에 투영한 점선, 수직 모서리이며, 슬롯이 다이 위 가운데에 놓였음을 보인다.</p>
 </div>
 </div>
 </div>
@@ -9534,19 +9530,12 @@ python tools/phase1/inverter/make_iso_fig.py mod_jetc_q3.33 --plot-only   # plot
 <h2 id="4-%EA%B2%A9%EC%9E%90">4 격자<a class="anchor-link" href="#4-%EA%B2%A9%EC%9E%90">¶</a></h2><p><strong>파일</strong></p>
 <ul>
 <li>케이스별 격자 딕셔너리: <code>system/blockMeshDict</code>, <code>system/snappyHexMeshDict</code>, <code>system/topoSetDict</code>, <code>system/createPatchDict</code>, 예: <a href="../../cfd/inverter/mod_jetc_q3.33/system"><code>mod_jetc_q3.33/system/</code></a></li>
-<li>격자 로그: 각 케이스 폴더의 <code>log.blockMesh</code>, <code>log.snappyHexMesh</code>, <code>log.checkMesh.fluid</code>, <code>log.checkMesh.solid</code>(보관함; 격자 자체는 보관하지 않는다)</li>
+<li>격자 로그: 각 케이스 폴더의 <code>log.blockMesh</code>, <code>log.snappyHexMesh</code>, <code>log.checkMesh.fluid</code>, <code>log.checkMesh.solid</code>(로그는 저장했고 격자 자체는 저장하지 않았다)</li>
 <li>성긴 변형과 조밀한 변형: <a href="../../cfd/inverter"><code>cfd/inverter/</code></a>의 <code>mod_*_q3.33</code>(<code>c16</code>)과 <code>mod_*_q3.33_c24</code>(<code>c24</code>)</li>
 </ul>
-<p>배경 격자: 한 변이 $\Delta x=a/16=156$ µm인 정육면체 셀의 균일 블록 하나(<code>c16</code>, 표준) 또는
-$a/24=104$ µm(<code>c24</code>, 조밀); <code>jetc</code> <code>c16</code>은 $96\times109\times45=470\,880$
-셀이다. <code>snappyHexMesh</code> 설정: 표면 세분화 수준 1(벽 셀 78 또는 52 µm), 고체는 셀 존으로 유지
-(<code>cellZoneInside inside</code>, 정합 계면), <code>nCellsBetweenLevels 3</code>,
-<code>resolveFeatureAngle 30</code>, 프리즘 층 없음; 스냅: <code>nSmoothPatch 3</code>, <code>tolerance 2.0</code>,
-<code>nSolveIter 60</code>, <code>nRelaxIter 5</code>, <code>nFeatureSnapIter 10</code>, 암시적 특징 스냅; 품질:
-<code>meshQualityDict</code> 기본값에 <code>minVol</code> $=10^{-3}(\Delta x/2)^3$, <code>nSmoothScale 4</code>,
-<code>errorReduction 0.75</code>, 완화한 <code>maxNonOrtho 75</code>; <code>mergeTolerance 1e-6</code>. <code>topoSet</code>은 격자 안에
-갇힌 유체 포켓을 고체로 옮기고(<code>locationInMesh</code>에 연결된 영역), 패치는 면 집합으로 덮개와 바닥에서 잘라낸다.</p>
-<p>표(모듈 격자, 유체 / 고체 셀 수 단위 백만; 품질은 <code>checkMesh</code> 로그에서):</p>
+<p>배경 격자는 정육면체 셀로 이루어진 균일 블록 하나이며, 셀 한 변은 $\Delta x=a/16=156$ µm(<code>c16</code>, 표준) 또는 $a/24=104$ µm(<code>c24</code>, 조밀)이다. <code>jetc</code> <code>c16</code>은 $96\times109\times45=470\,880$ 셀이다. <code>snappyHexMesh</code> 설정은 다음과 같다. 표면 세분화 수준은 1이고(벽 셀 78 또는 52 µm), 고체는 셀 존으로 유지하며(<code>cellZoneInside inside</code>, 정합 계면), <code>nCellsBetweenLevels 3</code>과 <code>resolveFeatureAngle 30</code>을 쓰고 프리즘 층은 두지 않는다. 스냅에는 <code>nSmoothPatch 3</code>, <code>tolerance 2.0</code>, <code>nSolveIter 60</code>, <code>nRelaxIter 5</code>, <code>nFeatureSnapIter 10</code>을 쓰고 암시적 특징 스냅을 켠다. 품질 기준은 <code>meshQualityDict</code> 기본값에 <code>minVol</code> $=10^{-3}(\Delta x/2)^3$, <code>nSmoothScale 4</code>, <code>errorReduction 0.75</code>, 완화한 <code>maxNonOrtho 75</code>를 적용한 것이다. 병합 허용 오차는 <code>mergeTolerance 1e-6</code>이다. <code>topoSet</code>은 격자 안에
+갇힌 유체 포켓을 고체로 옮긴다(<code>locationInMesh</code>에 연결된 영역). 패치는 면 집합으로 덮개와 바닥에서 잘라낸다.</p>
+<p>모듈 격자의 유체 / 고체 셀 수(단위 백만)와 품질(<code>checkMesh</code> 로그 기준)은 다음 표와 같다.</p>
 <table>
 <thead>
 <tr>
@@ -9567,7 +9556,7 @@ $a/24=104$ µm(<code>c24</code>, 조밀); <code>jetc</code> <code>c16</code>은 
 <td style="text-align:right">6.43 / 4.61</td>
 </tr>
 <tr>
-<td><code>sung</code> (3 holes)</td>
+<td><code>sung</code> (구멍 3개)</td>
 <td style="text-align:right">0.73 / 0.94</td>
 <td style="text-align:right">1.89 / 2.50</td>
 </tr>
@@ -9587,7 +9576,7 @@ $a/24=104$ µm(<code>c24</code>, 조밀); <code>jetc</code> <code>c16</code>은 
 <td style="text-align:right">64.9 / 65.0°</td>
 </tr>
 <tr>
-<td>최대 비틀림(faces $&gt;4$), <code>pins</code> (유체 / 고체)</td>
+<td>최대 비틀림($&gt;4$인 면 수), <code>pins</code> (유체 / 고체)</td>
 <td style="text-align:right">5.83 (9) / 6.21 (32)</td>
 <td style="text-align:right">3.64 (0) / 9.38 (3)</td>
 </tr>
@@ -9808,11 +9797,10 @@ Finished meshing in = 465.49 s.
 <h2 id="5-%EB%AA%A8%EB%93%88-%EC%BC%80%EC%9D%B4%EC%8A%A4%EC%9D%98-%EA%B2%BD%EA%B3%84-%EC%A1%B0%EA%B1%B4,-%EB%AC%BC%EC%84%B1,-%EC%88%98%EC%B9%98-%EA%B8%B0%EB%B2%95">5 모듈 케이스의 경계 조건, 물성, 수치 기법<a class="anchor-link" href="#5-%EB%AA%A8%EB%93%88-%EC%BC%80%EC%9D%B4%EC%8A%A4%EC%9D%98-%EA%B2%BD%EA%B3%84-%EC%A1%B0%EA%B1%B4,-%EB%AC%BC%EC%84%B1,-%EC%88%98%EC%B9%98-%EA%B8%B0%EB%B2%95">¶</a></h2><p><strong>파일</strong></p>
 <ul>
 <li>경계와 초기 필드: <a href="../../cfd/inverter/mod_jetc_q3.33/0.orig/fluid"><code>mod_jetc_q3.33/0.orig/fluid/{U,p_rgh,T,p}</code></a>, <a href="../../cfd/inverter/mod_jetc_q3.33/0.orig/solid"><code>0.orig/solid/{T,p}</code></a></li>
-<li>물성: <code>constant/fluid/thermophysicalProperties</code>, <code>constant/solid/thermophysicalProperties</code>; 유체 물성 함수 <a href="../../calc/fluids.py"><code>calc/fluids.py</code></a>(AC-110 데이터시트 적합)</li>
+<li>물성: <code>constant/fluid/thermophysicalProperties</code>, <code>constant/solid/thermophysicalProperties</code>; 유체 물성 함수 <a href="../../calc/fluids.py"><code>calc/fluids.py</code></a>(AC-110 데이터시트 맞춤)</li>
 <li>수치 기법: <a href="../../cfd/inverter/mod_jetc_q3.33/system/fvSchemes"><code>system/fvSchemes</code></a>, <a href="../../cfd/inverter/mod_jetc_q3.33/system/fvSolution"><code>system/fvSolution</code></a>, <a href="../../cfd/inverter/mod_jetc_q3.33/system/fluid"><code>system/fluid/</code></a>, <a href="../../cfd/inverter/mod_jetc_q3.33/system/solid"><code>system/solid/</code></a>, <a href="../../cfd/inverter/mod_jetc_q3.33/system/controlDict"><code>system/controlDict</code></a></li>
 </ul>
-<p>패치와 필드별 경계 조건(<code>cfd/inverter/mod_jetc_q3.33/0.orig</code>; 다른 모듈 케이스는 유량과
-어느 패치가 입구, 출구, 대칭인지만 다르다). "zG" = <code>zeroGradient</code>.</p>
+<p>패치와 필드별 경계 조건(<code>cfd/inverter/mod_jetc_q3.33/0.orig</code>; 다른 모듈 케이스는 유량과 입구·출구·대칭 패치의 배정만 다르다). "zG" = <code>zeroGradient</code>.</p>
 <table>
 <thead>
 <tr>
@@ -9825,7 +9813,7 @@ Finished meshing in = 465.49 s.
 <tbody>
 <tr>
 <td><code>inlet</code> (유체)</td>
-<td><code>flowRateInletVelocity</code>, 3.33 L/min에 대해 $1.3875\times10^{-5}$ m³/s (공칭 1.85 m/s), <code>extrapolateProfile false</code></td>
+<td><code>flowRateInletVelocity</code>, 3.33 L/min에 해당하는 $1.3875\times10^{-5}$ m³/s (공칭 1.85 m/s), <code>extrapolateProfile false</code></td>
 <td><code>fixedFluxPressure</code></td>
 <td><code>fixedValue</code> 338.15 K</td>
 </tr>
@@ -9874,10 +9862,8 @@ Finished meshing in = 465.49 s.
 </tbody>
 </table>
 <p>초기 필드: $\mathbf u=0$, 유체 338.15 K, 고체 368.15 K, $p=10^5$ Pa; <code>p</code>는 <code>calculated</code>이다. 사분면 영역에서
-두 히터는 가운데 다이의 절반 하나와 가장자리 다이 하나이며, 각 다이는 $q''A_\mathrm{die}=113.0$ W를 낸다(Phase 2는
-$2040.8/18=113.4$ W/다이로 정규화하며, 0.3 %의 반올림 차이이다).</p>
-<p>모듈 케이스의 재료 물성(일정; <code>heRhoThermo</code>/<code>heSolidThermo</code>, <code>const</code> 수송). 65 °C의 데이터시트 적합으로 구한 AC-110
-(<code>calc/fluids.py</code>, AmpCool 데이터시트):</p>
+두 히터는 가운데 다이의 절반 하나와 가장자리 다이 하나이며, 각 다이는 $q''A_\mathrm{die}=113.0$ W를 낸다. Phase 2는 $2040.8/18=113.4$ W/다이로 정규화하므로 0.3 %의 반올림 차이가 있다.</p>
+<p>모듈 케이스의 재료 물성은 일정하며 <code>heRhoThermo</code>/<code>heSolidThermo</code>와 <code>const</code> 수송을 쓴다. AC-110은 65 °C의 데이터시트 맞춤값이다(<code>calc/fluids.py</code>, AmpCool 데이터시트):</p>
 <table>
 <thead>
 <tr>
@@ -9939,11 +9925,11 @@ $2040.8/18=113.4$ W/다이로 정규화하며, 0.3 %의 반올림 차이이다).
 </tr>
 <tr>
 <td>SIMPLE</td>
-<td>운동량 예측 켬, 비직교 보정 1회; 이완 <code>p_rgh</code> 0.7, U 0.7, $h$ 1, $\rho$ 1, $k,\varepsilon$ 0.7; 고체 $h$ 1</td>
+<td>운동량 예측기 사용, 비직교 보정 1회; 이완 계수 <code>p_rgh</code> 0.7, U 0.7, $h$ 1, $\rho$ 1, $k,\varepsilon$ 0.7; 고체 $h$ 1</td>
 </tr>
 <tr>
 <td>실행 제어</td>
-<td>500회 반복(<code>par</code>: 350-400); 함수 객체는 50회 반복마다(입구/출구 면적 평균 $p$와 엔탈피 유량, 다이 최대 및 평균 $T$)</td>
+<td>반복 500회(<code>par</code>: 350-400); 함수 객체는 50회 반복마다 입구/출구 면적 평균 $p$와 엔탈피 유량, 다이 최대 및 평균 $T$를 계산한다</td>
 </tr>
 </tbody>
 </table>
@@ -10081,13 +10067,9 @@ mixture { specie { molWeight 63.5; } transport { kappa 383.5; } thermodynamics {
 <li>원 모니터 데이터: <code>cfd/inverter/&lt;case&gt;/postProcessing/{fluid,solid}/*/0/surfaceFieldValue.dat</code>; 로그 <code>log.cht</code>, <code>run.out</code></li>
 </ul>
 <p>모니터한 출력(다이 온도, $\Delta p$, 출구 엔탈피 유량)이 $\pm0.05$ K와 $\pm0.5$ % 안에서 정상일 때 실행을 받아들인다. 보고하는 값은 실행 후반부의 평균이다(해가
-정상 평균 둘레에서 약간 진동한다). 모듈 실행에서 운동량과 압력의 초기 잔차는 $10^{-6}$ 근처 또는 그 아래로 끝나고,
-유체 엔탈피 잔차는 $4\times10^{-4}$ 아래이며, 온도는 마지막 100회 반복(400-500)에서 0.01 K 미만으로 변한다. 예외는 6.67 L/min의 A + E <code>c24</code>로,
+정상 평균 둘레에서 약간 진동한다). 모듈 실행에서 운동량과 압력의 초기 잔차는 $10^{-6}$ 근처이거나 그보다 낮게 끝난다. 유체 엔탈피 잔차는 $4\times10^{-4}$ 아래이고, 온도는 마지막 100회 반복(400-500)에서 0.01 K 미만으로 변한다. 예외는 6.67 L/min의 A + E <code>c24</code>로,
 고체 잔차가 $2.2\times10^{-2}$ 근처에서 정체하지만 적분 출력은 정상이다(에너지 불균형은 수렴한 실행과 같은 $+1.9$ %,
-<code>cfd_module.json</code>의 <code>mod_pins_q6.67_c24</code>). 에너지 불균형은 출구 엔탈피 유량에서 입구 엔탈피 유량을 뺀 값을 열 입력으로 나눈 것이다. 재현 케이스에서는 0.6 % 이내이고 모듈 케이스에서는 $+1.0$에서 $+2.0$ %이다(예: <code>c16</code>에서 $+1.9$ %, <code>c24</code>에서 $+1.5$ %). 이 값은 곧 설명하는 대로 가열 패치 면적을 <code>blockMesh</code> 면 전체 단위로 이산화한 데서 생기며, 아래의 $-1.9$ % 입구 면적 오차와 크기가 같다. $R''$은 공칭 $Q_\mathrm{die}=113.0$ W로 정규화하므로 $+1.5$-1.9 %의 입력 초과는 $T_j$를 약간 보수적으로 만든다. 가열 패치는 스냅한 표면이 아니라 평평한 <code>blockMesh</code> 바닥에 있다. <code>topoSet</code>이 배경 면 전체를 고르는데 그 모서리가 다이 모서리와
-맞지 않아(예: $4.5\,\mathrm{mm}/0.156\,\mathrm{mm}=28.8$셀) 패치 면적과 따라서 가해지는
-전력이 25 mm²와 113 W에서 약간 다르다. 초과 전력이 안전한(뜨거운) 쪽으로 오차를 내므로 정규화에는 공칭 113 W를 그대로 두었다. 후반부 평균은
-250회에서 500회까지 50회 반복마다 쓴 함수 객체 샘플(여섯 개)을 쓰며, 위의 허용 범위($\pm0.05$ K, $\pm0.5$ %)가 그 진동을 제한한다.</p>
+<code>cfd_module.json</code>의 <code>mod_pins_q6.67_c24</code>). 에너지 불균형은 출구 엔탈피 유량에서 입구 엔탈피 유량을 뺀 값을 열 입력으로 나눈 것이다. 재현 케이스에서는 0.6 % 이내이고 모듈 케이스에서는 $+1.0$에서 $+2.0$ %이다(예: <code>c16</code>에서 $+1.9$ %, <code>c24</code>에서 $+1.5$ %). 이 값은 곧 설명할 가열 패치 면적의 이산화(<code>blockMesh</code> 면 전체 단위)와 일치하며, 아래의 $-1.9$ % 입구 면적 오차와 크기가 같다. $R''$은 공칭 $Q_\mathrm{die}=113.0$ W로 정규화하므로 $+1.5$-1.9 %의 입력 초과는 $T_j$를 약간 보수적으로 만든다. 가열 패치는 스냅한 표면이 아니라 평평한 <code>blockMesh</code> 바닥에 있다. <code>topoSet</code>이 고르는 것은 배경 면 전체이고 그 모서리는 다이 모서리와 맞지 않는다(예: $4.5\,\mathrm{mm}/0.156\,\mathrm{mm}=28.8$셀). 그래서 패치 면적과 가해지는 전력이 25 mm²와 113 W에서 약간 다르다. 초과 전력은 안전한(뜨거운) 쪽으로 오차를 내므로 정규화에는 공칭 113 W를 그대로 두었다. 후반부 평균에는 250회에서 500회까지 50회 반복마다 기록한 함수 객체 샘플 여섯 개를 쓰고, 위의 허용 범위($\pm0.05$ K, $\pm0.5$ %)가 그 진동을 제한한다.</p>
 <p>$$
 \Delta p=\overline{p}_\mathrm{in}-\overline{p}_\mathrm{out}\ \text{(area means, static)},\qquad
 P_\mathrm{hyd}=\Delta p\,\dot V_\mathrm{module},
@@ -10098,10 +10080,10 @@ R''_{\mathrm{Cu}\text{-}f}=\frac{(T_\mathrm{Cu,max}-T_\mathrm{in})A_\mathrm{die}
 $$</p>
 <p>여기서 $R''_{\mathrm{Cu}\text{-}f}$는 다이와 소결층의 3.63 K 단차를 뺀 것이고, 보고서 열저항망 식의 $R''_{j\text{-}f}$는
 이를 포함한다. 다이 편차는 가장 뜨거운 다이와 가장 차가운 다이의 평균 온도 차이다. 같은 $\Delta p$와
-같은 동력에서의 값은 각 유량 스윕을 따라 $T_\mathrm{max}-T_\mathrm{in}$을 로그-로그 보간한 것이다
+같은 동력에서의 값은 유량 스윕마다 $T_\mathrm{max}-T_\mathrm{in}$을 로그-로그 보간해 구한다
 (<code>calc/phase1/inverter/cfd_module_post.py</code>, <code>inv_basis_check.py</code>): 스윕 세 점
 $(\Delta p_i,\theta_i)$에 대해 $\ln\theta$를 $\ln\Delta p$에서 선형 보간한다. 스윕 범위 밖의 목표값은
-마지막 구간을 따라 외삽하며 <code>inv_basis_check.json</code>에 그렇게 표시한다(<code>extrap</code>). 예를 들어
+마지막 구간으로 외삽하고 <code>inv_basis_check.json</code>에 외삽이라고 표시한다(<code>extrap</code>). 예를 들어
 <code>jetc</code>의 10 kPa는 가장 높은 점인 3.24 kPa를 넘으므로 보고서의 공급 방식 연구와 본문의 10 kPa 값은 외삽이다.
 행렬 스크립트는 3.63 K 대신 3.6 K의 오프셋을 쓴다.</p>
 </div>
@@ -10148,7 +10130,7 @@ mod_pins_q6.67_c24       energy +1.91 %  T_max 141.8 C  dp 4.554 kPa  R'' 17.00 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>실행 또는 이어서 실행.</strong> "Run or resume"이라는 제목의 셀은 다음 셀이 읽는 CFD 케이스마다 한 번씩 <code>cfd_run(case, np=NP, expected=...)</code>를 호출하며, <code>NP</code>는 설정 셀에서 정한다. 케이스는 네 가지 상태 중 하나이다. <em>finished</em>(솔버 로그가 <code>End</code>로 끝나고 결과가 있다: 아무것도 시작하지 않고 후처리로 넘어간다), <em>running</em>(살아 있는 프로세스가 있거나 최근 2분 안에 쓴 로그가 있다: 진행 상황을 보이며, 셀을 다시 실행하거나 <code>watch(case)</code>를 호출해 갱신한다), <em>not run</em>(솔버 로그가 없다: <code>Allrun</code>을 백그라운드로 시작하고 <code>cfd/dispatch.log</code>에 <code>[manual]</code> 줄로 기록한다), <em>incomplete</em>(<code>End</code> 없는 로그가 있고 살아 있는 프로세스가 없다: <code>force=True</code>일 때만 다시 시작하며, 이때 격자와 <code>0/</code>를 다시 만든다). 케이스가 많을 때는 상태별 개수와 끝나지 않은 케이스만 출력하며, 이런 일괄 셀은 솔버를 직접 시작하지 않는다. 케이스 하나는 <code>cfd_run(case)</code>를 따로 호출한다. <code>expected</code>는 저장된 실행의 벽시계 시간이다(솔버 로그의 마지막 <code>ClockTime</code>과 그 코어 수).</p>
+<p><strong>실행 또는 이어서 실행.</strong> "Run or resume"이라는 제목의 셀은 다음 셀이 읽는 CFD 케이스마다 한 번씩 <code>cfd_run(case, np=NP, expected=...)</code>를 호출하며, <code>NP</code>는 설정 셀에서 정한다. 케이스는 네 가지 상태 중 하나이다. <em>finished</em>(솔버 로그가 <code>End</code>로 끝나고 결과가 있다: 아무것도 시작하지 않고 후처리로 넘어간다), <em>running</em>(살아 있는 프로세스가 있거나 최근 2분 안에 쓴 로그가 있다: 진행 상황을 보이며, 셀을 다시 실행하거나 <code>watch(case)</code>를 호출해 갱신한다), <em>not run</em>(솔버 로그가 없다: <code>Allrun</code>을 백그라운드로 시작하고 <code>cfd/dispatch.log</code>에 <code>[manual]</code> 줄로 기록한다), <em>incomplete</em>(<code>End</code> 없는 로그가 있고 살아 있는 프로세스가 없다: <code>force=True</code>일 때만 다시 시작하며, 이때 격자와 <code>0/</code>를 다시 만든다). 케이스가 많으면 상태별 개수와 끝나지 않은 케이스만 출력하고, 이런 일괄 셀은 솔버를 시작하지 않는다. 솔버를 시작하려면 케이스 하나마다 <code>cfd_run(case)</code>를 따로 호출한다. <code>expected</code>는 저장된 실행의 벽시계 시간이다(솔버 로그의 마지막 <code>ClockTime</code>과 그 코어 수).</p>
 </div>
 </div>
 </div>
@@ -10273,9 +10255,8 @@ dp (static, second-half mean) = 0.910 kPa; stored cfd_module.json: 0.910 kPa
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="6.1-%EC%A0%95%EC%95%95-%EA%B0%95%ED%95%98%EC%99%80-%EC%B4%9D%EC%95%95-%EA%B0%95%ED%95%98">6.1 정압 강하와 총압 강하<a class="anchor-link" href="#6.1-%EC%A0%95%EC%95%95-%EA%B0%95%ED%95%98%EC%99%80-%EC%B4%9D%EC%95%95-%EA%B0%95%ED%95%98">¶</a></h3><p><code>flowRateInletVelocity</code>는 입구 패치에 균일한 속도를 준다. 위의 $\Delta p$에는 동압의 변화가 들어 있지 않다. 함수 객체가 기록한 패치 면적으로, 패치 속도가 균일하다고 보고
-$\Delta p_\mathrm{tot}\approx\Delta p+\tfrac12\rho(u_\mathrm{in}^2-u_\mathrm{out}^2)$로 추정한다.</p>
-<p>모듈당 3.33 L/min에서 동압 항의 추정(균일 패치 속도; 표준 격자; <code>cfd_finalists.json</code>,
+<h3 id="6.1-%EC%A0%95%EC%95%95-%EA%B0%95%ED%95%98%EC%99%80-%EC%B4%9D%EC%95%95-%EA%B0%95%ED%95%98">6.1 정압 강하와 총압 강하<a class="anchor-link" href="#6.1-%EC%A0%95%EC%95%95-%EA%B0%95%ED%95%98%EC%99%80-%EC%B4%9D%EC%95%95-%EA%B0%95%ED%95%98">¶</a></h3><p><code>flowRateInletVelocity</code>는 입구 패치에 균일한 속도를 준다. 위의 $\Delta p$에는 동압 변화가 빠져 있다. 함수 객체가 기록한 패치 면적과 균일한 패치 속도를 가정해 $\Delta p_\mathrm{tot}\approx\Delta p+\tfrac12\rho(u_\mathrm{in}^2-u_\mathrm{out}^2)$로 추정한다.</p>
+<p>모듈당 3.33 L/min에서 동압 항을 추정한 값(균일 패치 속도, 표준 격자; <code>cfd_finalists.json</code>,
 <code>total_dp_estimate</code>):</p>
 <table>
 <thead>
@@ -10283,7 +10264,7 @@ $\Delta p_\mathrm{tot}\approx\Delta p+\tfrac12\rho(u_\mathrm{in}^2-u_\mathrm{out
 <th>설계</th>
 <th style="text-align:right">입구 면적 [mm²]</th>
 <th>$u_\mathrm{in}$ / $u_\mathrm{out}$ [m/s]</th>
-<th style="text-align:right">Δp 정압 [kPa]</th>
+<th style="text-align:right">정압 Δp [kPa]</th>
 <th style="text-align:right">동압 항 [kPa]</th>
 <th style="text-align:right">합계 [kPa]</th>
 </tr>
@@ -10307,14 +10288,13 @@ $\Delta p_\mathrm{tot}\approx\Delta p+\tfrac12\rho(u_\mathrm{in}^2-u_\mathrm{out
 </tr>
 </tbody>
 </table>
-<p>동압 항은 입구 동압에서 출구 동압을 뺀 것이다. <code>jetc</code>의 경우
+<p>동압 항은 입구 동압에서 출구 동압을 뺀 값이다. <code>jetc</code>에서는
 $\tfrac12\rho u_\mathrm{in}^2=\tfrac12\cdot793.7\cdot1.886^2=1.41$ kPa, $\tfrac12\rho u_\mathrm{out}^2=0.30$ kPa이고 순
 $+1.11$ kPa이다. 본문에서 인용한 "≈1.4 kPa 슬롯 입구 동압"은 출구 압력 회복을 인정하기 전의 입구 항 총량이다. A + E의 입구 면적(59.2 mm²)은 열린 채널 단면보다 작은데,
 첫 핀 열이 입구 면에 걸려 잘리기 때문이다(보고서의 A + E 선정 참조).
-같은 로그-로그 보간을 합계 값에 되풀이하면 3 kPa에서 $T_j-T_\mathrm{in}$의 <code>jetc</code> 우위는 표준 격자에서 약 1 K, 조밀 격자에서 2 K로,
-8 K와 10 K가 아니다. 표는 출구 동압 회복 $-0.30$ kPa을 반영하지만 입구 슬롯 수축($K\approx0.5$)은 넣지 않았다. 0.5 mm 출구 슬롯에서 실제의 급확대(회복 없음,
+같은 로그-로그 보간을 합계 값에 다시 적용하면, 3 kPa에서 $T_j-T_\mathrm{in}$의 <code>jetc</code> 우위는 8 K와 10 K가 아니라 표준 격자에서 약 1 K, 조밀 격자에서 2 K이다. 표는 출구 동압 회복 $-0.30$ kPa을 반영하지만 입구 슬롯 수축($K\approx0.5$)은 넣지 않았다. 0.5 mm 출구 슬롯에서 실제로 일어나는 급확대(회복 없음,
 보르다-카르노 $K\approx1$)와 슬롯 입구 손실을 더하면 <code>jetc</code>의 매니폴드 간 압력 강하는 대략
-2.3-3.0 kPa로 올라 A + E에 대한 수력적 우위가 사라진다. 이 추정은 주장의 한계를 정하는 것이며 매니폴드 계산을 대신하지 않는다.</p>
+2.3-3.0 kPa로 올라 A + E에 대한 수력적 우위가 사라진다. 이 추정은 주장이 성립하는 범위를 정할 뿐 매니폴드 계산을 대신하지 않는다.</p>
 </div>
 </div>
 </div>
@@ -10400,16 +10380,16 @@ jetc lead at 3 kPa [K], c16: {'static': 7.97, 'total': 0.73}  c24: {'static': 9.
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="7-%EB%A3%A8%ED%94%84-%EB%8F%99%EC%9E%91%EC%A0%90-%EC%A0%90%EA%B2%80-%EC%BC%80%EC%9D%B4%EC%8A%A4">7 루프 동작점 점검 케이스<a class="anchor-link" href="#7-%EB%A3%A8%ED%94%84-%EB%8F%99%EC%9E%91%EC%A0%90-%EC%A0%90%EA%B2%80-%EC%BC%80%EC%9D%B4%EC%8A%A4">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>케이스: <a href="../../cfd/inverter/mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar"><code>mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar</code></a>(사이징 점, 100 kW, 40 °C), <a href="../../cfd/inverter/mod_jetc_q3.33_qdie88.81_tin32.7_viscvar"><code>mod_jetc_q3.33_qdie88.81_tin32.7_viscvar</code></a>(150 kW, 40 °C)</li>
+<li>케이스: <a href="../../cfd/inverter/mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar"><code>mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar</code></a>(사이징점, 100 kW, 40 °C), <a href="../../cfd/inverter/mod_jetc_q3.33_qdie88.81_tin32.7_viscvar"><code>mod_jetc_q3.33_qdie88.81_tin32.7_viscvar</code></a>(150 kW, 40 °C)</li>
 <li>생성기: <code>tools/phase1/inverter/cfd_case_module.py jetc 3.33 24 visc=var tin=37.6 qdie=47.32</code>(그리고 <code>jetc 3.33 16 visc=var tin=32.7 qdie=88.81</code>)</li>
-<li>결과: <a href="../../results/phase1/inverter/cfd_module.json"><code>results/phase1/inverter/cfd_module.json</code></a>(<code>runs</code>), <a href="../../results/phase1/inverter/inv_basis_check.json"><code>inv_basis_check.json</code></a>(<code>sizing_point</code>, <code>p150</code>); 점도 표는 <code>calc/fluids.ac110</code>으로 생성기가 쓴다</li>
+<li>결과: <a href="../../results/phase1/inverter/cfd_module.json"><code>results/phase1/inverter/cfd_module.json</code></a>(<code>runs</code>), <a href="../../results/phase1/inverter/inv_basis_check.json"><code>inv_basis_check.json</code></a>(<code>sizing_point</code>, <code>p150</code>); 점도 표는 생성기가 <code>calc/fluids.ac110</code>에서 만든다</li>
 </ul>
-<p>보고서 루프 점검 절의 <code>jetc</code> 루프 동작점 케이스 두 개의 설정(나열하지 않은 것은 모두 §5와 같다):</p>
+<p>보고서 루프 점검 절의 <code>jetc</code> 루프 동작점 케이스 두 개의 설정이다(표에 없는 항목은 모두 §5와 같다):</p>
 <table>
 <thead>
 <tr>
 <th>항목</th>
-<th>사이징 점 (100 kW, 40 °C)</th>
+<th>사이징점 (100 kW, 40 °C)</th>
 <th>150 kW, 40 °C</th>
 </tr>
 </thead>
@@ -10441,12 +10421,12 @@ jetc lead at 3 kPa [K], c16: {'static': 7.97, 'total': 0.73}  c24: {'static': 9.
 </tr>
 <tr>
 <td>μ(T)</td>
-<td>273.15에서 699.15 K까지 2 K마다 표로 만듦 (<code>calc/fluids.ac110</code>, 40 °C 아래는 0/40 °C를, 40 °C 위는 40/100 °C를 지나는 조각별 Walther 적합, 100 °C 위는 외삽): 32.7 / 37.6 / 50 / 65 / 100 °C에서 8.27 / 7.05 / 4.89 / 3.36 / 1.72 mPa s; <code>transport tabulated</code>, <code>thermo hTabulated</code>, <code>icoTabulated</code> (두 케이스 모두)</td>
+<td>273.15에서 699.15 K까지 2 K 간격 표 (<code>calc/fluids.ac110</code>: 40 °C 아래는 0/40 °C를, 40 °C 위는 40/100 °C를 지나는 구간별 Walther 맞춤, 100 °C 위는 외삽): 32.7 / 37.6 / 50 / 65 / 100 °C에서 8.27 / 7.05 / 4.89 / 3.36 / 1.72 mPa s; <code>transport tabulated</code>, <code>thermo hTabulated</code>, <code>icoTabulated</code> (두 케이스 모두)</td>
 <td>(같음)</td>
 </tr>
 <tr>
 <td>격자</td>
-<td><code>c24</code> (조밀, 보고서 $T_j$ 관계식의 기준점으로): 유체 2.06 M / 고체 2.34 M 셀</td>
+<td><code>c24</code> (조밀; 보고서 $T_j$ 관계식의 기준점): 유체 2.06 M / 고체 2.34 M 셀</td>
 <td><code>c16</code> (표준): 유체 0.81 M / 고체 0.87 M 셀</td>
 </tr>
 <tr>
@@ -10456,8 +10436,8 @@ jetc lead at 3 kPa [K], c16: {'static': 7.97, 'total': 0.73}  c24: {'static': 9.
 </tr>
 <tr>
 <td>실행</td>
-<td>500회 반복, 6코어, 5134 s</td>
-<td>500회 반복, 6코어, 1810 s</td>
+<td>반복 500회, 6코어, 5134 s</td>
+<td>반복 500회, 6코어, 1810 s</td>
 </tr>
 </tbody>
 </table>
@@ -10592,7 +10572,7 @@ mixture { specie { molWeight 300; } equationOfState { rho ((273.15 808.089) (700
 <li>논문 재현 케이스(T#): <code>cfd/inverter/{moreno_*,you_*,osman_*,sung*,leekim_*,G_*,F1*,F2*}</code>; 모듈 케이스(O#): <code>cfd/inverter/mod_*</code></li>
 <li>그 환산 결과: <a href="../../results/phase1/inverter"><code>results/phase1/inverter/</code></a>의 <code>cfd_repro.json</code>, <code>cfd_you.json</code>, <code>cfd_sung.json</code>, <code>cfd_leekim.json</code>, <code>cfd_F.json</code>, <code>cfd_module.json</code></li>
 </ul>
-<p>주요 시행과 그것이 바꾼 것(T#: 논문 재현과 설정 규칙의 시행; O#: 우리 모듈의 최적화 단계).</p>
+<p>주요 시행과 그 시행이 바꾼 것(T#: 논문 재현과 설정 규칙의 시행; O#: 우리 모듈의 최적화 단계).</p>
 <table>
 <thead>
 <tr>
@@ -10625,7 +10605,7 @@ mixture { specie { molWeight 300; } equationOfState { rho ((273.15 808.089) (700
 <tr>
 <td>T21-T25</td>
 <td>Sung 재현과 그 외형 안의 자이로이드</td>
-<td>세분화한 바닥 층의 $k$-$\varepsilon$ 채택; 법선이 안쪽인 STL은 핀을 하나도 격자화하지 못함(존 크기에서 오류를 잡음)</td>
+<td>세분화한 바닥 층의 $k$-$\varepsilon$ 채택; 법선이 안쪽인 STL은 핀을 하나도 격자화하지 못함(존 크기로 오류를 발견함)</td>
 </tr>
 <tr>
 <td>T26, T27</td>
@@ -10640,7 +10620,7 @@ mixture { specie { molWeight 300; } equationOfState { rho ((273.15 808.089) (700
 <tr>
 <td>O3</td>
 <td>루프 동작점의 <code>jetc</code> (다이당 47.3와 88.8 W, 37.6 / 32.7 °C, $\mu(T)$)</td>
-<td>보고서의 $T_j$ 관계식이 사이징 점에서 1.7 K 낙관적; 유지(§7 참조)</td>
+<td>보고서의 $T_j$ 관계식이 사이징점에서 1.7 K 낙관적; 유지(§7 참조)</td>
 </tr>
 <tr>
 <td>O2a</td>
@@ -10758,14 +10738,12 @@ mixture { specie { molWeight 300; } equationOfState { rho ((273.15 808.089) (700
 <ol>
 <li>케이스를 만든다. 예: <code>.venv/bin/python tools/phase1/inverter/cfd_case_module.py jetc 3.33 16</code>
 (인수: 공급 방식 <code>par|jet|jetc|sung|pins</code>, 모듈당 L/min, $a$당 셀 수, 선택 인수 <code>phi_off=</code>,
-<code>jets=</code>, <code>visc=var</code>, <code>tin=</code> [°C], <code>qdie=</code> [W]). 케이스 이름은 자동으로 만들어진다:
-<code>mod_&lt;feed&gt;_q&lt;flow&gt;</code>, 이어서 $a$당 셀 수가 기본값 16과 다를 때만 <code>_c&lt;cells&gt;</code>, 그다음
-각 선택 인수가 알파벳 순서로 <code>_&lt;key&gt;&lt;value&gt;</code>로 붙는다. 따라서 <code>jetc 3.33 24 visc=var tin=37.6 qdie=47.32</code>는
+<code>jets=</code>, <code>visc=var</code>, <code>tin=</code> [°C], <code>qdie=</code> [W]). 케이스 이름은 자동으로 정해진다. 먼저 <code>mod_&lt;feed&gt;_q&lt;flow&gt;</code>가 오고, $a$당 셀 수가 기본값 16과 다를 때만 <code>_c&lt;cells&gt;</code>가 붙으며, 그다음에 각 선택 인수가 알파벳 순서로 <code>_&lt;key&gt;&lt;value&gt;</code>로 붙는다. 따라서 <code>jetc 3.33 24 visc=var tin=37.6 qdie=47.32</code>는
 <code>cfd/inverter/mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar</code>가 되고, 150 kW 케이스(16셀,
 기본값)에는 <code>_c</code> 부분이 없다. 생성기는 딕셔너리, <code>Allrun</code>, <code>run_podman.sh</code>를
 케이스 디렉터리에 쓴다. 논문 케이스: <code>cfd_case_osman.py</code>, <code>cfd_case_moreno.py</code>, <code>cfd_case_you.py</code>,
 <code>cfd_case_sung.py</code>, <code>cfd_case_leekim.py</code>, <code>cfd_case_F.py</code>(사용법은 각 docstring에 있다).</li>
-<li>컨테이너에서 실행한다: 케이스 디렉터리 안에서 <code>NP=6 ./run_podman.sh</code>. <code>NP</code>는 MPI
+<li>컨테이너로 돌린다. 케이스 디렉터리 안에서 <code>NP=6 ./run_podman.sh</code>를 실행한다. <code>NP</code>는 MPI
 코어 수를 정한다(<code>Allrun</code>이 모든 <code>decomposeParDict</code>에 써 넣으며 기본값은 16). 우리 실행은 데스크톱에서 16코어,
 서버에서 6코어를 썼고, 인용한 모든 소요 시간(예: 3.33 L/min의 <code>jetc</code> <code>c16</code>은 1558 s, 가장 큰
 핀 격자는 5.4-5.6 h)은 6코어 기준이다.</li>
