@@ -175,7 +175,7 @@ $\Delta T=q''R''_{1D}$ with $q''=113\,\mathrm W/25\,\mathrm{mm^2}=4.52$\,W/mm$^2
 $4.52\cdot0.202=0.91$\,K (Ag), together 3.63\,K (Manual, notebook 04 \S3).
 
 \begin{table}[!htbp]\centering\small
-\caption{Correlation stage: best feasible geometry of each candidate at the 3.33\,L/min equal-flow cap (all below the 0.25\,W/module hydraulic-power ceiling, which never binds, so this is an equal-flow screen set by the DOE cap), DBC package, 65\,\si{\celsius}
+\caption{Correlation stage: best feasible geometry of each candidate at the 3.33\,L/min equal-flow cap for the single-phase candidates (D two-phase runs at its own 0.67\,L/min; all below the 0.25\,W/module hydraulic-power ceiling, which never binds, so this is an equal-flow screen set by the DOE cap), DBC package, 65\,\si{\celsius}
 inlet, 113\,W/die (D uses R245fa at 65\,\si{\celsius} saturation). $T_{j,\max}$ from the FD model; die spread is
 hottest minus coolest die. Source: Phase 1 record.}\label{tab:inv-corr}
 \begin{tabular}{@{}lrrrrrr@{}}\toprule
@@ -464,7 +464,7 @@ A\,+\,E (baseline) & 162.7 / 156.9 & 1.35 / 1.38 & $+69$--$71$ / $-6.9$ & 3.19 &
 \textbf{\code{jetc}} (selected) & 160.0 / 152.5 & 0.91 / 0.86 & $+70$--$73$ / $-2.5$ & 2.90 & Graded/tunable lattice, AM freedom, lowest core $\Delta p$; unquoted AM cost and manifold open\\\bottomrule
 \end{tabularx}
 
-{\footnotesize \textsuperscript{\dag}``loop'' is the Phase~2 sizing-point margin to 150\,\si{\celsius} (100\,kW / 40\,\si{\celsius}, 40.5\,\si{\celsius} inlet, 47\,W/die): linear $R''_{j\text{-}f}$ scaling (stored \code{inv\_basis\_check.json} \code{sizing\_point}, evaluated at the earlier 37.6\,\si{\celsius} inlet, shifted here to the D119 loop point) gives 78.7\,\si{\celsius} for A\,+\,E \code{c24}, 76.9\,\si{\celsius} for \code{jetc} \code{c24}, and 76.2\,\si{\celsius} for \code{par} \code{c16}; scaling with \cref{eq:inv-tj} in \cref{app:inv-select} shifts these by $-0.2$ to $-0.3$\,K. ``ref.'' is $150-T_j$ at the constant-$\mu$ 65\,\si{\celsius} CFD reference point. Sources: \code{cfd\_module.json}, \code{inv\_basis\_check.json}, and \code{cfd\_finalists.json}.}
+{\footnotesize \textsuperscript{\dag}``loop'' is the Phase~2 sizing-point margin to 150\,\si{\celsius} (100\,kW / 40\,\si{\celsius}, 40.5\,\si{\celsius} inlet, 47\,W/die): linear $R''_{j\text{-}f}$ scaling (stored \code{inv\_basis\_check.json} \code{sizing\_point}, evaluated at the D119 loop point: 40.52\,\si{\celsius} inlet, 47.09\,W/die) gives 78.7\,\si{\celsius} for A\,+\,E \code{c24}, 76.9\,\si{\celsius} for \code{jetc} \code{c24}, and 76.2\,\si{\celsius} for \code{par} \code{c16}; scaling with \cref{eq:inv-tj} in \cref{app:inv-select} shifts these by $-0.2$ to $-0.3$\,K. ``ref.'' is $150-T_j$ at the constant-$\mu$ 65\,\si{\celsius} CFD reference point. Sources: \code{cfd\_module.json}, \code{inv\_basis\_check.json}, and \code{cfd\_finalists.json}.}
 \end{table}
 
 \subsection{Finalists in detail}
@@ -554,16 +554,15 @@ the coolest of the three gyroid feeds (150.9\,\si{\celsius}, 9.1\,K below \code{
 CFD $\theta_j$ of each design at 3.33\,L/min scaled linearly in heat, $T_j=T_\mathrm{in}+\theta_j\,Q_\mathrm{die}/113.4$\,W
 (\code{inv\_basis\_check.json}, \code{sizing\_point}, rerun at the D119 loop point), gives 81.1 / 78.7\,\si{\celsius} for
 A\,+\,E (\code{c16} / \code{c24}), 80.0 / 76.9\,\si{\celsius} for \code{jetc} and 76.2\,\si{\celsius} for \code{par} (\code{c16}).
-Scaling with the loop's law \cref{eq:inv-tj} instead gives 0.1--0.3\,K less (81.0 / 78.5, 79.8 / 76.6 and 75.9\,\si{\celsius};
-76.6\,\si{\celsius} is the loop model's \code{jetc} value of \cref{sec:loads-inv}). The margins to 150\,\si{\celsius}
-are 69--74\,K at 100\,kW and 40--50\,K at 150\,kW for all three (150\,kW: linear scaling 40--49\,K, \cref{eq:inv-tj} 41--50\,K, same \code{sizing\_point} $\theta_j$ at the 150\,kW loop point, 34.1\,\si{\celsius}, 88.6\,W/die). The order is the same as at 65\,\si{\celsius}, and the
+Scaling with the loop's law \cref{eq:inv-tj} gives 0.1--0.3\,K less (\code{jetc} 76.6\,\si{\celsius}, \cref{sec:loads-inv}). The margins to 150\,\si{\celsius}
+are 69--74\,K at 100\,kW and 40--50\,K at 150\,kW for all three. The order is the same as at 65\,\si{\celsius}, and the
 differences (at most 5\,K) are smaller than the absolute CFD uncertainty (\cref{app:inv-tjacc}).
 
 \paragraph{Decision: the matrix ranking is overruled.} On every basis of \cref{tab:inv-final} the weighted matrix ranks
 A\,+\,E first (66--73\,\% of the feasible random weightings). Its whole lead comes from the manufacturing and cost
 judgement scores (4/4 against 2/2, 0.1275 each): on the thermal and hydraulic criteria alone \code{jetc} wins every feasible
 draw, and on the fine mesh raising \code{jetc}'s manufacturing and cost to 3/3 makes it first (3.44 against 3.38), while
-3/2 still leaves A\,+\,E ahead (3.38 against 3.32) (Phase~1 record, \code{inverter\_report.typ}). The team nevertheless
+3/2 still leaves A\,+\,E ahead (3.38 against 3.32). The team nevertheless
 selected \code{jetc} (D59, confirmed by the team as D101 and D108). The reasons on record are: (i)~at the DOE flow cap all
 three candidates keep about 70\,K margin or more (69--74\,K) at 100\,kW, so the choice is not decided by temperature; (ii)~the graded,
 tunable lattice and the design freedom of additive manufacturing leave room for further optimisation, which machined pins
@@ -600,7 +599,7 @@ Phase 2 values are in \cref{tab:inv-loop}. Panel (d) uses the 1-D $45^\circ$ spr
 \subsection{Benchmark caveats}\label{app:inv-bench}
 \subsubsection{Benchmark against production inverters}\label{sec:inv-bench}
 \noindent Supporting detail for \cref{sec:inverter}. 
-We compare with NREL's area-specific resistance $R''_{j\text{-}f}$ and whole-exchanger hydraulic power $\Delta p\,\dot V$ \cite{moreno2022jep,moreno2025}. For our designs the hydraulic power adds the full 3.8\,kPa manifold budget to the CFD core: 0.78\,W for \code{jetc} and 0.86\,W for A\,+\,E at 10\,L/min. \code{jetc} achieves $R''_{j\text{-}f}=19.4$\,mm$^2$K/W. This is 0.16--0.39 times legacy WEG production inverters (mainly by eliminating ceramic and TIM) and comparable within CFD uncertainty to modern SiC hardware (\cref{tab:inv-bench,fig:inv-bench}; back-calculation caveats in \cref{app:inv-select}).
+We compare with NREL's area-specific resistance $R''_{j\text{-}f}$ and whole-exchanger hydraulic power $\Delta p\,\dot V$ \cite{moreno2022jep,moreno2025}. For our designs the hydraulic power adds the full 3.8\,kPa manifold budget to the CFD core: 0.78\,W for \code{jetc} and 0.86\,W for A\,+\,E at 10\,L/min. \code{jetc} achieves $R''_{j\text{-}f}=19.4$\,mm$^2$K/W. This is about 16--39\,\% of the value of legacy WEG production inverters (mainly by eliminating ceramic and TIM) and comparable within CFD uncertainty to modern SiC hardware (\cref{tab:inv-bench,fig:inv-bench}; back-calculation caveats in \cref{app:inv-select}).
 
 \begin{table}[!htbp]\centering\small
 \caption{Our design points (CFD, fine mesh) against production and research inverters.
@@ -619,8 +618,8 @@ NREL AC-110 prototype, 0.43\,mm fin gaps & AC-110, 70\,\si{\celsius} & 20.5 test
 \end{table}
 \begin{figure}[!htbp]\centering
 \includegraphics[width=0.75\textwidth]{fig25_inverter_benchmark.png}
-\caption{Area-specific junction-to-fluid resistance against pumping power per inverter heat exchanger. Our curves are
+\caption{Area-specific junction-to-fluid resistance against hydraulic ($\Delta p\dot V$) power per inverter heat exchanger. Our curves are
 core-only CFD flow sweeps; the stars add the 3.8\,kPa manifold budget.}\label{fig:inv-bench}
 \end{figure}
 \subsubsection{Caveats of the back-calculation}
-Production inverters (\cref{tab:inv-bench}) are excluded from the decision matrix because their cost and reliability are proven while ours are estimates and their data use water--glycol at different die areas and power ratings. Against legacy WEG inverters, NREL identifies ceramic and thermal interface paste as 64--83\,\% of total resistance \cite{moreno2022jep}; eliminating those layers accounts for our 0.16--0.39$\times$ lower $R''_{j\text{-}f}$ despite AC-110's inferior transport properties. Our value follows from \cref{tab:inv-sweeps} as $R''_{j\text{-}f}=\theta_j/(Q_\mathrm{die}/A_\mathrm{die})$: $95.0/4.52=21.0$ (\code{c16}) and $(152.5-65)/4.52=19.4$\,mm$^2$K/W (\code{c24}). Against modern SiC hardware (Cree on Wieland CP3009, $\approx21.8$\,mm$^2$K/W back-calculated from \cite{moreno2025}; legacy WEG inverters 49.7--124\,mm$^2$K/W \cite{moreno2022jep}), the $-11$\,\% difference sits inside both our mesh shift (21.0 vs.\ 19.4\,mm$^2$K/W) and the 8--17\,\% optimistic CFD validation bias (\cref{tab:inv-val}), so we claim ``comparable'', not ``better''. The NREL AC-110 prototype uses 0.43\,mm fin gaps (below our 1\,mm particle rule), and several literature values in \cref{tab:inv-bench} are digitised from plots or back-calculated.
+Production inverters (\cref{tab:inv-bench}) are excluded from the decision matrix because their cost and reliability are proven while ours are estimates and their data use water--glycol at different die areas and power ratings. Against legacy WEG inverters, NREL identifies ceramic and thermal interface paste as 64--83\,\% of total resistance \cite{moreno2022jep}; eliminating those layers accounts for our $R''_{j\text{-}f}$ of only about 16--39\,\% of theirs despite AC-110's inferior transport properties. Our value follows from \cref{tab:inv-sweeps} as $R''_{j\text{-}f}=\theta_j/(Q_\mathrm{die}/A_\mathrm{die})$: $95.0/4.52=21.0$ (\code{c16}) and $(152.5-65)/4.52=19.4$\,mm$^2$K/W (\code{c24}). Against modern SiC hardware (Cree on Wieland CP3009, $\approx21.8$\,mm$^2$K/W back-calculated from \cite{moreno2025}; legacy WEG inverters 49.7--124\,mm$^2$K/W \cite{moreno2022jep}), the $-11$\,\% difference sits inside both our mesh shift (21.0 vs.\ 19.4\,mm$^2$K/W) and the 8--17\,\% optimistic CFD validation bias (\cref{tab:inv-val}), so we claim ``comparable'', not ``better''. The NREL AC-110 prototype uses 0.43\,mm fin gaps (below our 1\,mm particle rule), and several literature values in \cref{tab:inv-bench} are digitised from plots or back-calculated.

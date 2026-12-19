@@ -42,7 +42,7 @@ Fast charge at the charger & stopped; P1 isolation valve closed (\cref{sec:arch-
 (\code{tools/phase2/total\_design/make\_td\_pid\_fig.py}; numbers from \code{results/phase2/total\_design/loop\_model.json}).
 Top: the sizing point (100~kW, 40~$^\circ$C) with all components and small parts, node temperatures, flows, duties,
 pressure drops, pump operating points, the refrigerant loop and the constraint checks.
-Bottom: all cases. Tags V2 and V5 belonged to dropped on-board fast-charge parts, so the numbering skips them; the V6 bleed/drain screws and the fast-charge couplings are not drawn. P1 head uses the larger of the two branch drops (\cref{sec:dp}): at the sizing point the motor branch (14.7~kPa) is spray 8.8 + radiator 4.0 + V3 1.9~kPa (at 82.5~$^\circ$C), the chiller branch (6.9~kPa) is chiller 5.8 + V1 1.1~kPa (at 43.4~$^\circ$C), and filter F2 (12.2~kPa) is evaluated at 40.5~$^\circ$C. The V4 note gives the P1 outlet gauge pressure, 0.5~kPa (strainer F1) below the P1 head. ECU (electronic control unit), BMS (battery management system): \code{report/final\_report/glossary.md}.}\label{fig:pid}
+Bottom: all cases. Tags V2 and V5 belonged to dropped on-board fast-charge parts, so the numbering skips them; the V6 bleed/drain screws and the fast-charge couplings are not drawn. For $x>0$ the P1 head is the larger of the two branch drops (\cref{sec:dp}); at the sizing point ($x=0$) P1 carries only the chiller branch (6.9~kPa) and P2 the motor branch (14.7~kPa): the motor branch is spray 8.8 + radiator 4.0 + V3 1.9~kPa (at 82.5~$^\circ$C), the chiller branch is chiller 5.8 + V1 1.1~kPa (at 43.4~$^\circ$C), and filter F2 (12.2~kPa) is evaluated at 40.5~$^\circ$C. The V4 note gives the P1 outlet gauge pressure, 0.5~kPa (strainer F1) below the P1 head. ECU (electronic control unit), BMS (battery management system): \code{report/final\_report/glossary.md}.}\label{fig:pid}
 \end{figure}
 \end{landscape}
 
@@ -52,10 +52,10 @@ a fault. Tags are those of \cref{fig:pid}. Control dynamics have not been simula
 
 \paragraph{Normal control.}
 \begin{itemize}
-\item Battery inlet 30~$^\circ$C (T1): compressor speed (evaporating temperature) and the split $x$ of V1; the chiller expansion valve holds the refrigerant superheat.
+\item Battery inlet 30~$^\circ$C (T1): feedback acts on the compressor speed (evaporating temperature); the chiller expansion valve holds the refrigerant superheat.
 \item Main flow 10~L/min: speed of P1, converted to flow with the viscosity at the PT temperature and held below the 170~kPa relief by the PT pressure (the cold start runs on this limit).
 \item Motor flow 8~L/min: speed of the boost pump P2.
-\item Allocation: the split $x$ is set feed-forward from the radiator model with the ambient and T2 readings (\cref{sec:comp-sensors}); P2 then supplies $V_b=8~\mathrm{L/min}-xV$; T1 feedback acts on the compressor. The map from V1 position to $x$ has no flow measurement, and the source of the ambient reading is not yet specified.
+\item Allocation: the split $x$ is set feed-forward from the radiator model with the ambient and T2 readings (\cref{sec:comp-sensors}); P2 then supplies $V_b=8~\mathrm{L/min}-xV$; T1 feedback acts on the compressor, not on V1. The map from V1 position to $x$ has no flow measurement, and the source of the ambient reading is not yet specified.
 \item Radiator fan: on in drive (\cref{tab:modes}).
 \item Warm-up: V3 bypasses the radiator until the motor outlet reaches about 50~$^\circ$C.
 \end{itemize}

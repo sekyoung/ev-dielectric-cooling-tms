@@ -27,7 +27,7 @@ $5\times5$\,mm at 113\,W per die. The loop later uses datasheet losses of 47\,W 
 conservative in heat.
 \item \textbf{Coolant and limits:} AC-110 at 65\,\si{\celsius} inlet; U.S.\ DRIVE limits of 10\,L/min per inverter,
 13.8\,kPa and 1\,mm particles \cite{doe2017}; junction target 150\,\si{\celsius} (175\,\si{\celsius} absolute)
-\cite{osman2024}. The DOE cap is 3.33\,L/min per module.
+\cite{osman2024}. The DOE cap of 10\,L/min per inverter, split equally over three modules, is 3.33\,L/min per module (our split).
 \item \textbf{Metrics:}
 \begin{equation}
 \Rjf=\frac{T_{j,\max}-T_{f,\mathrm{in}}}{Q_\mathrm{chip}},\qquad
@@ -60,10 +60,10 @@ A\,+\,E pins & 156.9 & 0.813 & 1.38 & 78.5\\
 
 \subsubsection{Weighted evaluation and selected design}
 The weighted matrix at a common 3\,kPa core pressure drop (a basis that needs more than 10\,L/min for \code{jetc} and A\,+\,E) ranks A\,+\,E first (\cref{tab:inv-matrix}: 3.27 against 3.02
-for \code{jetc}, winning 73\,\% of 5000 random weightings among the feasible designs). That lead comes entirely from our judgement scores for
+for \code{jetc}, winning 73\,\% of 5000 random weightings; the matrix holds only A\,+\,E and \code{jetc}, \code{par} having been dropped earlier). That lead comes entirely from our judgement scores for
 manufacturing and cost; on thermal criteria alone \code{jetc} wins every feasible weighting. At 3.33\,L/min the order is
 the same (3.19 against 2.90, \cref{tab:inv-final333}). Scoring rules and weights are in \cref{app:inv-select}.
-We nevertheless select \code{jetc}, as a stated override of the matrix (D59, confirmed as D101 and D108): at the DOE flow cap every candidate keeps more than 70\,K margin at 100\,kW, so temperature does not decide, and the graded, tunable lattice leaves room for further optimisation that machined pins do not. That development potential is not a scored criterion; the reasons and their weaknesses are in \cref{app:inv-bases}, and machined A\,+\,E stays the fallback.
+We nevertheless select \code{jetc}, as a stated override of the matrix (D59, confirmed as D101 and D108): at the DOE flow cap every candidate keeps more than 70\,K margin at 100\,kW, so temperature does not decide, and the graded, tunable lattice leaves room for further optimisation that machined pins were not given in this study. That development potential is not a scored criterion; the reasons and their weaknesses are in \cref{app:inv-bases}, and machined A\,+\,E stays the fallback.
 
 \begin{table}[!htbp]\centering\footnotesize
 \caption{Weighted evaluation of the finalists at the common $\Delta p$ of 3\,kPa (standard mesh, static core $\Delta p$). Entries: value\,/\,score; the matrix uses $T_j=T_\mathrm{Cu,max}+3.6$\,K. Pumping power and flow uniformity are not scored: at this basis \code{jetc} needs 0.96\,W and A\,+\,E 0.82\,W of hydraulic power ($3$\,kPa at 19.2 and 16.4\,L/min), and uniformity is not part of the CFD. Source: \code{results/phase1/inverter/cfd\_finalists.json}.}\label{tab:inv-matrix}
@@ -95,7 +95,7 @@ We select \code{jetc} although the matrix ranks A\,+\,E first. This is a team ju
 \begin{itemize}\itemsep0pt
 \item \textbf{Temperature does not decide:} all three feasible designs keep more than 70\,K margin at the sizing point.
 \item \textbf{Development potential:} the graded lattice and additive manufacturing leave room for further optimisation,
-which machined pins do not. This is not a scored criterion.
+which machined pins were not given in this study. This is not a scored criterion.
 \item \textbf{Pressure drop:} \code{jetc} has the lowest static core drop, but this is a weak reason, because the lead
 disappears when the jet's dynamic head is counted (Manual, notebook 04 \S6.1).
 \end{itemize}
@@ -106,9 +106,10 @@ at the root to 0.8 at the cover, 4\,mm tall, one $1\times5$\,mm slot per die, on
 \noindent Open risks (details in \cref{app:inv-risks}):
 \begin{itemize}\itemsep0pt
 \item the manifold is not designed (\cref{sec:inv-manifold});
-\item validation against two measured pin/fin tests suggests the CFD underpredicts the temperature; the junction may be 3 to 7\,K hotter at the sizing point (\cref{app:inv-tjacc});
+\item validation against two measured pin-fin tests suggests the CFD underpredicts the temperature; the junction may be 3 to 7\,K hotter at the sizing point (\cref{app:inv-tjacc});
 \item AC-110 has no published film-temperature limit;
-\item powder removal from the printed lattice and insulation of the live copper are unverified.
+\item powder removal from the printed lattice and insulation of the live copper are unverified;
+\item the electrical high/low-side split of the package-E copper spreader and the symmetric-flow assumption are unverified.
 \end{itemize}
 
 \begin{figure}[!htbp]\centering

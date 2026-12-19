@@ -135,11 +135,11 @@ Case & $T_\mathrm{in}$ [\si{\celsius}] & $f_\mathrm{sw}$ [kHz] & cond.\ / sw.\ /
 Baseline & 65 & 10 & 153.5 / 124.2 / 15.4 & 1.76 & 97.7 & 140.8\\
 150~\si{\celsius} target & 65 & 12.1 & 161.1 / 150.4 / 18.6 & 1.98 & 110.0 & 150.0\\
  & 65 & 15 & 172.4 / 186.3 / 23.1 & 2.29 & 127.3 & 162.9\\
-175~\si{\celsius} device maximum & 65 & 17.7 & 183.9 / 219.7 / 27.2 & 2.59 & 143.6 & 175.0\\
+175~\si{\celsius} rating ref.$^a$ & 65 & 17.7 & 183.9 / 219.7 / 27.2 & 2.59 & 143.6 & 175.0\\
  & 65 & 20 & 194.6 / 248.4 / 30.8 & 2.84 & 157.9 & 185.6\\
 Loop inlet & 32.7 & 20 & 154.2 / 248.4 / 30.8 & 2.60 & 144.5 & 141.6\\
 150~\si{\celsius} target, loop inlet & 32.7 & 21.9 & 161.1 / 272.5 / 33.8 & 2.80 & 155.8 & 150.0\\\bottomrule
-\end{tabular}
+\end{tabular}\par\smallskip{\footnotesize $^a$ Datasheet current-rating condition, not an allowed limit (operating $T_\mathrm{vj,op}\le150$~\si{\celsius}).}
 \end{table}
 
 \subsection{Battery heat, voltage and thermal path}\label{app:models-batt}
@@ -202,8 +202,8 @@ the parabola $T(y)-T_s=q'''(t_\mathrm{half}^2-y^2)/(2k_\perp)$; its mean lies $q
 centre $q'''t_\mathrm{half}^2/(2k_\perp)$ above the surface, i.e.\ a further $q'''t_\mathrm{half}^2/(6k_\perp)$ from mean to
 core. Per unit face flux $q''=q'''t_\mathrm{half}$ these are the resistances $t_\mathrm{half}/(3k_\perp A)$ and
 $t_\mathrm{half}/(6k_\perp A)$, with $k_\perp=1.15$~W\,m$^{-1}$K$^{-1}$:
-$UA_\mathrm{mean}=[1/5.55+0.010/(3\cdot1.15\cdot21.6)]^{-1}=3.18$~kW/K to the mean cell temperature and
-$UA_\mathrm{core}=[1/3.18+0.010/(6\cdot1.15\cdot21.6)]^{-1}=2.62$~kW/K to the core; cell time constant
+$UA_\mathrm{mean}=[1/5550+0.010/(3\cdot1.15\cdot21.6)]^{-1}=3181$~W/K=3.18~kW/K to the mean cell temperature and
+$UA_\mathrm{core}=[1/3181+0.010/(6\cdot1.15\cdot21.6)]^{-1}=2621$~W/K=2.62~kW/K to the core; cell time constant
 $C_\mathrm{pack}/UA_\mathrm{mean}=704.3/3.18=221$~s.
 \paragraph{Conservatism.} The heat lies $-0.5$ to $+1.2$\,\% from the energy balance and 1.2--2.0 times above the
 adiabatic surface-rise bound $q\ge mc\,\Delta T_s/t$ ($\Delta T_s$ the measured surface rise of a run of length $t$; a
@@ -246,7 +246,7 @@ rating that meets the 6.5~kW AC-110 requirement (11~kW). That 6.5~kW is the prot
 at the prototype sizing point (6.0~L/min, 50.4~\si{\celsius} inlet, $T_\mathrm{evap}=5$~\si{\celsius}), where the 9, 10, 11
 and 12~kW classes give 5.57, 6.08, 6.51 and 6.87~kW in AC-110 (\code{component\_models.py} docstring); it is not the duty of
 the present loop. Against the present sizing-point duty of 8.64~kW (\cref{tab:worked}) the class choice is checked directly:
-the 1.0~mm, 77-plate pack used in the loop gives $Q_\mathrm{max}=9.31$~kW at the loop's $T_\mathrm{evap}$, a capacity 7.7\,\%
+the 1.0~mm, 77-plate pack used in the loop gives $Q_\mathrm{max}=9.31$~kW at the \SI{0}{\celsius} $T_\mathrm{evap}$ floor; the loop runs at \SI{3.2}{\celsius} with an 8.64~kW load, a capacity 7.7\,\%
 above the duty (\cref{tab:worked}). The loop uses the
 equal-capacity 1.0~mm, 77-plate pack (equal AC-110 capacity at the sizing point; \code{calc/phase2/total\_design/open\_items\_model.py}; D98; comparison across plate gaps in \cref{tab:gap}).
 (5) Compressor: $\mathrm{COP}=\eta_{II}\,T_\mathrm{evap}/(T_c-T_\mathrm{evap})$ with temperatures in K and condensing temperature
@@ -367,7 +367,7 @@ The fitted-parameter and fit-score table, the family checks and the refitting pr
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
 Model & Default conservative? & Pessimistic setting & What it covers (basis)\\\midrule
 Motor & against map B yes; between the two maps & default $\times1.344$ ($=\text{BW}\times1.81$, map A level) & the other public map (data bound)\\
-Inverter & switching energy yes; typical $R_\mathrm{DS(on)}$ no & $R_\mathrm{DS(on)}\times1.345$, switching energy $\times1.3$ (diode recovery energy not scaled, about 2\,\% of the switch loss) & maximum/typical $R_\mathrm{DS(on)}$ of the data sheet, 3.70/2.75 (data bound); assumed $m$, $\cos\varphi$, voltage exponent (judgement)\\
+Inverter & switching energy yes; typical $R_\mathrm{DS(on)}$ no & $R_\mathrm{DS(on)}\times1.345$, switching energy $\times1.3$ (diode recovery energy not scaled, about 5--7\,\% of the switch loss) & maximum/typical $R_\mathrm{DS(on)}$ of the data sheet, 3.70/2.75 (data bound); assumed $m$, $\cos\varphi$, voltage exponent (judgement)\\
 Battery heat & at 25~\si{\celsius}, $\le563$~A yes; no warm-cell credit since D119 & $\times1.10$ (the default already takes no Arrhenius credit above 25~\si{\celsius}) & 662~A extrapolation ($\approx3$\,\% for LFP, Manual, notebook 01 \S2) and the uncertainty of the extrapolated reference-run heat (judgement margin; the reference heat itself is in the default since D117)\\
 Chiller & no (class calibration) & capacity $\times0.8$, $\Delta p\times1.3$, COP $\times0.8$ & capacity: class calibration, wall viscosity ($-4$ to $-5$\,\%), refrigerant $h$ ($-10$\,\%) (judgement until B16); $\Delta p$: judgement; COP: measured heat pump at 40~\si{\celsius}, 2.01 against 2.47 (data, \cite{song2023})\\
 Radiator & yes (family lower bound) & $UA\times0.9$ & extra margin on top of the lower bound (judgement; no data source)\\
