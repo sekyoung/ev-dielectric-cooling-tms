@@ -13,6 +13,9 @@ battery in a single shared loop, compared against a separate-loop baseline.
 
 The PDFs are not committed; download them above or build them with the last line under "Reproduce".
 
+Reading order: report → reproduction manual `manual/manual.md` → calculation notebooks `manual/notebooks/0N_*.ipynb`
+(with HTML copies) → project map `manual/map/overview.html` (links to the calc chain, folder map and report map).
+
 Main results (with the default component models, sizing point 100 kW / 40 °C ambient): junction temperature 77 °C
 (model value), auxiliary power about 3.7 kW, chiller margin 8 %; all drive cases at 25 and 40 °C close.
 Limits, the pessimistic check and the separate-loop comparison are in the report.

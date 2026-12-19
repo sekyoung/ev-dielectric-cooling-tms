@@ -65,3 +65,4 @@ refs/**/*.html
 
 # figure-sampling VTKs from the CFD runs (20-45 MB each; regenerate from the run, figures are committed as PNG) - user 11-22
 /cfd/*/*/postProcessing/fig*/**/*.vtk
+manual/manual*.typ

@@ -33,6 +33,7 @@ that writes each one. A section goes stale when one of these scripts or its inpu
 | 08_p150 | `p150_duration_model.json` | `p150_duration_model.py` |
 | 09_power_chain | `sensitivities_model.json` | `sensitivities_model.py` |
 | 10_error | `model_conservatism.json` | `model_conservatism.py` |
+|  | `p150_duration_model.json` | `p150_duration_model.py` |
 | 11_cold_start | `coldstart_model.json` | `coldstart_model.py` |
 | 12_materials | `reliability_model.json` | `reliability_model.py` |
 | A_separate_loop | `td_separate.png` | `make_separate_pid_fig.py` |
