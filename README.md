@@ -1,54 +1,58 @@
-# Dielectric-fluid cooling of EV power semiconductors and an integrated thermal management loop
+# 전기차 전력반도체의 절연 냉각유체 직접 냉각과 통합 열관리 루프
 
-Term project, 열시스템 디자인 (Thermal System Design), Fall 2026.
+열시스템 디자인 기말 프로젝트, 2026년 가을학기.
 
-One dielectric coolant (AmpCool AC-110) cools the SiC inverter switches, the traction motor (spray) and an immersion-cooled
-battery in a single shared loop, compared against a separate-loop baseline.
+절연 냉각유체 하나(AmpCool AC-110)로 SiC 인버터 스위치, 구동 모터(분사 냉각), 침지 냉각 배터리를 공유 루프 하나에서
+냉각하고, 분리 루프 기준안과 비교한다.
 
-- **Report (English):** `report/final_report/report.tex` + `sections/`
-- **Report (Korean):** `report/final_report/report_ko.tex` + `sections_ko/`
+- **보고서:** `report/final_report/report_ko.tex` + `sections_ko/`
+- **English edition:** 브랜치 [`main`](https://github.com/sekyoung/ev-dielectric-cooling-tms/tree/main)
+  (보고서, 설계 기록, 용어집이 영어판이며 코드와 결과는 같다)
+- **PDF:** [한국어](https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/report_ko.pdf) ·
+  [English](https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/report.pdf)
 
-The PDFs are not committed; build them with the last line under "Reproduce".
+PDF는 저장소에 넣지 않았다. 위 링크에서 내려받거나 "재현"의 마지막 줄로 빌드한다.
 
-Main results (with the default component models, sizing point 100 kW / 40 °C ambient): junction temperature 77 °C
-(model value), auxiliary power about 3.7 kW, chiller margin 8 %; all drive cases at 25 and 40 °C close.
-Limits, the pessimistic check and the separate-loop comparison are in the report.
+주요 결과(기본 부품 모델, 사이징점 100 kW / 외기 40 °C): 접합 온도 77 °C(모델값), 보조 동력 약 3.7 kW,
+칠러 여유 8 %. 외기 25 °C와 40 °C의 모든 주행 케이스가 성립한다. 한계, 비관적 검사, 분리 루프 비교는 보고서에 있다.
 
-## Layout
+코드 주석, 노트북, `steps.md`와 부품별 작업 노트(Typst)는 영어로만 되어 있다.
 
-| Folder | Content |
+## 구성
+
+| 폴더 | 내용 |
 |---|---|
-| `calc/` | Calculation modules (`phase2/` = the final model-based design; `phase1/` = component studies and CFD post-processing) |
-| `tools/` | Figure, table and CFD-case generators |
-| `results/` | JSON outputs that every table and figure of the report is built from |
-| `cfd/` | OpenFOAM case set-ups (`Allrun`, `system/`, dictionaries, `case_meta.json`); solver logs and fields are not included |
-| `figs/`, `report/phase*/` | Figures and the per-part working notes (Typst) |
-| `report/final_report/` | The report sources |
+| `calc/` | 계산 모듈 (`phase2/` = 최종 모델 기반 설계, `phase1/` = 부품 검토와 CFD 후처리) |
+| `tools/` | 그림, 표, CFD 케이스 생성 스크립트 |
+| `results/` | 보고서의 모든 표와 그림을 만드는 JSON 결과 |
+| `cfd/` | OpenFOAM 케이스 설정 (`Allrun`, `system/`, 사전 파일, `case_meta.json`). 솔버 로그와 필드는 넣지 않았다 |
+| `figs/`, `report/phase*/` | 그림과 부품별 작업 노트(Typst) |
+| `report/final_report/` | 보고서 소스 |
 
-## Reproduce
+## 재현
 
 ```bash
-git clone https://github.com/sekyoung/ev-dielectric-cooling-tms && cd ev-dielectric-cooling-tms
-python3.14 -m venv .venv && .venv/bin/pip install -r requirements.txt     # Python 3.14 (developed with 3.14.8)
-sh calc/phase2/run_all.sh                       # whole Phase 2 chain, about 2 min without the datasheet-based fits; writes results/phase2/**
-(cd report/final_report && latexmk -xelatex report.tex && latexmk -xelatex report_ko.tex)
+git clone -b ko https://github.com/sekyoung/ev-dielectric-cooling-tms && cd ev-dielectric-cooling-tms
+python3.14 -m venv .venv && .venv/bin/pip install -r requirements.txt     # Python 3.14 (3.14.8에서 개발)
+sh calc/phase2/run_all.sh                       # Phase 2 계산 전체, 데이터시트 기반 맞춤 없이 약 2분; results/phase2/**에 기록
+(cd report/final_report && latexmk -xelatex report_ko.tex)
 ```
 
-LaTeX: TeX Live with `xelatex`, `latexmk`, `biber`; Korean font Noto Sans CJK KR.
-CFD: OpenFOAM v2406 (`docker.io/opencfd/openfoam-default:2406`); each case runs with its `Allrun`.
-Appendices D, E, G and H of the report give every CFD and system-model set-up.
+LaTeX: TeX Live(`xelatex`, `latexmk`, `biber`), 한글 글꼴 Noto Sans CJK KR.
+CFD: OpenFOAM v2406 (`docker.io/opencfd/openfoam-default:2406`). 각 케이스는 `Allrun`으로 실행한다.
+CFD와 시스템 모델 설정은 모두 보고서 부록 D, E, G, H에 있다.
 
-## Not included
+## 포함하지 않은 것
 
-Papers, datasheets, the course brief, product photos and figure crops from third-party sources are not redistributed
-(copyright of their owners); `THIRD_PARTY.md` lists them. The CFD image gallery of the Phase 1 working notes is also left out
-for size (only the three images the report uses are kept), so those notes do not build here. All are cited in `report/final_report/refs.bib`. Five
-scripts read a datasheet, paper or photo directly (`digitise_concentric200.py`, `component_models.py`, `family_priors.py`,
-`model_conservatism.py`, `model_summary.py` in `calc/phase2/component_remodel/`); run directly without `refs/` they print
-"not found: keeping the stored ….json" and exit, and `run_all.sh` skips them the same way (their outputs are included in
-`results/`, so the chain runs without them). Notebooks 04 and 05 need OpenFOAM and the CFD solver output, which is not included;
-their OpenFOAM cells print a message and skip.
+논문, 데이터시트, 과제 안내문, 제품 사진, 제3자 자료에서 잘라 낸 그림은 저작권 때문에 재배포하지 않으며
+`THIRD_PARTY.md`에 목록이 있다. Phase 1 작업 노트의 CFD 이미지 갤러리도 용량 때문에 뺐다(보고서가 쓰는 세 장만 남김).
+그래서 그 노트는 여기서 빌드되지 않는다. 모든 자료는 `report/final_report/refs.bib`에 인용되어 있다.
+스크립트 다섯 개(`calc/phase2/component_remodel/`의 `digitise_concentric200.py`, `component_models.py`, `family_priors.py`,
+`model_conservatism.py`, `model_summary.py`)는 데이터시트, 논문 또는 사진을 직접 읽는다. `refs/` 없이 실행하면
+"not found: keeping the stored ….json"을 출력하고 끝나며, `run_all.sh`도 같은 방식으로 건너뛴다(결과는 `results/`에 있으므로
+계산 사슬은 이들 없이 돈다). 노트북 04와 05는 OpenFOAM과 CFD 솔버 출력이 필요한데 이것은 포함하지 않았다.
+해당 OpenFOAM 셀은 메시지를 출력하고 건너뛴다.
 
-## Licences
+## 라이선스
 
-Code: MIT (`LICENSE`). Report text and our own figures and results: CC BY 4.0 (`LICENSES.md`).
+코드: MIT (`LICENSE`). 보고서 본문과 자체 그림 및 결과: CC BY 4.0 (`LICENSES.md`).

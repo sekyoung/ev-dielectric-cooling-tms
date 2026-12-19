@@ -69,7 +69,7 @@ def check(registry):
             fails.append(f"{e['id']}: prints {text} (<= 2 significant digits): add a `near` field to the registry entry")
             continue
         for stem in e["files"]:
-            for folder in ("sections",) + (("sections_ko",) if e.get("ko", True) else ()):
+            for folder in [d for d in ("sections",) + (("sections_ko",) if e.get("ko", True) else ()) if (REPORT / d).is_dir()]:   # a language branch of the public repo has one
                 f = REPORT / folder / f"{stem}.tex"
                 near = e.get("near_ko", e.get("near")) if folder == "sections_ko" else e.get("near")
                 if not present(text, f.read_text(), near):
