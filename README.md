@@ -5,10 +5,13 @@ Term project, 열시스템 디자인 (Thermal System Design), Fall 2026.
 One dielectric coolant (AmpCool AC-110) cools the SiC inverter switches, the traction motor (spray) and an immersion-cooled
 battery in a single shared loop, compared against a separate-loop baseline.
 
-- **Report (English):** `report/final_report/report.tex` + `sections/`
-- **Report (Korean):** `report/final_report/report_ko.tex` + `sections_ko/`
+- **Report:** `report/final_report/report.tex` + `sections/`
+- **한국어판 (Korean edition):** branch [`ko`](https://github.com/sekyoung/ev-dielectric-cooling-tms/tree/ko)
+  (report, design record and glossary in Korean; code and results identical)
+- **PDFs:** [English](https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/report.pdf) ·
+  [한국어](https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/report_ko.pdf)
 
-The PDFs are not committed; build them with the last line under "Reproduce".
+The PDFs are not committed; download them above or build them with the last line under "Reproduce".
 
 Main results (with the default component models, sizing point 100 kW / 40 °C ambient): junction temperature 77 °C
 (model value), auxiliary power about 3.7 kW, chiller margin 8 %; all drive cases at 25 and 40 °C close.
@@ -31,10 +34,10 @@ Limits, the pessimistic check and the separate-loop comparison are in the report
 git clone https://github.com/sekyoung/ev-dielectric-cooling-tms && cd ev-dielectric-cooling-tms
 python3.14 -m venv .venv && .venv/bin/pip install -r requirements.txt     # Python 3.14 (developed with 3.14.8)
 sh calc/phase2/run_all.sh                       # whole Phase 2 chain, about 2 min without the datasheet-based fits; writes results/phase2/**
-(cd report/final_report && latexmk -xelatex report.tex && latexmk -xelatex report_ko.tex)
+(cd report/final_report && latexmk -xelatex report.tex)
 ```
 
-LaTeX: TeX Live with `xelatex`, `latexmk`, `biber`; Korean font Noto Sans CJK KR.
+LaTeX: TeX Live with `xelatex`, `latexmk`, `biber`.
 CFD: OpenFOAM v2406 (`docker.io/opencfd/openfoam-default:2406`); each case runs with its `Allrun`.
 Appendices D, E, G and H of the report give every CFD and system-model set-up.
 
