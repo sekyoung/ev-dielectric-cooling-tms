@@ -29,7 +29,8 @@ Motor, pump, cooling and total_design have no CFD (hand/1-D models in `calc/`).
 | `system/`, `constant/` (dictionaries), `0.orig/` | OpenFOAM set-up | yes |
 | `log.*`, `run.out` | mesh and solver logs (`log.cht`, `log.simpleFoam`, `log.checkMesh.*`, …) | yes |
 | `postProcessing/` | function-object output (T, Δp, heat flux, probes) that `calc/phase1/*/cfd_*_post.py` reads | yes (except figure VTKs) |
-| `constant/polyMesh`, `constant/*/polyMesh`, `*.stl` | mesh and geometry | no (large, regenerable) |
+| `constant/polyMesh`, `constant/*/polyMesh` | mesh | no (large, regenerable by `Allrun`) |
+| `constant/triSurface/*.stl` | geometry | no (1.6 GB): hashes in `cfd/geometry.json`, files in the release asset `cfd_geometry.tar.xz` (`tools/cfd_geometry.py restore`); a case without it is not run and its stored results are used |
 | `0/`, `<time>/`, `processor*/` | field data and the decomposed run | no (large) |
 
 Rebuild any case with its generator (`generator` in `case_meta.json`, or the table below). Results go to `results/phase1/*/cfd_*.json`.

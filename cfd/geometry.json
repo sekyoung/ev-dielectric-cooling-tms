@@ -1,0 +1,872 @@
+{
+ "inverter/F1": {
+  "basis": "gyroid of Kemerli et al. 2025 from its published dimensions, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7caeeb4722cc394da48bfba24cebef33ffb9bc34c2ac1dab7f30704aa09df544"
+  },
+  "redistributable": true
+ },
+ "inverter/F1_c28": {
+  "basis": "gyroid of Kemerli et al. 2025 from its published dimensions, cfd_case_F.py",
+  "files": {
+   "solid.stl": "3193b2f6f70ebad0fc8924f3c7c44819c5b5fb1f710f42e539c0941fac260792"
+  },
+  "redistributable": true
+ },
+ "inverter/F1_val": {
+  "basis": "gyroid of Kemerli et al. 2025 from its published dimensions, cfd_case_F.py",
+  "files": {
+   "solid.stl": "a65ca811e15e9fb2a71d17acde0bc5801113994fa985b684467c7c99d7e58481"
+  },
+  "redistributable": true
+ },
+ "inverter/F1_val18_c28": {
+  "basis": "gyroid of Kemerli et al. 2025 from its published dimensions, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7d29ddfd9294f107e636d81caf7ed3f41291c6bf10dc905475126c6e6a619ed4"
+  },
+  "redistributable": true
+ },
+ "inverter/F1_val18_c40": {
+  "basis": "gyroid of Kemerli et al. 2025 from its published dimensions, cfd_case_F.py",
+  "files": {
+   "solid.stl": "67383997b58359fe615d170a84422b19757163f8d3a6caced2ea4ccf688f6b49"
+  },
+  "redistributable": true
+ },
+ "inverter/F1_val18o_c28": {
+  "basis": "gyroid of Kemerli et al. 2025 from its published dimensions, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7d29ddfd9294f107e636d81caf7ed3f41291c6bf10dc905475126c6e6a619ed4"
+  },
+  "redistributable": true
+ },
+ "inverter/F1_val_c28": {
+  "basis": "gyroid of Kemerli et al. 2025 from its published dimensions, cfd_case_F.py",
+  "files": {
+   "solid.stl": "4e8a6daf4c2f05f8e6cccdae598420378e8565b6adbf25caad05dae795f8fa57"
+  },
+  "redistributable": true
+ },
+ "inverter/F1_val_c28_pocket": {
+  "basis": "gyroid of Kemerli et al. 2025 from its published dimensions, cfd_case_F.py",
+  "files": {
+   "solid.stl": "4e8a6daf4c2f05f8e6cccdae598420378e8565b6adbf25caad05dae795f8fa57"
+  },
+  "redistributable": true
+ },
+ "inverter/F2": {
+  "basis": "our gyroid F-2, cfd_case_F.py",
+  "files": {
+   "solid.stl": "70a6ac515aea017a038b80751c1372cd7c8393c80c55f04cf6ec6db066a5fa9f"
+  },
+  "redistributable": true
+ },
+ "inverter/F2_c28": {
+  "basis": "our gyroid F-2, cfd_case_F.py",
+  "files": {
+   "solid.stl": "6906a59fec2b7167758d1294a66f45197defac425d8f8cd159a609154a17ccc2"
+  },
+  "redistributable": true
+ },
+ "inverter/F2_c36": {
+  "basis": "our gyroid F-2, cfd_case_F.py",
+  "files": {
+   "solid.stl": "c8a41c90f3f3b5de79d349e1682952fbe4c6a148b92dde69158121d277e95e21"
+  },
+  "redistributable": true
+ },
+ "inverter/F2f_c28": {
+  "basis": "our gyroid F-2, cfd_case_F.py",
+  "files": {
+   "solid.stl": "9f0968a23bd092c9626becdf4a42029782fb6ebed0852c5ce33fda9b44c9963a"
+  },
+  "redistributable": true
+ },
+ "inverter/F2f_c36": {
+  "basis": "our gyroid F-2, cfd_case_F.py",
+  "files": {
+   "solid.stl": "27d8924f4e75a778487151d5159ab45cecedbad238befdfc187ed38ffcd6516e"
+  },
+  "redistributable": true
+ },
+ "inverter/G_moreno_q1": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "a7add1061231ad968762381c1faa86ae53b66dc3b13a5211c4360e61248a7acc"
+  },
+  "redistributable": true
+ },
+ "inverter/G_moreno_q2": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "a7add1061231ad968762381c1faa86ae53b66dc3b13a5211c4360e61248a7acc"
+  },
+  "redistributable": true
+ },
+ "inverter/G_moreno_q4.1": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "a7add1061231ad968762381c1faa86ae53b66dc3b13a5211c4360e61248a7acc"
+  },
+  "redistributable": true
+ },
+ "inverter/G_osman_q13.8": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "27141c637a4e4f71e61e136495ca2f99f2540b3c58aea25f9d3566c9642ca137"
+  },
+  "redistributable": true
+ },
+ "inverter/G_osman_q13.8_c28": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "8bd73595819d9b28e7d9ffb31d6a52a662aa7f80f846587b5b4bfa3d826ee0e3"
+  },
+  "redistributable": true
+ },
+ "inverter/G_osman_q6.17": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "27141c637a4e4f71e61e136495ca2f99f2540b3c58aea25f9d3566c9642ca137"
+  },
+  "redistributable": true
+ },
+ "inverter/G_osman_q6.17_c28": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "8bd73595819d9b28e7d9ffb31d6a52a662aa7f80f846587b5b4bfa3d826ee0e3"
+  },
+  "redistributable": true
+ },
+ "inverter/G_osman_q9.25": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "27141c637a4e4f71e61e136495ca2f99f2540b3c58aea25f9d3566c9642ca137"
+  },
+  "redistributable": true
+ },
+ "inverter/G_osman_q9.25_c28": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "8bd73595819d9b28e7d9ffb31d6a52a662aa7f80f846587b5b4bfa3d826ee0e3"
+  },
+  "redistributable": true
+ },
+ "inverter/G_osmank_q13.8_c28": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "8bd73595819d9b28e7d9ffb31d6a52a662aa7f80f846587b5b4bfa3d826ee0e3"
+  },
+  "redistributable": true
+ },
+ "inverter/G_osmank_q6.17_c28": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "8bd73595819d9b28e7d9ffb31d6a52a662aa7f80f846587b5b4bfa3d826ee0e3"
+  },
+  "redistributable": true
+ },
+ "inverter/G_osmank_q9.25_c28": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "8bd73595819d9b28e7d9ffb31d6a52a662aa7f80f846587b5b4bfa3d826ee0e3"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung0_q2320": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung0_q3610": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung0_q900": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung0k_q2320": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung0k_q3610": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung0k_q900": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung0k_q9000": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung20_q1980": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung20_q3050": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung20_q890": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung20k_q1980": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung20k_q3050": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/G_sung20k_q890": {
+  "basis": "our gyroid F-2 in a paper's envelope, cfd_case_F.py",
+  "files": {
+   "solid.stl": "7a78476f081e40533372448df8d8d95712ec10ca157466ae771c3026c37aa918"
+  },
+  "redistributable": true
+ },
+ "inverter/leekim_gyroid_q150": {
+  "basis": "manifold micro-cooler of Lee & Kim 2024 from its published dimensions, cfd_case_leekim.py",
+  "files": {
+   "solid.stl": "9458b2132d1912bc43c73db27a541f1c8f905522d1a62951e031d620dc4e4966"
+  },
+  "redistributable": true
+ },
+ "inverter/leekim_gyroid_q300": {
+  "basis": "manifold micro-cooler of Lee & Kim 2024 from its published dimensions, cfd_case_leekim.py",
+  "files": {
+   "solid.stl": "296ccff505d5d97be61168934e9961c8f88ce2705f1f36c19e46470dff30a076"
+  },
+  "redistributable": true
+ },
+ "inverter/leekim_gyroid_q50": {
+  "basis": "manifold micro-cooler of Lee & Kim 2024 from its published dimensions, cfd_case_leekim.py",
+  "files": {
+   "solid.stl": "296ccff505d5d97be61168934e9961c8f88ce2705f1f36c19e46470dff30a076"
+  },
+  "redistributable": true
+ },
+ "inverter/leekim_pins_q150": {
+  "basis": "manifold micro-cooler of Lee & Kim 2024 from its published dimensions, cfd_case_leekim.py",
+  "files": {
+   "solid.stl": "b8efcd717b254561c7231c44a2bce43521df456a3b6586f6b956f1ff3a64d482"
+  },
+  "redistributable": true
+ },
+ "inverter/leekim_pins_q300": {
+  "basis": "manifold micro-cooler of Lee & Kim 2024 from its published dimensions, cfd_case_leekim.py",
+  "files": {
+   "solid.stl": "b8efcd717b254561c7231c44a2bce43521df456a3b6586f6b956f1ff3a64d482"
+  },
+  "redistributable": true
+ },
+ "inverter/leekim_pins_q50": {
+  "basis": "manifold micro-cooler of Lee & Kim 2024 from its published dimensions, cfd_case_leekim.py",
+  "files": {
+   "solid.stl": "b8efcd717b254561c7231c44a2bce43521df456a3b6586f6b956f1ff3a64d482"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jet_q1.67": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "1e6d87ed26822921e3bc55eb1f183725c809b320a25cc742fb7b6742b7feecab"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jet_q3.33": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "1e6d87ed26822921e3bc55eb1f183725c809b320a25cc742fb7b6742b7feecab"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jet_q6.67": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "1e6d87ed26822921e3bc55eb1f183725c809b320a25cc742fb7b6742b7feecab"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q1.67": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "81bd28e1e76f84425cbc00cbaea91f435a7cffb19aff95062370b18b4c740b5d"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q1.67_c24": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "fe6cdcf594de8f99c0a6d974a424d03e0f82d6c614daca75662e4a56fbabc3b6"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q1.67_c24_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "fe6cdcf594de8f99c0a6d974a424d03e0f82d6c614daca75662e4a56fbabc3b6"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q1.67_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "81bd28e1e76f84425cbc00cbaea91f435a7cffb19aff95062370b18b4c740b5d"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q3.33": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "81bd28e1e76f84425cbc00cbaea91f435a7cffb19aff95062370b18b4c740b5d"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q3.33_c24": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "fe6cdcf594de8f99c0a6d974a424d03e0f82d6c614daca75662e4a56fbabc3b6"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "2d230f6e874512f8182613b50b727a968e36dead90a4f9087c823c6dc43313be"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q3.33_c24_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "fe6cdcf594de8f99c0a6d974a424d03e0f82d6c614daca75662e4a56fbabc3b6"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q3.33_jets3": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "d709bb5138840c06b8f25439d375505182730ff2fb4205b858b9f9fc451788e0"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q3.33_phi_off0.8-0.9": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "1cd6ebeb99a516661cd8267aea31d99c79d7d2a0d80d110a48d2967e69d2ea5a"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q3.33_qdie88.81_tin32.7_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "a43fc7891b21117f94a9cc137db45be8c3dbab1ad839fa3dcdcebd105c5841ec"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q3.33_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "81bd28e1e76f84425cbc00cbaea91f435a7cffb19aff95062370b18b4c740b5d"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q6.67": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "81bd28e1e76f84425cbc00cbaea91f435a7cffb19aff95062370b18b4c740b5d"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q6.67_c24": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "fe6cdcf594de8f99c0a6d974a424d03e0f82d6c614daca75662e4a56fbabc3b6"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q6.67_c24_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "fe6cdcf594de8f99c0a6d974a424d03e0f82d6c614daca75662e4a56fbabc3b6"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q6.67_jets3": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "d709bb5138840c06b8f25439d375505182730ff2fb4205b858b9f9fc451788e0"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q6.67_phi_off0.8-0.9": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "1cd6ebeb99a516661cd8267aea31d99c79d7d2a0d80d110a48d2967e69d2ea5a"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q6.67_phi_off0.9-0.95": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "d1b04115e7af272c26ca464b67a6e007a217b0fc29c515440da4a1c8323fb10c"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_jetc_q6.67_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "81bd28e1e76f84425cbc00cbaea91f435a7cffb19aff95062370b18b4c740b5d"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_par_q1.67": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "82757ad5058eab6e1f9f9fe6d6111613b649ec4b8bdf8aa7b48239f0220a7266"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_par_q3.33": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "82757ad5058eab6e1f9f9fe6d6111613b649ec4b8bdf8aa7b48239f0220a7266"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_par_q6.67": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "82757ad5058eab6e1f9f9fe6d6111613b649ec4b8bdf8aa7b48239f0220a7266"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q1.67": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "a15ed7559451fc45ba8e8c3661e36e90f2fa0d0d78b4907173b8bf1cfb08ef68"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q1.67_c24": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "33fca92ab6073442812ec3e235fc9e8ee88c5298e25ac8c41e740e72edf9184e"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q1.67_c24_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "33fca92ab6073442812ec3e235fc9e8ee88c5298e25ac8c41e740e72edf9184e"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q1.67_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "a15ed7559451fc45ba8e8c3661e36e90f2fa0d0d78b4907173b8bf1cfb08ef68"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q3.33": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "a15ed7559451fc45ba8e8c3661e36e90f2fa0d0d78b4907173b8bf1cfb08ef68"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q3.33_c24": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "33fca92ab6073442812ec3e235fc9e8ee88c5298e25ac8c41e740e72edf9184e"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q3.33_c24_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "33fca92ab6073442812ec3e235fc9e8ee88c5298e25ac8c41e740e72edf9184e"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q3.33_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "a15ed7559451fc45ba8e8c3661e36e90f2fa0d0d78b4907173b8bf1cfb08ef68"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q6.67": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "a15ed7559451fc45ba8e8c3661e36e90f2fa0d0d78b4907173b8bf1cfb08ef68"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q6.67_c24": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "33fca92ab6073442812ec3e235fc9e8ee88c5298e25ac8c41e740e72edf9184e"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q6.67_c24_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "33fca92ab6073442812ec3e235fc9e8ee88c5298e25ac8c41e740e72edf9184e"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_pins_q6.67_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "a15ed7559451fc45ba8e8c3661e36e90f2fa0d0d78b4907173b8bf1cfb08ef68"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q1.67": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "718fe3ab49753161e650aa69a1cfff7664000c071bf34b9ccf32e5185b5a254b"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q1.67_jets3": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "718fe3ab49753161e650aa69a1cfff7664000c071bf34b9ccf32e5185b5a254b"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q1.67_jets3_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "718fe3ab49753161e650aa69a1cfff7664000c071bf34b9ccf32e5185b5a254b"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q3.33": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "718fe3ab49753161e650aa69a1cfff7664000c071bf34b9ccf32e5185b5a254b"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q3.33_c24_jets3": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "f24cc57482acc7668c04722f790879cbf208f80966d23b4e92b4e08c8f7afcbd"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q3.33_c24_jets3_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "f24cc57482acc7668c04722f790879cbf208f80966d23b4e92b4e08c8f7afcbd"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q3.33_jets3": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "718fe3ab49753161e650aa69a1cfff7664000c071bf34b9ccf32e5185b5a254b"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q3.33_jets3_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "718fe3ab49753161e650aa69a1cfff7664000c071bf34b9ccf32e5185b5a254b"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q6.67": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "718fe3ab49753161e650aa69a1cfff7664000c071bf34b9ccf32e5185b5a254b"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q6.67_c24_jets3": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "f24cc57482acc7668c04722f790879cbf208f80966d23b4e92b4e08c8f7afcbd"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q6.67_c24_jets3_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "f24cc57482acc7668c04722f790879cbf208f80966d23b4e92b4e08c8f7afcbd"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q6.67_jets3": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "718fe3ab49753161e650aa69a1cfff7664000c071bf34b9ccf32e5185b5a254b"
+  },
+  "redistributable": true
+ },
+ "inverter/mod_sung_q6.67_jets3_viscvar": {
+  "basis": "our module design (gyroid / jet / pin / fin variants), cfd_case_module.py",
+  "files": {
+   "solid.stl": "718fe3ab49753161e650aa69a1cfff7664000c071bf34b9ccf32e5185b5a254b"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q1380_keps_dx067": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q1380_sst": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q1380_sst_dx067": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q617_keps_dx067": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q617_sst": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q617_sst_dx067": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q617_sst_ti15": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q925_keps_dx067": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q925_lam": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q925_sst": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/osman_q925_sst_dx067": {
+  "basis": "pins of Osman 2024 from its published dimensions, cfd_case_osman.py",
+  "files": {
+   "pins.stl": "c3d5339f50ded198c0c22cb4ce1361ef45efab2e212ef04f32d0497ff01118b8"
+  },
+  "redistributable": true
+ },
+ "inverter/you_v0.1": {
+  "basis": "gyroid channel of You et al. 2024 from its published dimensions, cfd_case_you.py",
+  "files": {
+   "lattice.stl": "4ef9169aee3a590d486aafd8d88f9dd949b01fb0c3f806fa9d93f75ded7d8d76"
+  },
+  "redistributable": true
+ },
+ "inverter/you_v0.1_sst": {
+  "basis": "gyroid channel of You et al. 2024 from its published dimensions, cfd_case_you.py",
+  "files": {
+   "lattice.stl": "4ef9169aee3a590d486aafd8d88f9dd949b01fb0c3f806fa9d93f75ded7d8d76"
+  },
+  "redistributable": true
+ },
+ "inverter/you_v0.2": {
+  "basis": "gyroid channel of You et al. 2024 from its published dimensions, cfd_case_you.py",
+  "files": {
+   "lattice.stl": "4ef9169aee3a590d486aafd8d88f9dd949b01fb0c3f806fa9d93f75ded7d8d76"
+  },
+  "redistributable": true
+ },
+ "inverter/you_v0.2_dx06": {
+  "basis": "gyroid channel of You et al. 2024 from its published dimensions, cfd_case_you.py",
+  "files": {
+   "lattice.stl": "4ef9169aee3a590d486aafd8d88f9dd949b01fb0c3f806fa9d93f75ded7d8d76"
+  },
+  "redistributable": true
+ },
+ "inverter/you_v0.2_fig5": {
+  "basis": "gyroid channel of You et al. 2024 from its published dimensions, cfd_case_you.py",
+  "files": {
+   "lattice.stl": "4ef9169aee3a590d486aafd8d88f9dd949b01fb0c3f806fa9d93f75ded7d8d76"
+  },
+  "redistributable": true
+ },
+ "inverter/you_v0.2_keps": {
+  "basis": "gyroid channel of You et al. 2024 from its published dimensions, cfd_case_you.py",
+  "files": {
+   "lattice.stl": "4ef9169aee3a590d486aafd8d88f9dd949b01fb0c3f806fa9d93f75ded7d8d76"
+  },
+  "redistributable": true
+ },
+ "inverter/you_v0.2_keps_dx06": {
+  "basis": "gyroid channel of You et al. 2024 from its published dimensions, cfd_case_you.py",
+  "files": {
+   "lattice.stl": "4ef9169aee3a590d486aafd8d88f9dd949b01fb0c3f806fa9d93f75ded7d8d76"
+  },
+  "redistributable": true
+ },
+ "inverter/you_v0.2_sst": {
+  "basis": "gyroid channel of You et al. 2024 from its published dimensions, cfd_case_you.py",
+  "files": {
+   "lattice.stl": "4ef9169aee3a590d486aafd8d88f9dd949b01fb0c3f806fa9d93f75ded7d8d76"
+  },
+  "redistributable": true
+ },
+ "inverter/you_v0.4": {
+  "basis": "gyroid channel of You et al. 2024 from its published dimensions, cfd_case_you.py",
+  "files": {
+   "lattice.stl": "4ef9169aee3a590d486aafd8d88f9dd949b01fb0c3f806fa9d93f75ded7d8d76"
+  },
+  "redistributable": true
+ },
+ "inverter/you_v0.4_sst": {
+  "basis": "gyroid channel of You et al. 2024 from its published dimensions, cfd_case_you.py",
+  "files": {
+   "lattice.stl": "4ef9169aee3a590d486aafd8d88f9dd949b01fb0c3f806fa9d93f75ded7d8d76"
+  },
+  "redistributable": true
+ },
+ "inverter_deprecated/A_cht_m0": {
+  "basis": "our design A pin bank, cfd_case_A.py / cfd_case_A_cht.py",
+  "files": {
+   "pins.stl": "a08bb6b1c9e1e870443014c802c3db507cf1164a31c7eb303f4be30bfc27fdf8"
+  },
+  "redistributable": true
+ },
+ "inverter_deprecated/A_cht_m0_iso": {
+  "basis": "our design A pin bank, cfd_case_A.py / cfd_case_A_cht.py",
+  "files": {
+   "pins.stl": "a08bb6b1c9e1e870443014c802c3db507cf1164a31c7eb303f4be30bfc27fdf8"
+  },
+  "redistributable": true
+ },
+ "inverter_deprecated/A_ellip2_m0": {
+  "basis": "our design A pin bank, cfd_case_A.py / cfd_case_A_cht.py",
+  "files": {
+   "pins.stl": "cb3eba571fbef6e164eaa1075cb0314c131a11ecb1c4c461753396089787550e"
+  },
+  "redistributable": true
+ },
+ "inverter_deprecated/A_ellip3_m0": {
+  "basis": "our design A pin bank, cfd_case_A.py / cfd_case_A_cht.py",
+  "files": {
+   "pins.stl": "aad15b621bf3f693a0825d03630f869b58763ed9ebeb279e448612de3445c919"
+  },
+  "redistributable": true
+ },
+ "inverter_deprecated/A_pinbank_m0": {
+  "basis": "our design A pin bank, cfd_case_A.py / cfd_case_A_cht.py",
+  "files": {},
+  "redistributable": true
+ },
+ "inverter_deprecated/A_pinbank_m0_sst": {
+  "basis": "our design A pin bank, cfd_case_A.py / cfd_case_A_cht.py",
+  "files": {},
+  "redistributable": true
+ },
+ "inverter_deprecated/A_pinbank_m0_tr": {
+  "basis": "our design A pin bank, cfd_case_A.py / cfd_case_A_cht.py",
+  "files": {},
+  "redistributable": true
+ },
+ "inverter_deprecated/A_pinbank_m1": {
+  "basis": "our design A pin bank, cfd_case_A.py / cfd_case_A_cht.py",
+  "files": {},
+  "redistributable": true
+ },
+ "inverter_deprecated/C1_cht_m0": {
+  "basis": "our design C1 jet on pins, cfd_case_C1.py",
+  "files": {
+   "pins.stl": "bc1a19232044dbf6ee4daa879640b6b39b4a637fbe616775ae3d16cb05548ed5"
+  },
+  "redistributable": true
+ },
+ "inverter_deprecated/E3_liq_H4": {
+  "basis": "our design E3 slot flow over pins, cfd_case_E3.py",
+  "files": {},
+  "redistributable": true
+ },
+ "inverter_deprecated/E3_liq_H6": {
+  "basis": "our design E3 slot flow over pins, cfd_case_E3.py",
+  "files": {},
+  "redistributable": true
+ }
+}

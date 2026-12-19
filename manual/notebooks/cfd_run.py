@@ -6,10 +6,12 @@ written in the last 2 min) -> show progress; not run (no solver log) -> start Al
 Project rules (CLAUDE.md, cfd/README.md): read cfd/dispatch.log and the pool first, never start a case queued in the
 pool, log every start as a [manual] line in cfd/dispatch.log (under the pool lock), never stop anything.
 """
-import datetime, fcntl, os, re, shutil, subprocess, time
+import datetime, fcntl, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import cfd_geometry  # noqa: E402
 CFD = ROOT / "cfd"
 # Utilities whose logs are not the solver log.
 _UTIL = re.compile(r"log\.(blockMesh|snappyHexMesh|surfaceFeature\w*|topoSet|splitMeshRegions|checkMesh.*|createPatch|"
@@ -117,6 +119,10 @@ def cfd_run(case, np=4, expected=None, force=False):
     if _queued(case):
         print(f"{rel}: queued in cfd/dispatch_pending.txt (a dispatch worker will run it); not started here.")
         return "queued"
+    geo, msg = cfd_geometry.check(d)  # STLs are not in git: run only with the geometry in place, else bypass
+    if geo != "present":
+        print(msg)
+        return "no geometry" if geo == "restorable" else "bypass"
     script = d / "Allrun"
     if not script.exists():
         print(f"{rel}: no Allrun; generate the case first with the generator named in case_meta.json.")
@@ -169,4 +175,7 @@ if __name__ == "__main__":  # self-check on a throw-away tree: python manual/not
     (CFD / "t" / "a_half" / "log.figPlanes.fluid").write_text("End\n")  # newer post-processing log must not count
     assert status("a_done")[0] == "finished" and status("a_half")[0] == "incomplete" and status("a_new")[0] == "not run"
     assert cfd_run("a_half") == "incomplete" and cfd_run("a_new") == "not run"
+    g = CFD / "t" / "a_geo" / "system"; g.mkdir(parents=True)  # names an STL that is neither here nor in the manifest
+    (g / "snappyHexMeshDict").write_text("geometry { part.stl { type triSurfaceMesh; name part; } }\n")
+    assert cfd_run("a_geo") == "bypass"
     print("cfd_run self-check ok")
