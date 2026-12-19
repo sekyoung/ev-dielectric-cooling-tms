@@ -1,6 +1,6 @@
-# Third-party material not included
+# 포함하지 않은 제3자 자료
 
-These files were used in the project but are not redistributed (copyright of their owners). Papers and datasheets are cited in `report/final_report/refs.bib`; fetch them from the publisher or vendor and place them at the same paths to rerun the scripts that read them.
+아래 파일은 프로젝트에 사용했지만 저작권 때문에 재배포하지 않는다. 논문과 데이터시트는 `report/final_report/refs.bib`에 인용되어 있다. 출판사나 제조사에서 받아 같은 경로에 두면 이를 읽는 스크립트를 다시 실행할 수 있다.
 
 - `figs/external/ext_wang2025_fig12a_velocity.png`
 - `figs/external/ext_wang2025_fig8_temperature.png`

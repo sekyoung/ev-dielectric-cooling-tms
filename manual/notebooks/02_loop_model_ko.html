@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="ko">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>02_loop_model</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>02_loop_model_ko</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7802,14 +7802,11 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="02-Integrated-loop-and-separate-loop-baseline">02 Integrated loop and separate-loop baseline<a class="anchor-link" href="#02-Integrated-loop-and-separate-loop-baseline">¶</a></h1><p>Solves the shared AC-110 loop (inverter, motor, battery, radiator, chiller) for six operating cases on the component models
-(section 1), documents the small-part pressure drops and the fluid inventory behind it (section 2), and runs the separate-loop
-baseline for the same cases (section 3). This notebook holds the former supplement S3 intro, S3.1 and S3.6; the other
-S3 subsections are in notebook 03. The report cites its sections as "Manual, notebook 02 §k".</p>
-<p><strong>Run order:</strong> after notebook 01 (it reads <code>results/phase2/component_remodel/component_models.json</code>, stored if notebook 01 was not run).
-Case names: <code>cont</code> = 55 kW continuous, <code>peak</code> = 100 kW, <code>p150</code> = 150 kW; the suffix is the ambient temperature in °C.
-<code>[key]</code> = bibliography key of the report (<code>report/final_report/refs.bib</code>); "report §n / Table n / eq." = numbering of the final report;
-<code>D##</code>, <code>S##</code>, <code>B##</code> = decision, assumption and open-data labels of the project record.</p>
+<h1 id="02-%ED%86%B5%ED%95%A9-%EB%A3%A8%ED%94%84%EC%99%80-%EB%B6%84%EB%A6%AC-%EB%A3%A8%ED%94%84-%EA%B8%B0%EC%A4%80%EC%95%88">02 통합 루프와 분리 루프 기준안<a class="anchor-link" href="#02-%ED%86%B5%ED%95%A9-%EB%A3%A8%ED%94%84%EC%99%80-%EB%B6%84%EB%A6%AC-%EB%A3%A8%ED%94%84-%EA%B8%B0%EC%A4%80%EC%95%88">¶</a></h1><p>공유 AC-110 루프(인버터, 모터, 배터리, 라디에이터, 칠러)를 구성품 모델로 여섯 운전 경우에 대해 푼다(1절). 그 바탕이 되는 소형 부품의 압력 강하와 유체 보유량을 문서화하고(2절), 같은 경우에 대해 분리 루프 기준안을 계산한다(3절). 이 노트북은 예전 보충 자료 S3의 서론, S3.1, S3.6을 담고, S3의 나머지 소절은 노트북 03에 있다. 보고서는 이 절들을 "매뉴얼 노트북 02 §k"로 인용한다.</p>
+<p><strong>실행 순서:</strong> 노트북 01 다음이다(<code>results/phase2/component_remodel/component_models.json</code>을 읽으며, 노트북 01을 실행하지 않았으면 저장된 파일을 쓴다).
+경우 이름: <code>cont</code> = 55 kW 연속, <code>peak</code> = 100 kW, <code>p150</code> = 150 kW; 접미사는 외기 온도(°C)다.
+<code>[key]</code> = 보고서의 참고문헌 키(<code>report/final_report/refs.bib</code>); "보고서 §n / 표 n / 식" = 최종 보고서의 번호;
+<code>D##</code>, <code>S##</code>, <code>B##</code> = 프로젝트 기록의 결정, 가정, 미확보 데이터 라벨이다.</p>
 </div>
 </div>
 </div>
@@ -7891,12 +7888,12 @@ Case names: <code>cont</code> = 55 kW continuous, <code>peak</code> = 100 kW, <c
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1-Steady-loop-solver">1 Steady loop solver<a class="anchor-link" href="#1-Steady-loop-solver">¶</a></h2><p><strong>Files</strong></p>
+<h2 id="1-%EC%A0%95%EC%83%81-%EC%83%81%ED%83%9C-%EB%A3%A8%ED%94%84-%ED%95%B4%EC%84%9D%EA%B8%B0">1 정상 상태 루프 해석기<a class="anchor-link" href="#1-%EC%A0%95%EC%83%81-%EC%83%81%ED%83%9C-%EB%A3%A8%ED%94%84-%ED%95%B4%EC%84%9D%EA%B8%B0">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>Script: <a href="../../calc/phase2/total_design/loop_model.py">calc/phase2/total_design/loop_model.py</a> (functions <code>heat_loads</code>, <code>loop</code>, <code>best</code>; checks its own heat balance, &lt; 1 %); imports <a href="../../calc/fluids.py">calc/fluids.py</a> and <a href="../../calc/phase2/component_remodel/component_models.py">calc/phase2/component_remodel/component_models.py</a></li>
-<li>Inputs: <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a></li>
-<li>Result: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a> (<code>best.&lt;case&gt;</code>: node temperatures, heats, pump data, every Δp term, balance error)</li>
-<li>Figures: <a href="../../tools/phase2/total_design/make_td_loop_fig.py">tools/phase2/total_design/make_td_loop_fig.py</a> → <a href="../../report/phase2/total_design/td_loop.png">report/phase2/total_design/td_loop.png</a>; <a href="../../tools/phase2/total_design/make_td_pid_fig.py">tools/phase2/total_design/make_td_pid_fig.py</a> → <a href="../../figs/phase2/total_design/fig27_td_loop_pid.png">figs/phase2/total_design/fig27_td_loop_pid.png</a> (P&amp;ID, needs LaTeX + poppler)</li>
+<li>스크립트: <a href="../../calc/phase2/total_design/loop_model.py">calc/phase2/total_design/loop_model.py</a> (함수 <code>heat_loads</code>, <code>loop</code>, <code>best</code>; 스스로 열수지를 검사한다, &lt; 1 %); <a href="../../calc/fluids.py">calc/fluids.py</a>와 <a href="../../calc/phase2/component_remodel/component_models.py">calc/phase2/component_remodel/component_models.py</a>를 임포트한다</li>
+<li>입력: <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a></li>
+<li>결과: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a> (<code>best.&lt;case&gt;</code>: 절점 온도, 열, 펌프 데이터, 모든 Δp 항, 수지 오차)</li>
+<li>그림: <a href="../../tools/phase2/total_design/make_td_loop_fig.py">tools/phase2/total_design/make_td_loop_fig.py</a> → <a href="../../report/phase2/total_design/td_loop.png">report/phase2/total_design/td_loop.png</a>; <a href="../../tools/phase2/total_design/make_td_pid_fig.py">tools/phase2/total_design/make_td_pid_fig.py</a> → <a href="../../figs/phase2/total_design/fig27_td_loop_pid.png">figs/phase2/total_design/fig27_td_loop_pid.png</a> (P&amp;ID, LaTeX + poppler 필요)</li>
 </ul>
 </div>
 </div>
@@ -7908,12 +7905,12 @@ Case names: <code>cont</code> = 55 kW continuous, <code>peak</code> = 100 kW, <c
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.1-The-solver-itself,-step-by-step:-loop_model.py">1.1 The solver itself, step by step: <code>loop_model.py</code><a class="anchor-link" href="#1.1-The-solver-itself,-step-by-step:-loop_model.py">¶</a></h3><p>The code cells of this subsection are the script <a href="../../calc/phase2/total_design/loop_model.py">calc/phase2/total_design/loop_model.py</a> itself, cut into blocks with an explanation before each one. Running them in order is the same as <code>python calc/phase2/total_design/loop_model.py</code>; the last block writes <code>results/phase2/total_design/loop_model.json</code>, which every table of this section reads. <code>python3 manual/check_notebook_code.py</code> verifies that the code cells equal the file line by line.</p>
-<p><strong>Topology (report §5.1).</strong> Pump P1 sends the AC-110 flow $\dot V$ (10 L/min, the DOE cap of the inverter) through battery → tank and strainer F1 → P1 → isolation valve → filter F2 → inverter → split valve V1. A fraction $x$ of $\dot V$ goes to the <em>motor branch</em>, $1-x$ to the <em>chiller branch</em>. A second pump P2 (the <em>boost</em>, $\dot V_b$) draws oil from the suction header and joins the motor branch, so the motor flow $\dot V_m=x\dot V+\dot V_b$ is not tied to the inverter flow (D80). The motor branch is spray ring → V3 → radiator, the chiller branch is the plate chiller; both merge and return to the battery inlet, so the battery carries $\dot V_\mathrm{bat}=\dot V+\dot V_b$.</p>
-<p><strong>Heat balance.</strong> A stream with flow $\dot V$ carries $\dot Q=\dot m c_p\,\Delta T=C\,\Delta T$ with the capacity rate $C=\rho c_p\dot V$ [W/K] (from <code>phase2_loop.C</code>, AC-110 properties at the stream temperature). In steady state $\dot Q_\mathrm{rad}+\dot Q_\mathrm{ch}=\dot Q_\mathrm{inv}+\dot Q_\mathrm{mot}+\dot Q_\mathrm{batt}$; the script asserts the closure to &lt; 1 %.</p>
-<p><strong>Pumping.</strong> $W_\mathrm{pump}=\Delta p\,\dot V/\eta_\mathrm{pump}$; the gerotor-pump model (Concentric 200) returns speed $n$ and electrical power at $(\dot V,\Delta p)$ instead of a fixed $\eta$.</p>
-<p><strong>Optimisation.</strong> For every case and ambient temperature the script scans the split $x$ and the boost flow $V_b$ and keeps the feasible point with the least auxiliary power $W_\mathrm{aux}=W_\mathrm{comp}+W_{P1}+W_{P2}$ (compressor + both pumps).</p>
-<p><strong>Block 1: header and imports.</strong> <code>component_models</code> holds the fitted part models (motor, pump, chiller, radiator, inverter, battery pack), <code>phase2_loop</code> the prototype hydraulics that the rebuilt loop reuses (fluid properties <code>C</code>, battery Δp, piping, constants), <code>small_parts</code> the datasheet Δp laws of filters and valves.</p>
+<h3 id="1.1-%ED%95%B4%EC%84%9D%EA%B8%B0-%EC%9E%90%EC%B2%B4%EB%A5%BC-%EB%8B%A8%EA%B3%84%EB%B3%84%EB%A1%9C:-loop_model.py">1.1 해석기 자체를 단계별로: <code>loop_model.py</code><a class="anchor-link" href="#1.1-%ED%95%B4%EC%84%9D%EA%B8%B0-%EC%9E%90%EC%B2%B4%EB%A5%BC-%EB%8B%A8%EA%B3%84%EB%B3%84%EB%A1%9C:-loop_model.py">¶</a></h3><p>이 소절의 코드 셀은 스크립트 <a href="../../calc/phase2/total_design/loop_model.py">calc/phase2/total_design/loop_model.py</a> 그 자체이며, 블록마다 앞에 설명을 붙여 잘라 놓았다. 차례로 실행하는 것은 <code>python calc/phase2/total_design/loop_model.py</code>와 같고, 마지막 블록이 이 절의 모든 표가 읽는 <code>results/phase2/total_design/loop_model.json</code>을 쓴다. <code>python3 manual/check_notebook_code.py</code>는 코드 셀이 파일과 한 줄씩 같은지 확인한다.</p>
+<p><strong>토폴로지(보고서 §5.1).</strong> 펌프 P1이 AC-110 유량 $\dot V$(10 L/min, 인버터의 DOE 상한)를 배터리 → 탱크와 스트레이너 F1 → P1 → 차단 밸브 → 필터 F2 → 인버터 → 분배 밸브 V1로 보낸다. $\dot V$의 분율 $x$는 <em>모터 가지</em>로, $1-x$는 <em>칠러 가지</em>로 간다. 두 번째 펌프 P2(<em>승압</em>, $\dot V_b$)가 흡입 헤더에서 오일을 끌어 모터 가지에 합류시키므로 모터 유량 $\dot V_m=x\dot V+\dot V_b$는 인버터 유량에 묶이지 않는다(D80). 모터 가지는 분사 링 → V3 → 라디에이터이고 칠러 가지는 판형 칠러다. 둘은 합쳐져 배터리 입구로 돌아가므로 배터리는 $\dot V_\mathrm{bat}=\dot V+\dot V_b$를 흘린다.</p>
+<p><strong>열수지.</strong> 유량 $\dot V$의 흐름은 열용량률 $C=\rho c_p\dot V$ [W/K]로 $\dot Q=\dot m c_p\,\Delta T=C\,\Delta T$를 운반한다(<code>phase2_loop.C</code>에서, 흐름 온도의 AC-110 물성). 정상 상태에서 $\dot Q_\mathrm{rad}+\dot Q_\mathrm{ch}=\dot Q_\mathrm{inv}+\dot Q_\mathrm{mot}+\dot Q_\mathrm{batt}$이며, 스크립트는 닫힘이 &lt; 1 %임을 assert로 확인한다.</p>
+<p><strong>펌핑.</strong> $W_\mathrm{pump}=\Delta p\,\dot V/\eta_\mathrm{pump}$. 제로터 펌프 모델(Concentric 200)은 고정 $\eta$ 대신 $(\dot V,\Delta p)$에서의 회전수와 전기 동력을 돌려준다.</p>
+<p><strong>최적화.</strong> 각 경우와 외기 온도에 대해 스크립트는 분배율 $x$와 승압 유량 $V_b$를 훑어 보조 동력 $W_\mathrm{aux}=W_\mathrm{comp}+W_{P1}+W_{P2}$(압축기 + 펌프 둘)가 가장 작은 실행 가능 점을 택한다.</p>
+<p><strong>블록 1: 헤더와 임포트.</strong> <code>component_models</code>는 맞춘 부품 모델(모터, 펌프, 칠러, 라디에이터, 인버터, 배터리 팩), <code>phase2_loop</code>는 다시 만든 루프가 재사용하는 시제품 유압(유체 물성 <code>C</code>, 배터리 Δp, 배관, 상수), <code>small_parts</code>는 필터와 밸브의 데이터시트 Δp 법칙을 가진다.</p>
 </div>
 </div>
 </div>
@@ -7981,7 +7978,7 @@ Case names: <code>cont</code> = 55 kW continuous, <code>peak</code> = 100 kW, <c
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 2: constants.</strong> Gear ratio 9.07 (BorgWarner eGearDrive 31-03) and dynamic tyre radius 0.355 m set the motor speed; <code>T_EVAP_MIN = 0 °C</code> is the lowest evaporating temperature the chiller may run at (D81), <code>T_CELL_OFS</code> the cell-to-inlet offset used for the battery heat. <code>V_MOT_MIN</code> (env. variable, default 8 L/min) is the HVH250 rating-condition flow floor; <code>F_SW</code> the SiC switching frequency; <code>TJ_MAX</code> the junction design target (150 °C; 175 °C absolute for SiC).</p>
+<p><strong>블록 2: 상수.</strong> 기어비 9.07(BorgWarner eGearDrive 31-03)과 동적 타이어 반경 0.355 m가 모터 회전수를 정한다. <code>T_EVAP_MIN = 0 °C</code>는 칠러가 운전할 수 있는 가장 낮은 증발 온도(D81), <code>T_CELL_OFS</code>는 배터리 열에 쓰는 셀–입구 온도 오프셋이다. <code>V_MOT_MIN</code>(환경 변수, 기본값 8 L/min)은 HVH250 정격 조건의 유량 하한, <code>F_SW</code>는 SiC 스위칭 주파수, <code>TJ_MAX</code>는 접합 온도 설계 목표(150 °C; SiC 절대 한계 175 °C)다.</p>
 </div>
 </div>
 </div>
@@ -8013,9 +8010,9 @@ Case names: <code>cont</code> = 55 kW continuous, <code>peak</code> = 100 kW, <c
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 3: motor speed.</strong> With wheel speed $v$ [km/h], tyre radius $r$ and gear ratio $i$:</p>
+<p><strong>블록 3: 모터 회전수.</strong> 차속 $v$ [km/h], 타이어 반경 $r$, 기어비 $i$에서:</p>
 <p>$$n=\frac{v/3.6}{r}\cdot\frac{60}{2\pi}\cdot i\quad[\mathrm{rpm}],$$</p>
-<p>67.8 rpm per km/h, 147 km/h at 10 000 rpm.</p>
+<p>즉 km/h당 67.8 rpm이고, 10 000 rpm은 147 km/h다.</p>
 </div>
 </div>
 </div>
@@ -8073,7 +8070,7 @@ Case names: <code>cont</code> = 55 kW continuous, <code>peak</code> = 100 kW, <c
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 4: the operating cases and the part models.</strong> Each case gives the AC output power $P$ (= motor electrical input), the vehicle speed (assumed, user-accepted) and the power $P_\mathrm{bat}$ that sets the battery heat (the 150 kW case is a 30 s pulse, so the battery heat is that of 55 kW). Then the fitted models are built once: motor (<code>"conservative"</code> = conservative BW map loss × 1.344), battery pack, Concentric 200 pump, the plate chiller (77 plates, 1.0 mm gap, D98), and one inverter model per CFD run (3.33 and 6.67 L/min per module) with its core Δp from the CFD.</p>
+<p><strong>블록 4: 운전 경우와 부품 모델.</strong> 각 경우는 AC 출력 $P$(= 모터 전기 입력), 차속(가정, 사용자가 수용), 배터리 열을 정하는 출력 $P_\mathrm{bat}$를 준다(150 kW 경우는 30 s 펄스이므로 배터리 열은 55 kW의 것이다). 그런 다음 맞춘 모델을 한 번 만든다: 모터(<code>"conservative"</code> = 보수적인 BW 지도 손실 × 1.344), 배터리 팩, Concentric 200 펌프, 판형 칠러(판 77개, 간극 1.0 mm, D98), 그리고 CFD 실행마다 하나씩(모듈당 3.33과 6.67 L/min)의 인버터 모델과 CFD에서 얻은 코어 Δp.</p>
 </div>
 </div>
 </div>
@@ -8110,7 +8107,7 @@ Case names: <code>cont</code> = 55 kW continuous, <code>peak</code> = 100 kW, <c
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 5: motor heat.</strong> The AC power is shared between shaft power and motor loss, $P_\mathrm{ac}=P_\mathrm{mech}+Q_\mathrm{mot}(P_\mathrm{mech},n)$. The loss depends on $P_\mathrm{mech}$, so the script iterates the fixed point $P_\mathrm{mech}\leftarrow P_\mathrm{ac}-Q_\mathrm{mot}(P_\mathrm{mech},n)$ (30 passes, starting at 0.95 $P_\mathrm{ac}$); the heat given to the oil is $Q_\mathrm{mot}=P_\mathrm{ac}-P_\mathrm{mech}$.</p>
+<p><strong>블록 5: 모터 열.</strong> AC 전력은 축 동력과 모터 손실로 나뉜다: $P_\mathrm{ac}=P_\mathrm{mech}+Q_\mathrm{mot}(P_\mathrm{mech},n)$. 손실이 $P_\mathrm{mech}$에 의존하므로 스크립트는 고정점 $P_\mathrm{mech}\leftarrow P_\mathrm{ac}-Q_\mathrm{mot}(P_\mathrm{mech},n)$을 반복한다(0.95 $P_\mathrm{ac}$에서 시작해 30회). 오일에 전달되는 열은 $Q_\mathrm{mot}=P_\mathrm{ac}-P_\mathrm{mech}$다.</p>
 </div>
 </div>
 </div>
@@ -8140,9 +8137,9 @@ Case names: <code>cont</code> = 55 kW continuous, <code>peak</code> = 100 kW, <c
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 6: heat loads at one operating point.</strong> Three loads are coupled: the inverter heat depends on its inlet temperature, the battery heat depends on the DC power $P_\mathrm{dc}=P_\mathrm{bat}+Q_\mathrm{inv}$, and the inverter inlet is the battery outlet,</p>
+<p><strong>블록 6: 한 운전점의 열 부하.</strong> 세 부하가 서로 얽혀 있다: 인버터 열은 입구 온도에, 배터리 열은 DC 전력 $P_\mathrm{dc}=P_\mathrm{bat}+Q_\mathrm{inv}$에 의존하고, 인버터 입구는 배터리 출구다.</p>
 <p>$$T_\mathrm{inv,in}=T_\mathrm{bat,in}+\frac{Q_\mathrm{batt}}{C(\dot V_\mathrm{bat})}.$$</p>
-<p>Five passes of this cycle converge it. <code>inv.operate</code> solves the SiC losses and $T_j$ (with $R_{ds}(T_j)$) at the given inlet temperature, <code>PACK.heat</code> gives the Batemo-based cell heat at $T_\mathrm{bat,in}+2$ K.</p>
+<p>이 순환을 다섯 번 돌리면 수렴한다. <code>inv.operate</code>는 주어진 입구 온도에서 SiC 손실과 $T_j$($R_{ds}(T_j)$ 포함)를 풀고, <code>PACK.heat</code>는 $T_\mathrm{bat,in}+2$ K에서 Batemo 기반 셀 열을 준다.</p>
 </div>
 </div>
 </div>
@@ -8206,9 +8203,9 @@ Case names: <code>cont</code> = 55 kW continuous, <code>peak</code> = 100 kW, <c
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 7: chiller operating point.</strong> The chiller must remove $Q_\mathrm{req}$ from the chiller branch. The plate-chiller model gives the capacity at a given evaporating temperature; the script first checks the capacity at the lowest allowed $T_\mathrm{evap}$ (infeasible if $Q_\mathrm{req}$ is above it), then finds by bisection (40 halvings) the <em>highest</em> $T_\mathrm{evap}$ that still delivers $Q_\mathrm{req}$, because a warmer evaporator gives a better coefficient of performance,</p>
+<p><strong>블록 7: 칠러 운전점.</strong> 칠러는 칠러 가지에서 $Q_\mathrm{req}$를 제거해야 한다. 판형 칠러 모델은 주어진 증발 온도에서의 용량을 준다. 스크립트는 먼저 허용되는 가장 낮은 $T_\mathrm{evap}$에서의 용량을 확인하고($Q_\mathrm{req}$가 그보다 크면 실행 불가), 이어서 $Q_\mathrm{req}$를 여전히 내는 <em>가장 높은</em> $T_\mathrm{evap}$를 이분법(40회 반분)으로 찾는다. 증발기가 따뜻할수록 성능 계수가 좋기 때문이다.</p>
 <p>$$\mathrm{COP}=\eta_{II}\frac{T_e}{T_c-T_e},\qquad T_c=T_\mathrm{amb}+15\ \mathrm{K},$$</p>
-<p>and the compressor power $W_\mathrm{comp}=Q_\mathrm{ch}/\mathrm{COP}$ (used in <code>loop</code>). The AC-110 pressure drop comes from the same plate model.</p>
+<p>압축기 동력은 $W_\mathrm{comp}=Q_\mathrm{ch}/\mathrm{COP}$이다(<code>loop</code>에서 사용). AC-110 압력 강하는 같은 판 모델에서 나온다.</p>
 </div>
 </div>
 </div>
@@ -8281,7 +8278,7 @@ Q_req 14.0 kW: capacity at T_evap_min  7.18 kW, T_evap 0.0, COP 2.20955419737551
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 8: motor-branch boost pump and spray ring (D80).</strong> A second Concentric 200 draws battery-outlet oil from the suction header (after strainer F1) and feeds it into the motor branch. DOE EDTT 2024 / EETT 2017 cap the coolant flow at 10 L/min <em>per component</em> (inverter App. A, motor App. B) at 2 psi and 85 °C inlet; battery, chiller, radiator and the loop total are not capped. So the motor flow is limited to 10 L/min, and the spray ring is resized for 13.8 kPa at 10 L/min: $N=42$ holes of 1.2 mm (&gt; 1 mm, D9). The total hole area is $A_\mathrm{spray}=N\pi d^2/4$.</p>
+<p><strong>블록 8: 모터 가지 승압 펌프와 분사 링(D80).</strong> 두 번째 Concentric 200이 흡입 헤더(스트레이너 F1 뒤)에서 배터리 출구 오일을 끌어 모터 가지에 공급한다. DOE EDTT 2024 / EETT 2017은 <em>구성품당</em> 냉각유 유량을 2 psi, 입구 85 °C에서 10 L/min로 제한한다(인버터 App. A, 모터 App. B). 배터리, 칠러, 라디에이터, 루프 전체에는 제한이 없다. 그래서 모터 유량은 10 L/min로 제한되고, 분사 링은 10 L/min에서 13.8 kPa에 맞게 다시 설계했다: 지름 1.2 mm 구멍 $N=42$개(&gt; 1 mm, D9). 구멍 총면적은 $A_\mathrm{spray}=N\pi d^2/4$이다.</p>
 </div>
 </div>
 </div>
@@ -8315,25 +8312,25 @@ Q_req 14.0 kW: capacity at T_evap_min  7.18 kW, T_evap 0.0, COP 2.20955419737551
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 9: <code>loop()</code> (one cell: a function cannot be cut).</strong> Part 1, flows and temperatures along the loop. This function evaluates the whole loop at one split $x$, boost flow $V_b$ and ambient temperature. Step by step:</p>
+<p><strong>블록 9: <code>loop()</code>(셀 하나: 함수는 자를 수 없다).</strong> 1부, 루프를 따라 흐르는 유량과 온도. 이 함수는 한 분배율 $x$, 승압 유량 $V_b$, 외기 온도에서 루프 전체를 평가한다. 단계별로:</p>
 <ol>
-<li>Flows: $\dot V_m=x\dot V+\dot V_b$ (motor branch), $\dot V_c=(1-x)\dot V$ (chiller branch), $\dot V_\mathrm{bat}=\dot V+\dot V_b$.</li>
-<li>Battery outlet = inverter inlet = boost suction: $T_\mathrm{inv,in}=T_\mathrm{bat,in}+\Delta T_\mathrm{fluid}$, from the battery model.</li>
-<li>Inverter outlet: $T_\mathrm{inv,out}=T_\mathrm{inv,in}+Q_\mathrm{inv}/C(\dot V)$ ($Q_\mathrm{inv}$ and $T_j$ re-evaluated at the converged inlet temperature).</li>
-<li>Motor inlet is the adiabatic mix of the inverter-outlet stream $x\dot V$ and the boost stream $\dot V_b$ at $T_\mathrm{inv,in}$,</li>
+<li>유량: $\dot V_m=x\dot V+\dot V_b$(모터 가지), $\dot V_c=(1-x)\dot V$(칠러 가지), $\dot V_\mathrm{bat}=\dot V+\dot V_b$.</li>
+<li>배터리 출구 = 인버터 입구 = 승압 흡입: $T_\mathrm{inv,in}=T_\mathrm{bat,in}+\Delta T_\mathrm{fluid}$, 배터리 모델에서 구한다.</li>
+<li>인버터 출구: $T_\mathrm{inv,out}=T_\mathrm{inv,in}+Q_\mathrm{inv}/C(\dot V)$($Q_\mathrm{inv}$와 $T_j$는 수렴한 입구 온도에서 다시 평가한다).</li>
+<li>모터 입구는 인버터 출구 흐름 $x\dot V$와 $T_\mathrm{inv,in}$의 승압 흐름 $\dot V_b$의 단열 혼합이다.</li>
 </ol>
 <p>$$T_\mathrm{mot,in}=\frac{x\dot V\,T_\mathrm{inv,out}+\dot V_b\,T_\mathrm{inv,in}}{\dot V_m},\qquad T_\mathrm{mot,out}=T_\mathrm{mot,in}+\frac{Q_\mathrm{mot}}{C_m}.$$</p>
-<p>Part 2, radiator, mixing and chiller duty.</p>
+<p>2부, 라디에이터, 혼합, 칠러 열량.</p>
 <ul>
-<li>Radiator, air side with large capacity rate (ε-NTU with $C_\mathrm{air}\to\infty$): $T_\mathrm{rad,out}=T_\mathrm{air}+(T_\mathrm{mot,out}-T_\mathrm{air})\,e^{-UA/C_m}$, $Q_\mathrm{rad}=C_m(T_\mathrm{mot,out}-T_\mathrm{rad,out})$. $UA$ follows the HYDAC OK-ELD 4.5 family fit as a function of the motor-branch flow (D92).</li>
-<li>The battery inlet is the mix of radiator and chiller outlets. Fixing it at $T_\mathrm{bat,in}$ determines the chiller outlet from the energy balance $\dot V_\mathrm{bat}T_\mathrm{bat,in}=\dot V_mT_\mathrm{rad,out}+\dot V_cT_\mathrm{ch,out}$, hence the chiller duty $Q_\mathrm{ch}=C_c(T_\mathrm{inv,out}-T_\mathrm{ch,out})$. If this is ≤ 0 the chiller is idle and the mix is simply the unforced mixture temperature.</li>
-<li><code>chiller()</code> (block 7) gives $T_\mathrm{evap}$, COP and Δp for that duty, and $W_\mathrm{comp}=Q_\mathrm{ch}/\mathrm{COP}$.</li>
+<li>라디에이터, 공기 쪽 열용량률이 큰 경우($C_\mathrm{air}\to\infty$인 ε-NTU): $T_\mathrm{rad,out}=T_\mathrm{air}+(T_\mathrm{mot,out}-T_\mathrm{air})\,e^{-UA/C_m}$, $Q_\mathrm{rad}=C_m(T_\mathrm{mot,out}-T_\mathrm{rad,out})$. $UA$는 모터 가지 유량의 함수로 HYDAC OK-ELD 4.5 계열 맞춤을 따른다(D92).</li>
+<li>배터리 입구는 라디에이터와 칠러 출구의 혼합이다. 이를 $T_\mathrm{bat,in}$으로 고정하면 에너지 수지 $\dot V_\mathrm{bat}T_\mathrm{bat,in}=\dot V_mT_\mathrm{rad,out}+\dot V_cT_\mathrm{ch,out}$에서 칠러 출구가 정해지고, 따라서 칠러 열량 $Q_\mathrm{ch}=C_c(T_\mathrm{inv,out}-T_\mathrm{ch,out})$가 나온다. 이 값이 ≤ 0이면 칠러는 쉬고 혼합은 강제하지 않은 혼합 온도가 된다.</li>
+<li><code>chiller()</code>(블록 7)는 그 열량에 대한 $T_\mathrm{evap}$, COP, Δp를 주고, $W_\mathrm{comp}=Q_\mathrm{ch}/\mathrm{COP}$를 준다.</li>
 </ul>
-<p>Part 3, pressure drops and pump power. Series elements on the P1 path: battery, inverter (CFD core Δp + manifold ∝ $\dot V^2$), piping, filter F2, strainer F1, isolation valve; then the <em>larger</em> of the two parallel branches (motor spray ring $\Delta p_\mathrm{spray}=\tfrac12\rho\,[\dot V_m/(A_\mathrm{spray}C_d)]^2$ + radiator + V3 + V1, or chiller + V1), because V1 splits the flow and the pump must overcome the harder branch. The boost pump P2 works against strainer, battery-return path, piping and the motor branch from the boost junction on, plus its check valve.</p>
+<p>3부, 압력 강하와 펌프 동력. P1 경로의 직렬 요소: 배터리, 인버터(CFD 코어 Δp + 매니폴드 ∝ $\dot V^2$), 배관, 필터 F2, 스트레이너 F1, 차단 밸브; 그다음 두 병렬 가지 중 <em>더 큰</em> 쪽(모터 분사 링 $\Delta p_\mathrm{spray}=\tfrac12\rho\,[\dot V_m/(A_\mathrm{spray}C_d)]^2$ + 라디에이터 + V3 + V1, 또는 칠러 + V1). V1이 유량을 나누므로 펌프는 더 어려운 가지를 이겨야 하기 때문이다. 승압 펌프 P2는 스트레이너, 배터리 귀환 경로, 배관, 승압 합류점 이후의 모터 가지, 그리고 체크 밸브를 상대로 일한다.</p>
 <p>$$\Delta p_\mathrm{P1}=\sum\Delta p_\mathrm{series}+\max(\Delta p_{b1},\Delta p_{b2}),\qquad W_\mathrm{pump}=\frac{\Delta p\,\dot V}{\eta_\mathrm{pump}}\ \text{(via the pump model: speed and electrical power)}.$$</p>
-<p><code>pump_suction</code> repeats P1 at the warmer inverter-inlet temperature (viscosity effect, reported in the JSON).</p>
-<p>Part 4, constraints and auxiliary power. <code>ok</code> collects every design constraint: chiller capacity, motor outlet ≤ <code>T_MOT_MAX</code>, motor inlet ≤ 85 °C, inverter inlet ≤ 65 °C, battery inlet reached, spray $\Delta p\le$ DOE 13.8 kPa, motor flow ≤ $\dot V$ and ≥ 8 L/min, P1 outlet ≤ relief pressure, $T_j\le150$ °C, and both pump speeds inside the datasheet range 250–3500 rpm. $W_\mathrm{aux}=W_\mathrm{comp}+W_{P1}+W_{P2}$ is the objective; $\dot Q_\mathrm{tot}$ the heat to be rejected.</p>
-<p>Part 5, the result record. Everything a table or figure needs, including the heat-balance error $(\dot Q_\mathrm{rad}+\dot Q_\mathrm{ch}-\dot Q_\mathrm{tot})/\dot Q_\mathrm{tot}$ and every Δp term.</p>
+<p><code>pump_suction</code>은 더 따뜻한 인버터 입구 온도에서 P1을 반복한다(점도 효과, JSON에 보고).</p>
+<p>4부, 제약과 보조 동력. <code>ok</code>는 모든 설계 제약을 모은다: 칠러 용량, 모터 출구 ≤ <code>T_MOT_MAX</code>, 모터 입구 ≤ 85 °C, 인버터 입구 ≤ 65 °C, 배터리 입구 도달, 분사 $\Delta p\le$ DOE 13.8 kPa, 모터 유량 ≤ $\dot V$ 및 ≥ 8 L/min, P1 출구 ≤ 릴리프 압력, $T_j\le150$ °C, 두 펌프 회전수가 데이터시트 범위 250–3500 rpm 안. $W_\mathrm{aux}=W_\mathrm{comp}+W_{P1}+W_{P2}$가 목적 함수이고 $\dot Q_\mathrm{tot}$는 배출해야 할 열이다.</p>
+<p>5부, 결과 기록. 표나 그림에 필요한 모든 것으로, 열수지 오차 $(\dot Q_\mathrm{rad}+\dot Q_\mathrm{ch}-\dot Q_\mathrm{tot})/\dot Q_\mathrm{tot}$와 모든 Δp 항을 포함한다.</p>
 </div>
 </div>
 </div>
@@ -8455,7 +8452,7 @@ constraints: {'chiller_cap': False, 'motor_flow_min': False}
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 10: <code>best()</code>, the split and boost optimisation.</strong> For each boost flow $V_b$ on a 0.5 L/min grid (0 … $\dot V$) the heat loads are computed once; then every split $x=0,0.01,\dots,0.99$ with $0&lt;\dot V_m\le\dot V$ is evaluated by <code>loop()</code>. Among the rows with all constraints met, the one with the least $W_\mathrm{aux}$ is returned. If none is feasible, the chiller-capacity constraint is relaxed and the row with the smallest chiller shortfall is returned (flag <code>relaxed</code>), so that the report can state how far the design is from closing.</p>
+<p><strong>블록 10: <code>best()</code>, 분배율과 승압 최적화.</strong> 0.5 L/min 격자(0 … $\dot V$)의 승압 유량 $V_b$마다 열 부하를 한 번 계산하고, $0&lt;\dot V_m\le\dot V$인 모든 분배율 $x=0,0.01,\dots,0.99$를 <code>loop()</code>로 평가한다. 모든 제약을 만족하는 행 중 $W_\mathrm{aux}$가 가장 작은 행을 돌려준다. 실행 가능한 행이 없으면 칠러 용량 제약을 풀고 칠러 부족분이 가장 작은 행을 돌려주며(플래그 <code>relaxed</code>), 그래서 보고서가 설계가 닫히는 데서 얼마나 먼지 밝힐 수 있다.</p>
 </div>
 </div>
 </div>
@@ -8535,7 +8532,7 @@ constraints: {'chiller_cap': False, 'motor_flow_min': False}
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 11: the prototype design on the new models.</strong> Runs <code>best()</code> without boost, with the old 25-hole spray ring and no motor-flow floor, for the old 9 kW chiller class (T_evap ≥ 5 °C) and for the D81 chiller (12 kW, ≥ 0 °C), to isolate what the models alone change. It temporarily replaces module globals and the chiller fit and restores them before returning.</p>
+<p><strong>블록 11: 새 모델 위의 시제품 설계.</strong> 승압 없이, 예전 25구멍 분사 링과 모터 유량 하한 없이, 예전 9 kW급 칠러(T_evap ≥ 5 °C)와 D81 칠러(12 kW, ≥ 0 °C)에 대해 <code>best()</code>를 실행하여 모델만으로 무엇이 바뀌는지 분리해 낸다. 모듈 전역 변수와 칠러 맞춤 값을 일시적으로 바꾸었다가 돌아오기 전에 복원한다.</p>
 </div>
 </div>
 </div>
@@ -8574,10 +8571,10 @@ constraints: {'chiller_cap': False, 'motor_flow_min': False}
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 12: main block (one cell: it is a single <code>if</code>).</strong> Part 1, set-up: Load the stored prototype result (for the "old:" comparison lines), start the result dictionary with the assumptions, print the speed law.</p>
-<p>Part 2, optimise every case: Three cases (55, 100, 150 kW) × two ambient temperatures (25, 40 °C) = six runs of <code>best()</code>. Each result must close the heat balance within 1 % (assertion). One line per case lists the heat loads, the chosen $x$ and $V_b$, the flows, the chiller state ($Q_\mathrm{ch}$ / capacity, $T_\mathrm{evap}$), $T_j$, motor outlet, P1 head and power; the second line the prototype value.</p>
-<p>Part 3, diagnostics: The 55 kW / 40 °C case without the 8 L/min motor-flow floor, and the range of pump speed and power change when P1 sucks the warm inverter-inlet oil instead of the cold battery-inlet oil.</p>
-<p>Part 4, old design on the models and the result file: Adds the prototype-on-models comparison and writes <code>loop_model.json</code> (temp file + rename, safe while other readers use it). The tables below read this file.</p>
+<p><strong>블록 12: 메인 블록(셀 하나: <code>if</code> 하나다).</strong> 1부, 준비: 저장된 시제품 결과를 불러오고("old:" 비교 줄용), 가정으로 결과 딕셔너리를 시작하고, 속도 법칙을 출력한다.</p>
+<p>2부, 모든 경우의 최적화: 세 경우(55, 100, 150 kW) × 외기 온도 둘(25, 40 °C) = <code>best()</code> 여섯 번 실행. 각 결과는 열수지를 1 % 이내로 닫아야 한다(assert). 경우마다 한 줄에 열 부하, 선택한 $x$와 $V_b$, 유량, 칠러 상태($Q_\mathrm{ch}$ / 용량, $T_\mathrm{evap}$), $T_j$, 모터 출구, P1 양정과 동력을 나열하고, 둘째 줄에 시제품 값을 적는다.</p>
+<p>3부, 진단: 8 L/min 모터 유량 하한을 없앤 55 kW / 40 °C 경우, 그리고 P1이 차가운 배터리 입구 오일 대신 따뜻한 인버터 입구 오일을 흡입할 때 펌프 회전수와 동력의 변화 범위.</p>
+<p>4부, 모델 위의 예전 설계와 결과 파일: 시제품-대-모델 비교를 더하고 <code>loop_model.json</code>을 쓴다(임시 파일 + 이름 변경, 다른 독자가 쓰는 중에도 안전). 아래 표는 이 파일을 읽는다.</p>
 </div>
 </div>
 </div>
@@ -8738,56 +8735,56 @@ peak_40        Qtot 16.45 kW (inv 0.85 mot 9.99 batt 5.60) x* 0.00 boost 8.0 L/m
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>This appendix documents the governing equations, constants, solver grids, and procedures of the nine system-level sub-models, one per subsection (notebook 02 §1 to notebook 03 §5) whose results appear in the main text. All Phase 2 scripts run under <code>.venv/bin/python</code> from the repository root and import <code>fluids.py</code>, <code>component_models.py</code>, and <code>loop_model.py</code>. In <code>loop_model.py</code>, the steady-state solver evaluates the inverter heat load $Q_\mathrm{inv}$ and junction temperature $T_j$ consistently at the converged inverter inlet $T_\mathrm{inv,in}$ determined by the full battery flow $V_\mathrm{bat}=V+V_b$. Table sys-search lists every discrete search of the system models with its range, step and objective; all searches are exhaustive over the listed grid unless marked as bisection.</p>
-<p><strong>Table sys-search.</strong> Search variables of the system models ($x$ = fraction of the main flow $V=10\,\mathrm{L/min}$ sent to the motor at V1, $V_b$ = boost pump P2 flow, $T_{b,\mathrm{in}}$ = battery inlet). “Lexicographic” = the first entry decides, the second breaks ties.</p>
+<p>이 부록은 본문에 결과가 나오는 시스템 수준 하위 모델 아홉 개(소절마다 하나, 노트북 02 §1부터 노트북 03 §5까지)의 지배 방정식, 상수, 해석기 격자, 절차를 기록한다. Phase 2 스크립트는 모두 저장소 루트에서 <code>.venv/bin/python</code>으로 실행하며 <code>fluids.py</code>, <code>component_models.py</code>, <code>loop_model.py</code>를 임포트한다. <code>loop_model.py</code>에서 정상 상태 해석기는 인버터 열 부하 $Q_\mathrm{inv}$와 접합 온도 $T_j$를, 배터리 전체 유량 $V_\mathrm{bat}=V+V_b$로 정해지는 수렴한 인버터 입구 $T_\mathrm{inv,in}$에서 일관되게 평가한다. 표 sys-search는 시스템 모델의 모든 이산 탐색을 범위, 간격, 목적과 함께 나열한다. 이분법으로 표시한 것을 제외하면 모든 탐색은 나열한 격자 전체를 훑는다.</p>
+<p><strong>표 sys-search.</strong> 시스템 모델의 탐색 변수($x$ = V1에서 모터로 보내는 주 유량 $V=10\,\mathrm{L/min}$의 분율, $V_b$ = 승압 펌프 P2 유량, $T_{b,\mathrm{in}}$ = 배터리 입구). “사전식” = 첫째 항목이 결정하고 둘째 항목이 동점을 가른다.</p>
 <table>
 <thead>
 <tr>
-<th>Search (function)</th>
-<th>Variables, range and step</th>
-<th>Objective / acceptance</th>
+<th>탐색(함수)</th>
+<th>변수, 범위, 간격</th>
+<th>목적 / 채택 기준</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Steady loop (<code>loop_model.best</code>)</td>
-<td>$x=0$–$0.99$ step $0.01$; $V_b=0$–10 L/min step 0.5 L/min; only $0&lt;xV+V_b\le10\,\mathrm{L/min}$; $T_{b,\mathrm{in}}=30\,{}^\circ\mathrm{C}$ fixed</td>
-<td>feasible rows: min $(W_\mathrm{aux},Q_\mathrm{ch})$ lexicographic; if none, chiller capacity relaxed and min deficit $Q_\mathrm{ch}-Q_\mathrm{ch,max}$ (flagged <code>relaxed</code>)</td>
+<td>정상 상태 루프(<code>loop_model.best</code>)</td>
+<td>$x=0$–$0.99$ step $0.01$; $V_b=0$–10 L/min step 0.5 L/min; only $0&lt;xV+V_b\le10\,\mathrm{L/min}$; $T_{b,\mathrm{in}}=30\,{}^\circ\mathrm{C}$ 고정</td>
+<td>실행 가능한 행: $(W_\mathrm{aux},Q_\mathrm{ch})$ 최소, 사전식; 없으면 칠러 용량을 풀고 부족분 $Q_\mathrm{ch}-Q_\mathrm{ch,max}$ 최소(<code>relaxed</code> 표시)</td>
 </tr>
 <tr>
-<td>Held battery inlet (<code>reliability_model.held</code>, <code>model_conservatism</code>, <code>sensitivities_model</code>)</td>
-<td>$T_{b,\mathrm{in}}=30$–52 °C step 0.5 K (45 levels), full steady search at each</td>
-<td>lowest level that closes without relaxation</td>
+<td>유지되는 배터리 입구(<code>reliability_model.held</code>, <code>model_conservatism</code>, <code>sensitivities_model</code>)</td>
+<td>$T_{b,\mathrm{in}}=30$–52 °C, 간격 0.5 K(45단계), 각 단계에서 전체 정상 상태 탐색</td>
+<td>제약을 풀지 않고 닫히는 가장 낮은 단계</td>
 </tr>
 <tr>
-<td>150 kW transient (<code>p150_duration_model.best_state</code>)</td>
-<td>$x=0$–$0.95$ step $0.05$; $V_b=0$–10 L/min step 1 L/min; $8\le V_m\le10\,\mathrm{L/min}$; repeated at each of the 361 time steps</td>
-<td>min $(Q_\mathrm{need}-Q_\mathrm{cap},Q_\mathrm{need})$ lexicographic (notebook 03 §1)</td>
+<td>150 kW 과도(<code>p150_duration_model.best_state</code>)</td>
+<td>$x=0$–$0.95$ step $0.05$; $V_b=0$–10 L/min step 1 L/min; $8\le V_m\le10\,\mathrm{L/min}$; 361개 시간 간격마다 반복</td>
+<td>$(Q_\mathrm{need}-Q_\mathrm{cap},Q_\mathrm{need})$ 최소, 사전식(노트북 03 §1)</td>
 </tr>
 <tr>
-<td>V1 stuck at $x=0$ (<code>reliability_model.at_inlet</code>)</td>
+<td>V1이 $x=0$에 고착(<code>reliability_model.at_inlet</code>)</td>
 <td>$V_b=8.0$–10.0 L/min step 0.5 L/min</td>
-<td>min $W_\mathrm{aux}$</td>
+<td>$W_\mathrm{aux}$ 최소</td>
 </tr>
 <tr>
-<td>Sustainable power after a failure (<code>reliability_model.sustain</code>)</td>
-<td>$P=5$–100 kW, bisection to 0.5 kW; $V_\mathrm{bat}\in\{10,14,18,20\}$ L/min</td>
-<td>largest $P$ with weakest-gap core $\le52\,{}^\circ\mathrm{C}$</td>
+<td>고장 후 지속 가능 출력(<code>reliability_model.sustain</code>)</td>
+<td>$P=5$–100 kW, 0.5 kW까지 이분법; $V_\mathrm{bat}\in\{10,14,18,20\}$ L/min</td>
+<td>가장 약한 간극의 코어가 $\le52\,{}^\circ\mathrm{C}$인 최대 $P$</td>
 </tr>
 <tr>
-<td>Cold hydraulic point (<code>coldstart_model.cold_point</code>)</td>
-<td>$V\le10\,\mathrm{L/min}$, 50-step bisection; inner 50-step bisection on $x$ for equal branch $\Delta p$</td>
-<td>largest $V$ meeting spray, relief and speed limits (notebook 03 §2)</td>
+<td>냉간 유압 점(<code>coldstart_model.cold_point</code>)</td>
+<td>$V\le10\,\mathrm{L/min}$, 50회 이분법; 두 가지의 $\Delta p$를 같게 하는 $x$에 대한 안쪽 50회 이분법</td>
+<td>분사, 릴리프, 회전수 한계를 만족하는 최대 $V$(노트북 03 §2)</td>
 </tr>
 <tr>
-<td>Derated warm-up (<code>coldstart_model.p_ac_max</code>)</td>
-<td>$P_\mathrm{ac}=0$–55 kW, 40-step bisection at each 0.25 K step</td>
-<td>largest $P_\mathrm{ac}$ within the cell cut-off</td>
+<td>출력 제한 워밍업(<code>coldstart_model.p_ac_max</code>)</td>
+<td>$P_\mathrm{ac}=0$–55 kW, 0.25 K 단계마다 40회 이분법</td>
+<td>셀 차단 한계 안의 최대 $P_\mathrm{ac}$</td>
 </tr>
 </tbody>
 </table>
-<p><em>Script:</em> <code>calc/phase2/total_design/loop_model.py</code> (writes <code>results/phase2/total_design/loop_model.json</code>); every other model in this appendix calls its functions <code>heat_loads</code>, <code>loop</code> and <code>best</code>.</p>
-<p><strong>Inputs.</strong> Case $(P_\mathrm{ac},v,P_\mathrm{bat})$ = (55 kW, 90 km/h, 55 kW), (100 kW, 120 km/h, 100 kW) or (150 kW, 120 km/h, 55 kW); $P_\mathrm{ac}$ is the inverter AC output (= motor electrical input), $P_\mathrm{bat}$ the power that sets the battery heat (the 150 kW case is a 30 s pulse, so the pack carries the 55 kW heat; its transient is notebook 03 §1). Motor speed $n=60\,v\,G/(2\pi r_\mathrm{tyre})$ (rpm, $v$ in m/s) with gear ratio $G=9.07$ and tyre radius $r_\mathrm{tyre}=0.355\,\mathrm{m}$ (67.8 rpm per km/h; 6099 rpm at 90 km/h); ambient $T_\mathrm{amb}=25$ or 40 °C; battery inlet $T_{b,\mathrm{in}}=30\,{}^\circ\mathrm{C}$ (or a held value, Table sys-search); main flow $V=10\,\mathrm{L/min}$ (DOE cap); decision variables $x$ and $V_b$.</p>
+<p><em>스크립트:</em> <code>calc/phase2/total_design/loop_model.py</code>(<code>results/phase2/total_design/loop_model.json</code>을 씀); 이 부록의 다른 모든 모델이 그 함수 <code>heat_loads</code>, <code>loop</code>, <code>best</code>를 부른다.</p>
+<p><strong>입력.</strong> 경우 $(P_\mathrm{ac},v,P_\mathrm{bat})$ = (55 kW, 90 km/h, 55 kW), (100 kW, 120 km/h, 100 kW) 또는 (150 kW, 120 km/h, 55 kW); $P_\mathrm{ac}$는 인버터 AC 출력(= 모터 전기 입력), $P_\mathrm{bat}$는 배터리 열을 정하는 출력이다(150 kW 경우는 30 s 펄스이므로 팩은 55 kW의 열을 낸다. 그 과도는 노트북 03 §1). 모터 회전수 $n=60\,v\,G/(2\pi r_\mathrm{tyre})$(rpm, $v$는 m/s), 기어비 $G=9.07$, 타이어 반경 $r_\mathrm{tyre}=0.355\,\mathrm{m}$(km/h당 67.8 rpm; 90 km/h에서 6099 rpm); 외기 $T_\mathrm{amb}=25$ 또는 40 °C; 배터리 입구 $T_{b,\mathrm{in}}=30\,{}^\circ\mathrm{C}$(또는 유지 값, 표 sys-search); 주 유량 $V=10\,\mathrm{L/min}$(DOE 상한); 결정 변수 $x$와 $V_b$.</p>
 </div>
 </div>
 </div>
@@ -8830,7 +8827,7 @@ n_motor in the loop cases [rpm]: {'cont_25': 6099, 'cont_40': 6099, 'peak_25': 8
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Loop equations (restated from report §5.1, report §6.1).</strong> Flows: P1 delivers $V$, P2 delivers $V_b$; motor branch $V_m=xV+V_b$, chiller branch $V_c=(1-x)V$, battery $V_\mathrm{bat}=V+V_b$. With $C(\dot V)=\rho c_p\dot V$ (AC-110 properties at the local temperature, report §2.1), in flow order:</p>
+<p><strong>루프 방정식(보고서 §5.1, 보고서 §6.1에서 다시 적음).</strong> 유량: P1이 $V$를, P2가 $V_b$를 보낸다. 모터 가지 $V_m=xV+V_b$, 칠러 가지 $V_c=(1-x)V$, 배터리 $V_\mathrm{bat}=V+V_b$. $C(\dot V)=\rho c_p\dot V$(국소 온도의 AC-110 물성, 보고서 §2.1)로 유동 순서대로:</p>
 </div>
 </div>
 </div>
@@ -8871,19 +8868,19 @@ n_motor in the loop cases [rpm]: {'cont_25': 6099, 'cont_40': 6099, 'peak_25': 8
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>$$
 \begin{aligned}
-T_\mathrm{inv,in}&amp;=T_\mathrm{bat,in}+Q_\mathrm{batt}/C(V_\mathrm{bat}) &amp;&amp;\text{battery, (report eq. lbat)}\\
-T_\mathrm{inv,out}&amp;=T_\mathrm{inv,in}+Q_\mathrm{inv}/C(V) &amp;&amp;\text{inverter, (report eq. linv)}\\
-T_\mathrm{m,in}&amp;=\left(xV\,T_\mathrm{inv,out}+V_b\,T_\mathrm{inv,in}\right)/V_m &amp;&amp;\text{mixing, (report eq. lmix)}\\
-T_\mathrm{m,out}&amp;=T_\mathrm{m,in}+Q_\mathrm{mot}/C(V_m) &amp;&amp;\text{motor, (report eq. lmot)}\\
-T_\mathrm{rad,out}&amp;=T_\mathrm{amb}+(T_\mathrm{m,out}-T_\mathrm{amb})\,e^{-UA/C(V_m)} &amp;&amp;\text{radiator, (report eq. rad-model)}\\
-T_\mathrm{ch,out}&amp;=\left(V_\mathrm{bat}T_\mathrm{bat,in}-V_mT_\mathrm{rad,out}\right)/V_c &amp;&amp;\text{merge, (report eq. lmerge)}\\
-Q_\mathrm{ch}&amp;=C(V_c)\,(T_\mathrm{inv,out}-T_\mathrm{ch,out})\le Q_\mathrm{max}(T_\mathrm{evap}=0\,{}^\circ\mathrm{C}) &amp;&amp;\text{chiller, (report eq. lch)}\\
-\mathrm{COP}&amp;=0.445\,\frac{T_\mathrm{evap}}{T_\mathrm{amb}+15~\mathrm K-T_\mathrm{evap}},\quad W_\mathrm{comp}=Q_\mathrm{ch}/\mathrm{COP}\ \ \text{(kelvin)} &amp;&amp;\text{compressor, (report eq. chiller-model)}\\
-\Delta p_\mathrm{pipe}&amp;=\left(f\frac{L}{d}+\textstyle\sum K\right)\frac{\rho u^2}{2},\quad f=\begin{cases}64/\mathrm{Re}&amp;\mathrm{Re}&lt;2300\\0.316\,\mathrm{Re}^{-0.25}&amp;\text{otherwise}\end{cases} &amp;&amp;\text{piping, (report eq. pipe)}
+T_\mathrm{inv,in}&amp;=T_\mathrm{bat,in}+Q_\mathrm{batt}/C(V_\mathrm{bat}) &amp;&amp;\text{배터리, (보고서 식 lbat)}\\
+T_\mathrm{inv,out}&amp;=T_\mathrm{inv,in}+Q_\mathrm{inv}/C(V) &amp;&amp;\text{인버터, (보고서 식 linv)}\\
+T_\mathrm{m,in}&amp;=\left(xV\,T_\mathrm{inv,out}+V_b\,T_\mathrm{inv,in}\right)/V_m &amp;&amp;\text{혼합, (보고서 식 lmix)}\\
+T_\mathrm{m,out}&amp;=T_\mathrm{m,in}+Q_\mathrm{mot}/C(V_m) &amp;&amp;\text{모터, (보고서 식 lmot)}\\
+T_\mathrm{rad,out}&amp;=T_\mathrm{amb}+(T_\mathrm{m,out}-T_\mathrm{amb})\,e^{-UA/C(V_m)} &amp;&amp;\text{라디에이터, (보고서 식 rad-model)}\\
+T_\mathrm{ch,out}&amp;=\left(V_\mathrm{bat}T_\mathrm{bat,in}-V_mT_\mathrm{rad,out}\right)/V_c &amp;&amp;\text{합류, (보고서 식 lmerge)}\\
+Q_\mathrm{ch}&amp;=C(V_c)\,(T_\mathrm{inv,out}-T_\mathrm{ch,out})\le Q_\mathrm{max}(T_\mathrm{evap}=0\,{}^\circ\mathrm{C}) &amp;&amp;\text{칠러, (보고서 식 lch)}\\
+\mathrm{COP}&amp;=0.445\,\frac{T_\mathrm{evap}}{T_\mathrm{amb}+15~\mathrm K-T_\mathrm{evap}},\quad W_\mathrm{comp}=Q_\mathrm{ch}/\mathrm{COP}\ \ \text{(켈빈)} &amp;&amp;\text{압축기, (보고서 식 chiller-model)}\\
+\Delta p_\mathrm{pipe}&amp;=\left(f\frac{L}{d}+\textstyle\sum K\right)\frac{\rho u^2}{2},\quad f=\begin{cases}64/\mathrm{Re}&amp;\mathrm{Re}&lt;2300\\0.316\,\mathrm{Re}^{-0.25}&amp;\text{그 외}\end{cases} &amp;&amp;\text{배관, (보고서 식 pipe)}
 \end{aligned}
 $$</p>
-<p>with $UA=384\,(V_m/10)^{0.329}$ W/K ($V_m$ in L/min), $L=6\,\mathrm{m}$, $d=16\,\mathrm{mm}$, $\sum K=10$, evaluated at the battery flow and the inverter-outlet temperature. The numbers in brackets are the main-text equation numbers; the pump laws are report eq. pumpspeed, report eq. pumptorque (report Appendix F.6).</p>
-<p><strong>Procedure for one $(x,V_b)$.</strong></p>
+<p>여기서 $UA=384\,(V_m/10)^{0.329}$ W/K($V_m$은 L/min), $L=6\,\mathrm{m}$, $d=16\,\mathrm{mm}$, $\sum K=10$이며, 배터리 유량과 인버터 출구 온도에서 평가한다. 괄호 안은 본문의 식 번호이고, 펌프 법칙은 보고서 식 pumpspeed, 보고서 식 pumptorque이다(보고서 부록 F.6).</p>
+<p><strong>$(x,V_b)$ 하나에 대한 절차.</strong></p>
 </div>
 </div>
 </div>
@@ -9034,20 +9031,20 @@ $$</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ol>
-<li><p>Heat loads (<code>heat_loads</code>): motor loss by fixed-point iteration $P_\mathrm{mech}\leftarrow P_\mathrm{ac}-Q_\mathrm{mot}(P_\mathrm{mech},n)$ (30 iterations, report Appendix F.1); inverter loss and $T_j$ at the inverter inlet (report Appendix F.2); battery heat $Q_\mathrm{batt}$ from report eq. batt-heat at $P_\mathrm{dc}=P_\mathrm{bat}+Q_\mathrm{inv}$ and cell temperature $T_{b,\mathrm{in}}+2\,\mathrm{K}$; the inverter-inlet/battery-heat coupling is iterated 5 times.</p>
+<li><p>열 부하(<code>heat_loads</code>): 고정점 반복 $P_\mathrm{mech}\leftarrow P_\mathrm{ac}-Q_\mathrm{mot}(P_\mathrm{mech},n)$으로 모터 손실을 구한다(30회, 보고서 부록 F.1); 인버터 입구에서 인버터 손실과 $T_j$(보고서 부록 F.2); $P_\mathrm{dc}=P_\mathrm{bat}+Q_\mathrm{inv}$와 셀 온도 $T_{b,\mathrm{in}}+2\,\mathrm{K}$에서 보고서 식 batt-heat로 배터리 열 $Q_\mathrm{batt}$; 인버터 입구와 배터리 열의 결합은 5회 반복한다.</p>
 </li>
-<li><p>Temperature march in flow order, report eq. lbat, report eq. linv, report eq. lmix, report eq. lmot, report eq. rad-model, report eq. lmerge, report eq. lch (report §5.1); the inverter loss and $T_j$ are re-evaluated at the converged $T_\mathrm{inv,in}$. $Q_\mathrm{ch}$ is the duty that makes the merged stream return at $T_{b,\mathrm{in}}$; if it comes out negative the chiller is off and the battery inlet floats below the target.</p>
+<li><p>유동 순서대로 온도 진행, 보고서 식 lbat, 보고서 식 linv, 보고서 식 lmix, 보고서 식 lmot, 보고서 식 rad-model, 보고서 식 lmerge, 보고서 식 lch(보고서 §5.1); 인버터 손실과 $T_j$는 수렴한 $T_\mathrm{inv,in}$에서 다시 평가한다. $Q_\mathrm{ch}$는 합쳐진 흐름이 $T_{b,\mathrm{in}}$으로 돌아오게 하는 열량이며, 음수가 나오면 칠러는 꺼지고 배터리 입구는 목표 아래로 떠다닌다.</p>
 </li>
-<li><p>Chiller (<code>chiller</code>): capacity $Q_\mathrm{ch,max}$ of the plate model at $T_\mathrm{evap}=0\,{}^\circ\mathrm{C}$; if $Q_\mathrm{ch}\le Q_\mathrm{ch,max}$, 40-step bisection for the $T_\mathrm{evap}$ that delivers exactly $Q_\mathrm{ch}$, then COP and $W_\mathrm{comp}$ from report eq. chiller-model.</p>
+<li><p>칠러(<code>chiller</code>): $T_\mathrm{evap}=0\,{}^\circ\mathrm{C}$에서 판형 모델의 용량 $Q_\mathrm{ch,max}$; $Q_\mathrm{ch}\le Q_\mathrm{ch,max}$이면 정확히 $Q_\mathrm{ch}$를 내는 $T_\mathrm{evap}$를 40회 이분법으로 구하고, 보고서 식 chiller-model로 COP와 $W_\mathrm{comp}$를 구한다.</p>
 </li>
-<li><p>Pressure budget of P1:</p>
+<li><p>P1의 압력 수지:</p>
 <p>$$
 \Delta p_\mathrm{P1}=\Delta p_\mathrm{bat}+\Delta p_\mathrm{inv}+\Delta p_\mathrm{pipe}+\Delta p_\mathrm{F2}+\Delta p_\mathrm{F1}+\Delta p_\mathrm{iso}+\max(\Delta p_\mathrm{motor\,branch},\Delta p_\mathrm{chiller\,branch})
 $$</p>
 </li>
 </ol>
-<p>(the branch with the larger drop sets the head; V1 throttles the other), with $\Delta p_\mathrm{inv}=\Delta p_\mathrm{core}+3.8\,\mathrm{kPa}\,(V/10)^2$ and the motor branch = spray $\tfrac12\rho\,[\dot V_m/(C_dA_\mathrm{spray})]^2$ ($C_d=0.6$, $A_\mathrm{spray}=42\times\pi(1.2\,\mathrm{mm})^2/4$) + radiator $5\,\mathrm{kPa}\,V_m/10$ + V3 + V1; P2 head $=\Delta p_\mathrm{F1}+\Delta p_\mathrm{bat}+\Delta p_\mathrm{pipe}+\Delta p_\mathrm{motor\,branch}+\Delta p_\mathrm{check}$. Terms: report Table 21 (<code>tab:dp</code>), §2. 5. Pumps: speed and electrical power of P1 at $(V,\Delta p_\mathrm{P1})$ and of P2 at $(V_b,\Delta p_\mathrm{P2})$ (report eq. pumpspeed, report eq. pumptorque); $W_\mathrm{aux}=W_\mathrm{comp}+W_\mathrm{P1}+W_\mathrm{P2}$. 6. Constraints (all must hold for “feasible”): those of report §5.1, plus pump outlet $\Delta p_\mathrm{P1}-\Delta p_\mathrm{F1}\le170\,\mathrm{kPa}$ (the strainer F1 is upstream of the pump, so the relief V4 sees the head minus the F1 drop).</p>
-<p><code>best</code> then applies the steady search of Table sys-search. A row is “relaxed” when it meets every constraint except the chiller capacity; such rows are reported as a shortfall, never as a design point. Outputs per case (<code>best.&lt;case&gt;_&lt;ambient&gt;</code>): all node temperatures, $Q_\mathrm{inv}$, $Q_\mathrm{mot}$, $Q_\mathrm{batt}$, $Q_\mathrm{rad}$, $Q_\mathrm{ch}$, $Q_\mathrm{ch,max}$, $T_\mathrm{evap}$, COP, pump speeds and powers, every $\Delta p$ term and the energy-balance error $(Q_\mathrm{rad}+Q_\mathrm{ch}-Q_\mathrm{tot})/Q_\mathrm{tot}$; the selected rows are report Table 20 (<code>tab:cases</code>).</p>
+<p>(강하가 큰 가지가 양정을 정하고, V1이 다른 쪽을 교축한다), $\Delta p_\mathrm{inv}=\Delta p_\mathrm{core}+3.8\,\mathrm{kPa}\,(V/10)^2$이고 모터 가지 = 분사 $\tfrac12\rho\,[\dot V_m/(C_dA_\mathrm{spray})]^2$($C_d=0.6$, $A_\mathrm{spray}=42\times\pi(1.2\,\mathrm{mm})^2/4$) + 라디에이터 $5\,\mathrm{kPa}\,V_m/10$ + V3 + V1; P2 양정 $=\Delta p_\mathrm{F1}+\Delta p_\mathrm{bat}+\Delta p_\mathrm{pipe}+\Delta p_\mathrm{motor\,branch}+\Delta p_\mathrm{check}$. 항: 보고서 표 21(<code>tab:dp</code>), §2. 5. 펌프: $(V,\Delta p_\mathrm{P1})$에서 P1의, $(V_b,\Delta p_\mathrm{P2})$에서 P2의 회전수와 전기 동력(보고서 식 pumpspeed, 보고서 식 pumptorque); $W_\mathrm{aux}=W_\mathrm{comp}+W_\mathrm{P1}+W_\mathrm{P2}$. 6. 제약(“실행 가능”이려면 모두 성립해야 함): 보고서 §5.1의 제약에 더해 펌프 출구 $\Delta p_\mathrm{P1}-\Delta p_\mathrm{F1}\le170\,\mathrm{kPa}$(스트레이너 F1은 펌프 상류이므로 릴리프 V4는 양정에서 F1 강하를 뺀 값을 본다).</p>
+<p>그다음 <code>best</code>가 표 sys-search의 정상 상태 탐색을 적용한다. 칠러 용량을 제외한 모든 제약을 만족하는 행을 “relaxed”라 하며, 이런 행은 부족분으로 보고하고 설계점으로는 결코 보고하지 않는다. 경우별 출력(<code>best.&lt;case&gt;_&lt;ambient&gt;</code>): 모든 절점 온도, $Q_\mathrm{inv}$, $Q_\mathrm{mot}$, $Q_\mathrm{batt}$, $Q_\mathrm{rad}$, $Q_\mathrm{ch}$, $Q_\mathrm{ch,max}$, $T_\mathrm{evap}$, COP, 펌프 회전수와 동력, 모든 $\Delta p$ 항, 에너지 수지 오차 $(Q_\mathrm{rad}+Q_\mathrm{ch}-Q_\mathrm{tot})/Q_\mathrm{tot}$; 선택한 행이 보고서 표 20(<code>tab:cases</code>)이다.</p>
 </div>
 </div>
 </div>
@@ -9175,8 +9172,8 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.2-How-the-loop-schematic-is-drawn:-make_td_loop_fig.py">1.2 How the loop schematic is drawn: <code>make_td_loop_fig.py</code><a class="anchor-link" href="#1.2-How-the-loop-schematic-is-drawn:-make_td_loop_fig.py">¶</a></h3><p>The block diagram of the loop (report figure <code>td_loop.png</code>) is drawn with matplotlib patches and annotated arrows from <code>best.peak_40</code> of <code>loop_model.json</code> (the 100 kW / 40 °C sizing point), so every number in it is read from the solver result. Run the cells in order; the picture is shown after the last cell.</p>
-<p><strong>Block 1: header and imports.</strong> <code>Agg</code> is the non-interactive matplotlib backend (the figure is written to a file, then shown below).</p>
+<h3 id="1.2-%EB%A3%A8%ED%94%84-%EA%B0%9C%EB%9E%B5%EB%8F%84%EB%A5%BC-%EA%B7%B8%EB%A6%AC%EB%8A%94-%EB%B0%A9%EB%B2%95:-make_td_loop_fig.py">1.2 루프 개략도를 그리는 방법: <code>make_td_loop_fig.py</code><a class="anchor-link" href="#1.2-%EB%A3%A8%ED%94%84-%EA%B0%9C%EB%9E%B5%EB%8F%84%EB%A5%BC-%EA%B7%B8%EB%A6%AC%EB%8A%94-%EB%B0%A9%EB%B2%95:-make_td_loop_fig.py">¶</a></h3><p>루프의 블록 다이어그램(보고서 그림 <code>td_loop.png</code>)은 <code>loop_model.json</code>의 <code>best.peak_40</code>(100 kW / 40 °C 설계점)에서 matplotlib 패치와 주석 화살표로 그리므로, 그 안의 모든 수치는 해석기 결과에서 읽는다. 셀을 차례로 실행한다. 그림은 마지막 셀 뒤에 나온다.</p>
+<p><strong>블록 1: 헤더와 임포트.</strong> <code>Agg</code>는 대화형이 아닌 matplotlib 백엔드다(그림을 파일에 쓴 다음 아래에 보여 준다).</p>
 </div>
 </div>
 </div>
@@ -9227,7 +9224,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 2: data and canvas.</strong> <code>b</code> is the result record of the sizing point. The drawing area is a 120 × 58 unit coordinate system (axes off), so box positions are plain numbers.</p>
+<p><strong>블록 2: 데이터와 캔버스.</strong> <code>b</code>는 설계점의 결과 기록이다. 그리는 영역은 120 × 58 단위 좌표계(축 없음)이므로 상자 위치는 그냥 숫자다.</p>
 </div>
 </div>
 </div>
@@ -9259,7 +9256,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 3: two drawing helpers.</strong> <code>box</code> draws a rounded box with a bold title and a grey sub-line; <code>arrow</code> draws an arrow from <code>p</code> to <code>q</code> with an optional label placed at its middle (white background so the label stays readable over lines).</p>
+<p><strong>블록 3: 그리기 도우미 둘.</strong> <code>box</code>는 굵은 제목과 회색 부제가 있는 둥근 상자를 그리고, <code>arrow</code>는 <code>p</code>에서 <code>q</code>로 화살표를 그리며 가운데에 선택적 라벨을 둔다(선 위에서도 읽히도록 흰 배경).</p>
 </div>
 </div>
 </div>
@@ -9295,7 +9292,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 4: components.</strong> One <code>box</code> per component, placed on the bottom row (battery, tank, P1, inverter) and the top row (boost pump, motor, radiator); the chiller sits at the right. The text of each box is an f-string on <code>b</code>: heat $Q$ in kW, flow in L/min, $T_j$, $T_\mathrm{evap}$, Δp, so the schematic cannot disagree with the table. The boost pump has a blue outline, the merge node <code>M</code> is a dot.</p>
+<p><strong>블록 4: 구성품.</strong> 구성품마다 <code>box</code> 하나를 아래 줄(배터리, 탱크, P1, 인버터)과 위 줄(승압 펌프, 모터, 라디에이터)에 놓고, 칠러는 오른쪽에 둔다. 각 상자의 글은 <code>b</code>에 대한 f-string이다: 열 $Q$(kW), 유량(L/min), $T_j$, $T_\mathrm{evap}$, Δp이므로 개략도가 표와 어긋날 수 없다. 승압 펌프는 파란 테두리이고, 합류 절점 <code>M</code>은 점이다.</p>
 </div>
 </div>
 </div>
@@ -9343,7 +9340,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 5: pipes and valve.</strong> Arrows follow the flow: battery → tank → P1 → inverter → (V1 split) chiller branch (right) and motor branch (up). The bow-tie polygon is the V1 split valve with its label (split $x$ and the motor-branch flow $x\dot V$); the blue arrow is the suction header feeding P2; labels carry the node temperatures. The battery return line follows in the next block.</p>
+<p><strong>블록 5: 배관과 밸브.</strong> 화살표는 흐름을 따른다: 배터리 → 탱크 → P1 → 인버터 → (V1 분배) 칠러 가지(오른쪽)와 모터 가지(위). 나비넥타이 모양 다각형이 V1 분배 밸브이며 라벨(분배율 $x$와 모터 가지 유량 $x\dot V$)이 붙는다. 파란 화살표는 P2에 공급하는 흡입 헤더이고, 라벨은 절점 온도를 담는다. 배터리 귀환 배관은 다음 블록에 나온다.</p>
 </div>
 </div>
 </div>
@@ -9382,7 +9379,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 6: battery return with line jumps.</strong> The return from the merge node to the battery crosses two other pipes. The code computes, for each crossing, the parameter along the straight line $P_0\to P_1$ where it meets the other segment (solving the 2×2 line-intersection system), and inserts a small semicircular hop (radius 1 unit) there, as on an engineering drawing.</p>
+<p><strong>블록 6: 배관 건너뜀이 있는 배터리 귀환.</strong> 합류 절점에서 배터리로 돌아가는 배관은 다른 배관 둘과 교차한다. 코드는 교차마다 직선 $P_0\to P_1$ 위에서 다른 선분과 만나는 매개변수를(2×2 직선 교차 연립방정식을 풀어) 계산하고, 공학 도면처럼 그 자리에 작은 반원 건너뜀(반지름 1 단위)을 넣는다.</p>
 </div>
 </div>
 </div>
@@ -9436,7 +9433,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 7: title, subtitle and save.</strong> The subtitle prints compressor power, COP and pump powers from <code>b</code>; the figure is written at 200 dpi to <code>report/phase2/total_design/td_loop.png</code>.</p>
+<p><strong>블록 7: 제목, 부제, 저장.</strong> 부제는 <code>b</code>에서 압축기 동력, COP, 펌프 동력을 인쇄한다. 그림은 200 dpi로 <code>report/phase2/total_design/td_loop.png</code>에 쓴다.</p>
 </div>
 </div>
 </div>
@@ -9521,8 +9518,8 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.3-How-the-P&amp;ID-is-made:-make_td_pid_fig.py">1.3 How the P&amp;ID is made: <code>make_td_pid_fig.py</code><a class="anchor-link" href="#1.3-How-the-P&amp;ID-is-made:-make_td_pid_fig.py">¶</a></h3><p>The full P&amp;ID (figure 27) is a <strong>TikZ</strong> drawing: the script builds a LaTeX source in which every number is a placeholder <code>&lt;&lt;key&gt;&gt;</code>, fills the placeholders from <code>loop_model.json</code> and <code>component_models.json</code>, compiles it with <code>xelatex</code> and converts the PDF to PNG with <code>pdftoppm</code>. Changing the design and re-running the solver therefore redraws the diagram with the new values. Needs <code>xelatex</code> and <code>pdftoppm</code> (installed in the devcontainer).</p>
-<p><strong>Block 1: header and imports.</strong></p>
+<h3 id="1.3-P&amp;ID%EB%A5%BC-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%B0%A9%EB%B2%95:-make_td_pid_fig.py">1.3 P&amp;ID를 만드는 방법: <code>make_td_pid_fig.py</code><a class="anchor-link" href="#1.3-P&amp;ID%EB%A5%BC-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%B0%A9%EB%B2%95:-make_td_pid_fig.py">¶</a></h3><p>전체 P&amp;ID(그림 27)는 <strong>TikZ</strong> 그림이다. 스크립트는 모든 수치를 자리표시자 <code>&lt;&lt;key&gt;&gt;</code>로 둔 LaTeX 소스를 만들고, 자리표시자를 <code>loop_model.json</code>과 <code>component_models.json</code>에서 채운 다음 <code>xelatex</code>로 컴파일하고 <code>pdftoppm</code>으로 PDF를 PNG로 바꾼다. 그러므로 설계를 바꾸고 해석기를 다시 실행하면 새 값으로 다이어그램이 다시 그려진다. <code>xelatex</code>와 <code>pdftoppm</code>이 필요하다(devcontainer에 설치되어 있다).</p>
+<p><strong>블록 1: 헤더와 임포트.</strong></p>
 </div>
 </div>
 </div>
@@ -9577,7 +9574,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 2: data and formatters.</strong> <code>b</code> is the sizing point (<code>peak_40</code>), <code>d</code> its Δp terms, <code>ok</code> the constraint flags. Small formatters turn numbers into strings (<code>k</code>: W→kW with two decimals, <code>t</code>: temperature, <code>p</code>: Pa→kPa, <code>chk</code>: ✓ or ×), <code>dp_relief</code> is the P1 outlet pressure the relief valve sees (head minus strainer), and <code>fv</code> prints flows as 8, 10 or 7.5 without trailing zeros.</p>
+<p><strong>블록 2: 데이터와 서식 함수.</strong> <code>b</code>는 설계점(<code>peak_40</code>), <code>d</code>는 그 Δp 항, <code>ok</code>는 제약 플래그다. 작은 서식 함수들이 수를 문자열로 바꾼다(<code>k</code>: W→kW 소수 둘째 자리, <code>t</code>: 온도, <code>p</code>: Pa→kPa, <code>chk</code>: ✓ 또는 ×). <code>dp_relief</code>는 릴리프 밸브가 보는 P1 출구 압력(양정에서 스트레이너를 뺀 값), <code>fv</code>는 유량을 8, 10, 7.5처럼 뒤쪽 0 없이 출력한다.</p>
 </div>
 </div>
 </div>
@@ -9614,7 +9611,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 3: the placeholder values.</strong> One dictionary entry per <code>&lt;&lt;key&gt;&gt;</code>: heats (<code>Q*</code>), temperatures (<code>T*</code>), flows (<code>V*</code>), Δp terms (<code>dp*</code>), pump speeds and powers, COP, the closure error of the heat balance, the radiator $UA$ from <code>CM.radiator_ua(V_m)</code> and the ✓/× of the constraint checks.</p>
+<p><strong>블록 3: 자리표시자 값.</strong> <code>&lt;&lt;key&gt;&gt;</code>마다 딕셔너리 항목 하나: 열(<code>Q*</code>), 온도(<code>T*</code>), 유량(<code>V*</code>), Δp 항(<code>dp*</code>), 펌프 회전수와 동력, COP, 열수지 닫힘 오차, <code>CM.radiator_ua(V_m)</code>에서 구한 라디에이터 $UA$, 제약 검사의 ✓/×.</p>
 </div>
 </div>
 </div>
@@ -9657,7 +9654,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 4: the all-case table.</strong> One LaTeX table row per case and ambient temperature (55/100/150 kW × 25/40 °C), read from <code>best.&lt;case&gt;</code>; a case whose chiller cannot close is marked "short" in red.</p>
+<p><strong>블록 4: 전체 경우 표.</strong> 경우와 외기 온도(55/100/150 kW × 25/40 °C)마다 LaTeX 표 한 행을 <code>best.&lt;case&gt;</code>에서 읽는다. 칠러가 닫히지 못하는 경우는 빨간색 "short"로 표시한다.</p>
 </div>
 </div>
 </div>
@@ -9698,7 +9695,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 5: the TikZ source.</strong> One long raw string; it cannot be cut without changing the code. Its parts, top to bottom: the colour and style definitions (<code>box</code>, <code>pipe</code>, <code>bpipe</code> for the blue boost line, <code>rpipe</code> for the purple refrigerant loop, <code>sig</code> for the dashed teal control signals); the header; the <em>main row</em> at $y=0$ (battery, tank, F1, P1, ISO valve, F2, inverter, V1); the <em>motor branch</em> above it (P2, check valve CV, junction, motor, V3, radiator and fan); the <em>chiller branch</em> below; the refrigerant loop at the bottom (cabin evaporator, compressor, condenser, EXV); the piping (<code>\draw</code> commands with temperature labels on the lines); relief valve V4; the instrumentation (T1, T2, PT, ΔP, L); the Thermal Control Unit with its dashed actuator signals; the notes with heat balance, Δp sum and checks; and the all-case table.</p>
+<p><strong>블록 5: TikZ 소스.</strong> 긴 raw 문자열 하나로, 코드를 바꾸지 않고는 자를 수 없다. 위에서 아래로 그 부분들: 색과 스타일 정의(<code>box</code>, <code>pipe</code>, 파란 승압 배관의 <code>bpipe</code>, 보라색 냉매 루프의 <code>rpipe</code>, 청록색 점선 제어 신호의 <code>sig</code>); 머리글; $y=0$의 <em>주 줄</em>(배터리, 탱크, F1, P1, ISO 밸브, F2, 인버터, V1); 그 위의 <em>모터 가지</em>(P2, 체크 밸브 CV, 합류점, 모터, V3, 라디에이터와 팬); 아래의 <em>칠러 가지</em>; 맨 아래의 냉매 루프(실내 증발기, 압축기, 응축기, EXV); 배관(선 위에 온도 라벨이 붙은 <code>\draw</code> 명령); 릴리프 밸브 V4; 계측(T1, T2, PT, ΔP, L); 점선 구동 신호가 달린 열 제어 장치; 열수지, Δp 합, 검사를 담은 주석; 그리고 전체 경우 표.</p>
 </div>
 </div>
 </div>
@@ -9901,7 +9898,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 6: fill the placeholders.</strong> Every <code>&lt;&lt;key&gt;&gt;</code> is replaced by its value; the <code>assert</code> stops the script if a placeholder is left over (typo or missing key).</p>
+<p><strong>블록 6: 자리표시자 채우기.</strong> <code>&lt;&lt;key&gt;&gt;</code>를 모두 값으로 바꾼다. 자리표시자가 남으면(오타나 빠진 키) <code>assert</code>가 스크립트를 멈춘다.</p>
 </div>
 </div>
 </div>
@@ -9960,7 +9957,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 7: compile and convert.</strong> The source is written to a temporary folder, compiled with <code>xelatex</code> (<code>-halt-on-error</code>), rendered to PNG at 220 dpi (<code>pdftoppm -singlefile</code>) and copied, with the PDF, to <code>figs/phase2/total_design/fig27_td_loop_pid.png</code>.</p>
+<p><strong>블록 7: 컴파일과 변환.</strong> 소스를 임시 폴더에 쓰고 <code>xelatex</code>(<code>-halt-on-error</code>)로 컴파일하고, 220 dpi로 PNG를 렌더링하고(<code>pdftoppm -singlefile</code>), PDF와 함께 <code>figs/phase2/total_design/fig27_td_loop_pid.png</code>로 복사한다.</p>
 </div>
 </div>
 </div>
@@ -10051,11 +10048,11 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2-Small-part-pressure-drops-and-fluid-inventory">2 Small-part pressure drops and fluid inventory<a class="anchor-link" href="#2-Small-part-pressure-drops-and-fluid-inventory">¶</a></h2><p><strong>Files</strong></p>
+<h2 id="2-%EC%86%8C%ED%98%95-%EB%B6%80%ED%92%88%EC%9D%98-%EC%95%95%EB%A0%A5-%EA%B0%95%ED%95%98%EC%99%80-%EC%9C%A0%EC%B2%B4-%EB%B3%B4%EC%9C%A0%EB%9F%89">2 소형 부품의 압력 강하와 유체 보유량<a class="anchor-link" href="#2-%EC%86%8C%ED%98%95-%EB%B6%80%ED%92%88%EC%9D%98-%EC%95%95%EB%A0%A5-%EA%B0%95%ED%95%98%EC%99%80-%EC%9C%A0%EC%B2%B4-%EB%B3%B4%EC%9C%A0%EB%9F%89">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>Scripts: <a href="../../calc/phase1/small_parts/small_parts.py">calc/phase1/small_parts/small_parts.py</a> (datasheet-based Δp and masses of F1, F2, valves; imported by the loop models); <a href="../../calc/phase2/total_design/separate_model.py">calc/phase2/total_design/separate_model.py</a> (inventory and parts count)</li>
-<li>Inputs: <code>refs/datasheets</code> (HYDAC LF 30, Rheinmetall valves, Circle Seal check valves, AMOT model E; used by <code>small_parts.py</code> as stored constants), <a href="../../calc/fluids.py">calc/fluids.py</a></li>
-<li>Results: <a href="../../results/phase2/total_design/separate_model.json">results/phase2/total_design/separate_model.json</a> (<code>parts</code>: counts, tanks, hose length, fluid volume, masses), <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a> (<code>best.&lt;case&gt;.dp</code>)</li>
+<li>스크립트: <a href="../../calc/phase1/small_parts/small_parts.py">calc/phase1/small_parts/small_parts.py</a> (F1, F2, 밸브의 데이터시트 기반 Δp와 질량; 루프 모델이 임포트함); <a href="../../calc/phase2/total_design/separate_model.py">calc/phase2/total_design/separate_model.py</a> (보유량과 부품 수)</li>
+<li>입력: <code>refs/datasheets</code> (HYDAC LF 30, Rheinmetall 밸브, Circle Seal 체크 밸브, AMOT model E; <code>small_parts.py</code>가 저장된 상수로 사용), <a href="../../calc/fluids.py">calc/fluids.py</a></li>
+<li>결과: <a href="../../results/phase2/total_design/separate_model.json">results/phase2/total_design/separate_model.json</a> (<code>parts</code>: 개수, 탱크, 호스 길이, 유체 부피, 질량), <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a> (<code>best.&lt;case&gt;.dp</code>)</li>
 </ul>
 </div>
 </div>
@@ -10100,16 +10097,16 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em>Scripts:</em> <code>calc/phase1/small_parts/small_parts.py</code>; <code>calc/phase2/total_design/separate_model.py</code>.</p>
-<p><strong>Small-part $\Delta p$ models.</strong> With specific gravity $\mathrm{SG}=\rho/999\,\mathrm{kg/m^{3}}$ and kinematic viscosity $\nu$ in cSt:</p>
+<p><em>스크립트:</em> <code>calc/phase1/small_parts/small_parts.py</code>; <code>calc/phase2/total_design/separate_model.py</code>.</p>
+<p><strong>소형 부품 $\Delta p$ 모델.</strong> 비중 $\mathrm{SG}=\rho/999\,\mathrm{kg/m^{3}}$와 동점도 $\nu$(cSt)로:</p>
 <ul>
-<li><strong>Filter F2 (HYDAC LF 30, <code>0030 D 010 BN</code> [hydac_lf]):</strong> total drop $\Delta p_\mathrm{F2}=\Delta p_\mathrm{el}+\Delta p_\mathrm{hs}$ with $Q_\mathrm{gpm}=V/3.78541\,\mathrm{}$ and ASTM D2161 conversion $\mathrm{SUS}=4.6324\nu+(1+0.03264\nu)/[(3930.2+262.7\nu+23.97\nu^2+1.646\nu^3)\times 10^{-5}]$:</li>
+<li><strong>필터 F2(HYDAC LF 30, <code>0030 D 010 BN</code> [hydac_lf]):</strong> 전체 강하 $\Delta p_\mathrm{F2}=\Delta p_\mathrm{el}+\Delta p_\mathrm{hs}$, $Q_\mathrm{gpm}=V/3.78541\,\mathrm{}$이고 ASTM D2161 환산 $\mathrm{SUS}=4.6324\nu+(1+0.03264\nu)/[(3930.2+262.7\nu+23.97\nu^2+1.646\nu^3)\times 10^{-5}]$:</li>
 </ul>
 <p>$$
 \Delta p_\mathrm{el}=0.595\,Q_\mathrm{gpm}\frac{\mathrm{SUS}}{141}\frac{\mathrm{SG}}{0.86}~\mathrm{psi},\qquad
 \Delta p_\mathrm{hs}=0.278\,Q_\mathrm{gpm}^{1.59}\frac{\mathrm{SG}}{0.86}~\mathrm{psi}.
 $$</p>
-<p>Here $\Delta p_\mathrm{el}$ is the element (filter medium) drop and $\Delta p_\mathrm{hs}$ the housing drop; SUS is the kinematic viscosity in Saybolt Universal Seconds, the unit of the HYDAC sizing formula. The datasheet (p. E15, “Sizing information”) gives the element gradient $0.595$ psi/gpm for <code>0030 D 010 BN</code> at its reference oil (141 SUS, SG 0.86), hence the ratios; the housing curve is read from the plot (about 1.6, 4.5 and 9.2 psi at 3, 6 and 9 gpm) and fitted as $0.278\,Q_\mathrm{gpm}^{1.59}$, with no viscosity term, as in the datasheet formula. - <strong>Valves [rheinmetall_pcv, rheinmetall_valves]:</strong> $\Delta p\,[\mathrm{bar}]=[\dot V\,[\mathrm{m^3/h}]/(K_v F_v)]^2\,\mathrm{SG}$ with $K_{v,\mathrm{V1}}=6.09$, $K_{v,\mathrm{V3}}=3.35$, P2 check valve $K_v=5.71$ (3.45 kPa cracking) and P1 isolation valve (ISO) $K_v=5.67~\mathrm{m^3/h}$, using viscosity factor $F_v(\nu)=\max(0.5,\,1-0.16\log_{10}\max(\nu,1))$ (applied to V1, V3, and added valves). Each $K_v$ is backed out of one water point of its source: V1 (Rheinmetall proportional coolant valve) $&lt;350\,\mathrm{mbar}$ at 60 L/min, $K_v=3.6/\sqrt{0.35}$; V3 (Rheinmetall High Flow CSV) $&lt;200\,\mathrm{mbar}$ at 25 L/min, $K_v=1.5/\sqrt{0.2}$; P1 isolation valve (Rheinmetall 2-way inline CSV 776.65.8, normally open, <code>refs/datasheets/Rheinmetall_F0054b_2WayInlineCSV.pdf</code>) 70 mbar at 25 L/min, $K_v=1.5/\sqrt{0.07}$, mass 0.5 kg assumed; P2 check valve (Circle Seal 200-series <code>-4PP</code>, aluminium, <code>refs/datasheets/CircleSeal_CheckValves_Catalog.pdf</code> pp. 6–7) $C_v=6.6$, $K_v=6.6/1.156$, 0.145 kg, cracking 0.5 psig; its drop is $\Delta p_\mathrm{crack}+\Delta p_{K_v}$ while P2 runs and zero when P2 is off. $F_v$ is the viscosity correction of the AMOT model E valve datasheet (<code>refs/datasheets/AMOT_ModelE_ThermostaticValve_0820rev16.pdf</code>; log-linear, 1.0 at 1 cSt, 0.68 at 100 cSt). AMOT was the earlier V3 candidate (rejected, D70); its curve is kept because the selected valves are rated in water only, and it is the only valve viscosity correction among the project datasheets. Applying it to the Rheinmetall and Circle Seal valves is an assumption. - <strong>Radiator oil side:</strong> $\Delta p_\mathrm{rad}=5\,\mathrm{kPa}\cdot V_m/10\,\mathrm{L/min}$, a fixed law (D53) with no temperature dependence in the code. It comes from the OK-ELD 4.5 catalogue chart [hydac] (<code>calc/phase1/cooling/radiator_catalogue.py</code>): 9–14 kPa at 10 L/min for oil of 30 mm²/s, times the catalogue viscosity factor 0.35 at 10 mm²/s (the lowest tabulated viscosity), gives 3–5 kPa; we take the upper end, 5 kPa, and scale it linearly with flow (laminar). AC-110 at 60–70 °C is 4–5 mm²/s, below 10 mm²/s, so using the 10 mm²/s factor over-predicts the drop; in the cold start the radiator is bypassed by V3 and does not enter. - <strong>Suction strainer F1:</strong> no part is selected; 5 kPa at 10 L/min and -20 °C is a specification (budget) the strainer must be chosen to meet, not a datasheet value. The model uses it with assumed laminar scaling $\Delta p_\mathrm{F1}=5\,\mathrm{kPa}\cdot (V/10)\cdot [\nu(T)/\nu(-20\,{}^\circ\mathrm{C})]$ (with $V$ in L/min).</p>
+<p>여기서 $\Delta p_\mathrm{el}$은 엘리먼트(필터 매질) 강하, $\Delta p_\mathrm{hs}$는 하우징 강하이며, SUS는 HYDAC 선정 공식이 쓰는 단위인 Saybolt Universal Seconds로 나타낸 동점도다. 데이터시트(E15쪽, “Sizing information”)는 <code>0030 D 010 BN</code>의 엘리먼트 기울기 $0.595$ psi/gpm을 기준 오일(141 SUS, SG 0.86)에서 주며, 그래서 위의 비가 들어간다. 하우징 곡선은 그래프에서 읽어(3, 6, 9 gpm에서 약 1.6, 4.5, 9.2 psi) $0.278\,Q_\mathrm{gpm}^{1.59}$로 맞추었고, 데이터시트 공식과 같이 점도 항은 없다. - <strong>밸브 [rheinmetall_pcv, rheinmetall_valves]:</strong> $\Delta p\,[\mathrm{bar}]=[\dot V\,[\mathrm{m^3/h}]/(K_v F_v)]^2\,\mathrm{SG}$이며 $K_{v,\mathrm{V1}}=6.09$, $K_{v,\mathrm{V3}}=3.35$, P2 체크 밸브 $K_v=5.71$(개방압 3.45 kPa), P1 차단 밸브(ISO) $K_v=5.67~\mathrm{m^3/h}$이고, 점도 계수 $F_v(\nu)=\max(0.5,\,1-0.16\log_{10}\max(\nu,1))$를 쓴다(V1, V3, 추가한 밸브에 적용). 각 $K_v$는 출처의 물 데이터 한 점에서 역산했다: V1(Rheinmetall 비례 냉각수 밸브) 60 L/min에서 $&lt;350\,\mathrm{mbar}$, $K_v=3.6/\sqrt{0.35}$; V3(Rheinmetall High Flow CSV) 25 L/min에서 $&lt;200\,\mathrm{mbar}$, $K_v=1.5/\sqrt{0.2}$; P1 차단 밸브(Rheinmetall 2-way inline CSV 776.65.8, 상시 열림, <code>refs/datasheets/Rheinmetall_F0054b_2WayInlineCSV.pdf</code>) 25 L/min에서 70 mbar, $K_v=1.5/\sqrt{0.07}$, 질량 0.5 kg 가정; P2 체크 밸브(Circle Seal 200 시리즈 <code>-4PP</code>, 알루미늄, <code>refs/datasheets/CircleSeal_CheckValves_Catalog.pdf</code> 6–7쪽) $C_v=6.6$, $K_v=6.6/1.156$, 0.145 kg, 개방압 0.5 psig; 그 강하는 P2가 돌 때 $\Delta p_\mathrm{crack}+\Delta p_{K_v}$이고 P2가 꺼져 있으면 0이다. $F_v$는 AMOT model E 밸브 데이터시트(<code>refs/datasheets/AMOT_ModelE_ThermostaticValve_0820rev16.pdf</code>)의 점도 보정이다(로그 선형, 1 cSt에서 1.0, 100 cSt에서 0.68). AMOT는 예전 V3 후보였고(기각, D70), 선정한 밸브는 물 기준으로만 정격이 주어져 있고 프로젝트 데이터시트 중 밸브 점도 보정이 있는 것은 이것뿐이라서 그 곡선을 남겨 두었다. 이를 Rheinmetall과 Circle Seal 밸브에 적용하는 것은 가정이다. - <strong>라디에이터 오일 쪽:</strong> $\Delta p_\mathrm{rad}=5\,\mathrm{kPa}\cdot V_m/10\,\mathrm{L/min}$으로, 코드에서 온도 의존성이 없는 고정 법칙이다(D53). OK-ELD 4.5 카탈로그 차트<a href="%60calc/phase1/cooling/radiator_catalogue.py%60">hydac</a>에서 온 것으로, 30 mm²/s 오일에서 10 L/min에 9–14 kPa이고 여기에 10 mm²/s(표에 있는 가장 낮은 점도)의 카탈로그 점도 계수 0.35를 곱하면 3–5 kPa가 된다. 상한 5 kPa를 택하고 유량에 선형(층류)으로 비례시킨다. 60–70 °C의 AC-110은 4–5 mm²/s로 10 mm²/s보다 낮으므로 10 mm²/s 계수를 쓰면 강하를 과대 예측한다. 냉간 시동에서는 라디에이터를 V3가 우회하므로 포함되지 않는다. - <strong>흡입 스트레이너 F1:</strong> 선정한 부품이 없다. 10 L/min, -20 °C에서 5 kPa는 스트레이너가 만족하도록 골라야 하는 사양(예산)이지 데이터시트 값이 아니다. 모델은 이를 가정한 층류 비례 $\Delta p_\mathrm{F1}=5\,\mathrm{kPa}\cdot (V/10)\cdot [\nu(T)/\nu(-20\,{}^\circ\mathrm{C})]$($V$는 L/min)로 쓴다.</p>
 </div>
 </div>
 </div>
@@ -10155,7 +10152,7 @@ radiator oil side at V_m = 8 L/min: 4.0 kPa (law 5 kPa x V_m/10)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Fluid inventory.</strong> Table inventory details the component-by-component AC-110 volumes. In the pre-redesign <code>separate_model.py</code> (8.06 L headers), the integrated loop held 38.5 L active (39.5 L with the 1.0 L tank reserve, or 42.4 L including the 2.9 L fast-charge stubs and inlet filter), versus 41.5 L for the separate-loop baseline. Adding the 8.75 L of the $10\times10\,\mathrm{mm}$ battery gap chambers (report Table 12 (<code>tab:bat-manifold</code>), report Appendix E.6) raises the battery headers-plus-chambers volume to 16.81 L, the integrated active circuit to 47.27 L (48.27 L with reserve, 51.17 L with stubs and filter), and the separate baseline to 50.28 L. The D114 return collectors (8.75 L) and second row return headers (1.80 L; report Appendix E.6.4) raise the battery manifold to 27.36 L, the integrated active circuit to 57.82 L (58.82 L with reserve, 61.72 L with stubs and filter) and the separate baseline to 60.83 L. <code>separate_model.py</code> now reads the 27.36 L battery manifold (headers 8.06 L + chambers 8.75 L from <code>batt_inlet_search.json</code> and collectors/second headers 10.55 L from <code>batt_return_collector.json</code>), so its stored result (integrated 58.82 L, separate 60.82 L with reserves) equals these figures. The other Phase 2 scripts (<code>loop_model.py</code>, <code>p150_duration_model.py</code>, <code>coldstart_model.py</code>, <code>reliability_model.py</code>, <code>model_conservatism.py</code>) still use the pre-redesign 8.06 L / 39.52 L header volume and single-slot $f_\mathrm{p5}$ table; steady loop thermal closure is unaffected because header and chamber volume alters only oil inventory, mass, warm-up thermal mass and the 18 L/min $f_\mathrm{p5}$ used for the pessimistic core check (report §3.5.4). Each tank is sized as $V_\mathrm{tank}=0.094\,(V_\mathrm{circuit}+V_\mathrm{FC})+1.0\,\mathrm{L}$: a 9.4 % thermal-expansion allowance on the inventory it serves plus a 1.0 L reserve (rule of <code>calc/phase1/total_design_deprecated/separate_baseline.py</code>), where $V_\mathrm{FC}=2.9\,\mathrm{L}$ is added to the circuits that carry the fast-charge stubs. With the chambers and D114 collectors this gives $0.094\times(57.82+2.9)+1.0=6.7\,\mathrm{L}$ (integrated, requiring a 7 L nominal tank, which leaves almost no headspace: 6.92–7.01 L under the exact density law, so 7.5–8 L for hardware; 5.7 L / 6 L after D113, 4.9 L / 5 L pre-redesign), 1.7 L (separate drive loop) and 6.1 L (separate battery loop; 5.1 after D113, 4.3 L pre-redesign). Tank mass is $0.3+0.15\,V_\mathrm{tank}$ kg (assumed).</p>
+<p><strong>유체 보유량.</strong> 표 inventory는 구성품별 AC-110 부피를 자세히 보여 준다. 재설계 전의 <code>separate_model.py</code>(헤더 8.06 L)에서 통합 루프는 활성 38.5 L(탱크 여유 1.0 L를 포함하면 39.5 L, 급속 충전 지관 2.9 L와 입구 필터를 포함하면 42.4 L)였고, 분리 루프 기준안은 41.5 L였다. 10×10 mm 배터리 간극 챔버 8.75 L(보고서 표 12(<code>tab:bat-manifold</code>), 보고서 부록 E.6)를 더하면 배터리 헤더와 챔버 부피는 16.81 L, 통합 활성 회로는 47.27 L(여유 포함 48.27 L, 지관과 필터 포함 51.17 L), 분리 기준안은 50.28 L가 된다. D114의 귀환 수집기(8.75 L)와 둘째 열 귀환 헤더(1.80 L; 보고서 부록 E.6.4)를 더하면 배터리 매니폴드는 27.36 L, 통합 활성 회로는 57.82 L(여유 포함 58.82 L, 지관과 필터 포함 61.72 L), 분리 기준안은 60.83 L가 된다. <code>separate_model.py</code>는 이제 배터리 매니폴드 27.36 L(<code>batt_inlet_search.json</code>의 헤더 8.06 L + 챔버 8.75 L, <code>batt_return_collector.json</code>의 수집기와 둘째 헤더 10.55 L)을 읽으므로 저장된 결과(여유 포함 통합 58.82 L, 분리 60.82 L)가 이 수치와 같다. 나머지 Phase 2 스크립트(<code>loop_model.py</code>, <code>p150_duration_model.py</code>, <code>coldstart_model.py</code>, <code>reliability_model.py</code>, <code>model_conservatism.py</code>)는 아직 재설계 전의 8.06 L / 39.52 L 헤더 부피와 단일 슬롯 $f_\mathrm{p5}$ 표를 쓴다. 헤더와 챔버 부피는 오일 보유량, 질량, 워밍업 열질량, 비관적 코어 검사에 쓰는 18 L/min $f_\mathrm{p5}$만 바꾸므로 정상 상태 루프의 열적 닫힘에는 영향이 없다(보고서 §3.5.4). 탱크마다 $V_\mathrm{tank}=0.094\,(V_\mathrm{circuit}+V_\mathrm{FC})+1.0\,\mathrm{L}$로 크기를 정한다: 담당하는 보유량의 9.4 % 열팽창 여유와 1.0 L 예비(<code>calc/phase1/total_design_deprecated/separate_baseline.py</code>의 규칙)이며, $V_\mathrm{FC}=2.9\,\mathrm{L}$는 급속 충전 지관이 있는 회로에 더한다. 챔버와 D114 수집기를 넣으면 $0.094\times(57.82+2.9)+1.0=6.7\,\mathrm{L}$(통합, 공칭 7 L 탱크가 필요하며 헤드스페이스가 거의 남지 않는다: 정확한 밀도 법칙에서 6.92–7.01 L이므로 하드웨어는 7.5–8 L; D113 후 5.7 L / 6 L, 재설계 전 4.9 L / 5 L), 1.7 L(분리 구동 루프), 6.1 L(분리 배터리 루프; D113 후 5.1, 재설계 전 4.3 L)가 된다. 탱크 질량은 $0.3+0.15\,V_\mathrm{tank}$ kg(가정)이다.</p>
 </div>
 </div>
 </div>
@@ -10200,65 +10197,65 @@ tank of the integrated loop: 0.094 x (57.82 + 2.9) + 1.0 = 6.71 L (text 6.7 L)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Table inventory.</strong> Component-by-component AC-110 inventory [L] (<code>separate_model.py</code> plus 8.75 L redesigned battery gap chambers from <code>batt_inlet_search.json</code> and 10.55 L D114 return collectors and headers from <code>batt_return_collector.json</code>).</p>
+<p><strong>표 inventory.</strong> 구성품별 AC-110 보유량 [L] (<code>separate_model.py</code>에 <code>batt_inlet_search.json</code>의 재설계한 배터리 간극 챔버 8.75 L와 <code>batt_return_collector.json</code>의 D114 귀환 수집기와 헤더 10.55 L를 더함).</p>
 <table>
 <thead>
 <tr>
-<th>Component / sub-volume</th>
-<th>Integrated</th>
-<th>Separate (drive + battery)</th>
+<th>구성품 / 하위 부피</th>
+<th>통합</th>
+<th>분리(구동 + 배터리)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Battery gaps ($204\times 0.429\times 0.126\times2\,\mathrm{mm}$)</td>
+<td>배터리 간극($204\times 0.429\times 0.126\times2\,\mathrm{mm}$)</td>
 <td>22.05</td>
 <td>0 + 22.05</td>
 </tr>
 <tr>
-<td>Battery headers, chambers, D114 collectors ($8.06+8.75+10.55$)</td>
+<td>배터리 헤더, 챔버, D114 수집기($8.06+8.75+10.55$)</td>
 <td>27.36</td>
 <td>0 + 27.36</td>
 </tr>
 <tr>
-<td>Radiator (OK-ELD 4.5, catalogue “fluid in cooling element” [hydac])</td>
+<td>라디에이터(OK-ELD 4.5, 카탈로그 “fluid in cooling element” [hydac])</td>
 <td>5.20</td>
 <td>5.20 + 0</td>
 </tr>
 <tr>
-<td>Hose (16 mm ID: 7 m integrated vs $6+6\,\mathrm{m}$ separate)</td>
+<td>호스(내경 16 mm: 통합 7 m 대 분리 $6+6\,\mathrm{m}$)</td>
 <td>1.41</td>
 <td>1.21 + 1.21</td>
 </tr>
 <tr>
-<td>Motor housing (assumed)</td>
+<td>모터 하우징(가정)</td>
 <td>1.00</td>
 <td>1.00 + 0</td>
 </tr>
 <tr>
-<td>Chiller (12 kW class, assumed)</td>
+<td>칠러(12 kW급, 가정)</td>
 <td>0.50</td>
 <td>0 + 0.50</td>
 </tr>
 <tr>
-<td>Inverter + filter F2 (assumed)</td>
+<td>인버터 + 필터 F2(가정)</td>
 <td>0.30</td>
 <td>0.30 + 0</td>
 </tr>
 <tr>
-<td>Tank reserve (1.0 L per tank)</td>
+<td>탱크 예비(탱크당 1.0 L)</td>
 <td>1.00</td>
 <td>1.00 + 1.00</td>
 </tr>
 <tr>
-<td><strong>Drive-loop / baseline total</strong> (39.52 / 41.53 L pre-redesign)</td>
+<td><strong>구동 루프 / 기준안 합계</strong>(재설계 전 39.52 / 41.53 L)</td>
 <td><strong>58.82</strong></td>
 <td><strong>60.83</strong> (8.71 + 52.12)</td>
 </tr>
 <tr>
-<td>Fast-charge stubs (2.4 L) + inlet filter (0.5 L)</td>
+<td>급속 충전 지관(2.4 L) + 입구 필터(0.5 L)</td>
 <td>$+2.90$</td>
-<td>$+2.90$ (battery loop)</td>
+<td>$+2.90$ (배터리 루프)</td>
 </tr>
 </tbody>
 </table>
@@ -10272,12 +10269,12 @@ tank of the integrated loop: 0.094 x (57.82 + 2.9) + 1.0 = 6.71 L (text 6.7 L)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3-Separate-loop-baseline">3 Separate-loop baseline<a class="anchor-link" href="#3-Separate-loop-baseline">¶</a></h2><p><strong>Files</strong></p>
+<h2 id="3-%EB%B6%84%EB%A6%AC-%EB%A3%A8%ED%94%84-%EA%B8%B0%EC%A4%80%EC%95%88">3 분리 루프 기준안<a class="anchor-link" href="#3-%EB%B6%84%EB%A6%AC-%EB%A3%A8%ED%94%84-%EA%B8%B0%EC%A4%80%EC%95%88">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>Script: <a href="../../calc/phase2/total_design/separate_model.py">calc/phase2/total_design/separate_model.py</a> (separate drive loop + battery loop for the same six cases; <code>separate_baseline.py</code> in <code>calc/phase1/total_design_deprecated/</code> is the earlier record)</li>
-<li>Inputs: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a></li>
-<li>Result: <a href="../../results/phase2/total_design/separate_model.json">results/phase2/total_design/separate_model.json</a> (<code>points.&lt;case&gt;</code>: integrated vs separate auxiliary power, T_j; <code>parts</code>: counts, mass, hose, fluid)</li>
-<li>Figure: <a href="../../tools/phase2/total_design/make_separate_pid_fig.py">tools/phase2/total_design/make_separate_pid_fig.py</a> → <a href="../../report/phase2/total_design/td_separate.png">report/phase2/total_design/td_separate.png</a></li>
+<li>스크립트: <a href="../../calc/phase2/total_design/separate_model.py">calc/phase2/total_design/separate_model.py</a> (같은 여섯 경우에 대한 분리 구동 루프 + 배터리 루프; <code>calc/phase1/total_design_deprecated/</code>의 <code>separate_baseline.py</code>는 이전 기록)</li>
+<li>입력: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a></li>
+<li>결과: <a href="../../results/phase2/total_design/separate_model.json">results/phase2/total_design/separate_model.json</a> (<code>points.&lt;case&gt;</code>: 통합 대 분리의 보조 동력, T_j; <code>parts</code>: 개수, 질량, 호스, 유체)</li>
+<li>그림: <a href="../../tools/phase2/total_design/make_separate_pid_fig.py">tools/phase2/total_design/make_separate_pid_fig.py</a> → <a href="../../report/phase2/total_design/td_separate.png">report/phase2/total_design/td_separate.png</a></li>
 </ul>
 </div>
 </div>
@@ -10322,10 +10319,7 @@ tank of the integrated loop: 0.094 x (57.82 + 2.9) + 1.0 = 6.71 L (text 6.7 L)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The separate-loop baseline splits the same heat loads over two independent circuits (drive: inverter, motor, radiator; battery: battery, chiller)
-with their own pumps, tanks, filters and relief valves, and solves the same six cases with the same component models and the same search
-(<code>separate_model.py</code>). It compares auxiliary power, junction temperature, part count, hose length, fluid volume and mass against the integrated
-loop of section 1. The tables below are read from <code>separate_model.json</code>.</p>
+<p>분리 루프 기준안은 같은 열 부하를 독립된 두 회로(구동: 인버터, 모터, 라디에이터; 배터리: 배터리, 칠러)에 나누고, 회로마다 자체 펌프, 탱크, 필터, 릴리프 밸브를 두며, 같은 구성품 모델과 같은 탐색(<code>separate_model.py</code>)으로 같은 여섯 경우를 푼다. 보조 동력, 접합 온도, 부품 수, 호스 길이, 유체 부피, 질량을 1절의 통합 루프와 비교한다. 아래 표는 <code>separate_model.json</code>에서 읽는다.</p>
 </div>
 </div>
 </div>
@@ -10457,8 +10451,8 @@ loop of section 1. The tables below are read from <code>separate_model.json</cod
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.1-How-the-separate-loop-P&amp;ID-is-drawn:-make_separate_pid_fig.py">3.1 How the separate-loop P&amp;ID is drawn: <code>make_separate_pid_fig.py</code><a class="anchor-link" href="#3.1-How-the-separate-loop-P&amp;ID-is-drawn:-make_separate_pid_fig.py">¶</a></h3><p>The baseline schematic (<code>td_separate.png</code>) is drawn with matplotlib from <code>separate_model.json</code> (the 100 kW / 40 °C point, <code>points.peak_40.separate</code>): a drive loop (tank, P1, F2 + inverter, motor spray, V3 + radiator), a battery loop (tank, pump, F2 + battery, chiller) and the separate R-1234yf refrigerant loop, each loop with its own pump, tank, strainer, filter and relief valve V4. The cells below are the script itself.</p>
-<p><strong>Block 1: header and imports.</strong></p>
+<h3 id="3.1-%EB%B6%84%EB%A6%AC-%EB%A3%A8%ED%94%84-P&amp;ID%EB%A5%BC-%EA%B7%B8%EB%A6%AC%EB%8A%94-%EB%B0%A9%EB%B2%95:-make_separate_pid_fig.py">3.1 분리 루프 P&amp;ID를 그리는 방법: <code>make_separate_pid_fig.py</code><a class="anchor-link" href="#3.1-%EB%B6%84%EB%A6%AC-%EB%A3%A8%ED%94%84-P&amp;ID%EB%A5%BC-%EA%B7%B8%EB%A6%AC%EB%8A%94-%EB%B0%A9%EB%B2%95:-make_separate_pid_fig.py">¶</a></h3><p>기준안 개략도(<code>td_separate.png</code>)는 <code>separate_model.json</code>(100 kW / 40 °C 점, <code>points.peak_40.separate</code>)에서 matplotlib로 그린다: 구동 루프(탱크, P1, F2 + 인버터, 모터 분사, V3 + 라디에이터), 배터리 루프(탱크, 펌프, F2 + 배터리, 칠러), 그리고 별도의 R-1234yf 냉매 루프이며, 각 루프에 자체 펌프, 탱크, 스트레이너, 필터, 릴리프 밸브 V4가 있다. 아래 셀이 스크립트 자체다.</p>
+<p><strong>블록 1: 헤더와 임포트.</strong></p>
 </div>
 </div>
 </div>
@@ -10509,7 +10503,7 @@ loop of section 1. The tables below are read from <code>separate_model.json</cod
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 2: data.</strong> <code>d</code> is the separate-loop result of the sizing point with its <code>drive</code> and <code>battery</code> sub-records. The tank volumes of the stored result include the D113/D114 battery chambers, collectors and return headers (27.36 L manifold) through <code>separate_model.py</code>.</p>
+<p><strong>블록 2: 데이터.</strong> <code>d</code>는 설계점의 분리 루프 결과로 <code>drive</code>와 <code>battery</code> 하위 기록을 가진다. 저장된 결과의 탱크 부피는 <code>separate_model.py</code>를 통해 D113/D114 배터리 챔버, 수집기, 귀환 헤더(매니폴드 27.36 L)를 포함한다.</p>
 </div>
 </div>
 </div>
@@ -10539,7 +10533,7 @@ loop of section 1. The tables below are read from <code>separate_model.json</cod
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 3: canvas.</strong> 128 × 70 coordinate units, axes off.</p>
+<p><strong>블록 3: 캔버스.</strong> 128 × 70 좌표 단위, 축 없음.</p>
 </div>
 </div>
 </div>
@@ -10579,7 +10573,7 @@ loop of section 1. The tables below are read from <code>separate_model.json</cod
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 4: drawing helpers.</strong> <code>box</code> (component), <code>arrow</code> (flow, with optional label and line style) and <code>sensor</code> (a small circle with a tag: T temperature, PT pressure + temperature).</p>
+<p><strong>블록 4: 그리기 도우미.</strong> <code>box</code>(구성품), <code>arrow</code>(흐름, 선택적 라벨과 선 스타일), <code>sensor</code>(태그가 붙은 작은 원: T 온도, PT 압력 + 온도).</p>
 </div>
 </div>
 </div>
@@ -10620,7 +10614,7 @@ loop of section 1. The tables below are read from <code>separate_model.json</cod
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 5: one row of a loop.</strong> <code>loop_row</code> places the components of a loop in five columns, connects them with labelled arrows, draws the return line over the top (last component → tank) and the dashed relief line V4 from the pump outlet back to the tank, and puts the sensors between boxes. It is called twice below.</p>
+<p><strong>블록 5: 루프 한 줄.</strong> <code>loop_row</code>는 루프의 구성품을 다섯 열에 놓고 라벨 붙은 화살표로 잇고, 귀환 선(마지막 구성품 → 탱크)을 위로 그리고, 펌프 출구에서 탱크로 돌아가는 점선 릴리프 선 V4를 그리며, 상자 사이에 센서를 둔다. 아래에서 두 번 호출한다.</p>
 </div>
 </div>
 </div>
@@ -10666,7 +10660,7 @@ loop of section 1. The tables below are read from <code>separate_model.json</cod
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 6: the two AC-110 loops.</strong> Drive loop at $y=45$: values $Q_\mathrm{inv}$, $T_j$, $T_\mathrm{mot,out}$, spray Δp, $Q_\mathrm{rad}$ and pump data are read from <code>dr</code>. Battery loop at $y=21$: pump, battery heat, chiller duty and capacity from <code>bt</code>. The oil temperatures between components are the labels on the arrows.</p>
+<p><strong>블록 6: AC-110 루프 둘.</strong> 구동 루프는 $y=45$: $Q_\mathrm{inv}$, $T_j$, $T_\mathrm{mot,out}$, 분사 Δp, $Q_\mathrm{rad}$, 펌프 데이터 값을 <code>dr</code>에서 읽는다. 배터리 루프는 $y=21$: 펌프, 배터리 열, 칠러 열량과 용량을 <code>bt</code>에서 읽는다. 구성품 사이의 오일 온도는 화살표의 라벨이다.</p>
 </div>
 </div>
 </div>
@@ -10703,7 +10697,7 @@ loop of section 1. The tables below are read from <code>separate_model.json</cod
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 7: refrigerant loop.</strong> Compressor, condenser and expansion valve in purple (R-1234yf), on its own line at the bottom and connected to the battery loop only through the chiller, so the refrigerant never mixes with the dielectric coolant.</p>
+<p><strong>블록 7: 냉매 루프.</strong> 압축기, 응축기, 팽창 밸브를 보라색(R-1234yf)으로, 맨 아래 자체 선에 그리며, 칠러를 통해서만 배터리 루프와 이어지므로 냉매가 절연 냉각유와 섞이는 일은 없다.</p>
 </div>
 </div>
 </div>
@@ -10736,7 +10730,7 @@ loop of section 1. The tables below are read from <code>separate_model.json</cod
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Block 8: legend and save.</strong> Footer with the sizing point and the symbol legend, then the PNG is written to <code>report/phase2/total_design/td_separate.png</code>.</p>
+<p><strong>블록 8: 범례와 저장.</strong> 설계점과 기호 범례가 있는 바닥글을 넣고 PNG를 <code>report/phase2/total_design/td_separate.png</code>에 쓴다.</p>
 </div>
 </div>
 </div>

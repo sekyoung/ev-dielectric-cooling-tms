@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>03_checks_and_transients</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>03_checks_and_transients_ko</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7802,58 +7802,54 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="03-Checks,-transients-and-sensitivities">03 Checks, transients and sensitivities<a class="anchor-link" href="#03-Checks,-transients-and-sensitivities">¶</a></h1><p>Everything in <code>calc/phase2/run_all.sh</code> that runs after <code>loop_model</code> and <code>separate_model</code>, with the system-model set-ups of the former
-supplement S3 (S3.2 → §1, S3.3 → §2, S3.4 → §3, S3.5 → §4, S3.7 → §5); sections 6 and 7 cover the flow-path, failure and sensitivity
-scripts and the battery benchmark. All scripts read <code>results/phase2/total_design/loop_model.json</code> (notebook 02). The report cites its
-sections as "Manual, notebook 03 §k".</p>
+<h1 id="03-%EC%A0%90%EA%B2%80,-%EA%B3%BC%EB%8F%84-%ED%95%B4%EC%84%9D%EA%B3%BC-%EB%AF%BC%EA%B0%90%EB%8F%84">03 점검, 과도 해석과 민감도<a class="anchor-link" href="#03-%EC%A0%90%EA%B2%80,-%EA%B3%BC%EB%8F%84-%ED%95%B4%EC%84%9D%EA%B3%BC-%EB%AF%BC%EA%B0%90%EB%8F%84">¶</a></h1><p><code>calc/phase2/run_all.sh</code>에서 <code>loop_model</code>과 <code>separate_model</code> 뒤에 실행되는 모든 것을 다루며, 이전 보충 자료 S3의 시스템 모델 설정을 함께 담았다(S3.2 → §1, S3.3 → §2, S3.4 → §3, S3.5 → §4, S3.7 → §5). §6과 §7은 유로 배치, 고장, 민감도 스크립트와 배터리 벤치마크를 다룬다. 모든 스크립트는 <code>results/phase2/total_design/loop_model.json</code>(노트북 02)을 읽는다. 보고서는 이 절들을 “매뉴얼, 노트북 03 §k”로 인용한다.</p>
 <table>
 <thead>
 <tr>
-<th>Script</th>
-<th>What</th>
-<th>Section</th>
+<th>스크립트</th>
+<th>내용</th>
+<th>절</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>p150_duration_model</code></td>
-<td>allowed time at 150 kW (two-node transient) and steady cell-core path</td>
+<td>150 kW에서 허용 시간(2절점 과도 해석)과 정상 상태 셀 코어 경로</td>
 <td>1</td>
 </tr>
 <tr>
 <td><code>coldstart_model</code></td>
-<td>warm-up from -20 °C and the -20 °C hydraulic operating point</td>
+<td>-20 °C에서의 워밍업과 -20 °C 유압 운전점</td>
 <td>2</td>
 </tr>
 <tr>
 <td><code>inverter_manifold_model</code></td>
-<td>flow spread over the 18 die slots and the T_j penalty</td>
+<td>다이 슬롯 18개의 유량 편차와 T_j 가산분</td>
 <td>3</td>
 </tr>
 <tr>
 <td><code>open_items_model</code></td>
-<td>pipe routing, pump displacement, heat laws, chiller gap variants</td>
+<td>배관 경로, 펌프 배제 용적, 발열 법칙, 칠러 간극 변형</td>
 <td>4</td>
 </tr>
 <tr>
 <td><code>sensitivities_model</code>, <code>fc_hx_sizing</code>, <code>motor_jacket_check</code></td>
-<td>HV wiring, WLTC mass penalty, motor jacket</td>
+<td>HV 배선, WLTC 질량 불이익, 모터 재킷</td>
 <td>5</td>
 </tr>
 <tr>
 <td><code>flowpath_model</code>, <code>reliability_model</code>, <code>sensitivities_model</code></td>
-<td>series / parallel / mixed flow paths, single failures, sensitivities</td>
+<td>직렬 / 병렬 / 혼합 유로 배치, 단일 고장, 민감도</td>
 <td>6</td>
 </tr>
 <tr>
 <td><code>benchmark_battery</code></td>
-<td>battery cooling vs an industry cold plate</td>
+<td>배터리 냉각 대 업계 냉각판</td>
 <td>7</td>
 </tr>
 </tbody>
 </table>
-<p><code>[key]</code> = bibliography key of the report (<code>report/final_report/refs.bib</code>); "report §n / Table n / eq." = numbering of the final
-report; <code>D##</code>, <code>S##</code>, <code>B##</code> = decision, assumption and open-data labels of the project record.</p>
+<p><code>[key]</code> = 보고서의 참고문헌 키(<code>report/final_report/refs.bib</code>); “보고서 §n / 표 n / 식” = 최종 보고서의 번호; <code>D##</code>, <code>S##</code>, <code>B##</code> = 프로젝트 기록의 결정, 가정, 미확보 데이터 라벨.</p>
 </div>
 </div>
 </div>
@@ -7935,11 +7931,11 @@ report; <code>D##</code>, <code>S##</code>, <code>B##</code> = decision, assumpt
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1-150-kW-transient-duration-and-steady-cell-core-path">1 150 kW transient duration and steady cell-core path<a class="anchor-link" href="#1-150-kW-transient-duration-and-steady-cell-core-path">¶</a></h2><p><strong>Files</strong></p>
+<h2 id="1-150-kW-%EA%B3%BC%EB%8F%84-%EC%A7%80%EC%86%8D-%EC%8B%9C%EA%B0%84%EA%B3%BC-%EC%A0%95%EC%83%81-%EC%83%81%ED%83%9C-%EC%85%80-%EC%BD%94%EC%96%B4-%EA%B2%BD%EB%A1%9C">1 150 kW 과도 지속 시간과 정상 상태 셀 코어 경로<a class="anchor-link" href="#1-150-kW-%EA%B3%BC%EB%8F%84-%EC%A7%80%EC%86%8D-%EC%8B%9C%EA%B0%84%EA%B3%BC-%EC%A0%95%EC%83%81-%EC%83%81%ED%83%9C-%EC%85%80-%EC%BD%94%EC%96%B4-%EA%B2%BD%EB%A1%9C">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>Script: <a href="../../calc/phase2/total_design/p150_duration_model.py">calc/phase2/total_design/p150_duration_model.py</a> (calls <code>loop_model.loop</code> at every 5 s step)</li>
-<li>Inputs: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a></li>
-<li>Results: <a href="../../results/phase2/total_design/p150_duration_model.json">results/phase2/total_design/p150_duration_model.json</a> (<code>cases.&lt;ambient&gt;</code>: <code>hist</code> every sixth step, <code>t60</code>, <code>t_end</code>, <code>chiller_sat_s</code>, <code>first</code>; <code>UA_cell</code>, <code>tau_cell_s</code>, <code>f_wc_table</code>), <a href="../../results/phase2/component_remodel/model_summary.json">results/phase2/component_remodel/model_summary.json</a> (<code>ua.battery</code>)</li>
+<li>스크립트: <a href="../../calc/phase2/total_design/p150_duration_model.py">calc/phase2/total_design/p150_duration_model.py</a> (5 s 간격마다 <code>loop_model.loop</code>를 호출한다)</li>
+<li>입력: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a></li>
+<li>결과: <a href="../../results/phase2/total_design/p150_duration_model.json">results/phase2/total_design/p150_duration_model.json</a> (<code>cases.&lt;ambient&gt;</code>: 여섯 번째 간격마다의 <code>hist</code>, <code>t60</code>, <code>t_end</code>, <code>chiller_sat_s</code>, <code>first</code>; <code>UA_cell</code>, <code>tau_cell_s</code>, <code>f_wc_table</code>), <a href="../../results/phase2/component_remodel/model_summary.json">results/phase2/component_remodel/model_summary.json</a> (<code>ua.battery</code>)</li>
 </ul>
 </div>
 </div>
@@ -7979,8 +7975,8 @@ report; <code>D##</code>, <code>S##</code>, <code>B##</code> = decision, assumpt
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em>Script:</em> <code>calc/phase2/total_design/p150_duration_model.py</code> (writes <code>results/phase2/total_design/p150_duration_model.json</code>).</p>
-<p><strong>Two-node transient ODEs.</strong> The model has two state variables: the pack-mean cell temperature $T_c$ (all 200 cells lumped into one node) and the battery inlet temperature $T_b$, which also stands for the whole circulating AC-110 inventory (one lumped oil node that warms uniformly; transport delay around the loop is neglected). The two nodes obey</p>
+<p><em>스크립트:</em> <code>calc/phase2/total_design/p150_duration_model.py</code> (<code>results/phase2/total_design/p150_duration_model.json</code>을 쓴다).</p>
+<p><strong>2절점 과도 상미분방정식.</strong> 모델의 상태 변수는 둘이다. 팩 평균 셀 온도 $T_c$(셀 200개 전부를 한 절점으로 집중)와 배터리 입구 온도 $T_b$이며, 후자는 순환하는 AC-110 전체 보유량도 대표한다(균일하게 데워지는 집중 오일 절점 하나; 루프를 도는 수송 지연은 무시한다). 두 절점은 다음을 따른다.</p>
 <p>$$
 C_\mathrm{pack}\frac{\mathrm{d}T_c}{\mathrm{d}t}=Q_b(T_c)-Q_{bc},\qquad
 C_f\frac{\mathrm{d}T_b}{\mathrm{d}t}=\begin{cases}
@@ -7988,13 +7984,13 @@ C_f\frac{\mathrm{d}T_b}{\mathrm{d}t}=\begin{cases}
 Q_\mathrm{need}-Q_\mathrm{cap} &amp; \text{otherwise,}
 \end{cases}
 $$</p>
-<p>with pack thermal capacity $C_\mathrm{pack}=200\times2.48\,\mathrm{kg}\times1420\,\mathrm{J/(kg\,K)}=704.3\,\mathrm{kJ/K}$ (aligned with report Table 10 (<code>tab:bat-cell</code>)) and coolant thermal capacity $C_f=39.5\,\mathrm{L}\times\rho(35\,{}^\circ\mathrm{C})\,c_p(35\,{}^\circ\mathrm{C})=39.5\times10^{-3}\,\mathrm{m^{3}}\times809.5\,\mathrm{kg/m^{3}}\times2193\,\mathrm{J/(kg\,K)}=70.1\,\mathrm{kJ/K}$ (the un-rerun <code>p150_duration_model.py</code> value on the pre-redesign 8.06 L headers; adding the 8.75 L gap chambers and the 10.55 L D114 return collectors and headers of Table inventory (notebook 02 §2) raises this to 58.82 L and 104.4 kJ/K, $+4.4\,\%$ of total pack-plus-oil capacity, leaving steady choke and 145 s chiller saturation unchanged). The two heat rates in the oil equation come from the steady loop solver: at every time step <code>loop_model.loop</code> is solved with battery inlet $T_b$ and with all heat inputs of that instant (the cell-to-oil heat $Q_{bc}$, the motor and inverter losses at 150 kW) and the radiator duty at the chosen split. $Q_\mathrm{need}$ (<code>Q_ch</code> in the code) is the chiller duty that would cool the merged return flow back to $T_b$; by the steady energy balance of the loop it equals the heat inputs minus the radiator duty. $Q_\mathrm{cap}$ (<code>Q_ch_max</code>) is the chiller capacity of the plate model at the same state with $T_\mathrm{evap}=0\,{}^\circ\mathrm{C}$ (report Appendix F.4). The oil equation is then the energy balance of the lumped inventory, $C_f\,\mathrm{d}T_b/\mathrm{d}t=(\text{heat inputs}-Q_\mathrm{rad})-Q_\mathrm{ch,actual}=Q_\mathrm{need}-Q_\mathrm{ch,actual}$: while $Q_\mathrm{need}\le Q_\mathrm{cap}$ the chiller delivers $Q_\mathrm{need}$ and $T_b$ stays at the 30 °C target; once $Q_\mathrm{need}&gt;Q_\mathrm{cap}$ the chiller runs at $Q_\mathrm{cap}$ and the surplus warms the inventory. The battery, motor and inverter heat therefore enter the oil node through $Q_\mathrm{need}$. The code clamps $T_b\ge30\,{}^\circ\mathrm{C}$ (the chiller never cools below its set point), which is the first case of the equation.</p>
-<p>Battery-to-oil heat transfer is driven by the cell-to-<em>mean</em>-oil difference, $Q_{bc}=UA_c(T_c-\bar T_\mathrm{oil})$, with the mean oil temperature half-way through the battery rise, $\bar T_\mathrm{oil}=T_b+Q_{bc}/(2\dot C_\mathrm{bat})$, where $\dot C_\mathrm{bat}(T_b+5\,\mathrm{K},\,V_\mathrm{bat})=\rho c_p\dot V_\mathrm{bat}$ is the <em>actual</em> battery capacity rate at the total pack flow $V_\mathrm{bat}=V+V_b$ ($V=10\,\mathrm{L/min}$ plus the current boost pump flow $V_b$). Substituting $\bar T_\mathrm{oil}$ and solving for $Q_{bc}$ gives</p>
+<p>팩 열용량은 $C_\mathrm{pack}=200\times2.48\,\mathrm{kg}\times1420\,\mathrm{J/(kg\,K)}=704.3\,\mathrm{kJ/K}$(보고서 표 10(<code>tab:bat-cell</code>)과 일치), 냉각유 열용량은 $C_f=39.5\,\mathrm{L}\times\rho(35\,{}^\circ\mathrm{C})\,c_p(35\,{}^\circ\mathrm{C})=39.5\times10^{-3}\,\mathrm{m^{3}}\times809.5\,\mathrm{kg/m^{3}}\times2193\,\mathrm{J/(kg\,K)}=70.1\,\mathrm{kJ/K}$이다(재설계 전 8.06 L 헤더에 대해 다시 돌리지 않은 <code>p150_duration_model.py</code>의 값이다. 8.75 L 간극 챔버와 표 inventory(노트북 02 §2)의 10.55 L D114 귀환 수집기·헤더를 더하면 58.82 L, 104.4 kJ/K로 늘어나며, 이는 팩과 오일을 합한 전체 열용량의 $+4.4\,\%$이고 정상 상태 초크와 145 s 칠러 포화는 바뀌지 않는다). 오일 방정식의 두 열률은 정상 상태 루프 해석기에서 얻는다. 시간 간격마다 그 순간의 배터리 입구 $T_b$와 모든 열 입력(셀에서 오일로 가는 열 $Q_{bc}$, 150 kW에서의 모터와 인버터 손실), 선택한 분배율에서의 라디에이터 열량으로 <code>loop_model.loop</code>를 푼다. $Q_\mathrm{need}$(코드의 <code>Q_ch</code>)는 합류한 귀환 유량을 $T_b$까지 되돌려 식히는 데 필요한 칠러 열량이며, 루프의 정상 상태 에너지 평형에 따라 열 입력에서 라디에이터 열량을 뺀 값과 같다. $Q_\mathrm{cap}$(<code>Q_ch_max</code>)은 같은 상태에서 $T_\mathrm{evap}=0\,{}^\circ\mathrm{C}$로 계산한 판형 모델의 칠러 용량이다(보고서 부록 F.4). 따라서 오일 방정식은 집중 보유량의 에너지 평형 $C_f\,\mathrm{d}T_b/\mathrm{d}t=(\text{열 입력}-Q_\mathrm{rad})-Q_\mathrm{ch,actual}=Q_\mathrm{need}-Q_\mathrm{ch,actual}$이다. $Q_\mathrm{need}\le Q_\mathrm{cap}$인 동안 칠러는 $Q_\mathrm{need}$를 내고 $T_b$는 30 °C 목표에 머문다. $Q_\mathrm{need}&gt;Q_\mathrm{cap}$이 되면 칠러는 $Q_\mathrm{cap}$으로 운전하고 남는 열이 보유량을 데운다. 그러므로 배터리, 모터, 인버터 열은 $Q_\mathrm{need}$를 거쳐 오일 절점에 들어간다. 코드는 $T_b\ge30\,{}^\circ\mathrm{C}$로 제한하며(칠러는 설정점 아래로 냉각하지 않는다), 이것이 식의 첫째 경우이다.</p>
+<p>배터리에서 오일로의 열전달은 셀과 <em>평균</em> 오일의 온도차 $Q_{bc}=UA_c(T_c-\bar T_\mathrm{oil})$로 구동되며, 평균 오일 온도는 배터리 온도 상승의 중간값 $\bar T_\mathrm{oil}=T_b+Q_{bc}/(2\dot C_\mathrm{bat})$이다. 여기서 $\dot C_\mathrm{bat}(T_b+5\,\mathrm{K},\,V_\mathrm{bat})=\rho c_p\dot V_\mathrm{bat}$은 팩 전체 유량 $V_\mathrm{bat}=V+V_b$($V=10\,\mathrm{L/min}$에 현재 승압 펌프 유량 $V_b$를 더한 값)에서의 <em>실제</em> 배터리 열용량률이다. $\bar T_\mathrm{oil}$을 대입해 $Q_{bc}$에 대해 풀면 다음을 얻는다.</p>
 <p>$$
 Q_{bc}=\frac{UA_c\,(T_c-T_b)}{1+UA_c/(2\dot C_\mathrm{bat})},\qquad
 UA_c=A_\mathrm{cell}\left(\frac{D_h}{\mathrm{Nu}\,k}+\frac{t_\mathrm{half}}{3k_\perp}\right)^{-1},
 $$</p>
-<p>where $A_\mathrm{cell}=200\times 2\times0.429\,\mathrm{m}\times0.126\,\mathrm{m}=21.62\,\mathrm{m^{2}}$ (both large faces of each cell), $\mathrm{Nu}=7.54$, $D_h=2\times2\,\mathrm{mm}=4\,\mathrm{mm}$ (twice the 2 mm gap), $t_\mathrm{half}=10\,\mathrm{mm}$ (half the 20 mm cell thickness), $k_\perp=1.15\,\mathrm{W/(m\,K)}$ (through-plane cell conductivity, report Table 10 (<code>tab:bat-cell</code>)), and $k=0.136\,\mathrm{W/(m\,K)}$ for AC-110 at 35 °C. $\mathrm{Nu}=7.54$ is the fully developed laminar value between parallel plates with both walls at uniform temperature; it is the lower of the two parallel-plate limits (8.235 for uniform heat flux), so it gives the smaller, conservative $UA_c$. The term $t_\mathrm{half}/(3k_\perp)$ is the conduction resistance from the mean cell temperature to the cell surface: a slab of half-thickness $t$ with uniform volumetric heat $q'''$, insulated at its mid-plane and cooled on its face, has the parabolic profile $T(y)-T_s=q'''(t^2-y^2)/(2k_\perp)$; its mean is $q'''t^2/(3k_\perp)$ above the surface while the face flux is $q'''t$, so the area-specific resistance is $t/(3k_\perp)$. With these values $h=7.54\times0.136/0.004=257\,\mathrm{W/(m^{2}\,K)}$ and $UA_c=21.62/(1/257+0.010/3.45)=3.18\,\mathrm{kW/K}$, so the cell time constant is $C_\mathrm{pack}/UA_c=221\,\mathrm{s}$ (<code>UA_cell</code>, <code>tau_cell_s</code> in the JSON). Cell heat $Q_b(T_c)$ is evaluated from report eq. batt-heat at $P_\mathrm{dc,150}=150\,\mathrm{kW}+Q_\mathrm{inv}$ (with $Q_\mathrm{inv}$ evaluated at the loop's 18 L/min battery flow). Because $V_b$ varies across the search grid, $Q_{bc}(T_c,T_b,V_\mathrm{bat})$ is evaluated for each candidate $V_b$ inside <code>best_state</code>.</p>
+<p>여기서 $A_\mathrm{cell}=200\times 2\times0.429\,\mathrm{m}\times0.126\,\mathrm{m}=21.62\,\mathrm{m^{2}}$(셀마다 넓은 면 둘), $\mathrm{Nu}=7.54$, $D_h=2\times2\,\mathrm{mm}=4\,\mathrm{mm}$(2 mm 간극의 두 배), $t_\mathrm{half}=10\,\mathrm{mm}$(20 mm 셀 두께의 절반), $k_\perp=1.15\,\mathrm{W/(m\,K)}$(두께 방향 셀 열전도율, 보고서 표 10(<code>tab:bat-cell</code>)), 35 °C의 AC-110에 대해 $k=0.136\,\mathrm{W/(m\,K)}$이다. $\mathrm{Nu}=7.54$는 두 벽이 균일 온도인 평행판 사이의 완전 발달 층류 값이다. 평행판의 두 한계 중 낮은 쪽(균일 열유속은 8.235)이므로 $UA_c$가 더 작아져 보수적이다. $t_\mathrm{half}/(3k_\perp)$ 항은 셀 평균 온도에서 셀 표면까지의 전도 저항이다. 반두께 $t$인 평판에 균일한 체적 발열 $q'''$이 있고 중앙면은 단열, 표면은 냉각되면 온도 분포가 포물선 $T(y)-T_s=q'''(t^2-y^2)/(2k_\perp)$이 된다. 평균은 표면보다 $q'''t^2/(3k_\perp)$ 높고 표면 열유속은 $q'''t$이므로, 면적당 저항은 $t/(3k_\perp)$이다. 이 값들로 $h=7.54\times0.136/0.004=257\,\mathrm{W/(m^{2}\,K)}$, $UA_c=21.62/(1/257+0.010/3.45)=3.18\,\mathrm{kW/K}$이고, 셀 시정수는 $C_\mathrm{pack}/UA_c=221\,\mathrm{s}$이다(JSON의 <code>UA_cell</code>, <code>tau_cell_s</code>). 셀 발열 $Q_b(T_c)$는 $P_\mathrm{dc,150}=150\,\mathrm{kW}+Q_\mathrm{inv}$에서 보고서 식 batt-heat로 계산한다($Q_\mathrm{inv}$는 루프의 18 L/min 배터리 유량에서 계산). $V_b$가 탐색 격자에서 변하므로 $Q_{bc}(T_c,T_b,V_\mathrm{bat})$는 <code>best_state</code> 안에서 후보 $V_b$마다 계산한다.</p>
 </div>
 </div>
 </div>
@@ -8041,12 +8037,12 @@ cell volume 1.081e-03 m3, A_cell = 200 x 2 x 0.429 x 0.126 = 21.62 m2
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Initial state, grid, and limits.</strong> The transient starts from the 55 kW steady state: $T_b(0)=30\,{}^\circ\mathrm{C}$ and $T_c(0)=30\,{}^\circ\mathrm{C}+Q_{b,55}\,\bigl(1/UA_c+1/(2\dot C_\mathrm{bat})\bigr)$, with $Q_{b,55}=2.17\,\mathrm{kW}$ (at 32 °C; no Arrhenius credit above 25 °C since D119) and $\dot C_\mathrm{bat}$ at the battery flow of the 55 kW loop case of that ambient (11 / 18 L/min at 25 / 40 °C), giving $T_c(0)=34.01$ / 32.71 °C. At 40 °C the transient also runs at 18 L/min from $t=0$, so it starts in that steady state ($Q_{bc}(0)=Q_{b,55}=2.17\,\mathrm{kW}$, Table sys-p150). At 25 °C the optimiser switches the boost pump P2 on at the first step ($V_b=8\,\mathrm{L/min}$, battery flow 11 $\to$ 18 L/min): $T_c(0)$ was set with the 11 L/min film, so the larger $\dot C_\mathrm{bat}$ at the same $T_c-T_b=4.01\,\mathrm{K}$ raises the cell-to-oil heat to $Q_{bc}(0)=3.20\,\mathrm{kW}$ and the oil rise is 6.00 K at $t=0$, not the 6.65 K of the 55 kW, 11 L/min steady case (report §3.5.4); the run therefore starts with a flow step. The equations are integrated by explicit Euler with $\Delta t=5\,\mathrm{s}$ up to $t=1800\,\mathrm{s}$. At each step, the optimiser searches $x\in\{0,0.05,\dots,0.95\}$ and $V_b\in\{0,1,\dots,10\}\,\mathrm{L/min}$ subject to $V_m=xV+V_b\in[8,10]\,\mathrm{L/min}$, $T_\mathrm{mot,out}\le100\,{}^\circ\mathrm{C}$, $T_\mathrm{mot,in}\le85\,{}^\circ\mathrm{C}$, and motor spray $\Delta p\le13.8\,\mathrm{kPa}$, minimising the pair $(Q_\mathrm{need}-Q_\mathrm{cap},\,Q_\mathrm{need})$ (or $\min T_\mathrm{mot,out}$ if the thermal limits cannot be met). The pair is compared lexicographically (Python tuple order): the state with the smallest chiller deficit $Q_\mathrm{need}-Q_\mathrm{cap}$ (most negative = largest spare capacity) wins, and $Q_\mathrm{need}$ only breaks exact ties. The selected state supplies $Q_\mathrm{need}$, $Q_\mathrm{cap}$ and $Q_{bc}$ to the two ODEs; then $T_c\leftarrow T_c+\Delta t\,(Q_b-Q_{bc})/C_\mathrm{pack}$ and $T_b\leftarrow\max\bigl(30\,{}^\circ\mathrm{C},\,T_b+\Delta t\,(Q_\mathrm{need}-Q_\mathrm{cap})/C_f\bigr)$ (the rate is zero while the chiller holds 30 °C). Outputs per step (every sixth step stored in <code>cases.&lt;ambient&gt;.hist</code>): $T_b$, $T_c$, $T_\mathrm{core}$, $Q_b$, $Q_{bc}$, $Q_\mathrm{need}$, $Q_\mathrm{cap}$, $x$, $V_b$, $T_j$, $T_\mathrm{mot,out}$, $T_\mathrm{inv,in}$; the first chiller saturation time (<code>chiller_sat_s</code>: never at 25 °C, 145 s = 2.4 min at 40 °C) and the first crossing of each limit (<code>first</code>: none at 25 °C; at 40 °C only the 45 °C cell-core reference, at 1695 s). Table sys-p150 lists the states behind report §8; the battery oil rise is $\Delta T_\mathrm{oil}=T_\mathrm{inv,in}-T_b$.</p>
-<p><strong>Table sys-p150.</strong> 150 kW transient milestones (<code>p150_duration_model.json</code>, <code>cases.&lt;ambient&gt;.hist</code>, <code>t60</code>, <code>t_end</code>; default models). Peak motor outlet over the run: 99.951 °C at 1230 s (25 °C) and 99.901 °C at 1170 s (40 °C), from the stored every-sixth-step history.</p>
+<p><strong>초기 상태, 격자, 한계.</strong> 과도 해석은 55 kW 정상 상태에서 시작한다. $T_b(0)=30\,{}^\circ\mathrm{C}$이고 $T_c(0)=30\,{}^\circ\mathrm{C}+Q_{b,55}\,\bigl(1/UA_c+1/(2\dot C_\mathrm{bat})\bigr)$이며, $Q_{b,55}=2.17\,\mathrm{kW}$(32 °C에서; D119 이후 25 °C 위에서는 Arrhenius 보정 없음), $\dot C_\mathrm{bat}$는 해당 외기 온도의 55 kW 루프 케이스의 배터리 유량(25 / 40 °C에서 11 / 18 L/min)에서 구하여 $T_c(0)=34.01$ / 32.71 °C를 얻는다. 40 °C에서는 과도 해석도 $t=0$부터 18 L/min로 운전하므로 그 정상 상태에서 시작한다($Q_{bc}(0)=Q_{b,55}=2.17\,\mathrm{kW}$, 표 sys-p150). 25 °C에서는 최적화기가 첫 간격에 승압 펌프 P2를 켠다($V_b=8\,\mathrm{L/min}$, 배터리 유량 11 $\to$ 18 L/min). $T_c(0)$는 11 L/min의 막 조건으로 정했으므로, 같은 $T_c-T_b=4.01\,\mathrm{K}$에서 더 커진 $\dot C_\mathrm{bat}$가 셀에서 오일로 가는 열을 $Q_{bc}(0)=3.20\,\mathrm{kW}$로 높이고, $t=0$에서 오일 온도 상승은 55 kW, 11 L/min 정상 상태 케이스의 6.65 K(보고서 §3.5.4)가 아니라 6.00 K이다. 따라서 이 실행은 유량 계단으로 시작한다. 방정식은 $\Delta t=5\,\mathrm{s}$의 양해법 Euler로 $t=1800\,\mathrm{s}$까지 적분한다. 각 간격에서 최적화기는 $x\in\{0,0.05,\dots,0.95\}$와 $V_b\in\{0,1,\dots,10\}\,\mathrm{L/min}$를 탐색하며, 조건은 $V_m=xV+V_b\in[8,10]\,\mathrm{L/min}$, $T_\mathrm{mot,out}\le100\,{}^\circ\mathrm{C}$, $T_\mathrm{mot,in}\le85\,{}^\circ\mathrm{C}$, 모터 분사 $\Delta p\le13.8\,\mathrm{kPa}$이고, 쌍 $(Q_\mathrm{need}-Q_\mathrm{cap},\,Q_\mathrm{need})$을 최소화한다(열 한계를 만족할 수 없으면 $\min T_\mathrm{mot,out}$). 이 쌍은 사전식(Python 튜플 순서)으로 비교한다. 칠러 부족량 $Q_\mathrm{need}-Q_\mathrm{cap}$이 가장 작은 상태(가장 음수 = 여유 용량이 가장 큼)가 이기며, $Q_\mathrm{need}$는 완전히 같을 때만 승부를 가른다. 선택된 상태가 $Q_\mathrm{need}$, $Q_\mathrm{cap}$, $Q_{bc}$를 두 상미분방정식에 공급하고, 이어서 $T_c\leftarrow T_c+\Delta t\,(Q_b-Q_{bc})/C_\mathrm{pack}$, $T_b\leftarrow\max\bigl(30\,{}^\circ\mathrm{C},\,T_b+\Delta t\,(Q_\mathrm{need}-Q_\mathrm{cap})/C_f\bigr)$로 갱신한다(칠러가 30 °C를 유지하는 동안 변화율은 0). 간격마다의 출력(여섯 번째 간격마다 <code>cases.&lt;ambient&gt;.hist</code>에 저장)은 $T_b$, $T_c$, $T_\mathrm{core}$, $Q_b$, $Q_{bc}$, $Q_\mathrm{need}$, $Q_\mathrm{cap}$, $x$, $V_b$, $T_j$, $T_\mathrm{mot,out}$, $T_\mathrm{inv,in}$이다. 칠러가 처음 포화되는 시각(<code>chiller_sat_s</code>: 25 °C에서는 없음, 40 °C에서 145 s = 2.4 min)과 각 한계를 처음 넘는 시각(<code>first</code>: 25 °C에서는 없음, 40 °C에서는 45 °C 셀 코어 기준만 1695 s)도 기록한다. 표 sys-p150은 보고서 §8의 근거가 되는 상태를 나열하며, 배터리 오일 온도 상승은 $\Delta T_\mathrm{oil}=T_\mathrm{inv,in}-T_b$이다.</p>
+<p><strong>표 sys-p150.</strong> 150 kW 과도 해석의 주요 시점(<code>p150_duration_model.json</code>, <code>cases.&lt;ambient&gt;.hist</code>, <code>t60</code>, <code>t_end</code>; 기본 모델). 실행 중 모터 출구 최고 온도는 저장된 여섯 번째 간격마다의 이력에서 25 °C일 때 1230 s에 99.951 °C, 40 °C일 때 1170 s에 99.901 °C이다.</p>
 <table>
 <thead>
 <tr>
-<th>Ambient / t</th>
+<th>외기 / t</th>
 <th>25 °C, t = 0 s</th>
 <th>25 °C, 60 s</th>
 <th>25 °C, 1800 s</th>
@@ -8057,7 +8053,7 @@ cell volume 1.081e-03 m3, A_cell = 200 x 2 x 0.429 x 0.126 = 21.62 m2
 </thead>
 <tbody>
 <tr>
-<td>$T_b$ (battery inlet) [°C]</td>
+<td>$T_b$ (배터리 입구) [°C]</td>
 <td>30.00</td>
 <td>30.00</td>
 <td>30.00</td>
@@ -8255,23 +8251,23 @@ cell volume 1.081e-03 m3, A_cell = 200 x 2 x 0.429 x 0.126 = 21.62 m2
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The 25 °C run ends with $\Delta T_\mathrm{oil}=17.2\,\mathrm{K}$ at 19 L/min, above the 10 K battery coolant-rise target of report Table 2 (<code>tab:basis</code>), because the cells have by then warmed and pass $Q_{bc}=9.7\,\mathrm{kW}$ to the oil (the cell heat no longer gets an Arrhenius credit as the cells warm, D119); in the stored history the rise first exceeds 10 K at 330 s (5.5 min). At 40 °C the rise first exceeds 10 K at 660 s (11 min) and reaches 13.43 K at 1800 s, with the battery inlet at 35.46 °C (chiller saturated from 145 s). The cell core temperature is $T_\mathrm{core}=T_c+\Delta T_\mathrm{core}$ with $\Delta T_\mathrm{core}=q_\mathrm{cell}t_\mathrm{half}^2/(6k_\perp V_\mathrm{cell})$, where $q_\mathrm{cell}=Q_b/200$ and $V_\mathrm{cell}=0.429\times0.126\times0.020\,\mathrm{m}=1.08\times10^{-3}\,\mathrm{m^{3}}$: in the slab profile above the mid-plane (core) is $q'''t^2/(2k_\perp)$ above the surface and the mean $q'''t^2/(3k_\perp)$, so core minus mean is $q'''t^2/(6k_\perp)$. Threshold crossings are logged for $T_j=150\,{}^\circ\mathrm{C}$ and 175 °C, $T_\mathrm{core}=45\,{}^\circ\mathrm{C}$ and 65 °C, $T_\mathrm{mot,out}=100\,{}^\circ\mathrm{C}$, and $T_\mathrm{inv,in}=65\,{}^\circ\mathrm{C}$.</p>
-<p><strong>Steady cell-core check (<code>cell_core</code>).</strong>  Supporting detail for report §10.2.</p>
+<p>25 °C 실행은 19 L/min에서 $\Delta T_\mathrm{oil}=17.2\,\mathrm{K}$로 끝나며, 이는 보고서 표 2(<code>tab:basis</code>)의 배터리 냉각유 온도 상승 목표 10 K를 넘는다. 그 시점에는 셀이 이미 데워져 $Q_{bc}=9.7\,\mathrm{kW}$를 오일에 내보내기 때문이다(셀이 데워지면 셀 발열이 더는 Arrhenius 보정을 받지 않는다, D119). 저장된 이력에서 온도 상승은 330 s(5.5 min)에 처음 10 K를 넘는다. 40 °C에서는 660 s(11 min)에 처음 10 K를 넘고 1800 s에 13.43 K에 이르며 배터리 입구는 35.46 °C이다(칠러는 145 s부터 포화). 셀 코어 온도는 $T_\mathrm{core}=T_c+\Delta T_\mathrm{core}$이고, $\Delta T_\mathrm{core}=q_\mathrm{cell}t_\mathrm{half}^2/(6k_\perp V_\mathrm{cell})$, $q_\mathrm{cell}=Q_b/200$, $V_\mathrm{cell}=0.429\times0.126\times0.020\,\mathrm{m}=1.08\times10^{-3}\,\mathrm{m^{3}}$이다. 위의 평판 분포에서 중앙면(코어)은 표면보다 $q'''t^2/(2k_\perp)$ 높고 평균은 $q'''t^2/(3k_\perp)$ 높으므로, 코어와 평균의 차는 $q'''t^2/(6k_\perp)$이다. 임계값 통과는 $T_j=150\,{}^\circ\mathrm{C}$와 175 °C, $T_\mathrm{core}=45\,{}^\circ\mathrm{C}$와 65 °C, $T_\mathrm{mot,out}=100\,{}^\circ\mathrm{C}$, $T_\mathrm{inv,in}=65\,{}^\circ\mathrm{C}$에 대해 기록한다.</p>
+<p><strong>정상 상태 셀 코어 점검(<code>cell_core</code>).</strong>  보고서 §10.2의 보충 설명이다.</p>
 <p>$$
 T_\mathrm{core} = T_\mathrm{bat,in} + \Delta T_\mathrm{oil} + \frac{Q_\mathrm{batt}}{UA_\mathrm{core}} + \Delta T_\mathrm{maldist} \le 52\,{}^\circ\mathrm{C}.
 $$</p>
-<p>The last two terms are:</p>
+<p>마지막 두 항은 다음과 같다.</p>
 <ul>
-<li>$UA_\mathrm{core}=2.62\,\mathrm{kW/K}$: thermal conductance from the oil to the cell core, combining film and half-cell conduction ($Q_\mathrm{batt}/UA_\mathrm{core}=Q_\mathrm{batt}/UA_c+\Delta T_\mathrm{core}$ of §1);</li>
-<li>$\Delta T_\mathrm{maldist}=\Delta T_\mathrm{oil}(1/f_\mathrm{p5}-1)$: extra oil rise in the weakest gap, using the flow-dependent Monte Carlo 5th-percentile weakest-gap fraction $f_\mathrm{p5}(V_\mathrm{bat})$. The un-rerun Phase 2 scripts retain the pre-redesign table, which runs from $0.902$ at 10 L/min to $0.924$ at 18.5 L/min ($0.923$ at 18 L/min); the redesigned 1.50 mm chamber inlet gives $f_\mathrm{p5}=0.912$ at 18 L/min (0.932 at 120 L/min, report Table 12 (<code>tab:bat-manifold</code>)) (on the conservative D113 single-return-header basis; the two D114 return headers raise it to 0.916 / 0.944, report Appendix E.6.4), which shifts the stored pessimistic 100 kW/40 °C weakest-gap core from 53.7 °C to $\approx53.8\,{}^\circ\mathrm{C}$ (1.7–1.8 K above the 52 °C limit; the exceedance is disclosed in the report) without affecting loop closure or steady branch flows.</li>
+<li>$UA_\mathrm{core}=2.62\,\mathrm{kW/K}$: 오일에서 셀 코어까지의 열전도도로, 막 저항과 반 셀 전도를 합한 값이다($Q_\mathrm{batt}/UA_\mathrm{core}=Q_\mathrm{batt}/UA_c+\Delta T_\mathrm{core}$, §1);</li>
+<li>$\Delta T_\mathrm{maldist}=\Delta T_\mathrm{oil}(1/f_\mathrm{p5}-1)$: 가장 약한 간극에서의 추가 오일 온도 상승이며, 유량에 따라 달라지는 몬테카를로 5백분위 최약 간극 유량 분율 $f_\mathrm{p5}(V_\mathrm{bat})$를 쓴다. 다시 돌리지 않은 Phase 2 스크립트에는 재설계 전 표가 남아 있으며 10 L/min의 $0.902$에서 18.5 L/min의 $0.924$까지 이어진다(18 L/min에서 $0.923$). 재설계한 1.50 mm 챔버 입구는 18 L/min에서 $f_\mathrm{p5}=0.912$를 준다(120 L/min에서 0.932, 보고서 표 12(<code>tab:bat-manifold</code>)). 이는 보수적인 D113 단일 귀환 헤더 기준이며, D114의 귀환 헤더 둘은 이를 0.916 / 0.944로 높인다(보고서 부록 E.6.4). 이 값은 저장된 비관 세트 100 kW/40 °C 최약 간극 코어를 53.7 °C에서 $\approx53.8\,{}^\circ\mathrm{C}$로 옮기며(52 °C 한계보다 1.7–1.8 K 높다; 초과는 보고서에 공개), 루프 폐합이나 정상 분기 유량에는 영향이 없다.</li>
 </ul>
-<p>For steady-state loop points (report §10, report §12), the pack-mean, outlet-end, and weakest-gap cell core temperatures are evaluated along the same 1-D path from the battery coolant rise $\Delta T_\mathrm{oil}=T_\mathrm{inv,in}-T_{b,\mathrm{in}}$:</p>
+<p>정상 상태 루프 운전점(보고서 §10, 보고서 §12)에서는 팩 평균, 출구 쪽, 최약 간극 셀 코어 온도를 배터리 냉각유 온도 상승 $\Delta T_\mathrm{oil}=T_\mathrm{inv,in}-T_{b,\mathrm{in}}$에서 같은 1차원 경로를 따라 계산한다.</p>
 <p>$$
 T_\mathrm{core}=T_{b,\mathrm{in}}+\frac{\Delta T_\mathrm{oil}}{2}+d,\qquad
 T_\mathrm{core,hot}=T_\mathrm{inv,in}+d,\qquad
 T_\mathrm{core,wg}=T_{b,\mathrm{in}}+\frac{\Delta T_\mathrm{oil}}{f_\mathrm{wc}}+d,
 $$</p>
-<p>where $d=Q_\mathrm{batt}/UA_c+\Delta T_\mathrm{core}$ and $f_\mathrm{wc}(V_\mathrm{bat})$ (the pre-redesign Monte Carlo value $f_\mathrm{p5}$ stored in the un-rerun Phase 2 scripts, distinct from $f_\mathrm{wc,tol}$ in the manifold selection) is linearly interpolated from the pre-redesign manifold Monte Carlo 5th-percentile table evaluated at 32 °C mean oil (a separate evaluation from the $0.901$ of the design table and from the 30 °C inlet evaluation $0.9208$ of <code>batt_p150.py</code>; $0.9017$, $0.9094$, $0.9151$, $0.9193$, $0.9230$, $0.9262$, $0.9400$ at $10$, $12$, $14$, $16$, $18$, $20$, $120\,\mathrm{L/min}$, reproducible via <code>compute_f_wc_table()</code>; report Appendix E.2; the 1.50 mm chamber inlet gives $0.912$ at 18 L/min and $0.932$ at 120 L/min (on the conservative D113 single-return-header basis; the two D114 return headers raise it to 0.916 / 0.944, report Appendix E.6.4), shifting the pessimistic 100 kW core by $+0.18\,\mathrm{K}$).</p>
+<p>여기서 $d=Q_\mathrm{batt}/UA_c+\Delta T_\mathrm{core}$이다. $f_\mathrm{wc}(V_\mathrm{bat})$는 다시 돌리지 않은 Phase 2 스크립트에 저장된 재설계 전 몬테카를로 값 $f_\mathrm{p5}$(매니폴드 선정의 $f_\mathrm{wc,tol}$과는 별개)이며, 32 °C 평균 오일에서 계산한 재설계 전 매니폴드 몬테카를로 5백분위 표에서 선형 보간한다(설계 표의 $0.901$이나 <code>batt_p150.py</code>의 30 °C 입구 계산값 $0.9208$과는 별도의 계산이다. $10$, $12$, $14$, $16$, $18$, $20$, $120\,\mathrm{L/min}$에서 $0.9017$, $0.9094$, $0.9151$, $0.9193$, $0.9230$, $0.9262$, $0.9400$이며 <code>compute_f_wc_table()</code>로 재현할 수 있다. 보고서 부록 E.2. 1.50 mm 챔버 입구는 18 L/min에서 $0.912$, 120 L/min에서 $0.932$를 주며(보수적인 D113 단일 귀환 헤더 기준이고 D114의 귀환 헤더 둘은 0.916 / 0.944로 높인다, 보고서 부록 E.6.4), 비관 100 kW 코어를 $+0.18\,\mathrm{K}$ 옮긴다).</p>
 </div>
 </div>
 </div>
@@ -8314,11 +8310,11 @@ limits logged: {'tj_target': 150.0, 'tj_abs': 175.0, 'cell_ref45': 45.0, 'cell_u
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2-Cold-start-warm-up-and--20-%C2%B0C-hydraulic-check">2 Cold-start warm-up and -20 °C hydraulic check<a class="anchor-link" href="#2-Cold-start-warm-up-and--20-%C2%B0C-hydraulic-check">¶</a></h2><p><strong>Files</strong></p>
+<h2 id="2-%EB%83%89%EA%B0%84-%EC%8B%9C%EB%8F%99-%EC%9B%8C%EB%B0%8D%EC%97%85%EA%B3%BC--20-%C2%B0C-%EC%9C%A0%EC%95%95-%EC%A0%90%EA%B2%80">2 냉간 시동 워밍업과 -20 °C 유압 점검<a class="anchor-link" href="#2-%EB%83%89%EA%B0%84-%EC%8B%9C%EB%8F%99-%EC%9B%8C%EB%B0%8D%EC%97%85%EA%B3%BC--20-%C2%B0C-%EC%9C%A0%EC%95%95-%EC%A0%90%EA%B2%80">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>Script: <a href="../../calc/phase2/total_design/coldstart_model.py">calc/phase2/total_design/coldstart_model.py</a> (functions <code>warmup</code>, <code>cold_hydraulics</code>/<code>cold_point</code>, <code>warmup_derated</code>, <code>cutoff_sensitivity</code>)</li>
-<li>Inputs: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a>, <a href="../../calc/phase1/small_parts/small_parts.py">calc/phase1/small_parts/small_parts.py</a></li>
-<li>Result: <a href="../../results/phase2/total_design/coldstart_model.json">results/phase2/total_design/coldstart_model.json</a> (<code>cold_point</code>, <code>cases.&lt;variant&gt;</code>, <code>cutoff_sensitivity</code>)</li>
+<li>스크립트: <a href="../../calc/phase2/total_design/coldstart_model.py">calc/phase2/total_design/coldstart_model.py</a> (함수 <code>warmup</code>, <code>cold_hydraulics</code>/<code>cold_point</code>, <code>warmup_derated</code>, <code>cutoff_sensitivity</code>)</li>
+<li>입력: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a>, <a href="../../calc/phase1/small_parts/small_parts.py">calc/phase1/small_parts/small_parts.py</a></li>
+<li>결과: <a href="../../results/phase2/total_design/coldstart_model.json">results/phase2/total_design/coldstart_model.json</a> (<code>cold_point</code>, <code>cases.&lt;variant&gt;</code>, <code>cutoff_sensitivity</code>)</li>
 </ul>
 </div>
 </div>
@@ -8358,13 +8354,13 @@ limits logged: {'tj_target': 150.0, 'tj_abs': 175.0, 'cell_ref45': 45.0, 'cell_u
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em>Scripts:</em> <code>calc/phase2/total_design/coldstart_model.py</code> (writes <code>results/phase2/total_design/coldstart_model.json</code>).</p>
-<p><strong>Lumped warm-up integration.</strong>  During warm-up from $T_0=-20\,{}^\circ\mathrm{C}$ to $T_1=15\,{}^\circ\mathrm{C}$, valve V3 bypasses the radiator, the chiller is off, and heat loss to ambient is neglected:</p>
+<p><em>스크립트:</em> <code>calc/phase2/total_design/coldstart_model.py</code> (<code>results/phase2/total_design/coldstart_model.json</code>을 쓴다).</p>
+<p><strong>집중 워밍업 적분.</strong>  $T_0=-20\,{}^\circ\mathrm{C}$에서 $T_1=15\,{}^\circ\mathrm{C}$까지 워밍업하는 동안 밸브 V3는 라디에이터를 우회하고 칠러는 꺼져 있으며 외기로의 열손실은 무시한다.</p>
 <p>$$
 \frac{\mathrm{d}T}{\mathrm{d}t}=\frac{Q_\mathrm{in}(T)}{C},\qquad
 C=C_\mathrm{pack}+C_\mathrm{cool},
 $$</p>
-<p>integrated over $\Delta T=0.25\,\mathrm{K}$ temperature steps at midpoint $T_m=T+\Delta T/2$, with $C_\mathrm{pack}=704.3\,\mathrm{kJ/K}$ and, in the un-rerun <code>coldstart_model.py</code> (pre-redesign 8.06 L headers), $C_\mathrm{cool}=34.3\,\mathrm{L}\times\rho(-2.5\,{}^\circ\mathrm{C})\,c_p(-2.5\,{}^\circ\mathrm{C})$ $=34.3\times10^{-3}\,\mathrm{m^{3}}\times\allowbreak830.1\,\mathrm{kg/m^{3}}\times\allowbreak2051\,\mathrm{J/(kg\,K)}=58.4\,\mathrm{kJ/K}$ (loop inventory excluding the radiator, at the mean of $T_0$ and $T_1$), so $C=762.7\,\mathrm{kJ/K}$; the oil heat capacity is therefore included. Adding the 8.75 L battery gap chambers and the 10.55 L D114 return collectors and headers (16.0 kg at -2.5 °C) raises this cold-start oil inventory to 53.6 L and $C_\mathrm{cool}$ to 91.3 kJ/K ($C=795.6\,\mathrm{kJ/K}$, $+4.3\,\%$), giving a bounded warm-up extension of +1.4–+2.9 min when allowing for unestimated aluminium plate, chamber and collector-wall thermal mass (base warm-up 41.81 min in <code>coldstart_model.json</code>, not derated since D119; that 41.81 min scaled by 795.6/762.7 for the added oil heat capacity alone gives $\approx43.6\,\mathrm{min}$). The time to cross one step is $\Delta t=C\,\Delta T/Q_\mathrm{in}(T_m)$, summed until $T=T_1$. At each midpoint $T_m$:</p>
+<p>적분은 중간점 $T_m=T+\Delta T/2$에서 $\Delta T=0.25\,\mathrm{K}$ 온도 간격으로 하며, $C_\mathrm{pack}=704.3\,\mathrm{kJ/K}$이고 다시 돌리지 않은 <code>coldstart_model.py</code>(재설계 전 8.06 L 헤더)에서는 $C_\mathrm{cool}=34.3\,\mathrm{L}\times\rho(-2.5\,{}^\circ\mathrm{C})\,c_p(-2.5\,{}^\circ\mathrm{C})$ $=34.3\times10^{-3}\,\mathrm{m^{3}}\times\allowbreak830.1\,\mathrm{kg/m^{3}}\times\allowbreak2051\,\mathrm{J/(kg\,K)}=58.4\,\mathrm{kJ/K}$(라디에이터를 제외한 루프 보유량, $T_0$와 $T_1$의 평균에서)이므로 $C=762.7\,\mathrm{kJ/K}$이다. 따라서 오일의 열용량이 포함되어 있다. 8.75 L 배터리 간극 챔버와 10.55 L D114 귀환 수집기·헤더(-2.5 °C에서 16.0 kg)를 더하면 냉간 시동 오일 보유량은 53.6 L, $C_\mathrm{cool}$은 91.3 kJ/K($C=795.6\,\mathrm{kJ/K}$, $+4.3\,\%$)가 되고, 추정하지 못한 알루미늄 판, 챔버, 수집기 벽의 열질량을 고려하면 워밍업이 +1.4–+2.9 min 늘어나는 것으로 한정된다(기본 워밍업 41.81 min은 <code>coldstart_model.json</code>에 있으며 D119 이후 출력 제한 없음. 이 41.81 min에 오일 열용량 증가분 795.6/762.7만 곱하면 $\approx43.6\,\mathrm{min}$). 한 간격을 지나는 시간은 $\Delta t=C\,\Delta T/Q_\mathrm{in}(T_m)$이며 $T=T_1$이 될 때까지 합산한다. 각 중간점 $T_m$에서:</p>
 </div>
 </div>
 </div>
@@ -8405,12 +8401,12 @@ warm-up -20 -&gt; 15 C, base case: 41.8 min (no derating since D119: True); x (7
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ol>
-<li>Motor loss $Q_\mathrm{mot}=P_\mathrm{ac}-P_\mathrm{mech}$ is solved by fixed-point iteration for $P_\mathrm{ac}=55\,\mathrm{kW}$ at 6099 rpm (90 km/h) with assumed $T_\mathrm{wind}=T_\mathrm{rotor}=T_m+\Delta T_\mathrm{wind}$ ($\Delta T_\mathrm{wind}=40\,\mathrm{K}$ base; $+20$ and +60 K sensitivity variants).</li>
-<li>Inverter loss $Q_\mathrm{inv}$ is evaluated at $P_\mathrm{ac}$, 650 V, and $T_j=T_m+30\,\mathrm{K}$ (assumed).</li>
-<li>Battery DC draw is $P_\mathrm{bat}=P_\mathrm{ac}+Q_\mathrm{inv}+P_\mathrm{cab}+W_\mathrm{pump}/\eta_\mathrm{dcdc}$, with cabin heater $P_\mathrm{cab}=3.7\,\mathrm{kW}$ (or 7.0 kW variant) [doe2024cold, humphries2026] and $\eta_\mathrm{dcdc}=0.93$ (assumed efficiency of the converter between the pack and the pump supply). The cabin heater is a resistance heater fed by the pack: its own heat goes to the cabin air, not to the coolant, and it enters the warm-up only through the extra pack current and thus the extra cell heat $Q_\mathrm{batt}$; this is why a larger heater shortens the warm-up. Cell heat $Q_\mathrm{batt}$ follows report eq. batt-heat using $E_a=20.4\,\mathrm{kJ/mol}$ (giving $R_{-20}/R_{20}=3.75$) or $E_a$ refitted to $R_{-20}/R_{20}=5.11$ (50 % SOC) and $6.20$ (0 % SOC) from Yi et al. [yi2018].</li>
-<li>Total heating rate is $Q_\mathrm{in}=Q_\mathrm{mot}+Q_\mathrm{inv}+Q_\mathrm{batt}$.</li>
+<li>모터 손실 $Q_\mathrm{mot}=P_\mathrm{ac}-P_\mathrm{mech}$는 6099 rpm(90 km/h)에서 $P_\mathrm{ac}=55\,\mathrm{kW}$에 대해 고정점 반복으로 푼다. 권선과 회전자 온도는 $T_\mathrm{wind}=T_\mathrm{rotor}=T_m+\Delta T_\mathrm{wind}$로 가정한다(기본 $\Delta T_\mathrm{wind}=40\,\mathrm{K}$; 민감도 변형은 $+20$과 +60 K).</li>
+<li>인버터 손실 $Q_\mathrm{inv}$는 $P_\mathrm{ac}$, 650 V, $T_j=T_m+30\,\mathrm{K}$(가정)에서 계산한다.</li>
+<li>배터리 DC 인출은 $P_\mathrm{bat}=P_\mathrm{ac}+Q_\mathrm{inv}+P_\mathrm{cab}+W_\mathrm{pump}/\eta_\mathrm{dcdc}$이며, 실내 히터는 $P_\mathrm{cab}=3.7\,\mathrm{kW}$(또는 7.0 kW 변형) [doe2024cold, humphries2026], $\eta_\mathrm{dcdc}=0.93$(팩과 펌프 전원 사이 변환기 효율의 가정값)이다. 실내 히터는 팩에서 전력을 받는 저항 히터이다. 그 열은 냉각유가 아니라 실내 공기로 가며, 팩 전류가 늘어 셀 발열 $Q_\mathrm{batt}$가 늘어나는 경로로만 워밍업에 들어간다. 그래서 히터가 클수록 워밍업이 짧아진다. 셀 발열 $Q_\mathrm{batt}$는 보고서 식 batt-heat를 따르되 $E_a=20.4\,\mathrm{kJ/mol}$(곧 $R_{-20}/R_{20}=3.75$)을 쓰거나, Yi 등 [yi2018]의 $R_{-20}/R_{20}=5.11$(SOC 50 %)과 $6.20$(SOC 0 %)에 맞춰 다시 구한 $E_a$를 쓴다.</li>
+<li>전체 가열률은 $Q_\mathrm{in}=Q_\mathrm{mot}+Q_\mathrm{inv}+Q_\mathrm{batt}$이다.</li>
 </ol>
-<p><strong>-20 °C hydraulic operating point.</strong> With V3 bypassing the radiator and P2 off, <code>cold_hydraulics</code> (in <code>coldstart_model.py</code>) splits P1 flow $V$ at V1 so that the motor branch (42-hole spray ring, $C_d=0.6$, plus the V3 and V1 ports) and the chiller branch (chiller plate model evaluated isothermally at -20 °C via <code>T_mean=T</code> plus V1) have equal drops (50-step bisection on the split). The 8 L/min motor-flow minimum of the warm cases (report §5.1) is not imposed here; only the 13.8 kPa spray limit applies. The series terms are the battery (32 °C manifold value scaled by viscosity), the inverter core (CFD drop scaled by flow and viscosity as laminar, an upper bound), the manifold reserve (3.8 kPa at 10 L/min scaled as $V^2$, i.e. treated as inertial minor losses with no viscosity correction; assumed, not checked at 154 cSt), piping, F2, F1 and the P1 isolation valve; the radiator is bypassed and does not enter. Bisection for the largest $V\le10\,\mathrm{L/min}$ with spray $\Delta p\le13.8\,\mathrm{kPa}$, pump outlet $\le170\,\mathrm{kPa}$ (V4 relief) and speed $\le3500\,\mathrm{rpm}$ gives $V=8.54\,\mathrm{L/min}$ (motor 6.95 L/min, chiller 1.60 L/min) at 174.3 kPa pump head, relief-limited (spray 6.9 kPa), from which the Concentric 200 model at -20 °C gives 2453 rpm, volumetric efficiency 0.98, hydromechanical efficiency 0.23 and $W_\mathrm{pump}=136\,\mathrm{W}$. The 174.3 kPa is the pump head (all loop drops, tank to tank); the strainer F1 sits on the suction side, so with the tank at atmospheric pressure the pump outlet that the relief V4 sees is $174.3-4.3=170.0\,\mathrm{kPa}$ gauge and the constraint is met with equality (Table sys-cold); the model treats V4 as a constraint at its set point and passes no relief flow.</p>
+<p><strong>-20 °C 유압 운전점.</strong> V3가 라디에이터를 우회하고 P2가 꺼진 상태에서 <code>cold_hydraulics</code>(<code>coldstart_model.py</code> 안)는 P1 유량 $V$를 V1에서 나누어, 모터 분기(42개 구멍 분사 고리, $C_d=0.6$, V3와 V1 포트 포함)와 칠러 분기(<code>T_mean=T</code>로 -20 °C 등온에서 계산한 칠러 판형 모델에 V1 포함)의 압력 강하가 같아지게 한다(분배율에 대한 50단계 이분법). 따뜻한 케이스의 모터 유량 최소 8 L/min(보고서 §5.1)은 여기서 부과하지 않으며, 13.8 kPa 분사 한계만 적용한다. 직렬 항은 배터리(32 °C 매니폴드 값을 점도로 환산), 인버터 코어(CFD 강하를 층류로 보고 유량과 점도로 환산한 상한), 매니폴드 예비분(10 L/min에서 3.8 kPa를 $V^2$로 환산하며, 점도 보정 없는 관성 부차 손실로 취급하고 154 cSt에서는 확인하지 않은 가정), 배관, F2, F1, P1 차단 밸브이다. 라디에이터는 우회되어 들어가지 않는다. $V\le10\,\mathrm{L/min}$ 중 분사 $\Delta p\le13.8\,\mathrm{kPa}$, 펌프 출구 $\le170\,\mathrm{kPa}$(V4 릴리프), 회전수 $\le3500\,\mathrm{rpm}$를 만족하는 최대값을 이분법으로 찾으면 $V=8.54\,\mathrm{L/min}$(모터 6.95 L/min, 칠러 1.60 L/min), 펌프 양정 174.3 kPa이며 릴리프로 제한된다(분사 6.9 kPa). 여기에 -20 °C의 Concentric 200 모델을 적용하면 2453 rpm, 체적 효율 0.98, 유압–기계 효율 0.23, $W_\mathrm{pump}=136\,\mathrm{W}$를 얻는다. 174.3 kPa은 펌프 양정(모든 루프 강하, 탱크에서 탱크까지)이다. 스트레이너 F1은 흡입 쪽에 있으므로 탱크가 대기압일 때 릴리프 V4가 보는 펌프 출구는 $174.3-4.3=170.0\,\mathrm{kPa}$ 게이지이고 제약은 등호로 만족된다(표 sys-cold). 모델은 V4를 설정점의 제약으로 다루며 릴리프 유량은 흘리지 않는다.</p>
 </div>
 </div>
 </div>
@@ -8450,53 +8446,53 @@ Concentric 200 at -20 C: 2453 rpm, eta_vol 0.98, eta_hm 0.23, W_pump 136 W; nu =
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Table sys-cold.</strong> Pressure drops at the -20 °C cold point, $V=8.54\,\mathrm{L/min}$, AC-110 at 154 cSt (<code>coldstart_model.json</code>, <code>cold_point.dp</code>) [kPa].</p>
+<p><strong>표 sys-cold.</strong> -20 °C 냉간 운전점에서의 압력 강하, $V=8.54\,\mathrm{L/min}$, 154 cSt의 AC-110(<code>coldstart_model.json</code>, <code>cold_point.dp</code>) [kPa].</p>
 <table>
 <thead>
 <tr>
-<th>Term</th>
+<th>항</th>
 <th>$\Delta p$</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Piping (6 m, report eq. pipe)</td>
+<td>배관 (6 m, 보고서 식 pipe)</td>
 <td>70.74</td>
 </tr>
 <tr>
-<td>Filter F2 (HYDAC LF 30)</td>
+<td>필터 F2 (HYDAC LF 30)</td>
 <td>52.59</td>
 </tr>
 <tr>
-<td>Inverter core (CFD, laminar scaling)</td>
+<td>인버터 코어 (CFD, 층류 환산)</td>
 <td>28.24</td>
 </tr>
 <tr>
-<td>Branch (motor: spray 6.93 + V3 + V1; chiller branch equal by the split)</td>
+<td>분기 (모터: 분사 6.93 + V3 + V1; 칠러 분기는 분배로 같음)</td>
 <td>10.94</td>
 </tr>
 <tr>
-<td>Strainer F1 (suction side)</td>
+<td>스트레이너 F1 (흡입 쪽)</td>
 <td>4.27</td>
 </tr>
 <tr>
-<td>Battery</td>
+<td>배터리</td>
 <td>3.09</td>
 </tr>
 <tr>
-<td>Inverter manifold reserve ($3.8\times0.854^2$)</td>
+<td>인버터 매니폴드 예비분 ($3.8\times0.854^2$)</td>
 <td>2.77</td>
 </tr>
 <tr>
-<td>P1 isolation valve</td>
+<td>P1 차단 밸브</td>
 <td>1.63</td>
 </tr>
 <tr>
-<td>Pump head (total)</td>
+<td>펌프 양정 (합계)</td>
 <td>174.27</td>
 </tr>
 <tr>
-<td>Pump outlet = head $-$ F1 (relief V4 170 kPa)</td>
+<td>펌프 출구 = 양정 $-$ F1 (릴리프 V4 170 kPa)</td>
 <td>170.00</td>
 </tr>
 </tbody>
@@ -8589,12 +8585,12 @@ Concentric 200 at -20 C: 2453 rpm, eta_vol 0.98, eta_hm 0.23, W_pump 136 W; nu =
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The deliverable pack power (used by <code>warmup_derated</code> only where the draw exceeds it) at 50 % SOC under the 2.5 V/cell cut-off is</p>
+<p>2.5 V/셀 차단 조건에서 SOC 50 %일 때 공급할 수 있는 팩 출력(흡입 전력이 이를 넘는 경우에 한해 <code>warmup_derated</code>가 사용)은 다음과 같다.</p>
 <p>$$
 p_{\max}(T)=I_\mathrm{lim}\left(V_\mathrm{ocv}-I_\mathrm{lim}R\right),\qquad
 I_\mathrm{lim}=\min\!\left(\frac{V_\mathrm{ocv}}{2R},\,\frac{V_\mathrm{ocv}-N_sV_\mathrm{cut}}{R}\right),
 $$</p>
-<p>with $N_s=200$ cells in series, $V_\mathrm{ocv}=200\times3.2713\,\mathrm{V}=654.3\,\mathrm{V}$ (generic LFP OCV table shifted by the fitted offset, <code>Cell.ocv(0.5)</code>, report Appendix F.3), $V_\mathrm{cut}=2.5\,\mathrm{V}$, $R_0+R_1=0.881\,\mathrm{m\Omega }$ per cell (Stage 2 fit, report Appendix F.3) and $r_\mathrm{fac}(T)=\exp[(E_a/R_u)(1/T-1/298.15\,\mathrm{K})]$ ($E_a=20.4\,\mathrm{kJ/mol}$, $R_u=8.314\,\mathrm{J/(mol\,K)}$; 4.32 at -20 °C), so $R=N_s(R_0+R_1)r_\mathrm{fac}(T)=0.761\,\mathrm{\Omega }$ at -20 °C ($r_\mathrm{fac}=1$ at and above 25 °C since D119: no Arrhenius credit for the warm cell). The cut-off branch binds: $I_\mathrm{lim}=(654.3-500)/0.761=202.7\,\mathrm{A}$ and $p_{\max}=202.7\times(654.3-154.3)=101.4\,\mathrm{kW}$ (<code>cutoff_sensitivity</code>; 123.9 and 133.6 kW for a 2.2 and 2.0 V cut-off). At each 0.25 K step, 40-iteration bisection finds the maximum $P_\mathrm{ac}\le55\,\mathrm{kW}$ satisfying $P_\mathrm{bat}(T_m,P_\mathrm{ac})\le p_{\max}(T_m)$. Because the Stage 2 resistance is fitted to self-heating (warm-cell) runs and is smaller than the loss the heat law implies (voltage loss 4.57 kW against the Stage 1 heat of 5.60 kW at 100 kW, report Appendix F.3), $p_{\max}$ is on the optimistic side. Results (deliverable power at -20 °C, time to full 55 kW, time to 15 °C per variant): report Table 27 (<code>tab:cold</code>), <code>cases.&lt;variant&gt;.derated</code> in the JSON. Since D119 the default pack delivers 101.4 kW at -20 °C, above the roughly 59 kW draw (<code>P_need</code>), so the base case and the x5.11 case are <strong>not derated</strong> (<code>derated</code> is <code>None</code>, shown as "-"); only the two x6.20 variants (P_max 58.2 kW) still need a derated start (54.3 kW / 51.1 kW, full 55 kW after 0.10 / 0.52 min).</p>
+<p>여기서 $N_s=200$은 직렬 셀 수, $V_\mathrm{ocv}=200\times3.2713\,\mathrm{V}=654.3\,\mathrm{V}$(맞춘 오프셋으로 이동한 일반 LFP OCV 표, <code>Cell.ocv(0.5)</code>, 보고서 부록 F.3), $V_\mathrm{cut}=2.5\,\mathrm{V}$, 셀당 $R_0+R_1=0.881\,\mathrm{m\Omega }$(Stage 2 맞춤, 보고서 부록 F.3), $r_\mathrm{fac}(T)=\exp[(E_a/R_u)(1/T-1/298.15\,\mathrm{K})]$($E_a=20.4\,\mathrm{kJ/mol}$, $R_u=8.314\,\mathrm{J/(mol\,K)}$; -20 °C에서 4.32)이므로 $R=N_s(R_0+R_1)r_\mathrm{fac}(T)=0.761\,\mathrm{\Omega }$(-20 °C; D119 이후 25 °C 이상에서는 $r_\mathrm{fac}=1$로 더운 셀에 보정을 주지 않는다)이다. 차단 전압 쪽 분기가 지배한다. $I_\mathrm{lim}=(654.3-500)/0.761=202.7\,\mathrm{A}$이고 $p_{\max}=202.7\times(654.3-154.3)=101.4\,\mathrm{kW}$이다(<code>cutoff_sensitivity</code>; 차단 전압 2.2 V와 2.0 V에서는 123.9와 133.6 kW). 0.25 K 간격마다 40회 이분법으로 $P_\mathrm{bat}(T_m,P_\mathrm{ac})\le p_{\max}(T_m)$를 만족하는 최대 $P_\mathrm{ac}\le55\,\mathrm{kW}$를 구한다. Stage 2 저항은 자체 발열(더운 셀) 실험에 맞춘 것이며 발열 법칙이 암시하는 손실보다 작으므로(100 kW에서 전압 손실 4.57 kW 대 Stage 1 발열 5.60 kW, 보고서 부록 F.3), $p_{\max}$는 낙관적 쪽이다. 결과(-20 °C에서의 공급 가능 출력, 전체 55 kW에 이르는 시간, 변형별로 15 °C에 이르는 시간)는 보고서 표 27(<code>tab:cold</code>)과 JSON의 <code>cases.&lt;variant&gt;.derated</code>에 있다. D119 이후 기본 팩은 -20 °C에서 101.4 kW를 공급하여 약 59 kW인 인출(<code>P_need</code>)을 웃돌므로, 기본 케이스와 x5.11 케이스는 <strong>출력 제한이 없다</strong>(<code>derated</code>는 <code>None</code>이며 “-”로 표시). x6.20 변형 둘(P_max 58.2 kW)만 여전히 출력을 제한한 시동이 필요하다(54.3 kW / 51.1 kW, 전체 55 kW까지 0.10 / 0.52 min).</p>
 </div>
 </div>
 </div>
@@ -8705,11 +8701,11 @@ p_max for a 2.5 / 2.2 / 2.0 V cut-off [kW]: {'2.5V': 101.4, '2.2V': 123.9, '2.0V
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3-Inverter-three-module-manifold-network">3 Inverter three-module manifold network<a class="anchor-link" href="#3-Inverter-three-module-manifold-network">¶</a></h2><p><strong>Files</strong></p>
+<h2 id="3-%EC%9D%B8%EB%B2%84%ED%84%B0-3%EB%AA%A8%EB%93%88-%EB%A7%A4%EB%8B%88%ED%8F%B4%EB%93%9C-%ED%9A%8C%EB%A1%9C%EB%A7%9D">3 인버터 3모듈 매니폴드 회로망<a class="anchor-link" href="#3-%EC%9D%B8%EB%B2%84%ED%84%B0-3%EB%AA%A8%EB%93%88-%EB%A7%A4%EB%8B%88%ED%8F%B4%EB%93%9C-%ED%9A%8C%EB%A1%9C%EB%A7%9D">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>Script: <a href="../../calc/phase2/total_design/inverter_manifold_model.py">calc/phase2/total_design/inverter_manifold_model.py</a> (one-dimensional network, <code>scipy.optimize.fsolve</code>; function <code>packaging_check</code>)</li>
-<li>Inputs: slot law fitted to the module CFD <code>mod_jetc_q{1.67,3.33,6.67}_c24</code> (stored in the script), <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a></li>
-<li>Result: <a href="../../results/phase2/total_design/inverter_manifold_model.json">results/phase2/total_design/inverter_manifold_model.json</a> (<code>points.peak_40</code>, <code>points.p150_40</code>: <code>cases.&lt;variant&gt;</code>; <code>packaging</code>; <code>slot_law</code>; <code>S_q_slot</code>)</li>
+<li>스크립트: <a href="../../calc/phase2/total_design/inverter_manifold_model.py">calc/phase2/total_design/inverter_manifold_model.py</a> (1차원 회로망, <code>scipy.optimize.fsolve</code>; 함수 <code>packaging_check</code>)</li>
+<li>입력: 모듈 CFD <code>mod_jetc_q{1.67,3.33,6.67}_c24</code>에 맞춘 슬롯 법칙(스크립트에 저장), <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a></li>
+<li>결과: <a href="../../results/phase2/total_design/inverter_manifold_model.json">results/phase2/total_design/inverter_manifold_model.json</a> (<code>points.peak_40</code>, <code>points.p150_40</code>: <code>cases.&lt;variant&gt;</code>; <code>packaging</code>; <code>slot_law</code>; <code>S_q_slot</code>)</li>
 </ul>
 </div>
 </div>
@@ -8751,52 +8747,52 @@ slot law at 65 C: a = 1.853e+07 Pa s/m3, b = 7.959e+12 Pa s2/m6, fit errors [0.3
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em>Script:</em> <code>calc/phase2/total_design/inverter_manifold_model.py</code> (writes <code>results/phase2/total_design/inverter_manifold_model.json</code>).</p>
-<p><strong>Geometry and unknowns.</strong> Each of the three inverter modules has two mirrored columns of three die slots ($1\times5\,\mathrm{mm}$ each, 18 slots total), giving 9 independent slot flows $q_{k,j}$ ($k\in\{0,1,2\}$ modules, $j\in\{0,1,2\}$ slots per column) and inlet port pressure $p_\mathrm{in}$ (outlet port static pressure set to zero). Baseline concept dimensions (assumed): U-arrangement (Z tested as sensitivity); circular supply/return risers $d_\mathrm{riser}=7\,\mathrm{mm}$, port length $l_\mathrm{port}=24\,\mathrm{mm}$, module pitch 24 mm; rectangular inlet fingers $w_\mathrm{in}\times h_f=4\times4.5\,\mathrm{mm}$ ($l_\mathrm{first}=10.46\,\mathrm{mm}$, $l_\mathrm{slot}=7.54\,\mathrm{mm}$); outlet fingers $w_\mathrm{out}\times h_f=3\times4.5\,\mathrm{mm}$ (end strips carry $0.5\,q_{k,j}$ and middle strip carries $1.0\,q_{k,j}$). Topology (from the concept drawing, <code>tools/phase1/inverter/make_jetc_views_fig.py</code>): the three modules are stacked at the 24 mm pitch; a vertical supply riser and a vertical return riser run past all three levels. At each level a header leaves the supply riser and feeds the two inlet fingers, each running under one column of three slots in series (die centres at $y=9.46$, 17.00 and 24.54 mm, header at $y=-1\,\mathrm{mm}$); the oil passes up through each slot into the outlet fingers under the end and middle strips and on to the outlet header at $y=35\,\mathrm{mm}$, which joins the return riser. In the U arrangement both ports are at level 0 (supply flows $0\to2$ up the riser, return flows $2\to0$ back); in the Z arrangement the return port is beyond level 2 (return also flows $0\to2$).</p>
-<p><strong>Hydraulics and solver.</strong> The slot core static drop is fitted by relative least squares to <code>mod_jetc_q1.67,3.33,6.67_c24</code> at 65 °C ($a_{65}=1.853\times10^{7}\,\mathrm{Pa\,s/m^{3}}$, $b_{65}=7.96\times10^{12}\,\mathrm{Pa\,s^{2}/m^{6}}$ per slot, $q$ in m³/s; fit errors $+0.3$, $-0.8$, $+0.5$ %) and scaled by fluid properties:</p>
+<p><em>스크립트:</em> <code>calc/phase2/total_design/inverter_manifold_model.py</code> (<code>results/phase2/total_design/inverter_manifold_model.json</code>을 쓴다).</p>
+<p><strong>형상과 미지수.</strong> 인버터 모듈 셋은 각각 다이 슬롯 세 개(각 $1\times5\,\mathrm{mm}$)로 이루어진 거울 대칭 열 둘을 가져 슬롯이 모두 18개이며, 독립 슬롯 유량 $q_{k,j}$ 9개($k\in\{0,1,2\}$ 모듈, $j\in\{0,1,2\}$ 열당 슬롯)와 입구 포트 압력 $p_\mathrm{in}$이 미지수이다(출구 포트 정압은 0으로 둔다). 기준 개념안 치수(가정): U 배치(Z는 민감도로 시험); 원형 공급/귀환 라이저 $d_\mathrm{riser}=7\,\mathrm{mm}$, 포트 길이 $l_\mathrm{port}=24\,\mathrm{mm}$, 모듈 피치 24 mm; 사각 입구 핑거 $w_\mathrm{in}\times h_f=4\times4.5\,\mathrm{mm}$($l_\mathrm{first}=10.46\,\mathrm{mm}$, $l_\mathrm{slot}=7.54\,\mathrm{mm}$); 출구 핑거 $w_\mathrm{out}\times h_f=3\times4.5\,\mathrm{mm}$(양 끝 띠는 $0.5\,q_{k,j}$, 가운데 띠는 $1.0\,q_{k,j}$를 담당). 위상(개념 도면, <code>tools/phase1/inverter/make_jetc_views_fig.py</code>에서): 세 모듈은 24 mm 피치로 쌓이고 수직 공급 라이저와 수직 귀환 라이저가 세 층을 모두 지난다. 각 층에서 헤더가 공급 라이저를 떠나 입구 핑거 둘에 오일을 대며, 각 핑거는 슬롯 세 개가 직렬로 놓인 한 열 아래를 지난다(다이 중심 $y=9.46$, 17.00, 24.54 mm, 헤더 $y=-1\,\mathrm{mm}$). 오일은 각 슬롯을 통해 올라가 양 끝 띠와 가운데 띠 아래의 출구 핑거로 들어가고, $y=35\,\mathrm{mm}$의 출구 헤더를 거쳐 귀환 라이저에 합류한다. U 배치에서는 두 포트가 모두 0층에 있고(공급은 라이저를 따라 $0\to2$로 오르고 귀환은 $2\to0$으로 내려온다), Z 배치에서는 귀환 포트가 2층 너머에 있다(귀환도 $0\to2$로 흐른다).</p>
+<p><strong>수력학과 해석기.</strong> 슬롯 코어 정압 강하는 65 °C에서 <code>mod_jetc_q1.67,3.33,6.67_c24</code>에 상대 최소제곱으로 맞추고($a_{65}=1.853\times10^{7}\,\mathrm{Pa\,s/m^{3}}$, 슬롯당 $b_{65}=7.96\times10^{12}\,\mathrm{Pa\,s^{2}/m^{6}}$, $q$는 m³/s; 맞춤 오차 $+0.3$, $-0.8$, $+0.5$ %) 유체 물성으로 환산한다.</p>
 <p>$$
 \Delta p_\mathrm{core}(q)=a_{65}\frac{\mu}{\mu_{65}}q+b_{65}\frac{\rho}{\rho_{65}}q^2,
 $$</p>
-<p>augmented by slot-inlet acceleration and contraction $(1+K_\mathrm{in})\tfrac{1}{2}\rho u_\mathrm{slot}^2$ ($K_\mathrm{in}=0.5$). Duct friction in all risers and fingers uses the Churchill (1977) correlation [white] across laminar and turbulent regimes with $D_h=4A/P$ (smooth walls assumed: the roughness term $0.27\varepsilon/D_h$ of Churchill's $A$ is omitted):</p>
+<p>여기에 슬롯 입구 가속과 수축 $(1+K_\mathrm{in})\tfrac{1}{2}\rho u_\mathrm{slot}^2$($K_\mathrm{in}=0.5$)을 더한다. 모든 라이저와 핑거의 관 마찰은 $D_h=4A/P$를 쓴 Churchill(1977) 상관식 [white]으로 층류와 난류 영역을 모두 다룬다(벽은 매끄럽다고 가정하여 Churchill의 $A$에 있는 거칠기 항 $0.27\varepsilon/D_h$는 생략).</p>
 <p>$$
 f_d=8\left[\left(\frac{8}{\mathrm{Re}}\right)^{12}+(A+B)^{-1.5}\right]^{1/12},\quad
 A=\left[2.457\ln\!\left(\frac{1}{(7/\mathrm{Re})^{0.9}}\right)\right]^{16},\quad
 B=\left(\frac{37530}{\mathrm{Re}}\right)^{16}.
 $$</p>
-<p>Junction momentum exchanges follow the standard Bajura–Jones [bajura1976] dynamic-head convention matching the battery-header equation (<code>eq:bat-header</code>, former supplement S2, battery CFD):</p>
+<p>접합부 운동량 교환은 배터리 헤더 식(<code>eq:bat-header</code>, 이전 보충 자료 S2, 배터리 CFD)과 같은 표준 Bajura–Jones [bajura1976] 동압 규약을 따른다.</p>
 <p>$$
 \Delta p_{j,\mathrm{div}}=k_s\frac{\rho}{2}\left(V_1^2-V_2^2\right),\qquad
 \Delta p_{j,\mathrm{comb}}=k_c\frac{\rho}{2}\left(V_2^2-V_1^2\right),
 $$</p>
-<p>with baseline $k_s=1.0$ (supply branch tap $p_s=p+0.5\,\Delta p_{j,\mathrm{div}}$) and $k_c=2.0$ (return tap $p_r=p-0.5\,\Delta p_{j,\mathrm{comb}}$), plus finger turn losses $(1+K_\mathrm{turn})\tfrac{1}{2}\rho u_0^2$ ($K_\mathrm{turn}=0.5$) and $K_\mathrm{out}\tfrac{1}{2}\rho u_\mathrm{out}^2$ ($K_\mathrm{out}=0.5$) [miller1990]. The branch taps take half of each junction jump, i.e. the branch sees the static pressure at the middle of the junction. $k_s=1.0$ is the ideal (Bernoulli) recovery and $k_c=2.0$ the ideal 90 ° lateral combining momentum balance; these ideal values are the baseline because no measured coefficient exists for this manifold. The ranges $k_s=0.5$–$1.0$ and $k_c=1.0$–$2.6$ are our assumption, the same band used in the battery-manifold Monte Carlo (<code>calc/phase1/battery/batt_manifold.py</code>); no single published source gives them. The baseline is not the optimistic end for uniformity: $k_s=0.8$, $k_c=2.0$ gives a max/min of 2.26 against 2.18. The sweep $k_s=0.5$–$1.0$, $k_c=1.0$–$2.6$ gives a flow ratio max/min of 1.59–2.72 and a manifold $\Delta p$ of 10.4–17.6 kPa (baseline 2.18, 13.6 kPa). The 10 nonlinear equations ($p_{s,k,j}-p_{r,k,j}-\Delta p_\mathrm{core}(q_{k,j})-(1+K_\mathrm{in})\tfrac{1}{2}\rho u_\mathrm{slot}^2=0$ and $\sum Q_\mathrm{mod}=10\,\mathrm{L/min}$) are solved via <code>scipy.optimize.fsolve</code> (<code>xtol=1e-12</code>). The worst-slot junction temperature penalty is $\Delta T_{j,\mathrm{worst}}=(T_j-T_\mathrm{in})\,(q_{\min,\mathrm{rel}}^{S_q}-1)$, where $S_q=\ln(\theta_{3.33}/\theta_{1.67})/\ln 2=-0.333$ from the <code>c24</code> CFD sweep. All results are evaluated at the sizing-point inverter inlet, 40.5 °C (<code>points.peak_40</code>), and repeated at the 150 kW, 40 °C inlet (34.1 °C, <code>points.p150_40</code>); Table sys-invman lists the sizing-point sweep.</p>
-<p><strong>Table sys-invman.</strong> Inverter manifold network at the sizing point (10 L/min, AC-110 at 40.5 °C, loop $T_j=76.6\,{}^\circ\mathrm{C}$ at equal slot flow; <code>inverter_manifold_model.json</code>, <code>points.peak_40.cases</code>). Total = manifold + nominal core (1.02 kPa).</p>
+<p>기준값은 $k_s=1.0$(공급 분기 탭 $p_s=p+0.5\,\Delta p_{j,\mathrm{div}}$)과 $k_c=2.0$(귀환 탭 $p_r=p-0.5\,\Delta p_{j,\mathrm{comb}}$)이며, 핑거 방향 전환 손실 $(1+K_\mathrm{turn})\tfrac{1}{2}\rho u_0^2$($K_\mathrm{turn}=0.5$)과 $K_\mathrm{out}\tfrac{1}{2}\rho u_\mathrm{out}^2$($K_\mathrm{out}=0.5$) [miller1990]을 더한다. 분기 탭은 각 접합부 변화의 절반을 취하며, 즉 분기는 접합부 중간의 정압을 본다. $k_s=1.0$은 이상적(Bernoulli) 회수이고 $k_c=2.0$은 이상적인 90° 측면 합류 운동량 평형이다. 이 매니폴드에 대해 측정된 계수가 없으므로 이 이상값을 기준으로 삼는다. $k_s=0.5$–$1.0$과 $k_c=1.0$–$2.6$의 범위는 우리의 가정이며 배터리 매니폴드 몬테카를로(<code>calc/phase1/battery/batt_manifold.py</code>)에서 쓴 것과 같은 범위이다. 이 범위를 제시한 단일 출처는 없다. 기준값이 균일성에 가장 낙관적인 끝인 것은 아니다. $k_s=0.8$, $k_c=2.0$은 최대/최소 2.26을 주며 기준은 2.18이다. $k_s=0.5$–$1.0$, $k_c=1.0$–$2.6$의 스윕은 유량비 최대/최소 1.59–2.72와 매니폴드 $\Delta p$ 10.4–17.6 kPa를 준다(기준 2.18, 13.6 kPa). 비선형 방정식 10개($p_{s,k,j}-p_{r,k,j}-\Delta p_\mathrm{core}(q_{k,j})-(1+K_\mathrm{in})\tfrac{1}{2}\rho u_\mathrm{slot}^2=0$과 $\sum Q_\mathrm{mod}=10\,\mathrm{L/min}$)은 <code>scipy.optimize.fsolve</code>(<code>xtol=1e-12</code>)로 푼다. 최악 슬롯의 접합 온도 가산분은 $\Delta T_{j,\mathrm{worst}}=(T_j-T_\mathrm{in})\,(q_{\min,\mathrm{rel}}^{S_q}-1)$이며, $S_q=\ln(\theta_{3.33}/\theta_{1.67})/\ln 2=-0.333$은 <code>c24</code> CFD 스윕에서 얻었다. 모든 결과는 사이징점 인버터 입구 40.5 °C(<code>points.peak_40</code>)에서 계산하고 150 kW, 40 °C 입구(34.1 °C, <code>points.p150_40</code>)에서 반복한다. 표 sys-invman은 사이징점 스윕을 나열한다.</p>
+<p><strong>표 sys-invman.</strong> 사이징점의 인버터 매니폴드 회로망(10 L/min, 40.5 °C의 AC-110, 슬롯 유량이 같을 때 루프 $T_j=76.6\,{}^\circ\mathrm{C}$; <code>inverter_manifold_model.json</code>, <code>points.peak_40.cases</code>). 합계 = 매니폴드 + 공칭 코어(1.02 kPa).</p>
 <table>
 <thead>
 <tr>
-<th>Variant</th>
-<th>max/min slot flow</th>
-<th>manifold $\Delta p$ [kPa]</th>
-<th>total $\Delta p$ [kPa]</th>
+<th>변형</th>
+<th>최대/최소 슬롯 유량</th>
+<th>매니폴드 $\Delta p$ [kPa]</th>
+<th>합계 $\Delta p$ [kPa]</th>
 <th>$\Delta T_{j,\mathrm{worst}}$ [K]</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Baseline (riser 7, fingers 4.5 mm, U, $k_s$ 1.0, $k_c$ 2.0)</td>
+<td>기준 (라이저 7, 핑거 4.5 mm, U, $k_s$ 1.0, $k_c$ 2.0)</td>
 <td>2.18</td>
 <td>13.62</td>
 <td>14.65</td>
 <td>5.0</td>
 </tr>
 <tr>
-<td>Riser 10 / 12 / 16 mm</td>
+<td>라이저 10 / 12 / 16 mm</td>
 <td>1.58 / 1.49 / 1.44</td>
 <td>7.26 / 6.33 / 5.83</td>
 <td>8.28 / 7.36 / 6.85</td>
 <td>2.8 / 2.5 / 2.3</td>
 </tr>
 <tr>
-<td>Finger height 3.5 / 6 / 8 mm</td>
+<td>핑거 높이 3.5 / 6 / 8 mm</td>
 <td>2.42 / 2.12 / 2.15</td>
 <td>15.98 / 12.17 / 11.41</td>
 <td>17.00 / 13.19 / 12.43</td>
@@ -8810,28 +8806,28 @@ $$</p>
 <td>2.8 / 5.2 / 6.6</td>
 </tr>
 <tr>
-<td>Slot entry $K_\mathrm{in}$ 0.2 / 1.0</td>
+<td>슬롯 입구 $K_\mathrm{in}$ 0.2 / 1.0</td>
 <td>2.36 / 1.97</td>
 <td>13.26 / 14.25</td>
 <td>14.28 / 15.28</td>
 <td>5.6 / 4.2</td>
 </tr>
 <tr>
-<td>Z arrangement</td>
+<td>Z 배치</td>
 <td>4.36</td>
 <td>17.06</td>
 <td>18.09</td>
 <td>11.8</td>
 </tr>
 <tr>
-<td>Enlarged: riser 12, fingers 6 mm</td>
+<td>확대: 라이저 12, 핑거 6 mm</td>
 <td>1.31</td>
 <td>4.78</td>
 <td>5.80</td>
 <td>1.6</td>
 </tr>
 <tr>
-<td>Enlarged: riser 16, fingers 8 mm</td>
+<td>확대: 라이저 16, 핑거 8 mm</td>
 <td>1.15</td>
 <td>3.42</td>
 <td>4.44</td>
@@ -9001,22 +8997,22 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Flow distribution and resize options.</strong>  Supporting detail for report §3.4.4.  The manifold is not designed, so we estimate it with a one-dimensional network (<code>inverter_manifold_model.py</code> $\to$ <code>inverter_manifold_model.json</code>) of the concept layout. The dimensions are assumed. The inlet and outlet risers have 7 mm bore at 24 mm module pitch with both ports on one end. The inlet fingers are $4\times4.5$ mm under the two slot columns, with three slots in series along each finger, and the outlet fingers are $3\times4.5$ mm. Each slot follows the static core drop of the module CFD (fine mesh, fitted within 1 %) plus a slot-entry term $(1+0.5)\,\rho u^2/2$. Junctions follow the Bajura–Jones dynamic-head convention (§3) with baseline $k_s=1.0$ (dividing) and $k_c=2.0$ (combining) on $\tfrac{1}{2}\rho(V_1^2-V_2^2)$ (header velocities before and after the branch). These are the ideal momentum-balance values, and the range varied below is our bracket around them, not a separately measured set. The worst slot's junction temperature follows from the flow exponent of the same CFD sweep, $T_j-T_\mathrm{in}\propto q^{-0.33}$. Mass conservation is checked in the code.</p>
-<p><strong>Table inv-manifold.</strong> Slot-flow distribution at 10 L/min; sizing point (100 kW, 40 °C; inlet 40.5 °C, $T_j$ 76.6 °C with equal flow) and, for $T_j$, 150 kW (101.4 °C). Manifold $\Delta p$ is port to port minus the static core drop at equal flow; the loop reserves 3.8 kPa (full 14-variant sweep in Table sys-invman).</p>
+<p><strong>유량 분배와 크기 변경 선택지.</strong>  보고서 §3.4.4의 보충 설명이다. 매니폴드는 설계된 것이 아니므로 개념 배치를 1차원 회로망(<code>inverter_manifold_model.py</code> $\to$ <code>inverter_manifold_model.json</code>)으로 추정한다. 치수는 가정이다. 입구와 출구 라이저는 보어 7 mm, 모듈 피치 24 mm이며 두 포트가 한쪽 끝에 있다. 입구 핑거는 슬롯 두 열 아래의 $4\times4.5$ mm이고 핑거마다 슬롯 세 개가 직렬로 놓이며, 출구 핑거는 $3\times4.5$ mm이다. 각 슬롯은 모듈 CFD(미세 격자, 1 % 이내로 맞춤)의 정압 코어 강하에 슬롯 입구 항 $(1+0.5)\,\rho u^2/2$을 더한 값을 따른다. 접합부는 Bajura–Jones 동압 규약(§3)을 따르며 기준은 $\tfrac{1}{2}\rho(V_1^2-V_2^2)$(분기 전후의 헤더 속도)에 대해 $k_s=1.0$(분기)과 $k_c=2.0$(합류)이다. 이들은 이상적인 운동량 평형 값이며, 아래에서 변화시키는 범위는 별도로 측정한 값이 아니라 이를 둘러싼 우리의 가정 범위이다. 최악 슬롯의 접합 온도는 같은 CFD 스윕의 유량 지수 $T_j-T_\mathrm{in}\propto q^{-0.33}$에서 나온다. 질량 보존은 코드에서 점검한다.</p>
+<p><strong>표 inv-manifold.</strong> 10 L/min에서의 슬롯 유량 분포. 사이징점(100 kW, 40 °C; 입구 40.5 °C, 유량이 같을 때 $T_j$ 76.6 °C)과, $T_j$에 대해서는 150 kW(101.4 °C). 매니폴드 $\Delta p$는 포트에서 포트까지에서 같은 유량의 정압 코어 강하를 뺀 값이며, 루프는 3.8 kPa를 예비로 둔다(14개 변형 전체 스윕은 표 sys-invman).</p>
 <table>
 <thead>
 <tr>
-<th>Passages (assumed, mm)</th>
-<th>max/min slot flow</th>
+<th>유로 (가정, mm)</th>
+<th>최대/최소 슬롯 유량</th>
 <th>CoV [%]</th>
-<th>$\Delta p$ [kPa] manifold</th>
-<th>worst $T_j$ [°C] 100 kW</th>
+<th>$\Delta p$ [kPa] 매니폴드</th>
+<th>최악 $T_j$ [°C] 100 kW</th>
 <th>150 kW</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>concept: riser 7, fingers 4.5</td>
+<td>개념안: 라이저 7, 핑거 4.5</td>
 <td>2.18</td>
 <td>23</td>
 <td>13.6</td>
@@ -9024,7 +9020,7 @@ $$</p>
 <td>110.6 (+9.3 K)</td>
 </tr>
 <tr>
-<td>riser 12, fingers 4.5</td>
+<td>라이저 12, 핑거 4.5</td>
 <td>1.49</td>
 <td>14</td>
 <td>6.3</td>
@@ -9032,7 +9028,7 @@ $$</p>
 <td>106.0 (+4.6)</td>
 </tr>
 <tr>
-<td>riser 12, fingers 6</td>
+<td>라이저 12, 핑거 6</td>
 <td>1.31</td>
 <td>8.7</td>
 <td>4.8</td>
@@ -9040,7 +9036,7 @@ $$</p>
 <td>104.3 (+3.0)</td>
 </tr>
 <tr>
-<td>riser 16, fingers 8</td>
+<td>라이저 16, 핑거 8</td>
 <td>1.15</td>
 <td>4.8</td>
 <td>3.4</td>
@@ -9048,7 +9044,7 @@ $$</p>
 <td>102.9 (+1.5)</td>
 </tr>
 <tr>
-<td>concept, opposite ports (Z)</td>
+<td>개념안, 반대쪽 포트 (Z)</td>
 <td>4.36</td>
 <td>47</td>
 <td>17.1</td>
@@ -9156,7 +9152,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Varying the junction coefficients across our assumed range ($k_s=0.5$–$1.0$, $k_c=1.0$–$2.6$; §3) on the concept layout moves max/min between 1.59 and 2.72 and manifold $\Delta p$ between 10.4 and 17.6 kPa (baseline 2.18, 13.6 kPa). The concept passages are therefore too small: their manifold takes more than three times the reserve (14.6 kPa port to port, above the 13.8 kPa component limit). Enlarging to a 12 mm riser and 6 mm fingers fits the 24 mm module pitch (7.9 mm die clearance, 21 mm O-ring boss OD) at 5.8 kPa total (4.8 kPa manifold, max/min 1.31, $+1.6$/$+3.0$ K worst die). A 16 mm riser and 8 mm fingers meet the 3.8 kPa reserve (3.4 kPa manifold, 4.4 kPa total, $+0.8$/$+1.5$ K worst die, 5.9 mm die clearance) and fit brazed (20 mm boss OD). Their 25 mm O-ring boss, however, exceeds a 24 mm side-by-side pitch. The junction limit holds in every variant. No variant is selected yet: the loop keeps the 3.8 kPa reserve, which the brazed 16/8 variant meets; the O-ring 12/6 variant would add 1.0 kPa to the P1 head. The loop also keeps the 65 °C CFD core drop (0.86 kPa), whereas this network, at the 40.5 °C sizing-point inlet, gives a core drop of about 1.0 kPa (total values above minus manifold in Table inv-manifold). The difference is not in the loop pressure budget.</p>
+<p>접합부 계수를 우리의 가정 범위($k_s=0.5$–$1.0$, $k_c=1.0$–$2.6$; §3)에서 변화시키면 개념 배치의 최대/최소는 1.59–2.72, 매니폴드 $\Delta p$는 10.4–17.6 kPa 사이에서 움직인다(기준 2.18, 13.6 kPa). 따라서 개념안의 유로는 너무 작다. 매니폴드가 예비분의 세 배 넘게 소비한다(포트에서 포트까지 14.6 kPa로 13.8 kPa 부품 한계를 넘는다). 12 mm 라이저와 6 mm 핑거로 키우면 24 mm 모듈 피치(다이 여유 7.9 mm, O링 보스 외경 21 mm)에 들어가며 합계 5.8 kPa(매니폴드 4.8 kPa, 최대/최소 1.31, 최악 다이 $+1.6$/$+3.0$ K)가 된다. 16 mm 라이저와 8 mm 핑거는 3.8 kPa 예비분을 만족하며(매니폴드 3.4 kPa, 합계 4.4 kPa, 최악 다이 $+0.8$/$+1.5$ K, 다이 여유 5.9 mm) 브레이징 방식으로 들어간다(보스 외경 20 mm). 다만 25 mm O링 보스는 24 mm 나란한 피치를 넘는다. 접합부 한계는 모든 변형에서 지켜진다. 아직 선택한 변형은 없다. 루프는 3.8 kPa 예비분을 유지하며 브레이징한 16/8 변형이 이를 만족한다. O링을 쓰는 12/6 변형은 P1 양정에 1.0 kPa를 더하게 된다. 또한 루프는 65 °C CFD 코어 강하(0.86 kPa)를 유지하는데, 이 회로망은 40.5 °C 사이징점 입구에서 약 1.0 kPa의 코어 강하를 준다(표 inv-manifold의 합계 값에서 매니폴드를 뺀 값). 이 차이는 루프 압력 예산에 들어 있지 않다.</p>
 </div>
 </div>
 </div>
@@ -9228,14 +9224,14 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Packaging check (<code>packaging_check</code>).</strong> With assumed wall allowances (manifold floor $t_\mathrm{floor}=1.5\,\mathrm{mm}$, riser wall $t_w=2.0\,\mathrm{mm}$, O-ring gland land $s=2.5\,\mathrm{mm}$ per side when stacked blocks are sealed, none when brazed or printed in one piece) and the concept module stack above the finger cavity (1.0 mm cover + 4.0 mm gyroid + 3.0 mm Cu + 0.6 mm die = 8.6 mm):</p>
+<p><strong>패키징 점검(<code>packaging_check</code>).</strong> 가정한 벽 여유(매니폴드 바닥 $t_\mathrm{floor}=1.5\,\mathrm{mm}$, 라이저 벽 $t_w=2.0\,\mathrm{mm}$, 쌓은 블록을 밀봉할 때 한 면당 O링 홈 랜드 $s=2.5\,\mathrm{mm}$(브레이징하거나 한 덩어리로 인쇄하면 없음))과 핑거 공동 위의 개념 모듈 적층(덮개 1.0 mm + 자이로이드 4.0 mm + Cu 3.0 mm + 다이 0.6 mm = 8.6 mm)에서:</p>
 <p>$$
 \begin{gathered}
 z_\mathrm{stack}=t_\mathrm{floor}+h_f+8.6,\quad c_z=24-z_\mathrm{stack},\\
 D_\mathrm{boss,brazed}=d_\mathrm{riser}+2t_w,\quad D_\mathrm{boss,O\text{-}ring}=d_\mathrm{riser}+2(t_w+s)\quad[\mathrm{mm}],
 \end{gathered}
 $$</p>
-<p>where $c_z$ is the clearance left within the 24 mm pitch. This gives $c_z=9.4$, 7.9 and 5.9 mm, $D_\mathrm{boss,brazed}=11$, 16 and 20 mm, and $D_\mathrm{boss,O\text{-}ring}=16$, 21 and 25 mm for the 7/4.5, 12/6 and 16/8 mm riser/finger pairs; only the sealed 16/8 mm boss (25 mm) exceeds a 24 mm side-by-side pitch.</p>
+<p>여기서 $c_z$는 24 mm 피치 안에 남는 여유이다. 라이저/핑거 쌍 7/4.5, 12/6, 16/8 mm에 대해 $c_z=9.4$, 7.9, 5.9 mm, $D_\mathrm{boss,brazed}=11$, 16, 20 mm, $D_\mathrm{boss,O\text{-}ring}=16$, 21, 25 mm를 얻으며, 밀봉한 16/8 mm 보스(25 mm)만 24 mm 나란한 피치를 넘는다.</p>
 </div>
 </div>
 </div>
@@ -9246,11 +9242,11 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4-Open-items:-pipe-routing,-displacement-scaling,-heat-laws-and-chiller-gap">4 Open items: pipe routing, displacement scaling, heat laws and chiller gap<a class="anchor-link" href="#4-Open-items:-pipe-routing,-displacement-scaling,-heat-laws-and-chiller-gap">¶</a></h2><p><strong>Files</strong></p>
+<h2 id="4-%EB%AF%B8%ED%95%B4%EA%B2%B0-%EA%B3%BC%EC%A0%9C:-%EB%B0%B0%EA%B4%80-%EA%B2%BD%EB%A1%9C,-%EB%B0%B0%EC%A0%9C-%EC%9A%A9%EC%A0%81-%ED%99%98%EC%82%B0,-%EB%B0%9C%EC%97%B4-%EB%B2%95%EC%B9%99,-%EC%B9%A0%EB%9F%AC-%EA%B0%84%EA%B7%B9">4 미해결 과제: 배관 경로, 배제 용적 환산, 발열 법칙, 칠러 간극<a class="anchor-link" href="#4-%EB%AF%B8%ED%95%B4%EA%B2%B0-%EA%B3%BC%EC%A0%9C:-%EB%B0%B0%EA%B4%80-%EA%B2%BD%EB%A1%9C,-%EB%B0%B0%EC%A0%9C-%EC%9A%A9%EC%A0%81-%ED%99%98%EC%82%B0,-%EB%B0%9C%EC%97%B4-%EB%B2%95%EC%B9%99,-%EC%B9%A0%EB%9F%AC-%EA%B0%84%EA%B7%B9">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>Script: <a href="../../calc/phase2/total_design/open_items_model.py">calc/phase2/total_design/open_items_model.py</a> (pipe routing, pump displacement, fast-charge heat laws, chiller gap sweep + loop rerun)</li>
-<li>Inputs: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a></li>
-<li>Result: <a href="../../results/phase2/total_design/open_items_model.json">results/phase2/total_design/open_items_model.json</a> (<code>pipe_routing</code>, <code>pump_displacement</code>, <code>fastcharge_heat</code>, <code>stage2_voltage_loss</code>, <code>chiller_gap</code>)</li>
+<li>스크립트: <a href="../../calc/phase2/total_design/open_items_model.py">calc/phase2/total_design/open_items_model.py</a> (배관 경로, 펌프 배제 용적, 급속 충전 발열 법칙, 칠러 간극 스윕 + 루프 재실행)</li>
+<li>입력: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a></li>
+<li>결과: <a href="../../results/phase2/total_design/open_items_model.json">results/phase2/total_design/open_items_model.json</a> (<code>pipe_routing</code>, <code>pump_displacement</code>, <code>fastcharge_heat</code>, <code>stage2_voltage_loss</code>, <code>chiller_gap</code>)</li>
 </ul>
 </div>
 </div>
@@ -9290,14 +9286,14 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em>Script:</em> <code>calc/phase2/total_design/open_items_model.py</code> (writes <code>results/phase2/total_design/open_items_model.json</code>).</p>
-<p><strong>9.2 m sedan pipe routing.</strong> Each segment of the assumed rear-drive sedan layout (drive unit, tank and pumps at rear; under-floor pack; front radiator and chiller) uses ID $D=16\,\mathrm{mm}$ and assumed fitting factor $K=2.5$ [miller1990], with $\Delta p=(fL/D+K)\tfrac{1}{2}\rho u^2$, $f=64/\mathrm{Re}$ for $\mathrm{Re}&lt;2300$ and $0.316\,\mathrm{Re}^{-0.25}$ otherwise [white], evaluated at the 100 kW/40 °C operating point (Table pipe-routing). Summing common and branch segments yields 11.6 kPa along the main path and 9.7 kPa along the boost path (against the 23.0 kPa placeholder from the 6 m assumption <code>[S14]</code>). Each segment is evaluated at its own flow and at the oil temperature of its upstream node in the sizing state (<code>loop_model.json</code>, <code>best.peak_40</code>): 40.5 °C (battery outlet, P1 and P2 segments), 43.4 °C (inverter outlet to V1 and chiller), 82.5 °C (motor outlet to radiator) and 30 °C (return to the battery inlet). $K=2.5$ is a lumped allowance per segment for its bends, tees and couplings, the same for every segment because no routing drawing exists; the fittings are not itemised in the record. All segments use the 16 mm hose bore, including the suction segment for which report Table 15 (<code>tab:small-parts</code>) allows 20 mm; the smaller bore over-states that segment's drop. The placeholder of report eq. pipe is larger although its length is shorter because it charges the whole 6 m and $\Sigma K=10$ at the full battery flow (18 L/min at 43.4 °C), whereas here most of the length carries 8 or 10 L/min; the placeholder stays in the loop model as the conservative value.</p>
-<p><strong>Table pipe-routing.</strong> Assumed 7-segment sedan pipe routing at 100 kW and 40 °C ($D=16\,\mathrm{mm}$, $K=2.5$ per segment).</p>
+<p><em>스크립트:</em> <code>calc/phase2/total_design/open_items_model.py</code> (<code>results/phase2/total_design/open_items_model.json</code>을 쓴다).</p>
+<p><strong>9.2 m 세단 배관 경로.</strong> 가정한 후륜 구동 세단 배치(구동 유닛, 탱크, 펌프는 뒤쪽; 바닥 아래 팩; 앞쪽 라디에이터와 칠러)의 각 구간은 내경 $D=16\,\mathrm{mm}$와 가정한 부속 계수 $K=2.5$ [miller1990]를 쓰고, $\Delta p=(fL/D+K)\tfrac{1}{2}\rho u^2$이며, $f$는 $\mathrm{Re}&lt;2300$에서 $64/\mathrm{Re}$, 그 외에는 $0.316\,\mathrm{Re}^{-0.25}$ [white]이다. 100 kW/40 °C 운전점에서 계산한다(표 pipe-routing). 공통 구간과 분기 구간을 합하면 주 경로는 11.6 kPa, 승압 경로는 9.7 kPa이다(6 m 가정 <code>[S14]</code>에서 나온 임시값 23.0 kPa와 비교). 각 구간은 사이징 상태(<code>loop_model.json</code>, <code>best.peak_40</code>)에서 자신의 유량과 상류 절점의 오일 온도로 계산한다. 40.5 °C(배터리 출구, P1과 P2 구간), 43.4 °C(인버터 출구에서 V1과 칠러까지), 82.5 °C(모터 출구에서 라디에이터까지), 30 °C(배터리 입구로의 귀환). $K=2.5$는 구간마다 굽힘, 티, 커플링을 합한 집중 여유이며, 배관 도면이 없으므로 모든 구간에 같다. 부속은 기록에 하나하나 나열하지 않았다. 모든 구간은 16 mm 호스 보어를 쓰며, 보고서 표 15(<code>tab:small-parts</code>)가 20 mm를 허용하는 흡입 구간도 같다. 더 작은 보어는 그 구간의 강하를 과대평가한다. 보고서 식 pipe의 임시값은 길이가 더 짧은데도 더 큰데, 이는 6 m 전체와 $\Sigma K=10$을 전체 배터리 유량(43.4 °C에서 18 L/min)에 부과하는 반면 여기서는 길이 대부분이 8 또는 10 L/min를 나르기 때문이다. 임시값은 보수적인 값으로서 루프 모델에 남겨 둔다.</p>
+<p><strong>표 pipe-routing.</strong> 100 kW, 40 °C에서 가정한 7구간 세단 배관 경로($D=16\,\mathrm{mm}$, 구간당 $K=2.5$).</p>
 <table>
 <thead>
 <tr>
-<th>Segment</th>
-<th>Path group</th>
+<th>구간</th>
+<th>경로 구분</th>
 <th>$L$ [m]</th>
 <th>$V$ [L/min]</th>
 <th>$\mathrm{Re}$</th>
@@ -9306,64 +9302,64 @@ $$</p>
 </thead>
 <tbody>
 <tr>
-<td>Battery outlet $\to$ tank / F1 / P1 (rear)</td>
-<td>both</td>
+<td>배터리 출구 $\to$ 탱크 / F1 / P1 (뒤)</td>
+<td>공통</td>
 <td>0.5</td>
 <td>18.0</td>
 <td>2991</td>
 <td>3.44</td>
 </tr>
 <tr>
-<td>P1 $\to$ F2 $\to$ inverter (rear)</td>
-<td>main</td>
+<td>P1 $\to$ F2 $\to$ 인버터 (뒤)</td>
+<td>주</td>
 <td>0.5</td>
 <td>10.0</td>
 <td>1662</td>
 <td>1.03</td>
 </tr>
 <tr>
-<td>Inverter $\to$ V1 (rear)</td>
-<td>main</td>
+<td>인버터 $\to$ V1 (뒤)</td>
+<td>주</td>
 <td>0.2</td>
 <td>10.0</td>
 <td>1808</td>
 <td>0.81</td>
 </tr>
 <tr>
-<td>V1 $\to$ chiller (front)</td>
-<td>main</td>
+<td>V1 $\to$ 칠러 (앞)</td>
+<td>주</td>
 <td>3.3</td>
 <td>10.0</td>
 <td>1808</td>
 <td>2.71</td>
 </tr>
 <tr>
-<td>Suction header $\to$ P2 $\to$ motor (rear)</td>
-<td>boost</td>
+<td>흡입 헤더 $\to$ P2 $\to$ 모터 (뒤)</td>
+<td>승압</td>
 <td>0.6</td>
 <td>8.0</td>
 <td>1329</td>
 <td>0.76</td>
 </tr>
 <tr>
-<td>Motor $\to$ V3 $\to$ radiator (front)</td>
-<td>boost</td>
+<td>모터 $\to$ V3 $\to$ 라디에이터 (앞)</td>
+<td>승압</td>
 <td>3.3</td>
 <td>8.0</td>
 <td>3568</td>
 <td>1.89</td>
 </tr>
 <tr>
-<td>Radiator/chiller $\to$ merge $\to$ battery inlet (front)</td>
-<td>both</td>
+<td>라디에이터/칠러 $\to$ 합류 $\to$ 배터리 입구 (앞)</td>
+<td>공통</td>
 <td>0.8</td>
 <td>18.0</td>
 <td>2139</td>
 <td>3.61</td>
 </tr>
 <tr>
-<td><strong>Total</strong></td>
-<td><strong>main / boost</strong></td>
+<td><strong>합계</strong></td>
+<td><strong>주 / 승압</strong></td>
 <td><strong>9.2</strong></td>
 <td>–</td>
 <td>–</td>
@@ -9485,11 +9481,11 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Pump displacement scaling.</strong> Assuming $K_s/D$ stays constant at $n_{\max}=3500\,\mathrm{rpm}$, the required Concentric 200 displacement is solved from report eq. pumpspeed as</p>
+<p><strong>펌프 배제 용적 환산.</strong> $K_s/D$가 $n_{\max}=3500\,\mathrm{rpm}$에서 일정하다고 가정하고, 필요한 Concentric 200 배제 용적은 보고서 식 pumpspeed에서 푼다.</p>
 <p>$$
 D=\frac{\dot V}{n_{\max}-\dot V_\mathrm{slip}(\Delta p,\mu)/D_0},
 $$</p>
-<p>where $D_0=3.55\,\mathrm{cm^{3}/rev}$ is the displacement fitted to the data sheet and $\dot V_\mathrm{slip}(\Delta p,\mu)$ $=K_s\,\Delta p/\mu_\mathrm{ref}\,\allowbreak(\mu_\mathrm{ref}/\mu)^{a}$ is the slip of the fitted pump (report Appendix F.6); the slip per unit displacement $\dot V_\mathrm{slip}/D_0$ is held constant, so $D$ appears only on the left. This is report eq. pumpspeed, $n=(\dot V+\dot V_\mathrm{slip}D/D_0)/D$, solved for $D$ at $n=n_{\max}$. This gives $D\ge2.93\,\mathrm{cm^{3}/rev}$ at 10 L/min, $\Delta p_{\max}=55.8\,\mathrm{kPa}$ (the highest total head of the six drive cases, 150 kW at 25 °C), 30 °C (and 2.47 cm³/rev at 8.5 L/min, 174 kPa, -20 °C) relative to the 3.55 cm³/rev fitted to the data-sheet chart.</p>
+<p>여기서 $D_0=3.55\,\mathrm{cm^{3}/rev}$는 데이터시트에 맞춘 배제 용적이고, $\dot V_\mathrm{slip}(\Delta p,\mu)$ $=K_s\,\Delta p/\mu_\mathrm{ref}\,\allowbreak(\mu_\mathrm{ref}/\mu)^{a}$는 맞춘 펌프의 누설이다(보고서 부록 F.6). 배제 용적당 누설 $\dot V_\mathrm{slip}/D_0$를 일정하게 두므로 $D$는 좌변에만 나타난다. 이것은 보고서 식 pumpspeed, $n=(\dot V+\dot V_\mathrm{slip}D/D_0)/D$를 $n=n_{\max}$에서 $D$에 대해 푼 것이다. 그 결과 10 L/min, $\Delta p_{\max}=55.8\,\mathrm{kPa}$(여섯 구동 케이스 중 가장 높은 전체 양정, 25 °C에서 150 kW), 30 °C에서 $D\ge2.93\,\mathrm{cm^{3}/rev}$이며(8.5 L/min, 174 kPa, -20 °C에서는 2.47 cm³/rev), 데이터시트 선도에 맞춘 3.55 cm³/rev에 비해 작다.</p>
 </div>
 </div>
 </div>
@@ -9527,11 +9523,11 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Three 4.8 C heat-law forms and chiller-gap sweep.</strong> All three heat laws are fitted by weighted nonlinear least squares ($\sigma=\max(0.05q,1\,\mathrm{W})$) to the 7 Batemo energy-balance points ($I\le563\,\mathrm{A}$, 25 °C; parameters and maximum deviations in <code>open_items_model.json</code>, <code>fastcharge_heat</code>) and scaled to 662 A ($4.8\times138\,\mathrm{Ah}$ nominal capacity) and 30 °C. Since D119 the Arrhenius factor is 1 above 25 °C ($\max[1,\exp\{(20.4\times 10^3/8.314)(1/303.15-1/298.15)\}]=1$): the earlier credit of 0.873 for the warmer cell, which lowered these heats by 13 %, is removed:</p>
+<p><strong>4.8 C 발열 법칙 세 가지와 칠러 간극 스윕.</strong> 세 발열 법칙 모두 Batemo 에너지 평형 점 7개($I\le563\,\mathrm{A}$, 25 °C)에 가중 비선형 최소제곱($\sigma=\max(0.05q,1\,\mathrm{W})$)으로 맞추고(매개변수와 최대 편차는 <code>open_items_model.json</code>, <code>fastcharge_heat</code>) 662 A($4.8\times138\,\mathrm{Ah}$ 공칭 용량), 30 °C로 환산한다. D119 이후 Arrhenius 인자는 25 °C 위에서 1이다($\max[1,\exp\{(20.4\times 10^3/8.314)(1/303.15-1/298.15)\}]=1$). 더 따뜻한 셀에 주던 0.873의 보정으로 이 발열이 13 % 낮아졌었으나 이를 제거하였다.</p>
 <ul>
-<li>Butler–Volmer (default): $q=R_hI^2+bI\,\mathrm{asinh}(I/I_0)$ ($R_h=0.0857\,\mathrm{m\Omega }$, $b=71.8\,\mathrm{mV}$, $I_0=35.0\,\mathrm{A}$) $\to 210.1\,\mathrm{W/cell}$ (42.0 kW);</li>
-<li>Power law: $q=kI^n$ ($k=0.01721\,\mathrm{W/A^n}$, $n=1.452$) $\to 215.2\,\mathrm{W/cell}$ (43.0 kW);</li>
-<li>Linear + ohmic: $q=uI+RI^2$ ($u=107.9\,\mathrm{mV}$, $R=0.371\,\mathrm{m\Omega }$) $\to 234.0\,\mathrm{W/cell}$ (46.8 kW).</li>
+<li>Butler–Volmer (기본): $q=R_hI^2+bI\,\mathrm{asinh}(I/I_0)$ ($R_h=0.0857\,\mathrm{m\Omega }$, $b=71.8\,\mathrm{mV}$, $I_0=35.0\,\mathrm{A}$) $\to 210.1\,\mathrm{W/cell}$ (42.0 kW);</li>
+<li>거듭제곱 법칙: $q=kI^n$ ($k=0.01721\,\mathrm{W/A^n}$, $n=1.452$) $\to 215.2\,\mathrm{W/cell}$ (43.0 kW);</li>
+<li>선형 + 옴: $q=uI+RI^2$ ($u=107.9\,\mathrm{mV}$, $R=0.371\,\mathrm{m\Omega }$) $\to 234.0\,\mathrm{W/cell}$ (46.8 kW).</li>
 </ul>
 </div>
 </div>
@@ -9615,7 +9611,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>For the chiller gap sweep ($g\in\{0.6,0.8,1.0,1.2\}\,\mathrm{mm}$ on the Valeo $132.8\times62\,\mathrm{mm}$ plate), odd plate counts $N\in[11,299]$ are stepped to match the 0.6 mm sizing-point capacity (40.44 °C, 10 L/min, $T_\mathrm{evap}=0\,{}^\circ\mathrm{C}$), yielding $(N,\Delta p_\mathrm{10})=(49,43.7\,\mathrm{kPa})$, $(63,14.3\,\mathrm{kPa})$, $(77,6.1\,\mathrm{kPa})$, and $(93,3.1\,\mathrm{kPa})$, and the full loop is rerun with the 0.6 mm pack for comparison. Pack length is $N\,(g+t_\mathrm{pl})$ with plate thickness $t_\mathrm{pl}=0.4\,\mathrm{mm}$ (<code>open_items_model.py</code>, <code>pack_mm</code>): $49\times1.0=49$, $63\times1.2=75.6\approx76$, $77\times1.4=107.8\approx108$ and $93\times1.6=148.8\approx149\,\mathrm{mm}$. The “about 0.9 kg” added by the 1.0 mm pack (28 more plates than the 0.6 mm pack, D98) is not computed by any script: the record (D98, cooling part notes) gives it as an estimate without plate material or density, so it is an estimate here too. The WEG column of report Table 23 (<code>tab:gap</code>) is the same pack run in 50/50 water–ethylene glycol at the rating condition (35 °C inlet, 10 L/min, $T_\mathrm{evap}=5\,{}^\circ\mathrm{C}$): 12.1, 12.9, 13.4 and 13.8 kW. The packs were matched in AC-110, where the oil is laminar ($\mathrm{Re}=18$–10) and the wall-to-oil film dominates; our reading is that in WEG the larger packs keep their extra area while the film resistance is a smaller share, so their WEG rating grows. The column checks that each pack is still a 12 kW-class part. With the 0.6 mm pack the loop still closes in all six cases (no chiller shortfall), P1 head becomes 43–90 kPa, the highest P1 speed 2956 rpm (2903 rpm with 1.0 mm), and $W_\mathrm{aux}$ changes by $-0.5$ to $+0.9$ % (<code>chiller_gap.loop_with_0_6mm</code>).</p>
+<p>칠러 간극 스윕($g\in\{0.6,0.8,1.0,1.2\}\,\mathrm{mm}$, Valeo $132.8\times62\,\mathrm{mm}$ 판)에서는 0.6 mm의 사이징점 용량(40.44 °C, 10 L/min, $T_\mathrm{evap}=0\,{}^\circ\mathrm{C}$)에 맞추도록 홀수 판 수 $N\in[11,299]$를 하나씩 늘려 $(N,\Delta p_\mathrm{10})=(49,43.7\,\mathrm{kPa})$, $(63,14.3\,\mathrm{kPa})$, $(77,6.1\,\mathrm{kPa})$, $(93,3.1\,\mathrm{kPa})$를 얻고, 비교를 위해 0.6 mm 팩으로 전체 루프를 다시 돌린다. 팩 길이는 판 두께 $t_\mathrm{pl}=0.4\,\mathrm{mm}$를 쓴 $N\,(g+t_\mathrm{pl})$이다(<code>open_items_model.py</code>, <code>pack_mm</code>): $49\times1.0=49$, $63\times1.2=75.6\approx76$, $77\times1.4=107.8\approx108$, $93\times1.6=148.8\approx149\,\mathrm{mm}$. 1.0 mm 팩이 더하는 “약 0.9 kg”(0.6 mm 팩보다 판 28장 많음, D98)은 어떤 스크립트로도 계산하지 않았다. 기록(D98, 냉각 부품 노트)은 판 재료나 밀도 없이 추정값으로만 제시하므로 여기서도 추정이다. 보고서 표 23(<code>tab:gap</code>)의 WEG 열은 같은 팩을 정격 조건(입구 35 °C, 10 L/min, $T_\mathrm{evap}=5\,{}^\circ\mathrm{C}$)의 50/50 물–에틸렌 글리콜로 운전한 값이며 12.1, 12.9, 13.4, 13.8 kW이다. 팩은 AC-110에서 맞추었으며, 이 조건에서 오일은 층류($\mathrm{Re}=18$–10)이고 벽에서 오일로의 막 저항이 지배한다. 우리는 WEG에서는 더 큰 팩이 늘어난 면적을 그대로 유지하는 반면 막 저항의 비중이 작아지므로 WEG 정격이 커진다고 해석한다. 이 열은 각 팩이 여전히 12 kW급 부품임을 점검한다. 0.6 mm 팩에서도 루프는 여섯 케이스 모두 폐합한다(칠러 부족 없음). P1 양정은 43–90 kPa, 가장 높은 P1 회전수는 2956 rpm(1.0 mm에서는 2903 rpm)이 되고, $W_\mathrm{aux}$는 $-0.5$에서 $+0.9$ % 변한다(<code>chiller_gap.loop_with_0_6mm</code>).</p>
 </div>
 </div>
 </div>
@@ -9737,11 +9733,11 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5-HV-wiring-adiabatic-rise,-WLTC-mass-penalty-and-motor-jacket-check">5 HV wiring adiabatic rise, WLTC mass penalty and motor jacket check<a class="anchor-link" href="#5-HV-wiring-adiabatic-rise,-WLTC-mass-penalty-and-motor-jacket-check">¶</a></h2><p><strong>Files</strong></p>
+<h2 id="5-HV-%EB%B0%B0%EC%84%A0-%EB%8B%A8%EC%97%B4-%EC%98%A8%EB%8F%84-%EC%83%81%EC%8A%B9,-WLTC-%EC%A7%88%EB%9F%89-%EB%B6%88%EC%9D%B4%EC%9D%B5,-%EB%AA%A8%ED%84%B0-%EC%9E%AC%ED%82%B7-%EC%A0%90%EA%B2%80">5 HV 배선 단열 온도 상승, WLTC 질량 불이익, 모터 재킷 점검<a class="anchor-link" href="#5-HV-%EB%B0%B0%EC%84%A0-%EB%8B%A8%EC%97%B4-%EC%98%A8%EB%8F%84-%EC%83%81%EC%8A%B9,-WLTC-%EC%A7%88%EB%9F%89-%EB%B6%88%EC%9D%B4%EC%9D%B5,-%EB%AA%A8%ED%84%B0-%EC%9E%AC%ED%82%B7-%EC%A0%90%EA%B2%80">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>Scripts: <a href="../../calc/phase2/total_design/sensitivities_model.py">calc/phase2/total_design/sensitivities_model.py</a> (HV wiring), <a href="../../calc/phase1/total_design_deprecated/fc_hx_sizing.py">calc/phase1/total_design_deprecated/fc_hx_sizing.py</a> (WLTC mass penalty; reads the stored <code>phase2_loop.json</code>), <a href="../../calc/phase1/motor/motor_jacket_check.py">calc/phase1/motor/motor_jacket_check.py</a></li>
-<li>Inputs: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase1/total_design_deprecated/phase2_loop.json">results/phase1/total_design_deprecated/phase2_loop.json</a></li>
-<li>Results: <a href="../../results/phase2/total_design/sensitivities_model.json">results/phase2/total_design/sensitivities_model.json</a> (<code>hv_wiring</code>), <a href="../../results/phase1/total_design_deprecated/fc_hx_sizing.json">results/phase1/total_design_deprecated/fc_hx_sizing.json</a> (<code>penalty</code>), <a href="../../results/phase1/motor/motor_jacket_check.json">results/phase1/motor/motor_jacket_check.json</a></li>
+<li>스크립트: <a href="../../calc/phase2/total_design/sensitivities_model.py">calc/phase2/total_design/sensitivities_model.py</a> (HV 배선), <a href="../../calc/phase1/total_design_deprecated/fc_hx_sizing.py">calc/phase1/total_design_deprecated/fc_hx_sizing.py</a> (WLTC 질량 불이익; 저장된 <code>phase2_loop.json</code>을 읽는다), <a href="../../calc/phase1/motor/motor_jacket_check.py">calc/phase1/motor/motor_jacket_check.py</a></li>
+<li>입력: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase1/total_design_deprecated/phase2_loop.json">results/phase1/total_design_deprecated/phase2_loop.json</a></li>
+<li>결과: <a href="../../results/phase2/total_design/sensitivities_model.json">results/phase2/total_design/sensitivities_model.json</a> (<code>hv_wiring</code>), <a href="../../results/phase1/total_design_deprecated/fc_hx_sizing.json">results/phase1/total_design_deprecated/fc_hx_sizing.json</a> (<code>penalty</code>), <a href="../../results/phase1/motor/motor_jacket_check.json">results/phase1/motor/motor_jacket_check.json</a></li>
 </ul>
 </div>
 </div>
@@ -9783,9 +9779,9 @@ ok      calc/phase1/motor/motor_jacket_check.py  (0 s)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><em>Scripts:</em> <code>calc/phase2/total_design/sensitivities_model.py</code> (report §4.5); <code>calc/phase1/total_design_deprecated/fc_hx_sizing.py</code>; <code>calc/phase1/motor/motor_jacket_check.py</code>.</p>
-<p><strong>HV wiring.</strong> With copper resistivity $\rho_\mathrm{Cu}(90\,{}^\circ\mathrm{C})=1.724\times 10^{-8}[1+0.00393(90-20)]=2.20\times10^{-8}\,\mathrm{\Omega m}$ ($2.198\times 10^{-8}~\Omega\,\mathrm{m}$), $\rho_\mathrm{Cu}=8960\,\mathrm{kg/m^{3}}$, and $c_{p,\mathrm{Cu}}=385\,\mathrm{J/(kg\,K)}$, the assumed driving harness ($2\times3\,\mathrm{m}$ of 50 mm² DC, $3\times1\,\mathrm{m}$ of 35 mm² AC, and 4.9 mΩ of pack welds, contactors, fuse, and connectors) dissipates $I^2 R$ as listed in report Table 17 (<code>tab:hv</code>). For the $2\times2\,\mathrm{m}$ ($L=4\,\mathrm{m}$) fast-charge inlet cable at $I=662\,\mathrm{A}$ over $t=600\,\mathrm{s}$, the adiabatic rise is $\Delta T=I^2(\rho_\mathrm{Cu,90}L/A)\,t/(\rho_\mathrm{Cu}ALc_{p,\mathrm{Cu}})$, giving 406 W and 186 K for $1\times95\,\mathrm{mm^{2}}$, 203 W and 46 K for $2\times95\,\mathrm{mm^{2}}$, and 161 W and 29 K for $2\times120\,\mathrm{mm^{2}}$ per pole (<code>sensitivities_model.json</code>).</p>
-<p><em>Pack-internal heat and the cell core (estimate).</em> The pack-internal parts ($R_\mathrm{pack}=4.9\,\mathrm{m\Omega }$) are not in the battery heat of the loop or of the fast-charge CFD. If they are treated as extra cell heat, the linearity of the immersion CFD (report §3.5.7: core rise above inlet $\propto$ pack heat, 33.94 K at 71.3 kW, i.e. 0.476 K/kW at 120 L/min) gives $0.476\times2.15=1.02\,\mathrm{K}$ at 4.8 C: the hottest core moves from 17.5–19.5 K to 18.5–20.5 K above a 30 °C inlet, i.e. from $\approx$47–49 to $\approx$48–50 °C, still below the 52 °C limit, on the uniform-slice slope (the redesigned <code>chamberbig</code> slope, 0.488 K/kW, gives $+1.05\,\mathrm{K}$; on the 71.3 kW bound this would take the 64.8 °C core ($\approx64.9\,{}^\circ\mathrm{C}$ with the D114 collector) to $\approx65.9\,{}^\circ\mathrm{C}$, past the thin 0.1–0.2 K margin), and $T_\mathrm{supply,max}$ falls by the same 1 K. In driving the 127 W at 100 kW is 2.3 % of the 5.60 kW battery heat, so the core rise above the inlet grows by 2.3 %. Both are upper estimates: the busbar, weld and contactor heat is released at the joints and enters the oil there, not in the cell cores.</p>
+<p><em>스크립트:</em> <code>calc/phase2/total_design/sensitivities_model.py</code> (보고서 §4.5); <code>calc/phase1/total_design_deprecated/fc_hx_sizing.py</code>; <code>calc/phase1/motor/motor_jacket_check.py</code>.</p>
+<p><strong>HV 배선.</strong> 구리 비저항 $\rho_\mathrm{Cu}(90\,{}^\circ\mathrm{C})=1.724\times 10^{-8}[1+0.00393(90-20)]=2.20\times10^{-8}\,\mathrm{\Omega m}$($2.198\times 10^{-8}~\Omega\,\mathrm{m}$), $\rho_\mathrm{Cu}=8960\,\mathrm{kg/m^{3}}$, $c_{p,\mathrm{Cu}}=385\,\mathrm{J/(kg\,K)}$에서, 가정한 구동 배선(50 mm² DC $2\times3\,\mathrm{m}$, 35 mm² AC $3\times1\,\mathrm{m}$, 팩 용접, 접촉기, 퓨즈, 커넥터 4.9 mΩ)은 보고서 표 17(<code>tab:hv</code>)에 나열한 $I^2 R$을 소산한다. $2\times2\,\mathrm{m}$($L=4\,\mathrm{m}$) 급속 충전 입구 케이블에서 $I=662\,\mathrm{A}$, $t=600\,\mathrm{s}$일 때 단열 온도 상승은 $\Delta T=I^2(\rho_\mathrm{Cu,90}L/A)\,t/(\rho_\mathrm{Cu}ALc_{p,\mathrm{Cu}})$이며, 극당 $1\times95\,\mathrm{mm^{2}}$는 406 W, 186 K, $2\times95\,\mathrm{mm^{2}}$는 203 W, 46 K, $2\times120\,\mathrm{mm^{2}}$는 161 W, 29 K이다(<code>sensitivities_model.json</code>).</p>
+<p><em>팩 내부 발열과 셀 코어(추정).</em> 팩 내부 부품($R_\mathrm{pack}=4.9\,\mathrm{m\Omega }$)은 루프의 배터리 발열이나 급속 충전 CFD의 발열에 들어 있지 않다. 이를 추가 셀 발열로 다루면, 침지 CFD의 선형성(보고서 §3.5.7: 입구 위의 코어 상승 $\propto$ 팩 발열, 71.3 kW에서 33.94 K, 곧 120 L/min에서 0.476 K/kW)에 따라 4.8 C에서 $0.476\times2.15=1.02\,\mathrm{K}$가 된다. 가장 뜨거운 코어는 30 °C 입구 위로 17.5–19.5 K에서 18.5–20.5 K로, 곧 $\approx$47–49 °C에서 $\approx$48–50 °C로 옮겨 균일 슬라이스 기울기에서 여전히 52 °C 한계 아래이다(재설계한 <code>chamberbig</code> 기울기 0.488 K/kW는 $+1.05\,\mathrm{K}$를 주며, 71.3 kW 한계에서는 64.8 °C 코어(D114 수집기 포함 $\approx64.9\,{}^\circ\mathrm{C}$)가 $\approx65.9\,{}^\circ\mathrm{C}$로 올라 0.1–0.2 K의 얇은 여유를 넘는다). $T_\mathrm{supply,max}$도 같은 1 K만큼 낮아진다. 구동 시 100 kW에서의 127 W는 5.60 kW 배터리 발열의 2.3 %이므로 입구 위의 코어 상승은 2.3 % 늘어난다. 둘 다 상한 추정이다. 부스바, 용접, 접촉기 열은 접합부에서 나와 그곳에서 오일로 들어가며 셀 코어에 들어가지 않기 때문이다.</p>
 </div>
 </div>
 </div>
@@ -9889,11 +9885,11 @@ pack-internal parts at 662 A: 2147 W; core-rise estimate 0.476 K/kW x 2.15 kW = 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>WLTC mass penalty.</strong> Extra traction power per kilogram of carried on-board mass is computed over WLTC Class 3 (<code>fc_hx_sizing.py</code>):</p>
+<p><strong>WLTC 질량 불이익.</strong> 차량에 싣는 질량 1 kg당 추가 구동 동력은 WLTC Class 3(<code>fc_hx_sizing.py</code>)에서 계산한다.</p>
 <p>$$
 \frac{P}{m}=\frac{\left[g C_{rr}+(1-r)\,\mathrm{PKE}/2\right]\bar v}{\eta_\mathrm{dt}},
 $$</p>
-<p>with $C_{rr}=0.010$, positive kinetic energy $\mathrm{PKE}=0.35\,\mathrm{m/s^{2}}$, regeneration fraction $r\in\{0,\,0.60\}$, mean speed $\bar v=46.5\,\mathrm{km/h}$ (12.92 m/s), and drivetrain efficiency $\eta_\mathrm{dt}=0.85$ (all assumed). PKE (positive kinetic energy) is the sum of all speed increases of the cycle per unit distance, $\mathrm{PKE}=\sum_{\dot v&gt;0}(v_f^2-v_i^2)/x_\mathrm{total}$, in m²/s² per m $=$ m/s²; the kinetic energy that must be supplied per kilogram and per metre is $\tfrac12\sum(v_f^2-v_i^2)/x_\mathrm{total}=\mathrm{PKE}/2$, which is why it is halved, and a fraction $r$ of it is recovered by regeneration. With rolling resistance $gC_{rr}$ (also force per unit mass), the bracket is the tractive force per kilogram; multiplying by $\bar v$ gives power and dividing by $\eta_\mathrm{dt}$ refers it to the battery. The value 0.35 m/s$^2$ for WLTC Class 3 is an assumed value of the script; no source is recorded for it. This gives 2.55–4.15 W/kg, so dropping the 18.6 kg on-board fast-charge hardware saves 48–77 W (1.0–1.7 Wh/km).</p>
+<p>$C_{rr}=0.010$, 양의 운동 에너지 $\mathrm{PKE}=0.35\,\mathrm{m/s^{2}}$, 회생 분율 $r\in\{0,\,0.60\}$, 평균 속도 $\bar v=46.5\,\mathrm{km/h}$(12.92 m/s), 구동계 효율 $\eta_\mathrm{dt}=0.85$(모두 가정)를 쓴다. PKE(양의 운동 에너지)는 사이클의 모든 속도 증가를 단위 거리로 합한 값 $\mathrm{PKE}=\sum_{\dot v&gt;0}(v_f^2-v_i^2)/x_\mathrm{total}$이며 단위는 m²/s² per m $=$ m/s²이다. 킬로그램과 미터당 공급해야 하는 운동 에너지는 $\tfrac12\sum(v_f^2-v_i^2)/x_\mathrm{total}=\mathrm{PKE}/2$이므로 반으로 나누고, 그 중 분율 $r$은 회생으로 회수된다. 구름 저항 $gC_{rr}$(역시 단위 질량당 힘)을 더한 괄호가 킬로그램당 견인력이며, 여기에 $\bar v$를 곱해 동력으로 바꾸고 $\eta_\mathrm{dt}$로 나누어 배터리 기준으로 환산한다. WLTC Class 3의 0.35 m/s$^2$는 스크립트의 가정값이며 기록된 출처가 없다. 그 결과 2.55–4.15 W/kg이고, 차량 탑재 급속 충전 하드웨어 18.6 kg을 없애면 48–77 W(1.0–1.7 Wh/km)가 절감된다.</p>
 </div>
 </div>
 </div>
@@ -9935,7 +9931,7 @@ r = 0.0: formula 4.15 W/kg, json 4.15 W/kg
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Motor stator jacket check.</strong> <code>motor_jacket_check.py</code> evaluates a 2015 BMW i3-class spiral stator jacket ($25\times11.5\,\mathrm{mm}$ rectangular duct, $D_h=15.8\,\mathrm{mm}$, mean diameter 0.26 m, 5 mm ribs over a 0.132 m stack $\Rightarrow 4.4$ turns, $L=3.59\,\mathrm{m}$, heated area $A_\mathrm{ht}=W L=0.090\,\mathrm{m^{2}}$; the duct size is from [nrel17] and the 0.132 m stack length from [doe2017], while the 0.26 m mean diameter and the 5 mm rib are our assumptions) at $Q_\mathrm{mot}=5\,\mathrm{kW}$. Fully developed laminar Nusselt $\mathrm{Nu}=5.0$ and $f\,\mathrm{Re}=69$ (aspect $2.2:1$ with one heated wall [shah1978]) apply for $\mathrm{Re}&lt;3000$, with the Gnielinski/Petukhov correlation [incropera2011] used for $\mathrm{Re}&gt;3000$ (and as a turbulent upper bound in transition $\mathrm{Re}&gt;2300$). At 10 L/min, WEG (65 °C, $\mathrm{Re}=7976$) gives $h=1957\,\mathrm{W/(m^{2}\,K)}$ and $\Delta T_\mathrm{wall}=28\,\mathrm{K}$, whereas AC-110 (70 °C, $\mathrm{Re}=2405$) gives $h=43\,\mathrm{W/(m^{2}\,K)}$ ($\Delta T_\mathrm{wall}=1306\,\mathrm{K}$; turbulent upper bound 276 W/(m² K), 202 K), ruling out jacket cooling in AC-110.</p>
+<p><strong>모터 고정자 재킷 점검.</strong> <code>motor_jacket_check.py</code>는 2015년 BMW i3급 나선형 고정자 재킷(사각 덕트 $25\times11.5\,\mathrm{mm}$, $D_h=15.8\,\mathrm{mm}$, 평균 직경 0.26 m, 0.132 m 스택 위의 5 mm 리브 $\Rightarrow 4.4$ 회전, $L=3.59\,\mathrm{m}$, 가열 면적 $A_\mathrm{ht}=W L=0.090\,\mathrm{m^{2}}$; 덕트 크기는 [nrel17], 0.132 m 스택 길이는 [doe2017]에서, 평균 직경 0.26 m와 5 mm 리브는 우리의 가정)를 $Q_\mathrm{mot}=5\,\mathrm{kW}$에서 평가한다. 완전 발달 층류 Nusselt 수 $\mathrm{Nu}=5.0$과 $f\,\mathrm{Re}=69$(종횡비 $2.2:1$, 한 벽만 가열 [shah1978])를 $\mathrm{Re}&lt;3000$에 적용하고, $\mathrm{Re}&gt;3000$에는 Gnielinski/Petukhov 상관식 [incropera2011]을 쓴다(전이 영역 $\mathrm{Re}&gt;2300$의 난류 상한으로도 사용). 10 L/min에서 WEG(65 °C, $\mathrm{Re}=7976$)는 $h=1957\,\mathrm{W/(m^{2}\,K)}$, $\Delta T_\mathrm{wall}=28\,\mathrm{K}$를 주는 반면 AC-110(70 °C, $\mathrm{Re}=2405$)은 $h=43\,\mathrm{W/(m^{2}\,K)}$($\Delta T_\mathrm{wall}=1306\,\mathrm{K}$; 난류 상한 276 W/(m² K), 202 K)를 주어, AC-110으로는 재킷 냉각이 불가능함을 보인다.</p>
 </div>
 </div>
 </div>
@@ -10031,11 +10027,11 @@ r = 0.0: formula 4.15 W/kg, json 4.15 W/kg
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6-Flow-paths,-single-failures-and-sensitivities">6 Flow paths, single failures and sensitivities<a class="anchor-link" href="#6-Flow-paths,-single-failures-and-sensitivities">¶</a></h2><p><strong>Files</strong></p>
+<h2 id="6-%EC%9C%A0%EB%A1%9C-%EB%B0%B0%EC%B9%98,-%EB%8B%A8%EC%9D%BC-%EA%B3%A0%EC%9E%A5,-%EB%AF%BC%EA%B0%90%EB%8F%84">6 유로 배치, 단일 고장, 민감도<a class="anchor-link" href="#6-%EC%9C%A0%EB%A1%9C-%EB%B0%B0%EC%B9%98,-%EB%8B%A8%EC%9D%BC-%EA%B3%A0%EC%9E%A5,-%EB%AF%BC%EA%B0%90%EB%8F%84">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>Scripts: <a href="../../calc/phase2/total_design/flowpath_model.py">calc/phase2/total_design/flowpath_model.py</a> (also with <code>DT_BAT_MAX=15</code>), <a href="../../calc/phase2/total_design/reliability_model.py">calc/phase2/total_design/reliability_model.py</a>, <a href="../../calc/phase2/total_design/sensitivities_model.py">calc/phase2/total_design/sensitivities_model.py</a></li>
-<li>Inputs: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a></li>
-<li>Results: <a href="../../results/phase2/total_design/flowpath_model.json">results/phase2/total_design/flowpath_model.json</a>, <a href="../../results/phase2/total_design/flowpath_model_dT15.json">results/phase2/total_design/flowpath_model_dT15.json</a>, <a href="../../results/phase2/total_design/reliability_model.json">results/phase2/total_design/reliability_model.json</a>, <a href="../../results/phase2/total_design/sensitivities_model.json">results/phase2/total_design/sensitivities_model.json</a></li>
+<li>스크립트: <a href="../../calc/phase2/total_design/flowpath_model.py">calc/phase2/total_design/flowpath_model.py</a> (<code>DT_BAT_MAX=15</code>로도 실행), <a href="../../calc/phase2/total_design/reliability_model.py">calc/phase2/total_design/reliability_model.py</a>, <a href="../../calc/phase2/total_design/sensitivities_model.py">calc/phase2/total_design/sensitivities_model.py</a></li>
+<li>입력: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>, <a href="../../results/phase2/component_remodel/component_models.json">results/phase2/component_remodel/component_models.json</a></li>
+<li>결과: <a href="../../results/phase2/total_design/flowpath_model.json">results/phase2/total_design/flowpath_model.json</a>, <a href="../../results/phase2/total_design/flowpath_model_dT15.json">results/phase2/total_design/flowpath_model_dT15.json</a>, <a href="../../results/phase2/total_design/reliability_model.json">results/phase2/total_design/reliability_model.json</a>, <a href="../../results/phase2/total_design/sensitivities_model.json">results/phase2/total_design/sensitivities_model.json</a></li>
 </ul>
 </div>
 </div>
@@ -10096,11 +10092,7 @@ r = 0.0: formula 4.15 W/kg, json 4.15 W/kg
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The flow-path model (<code>flowpath_model</code>) compares the integrated loop (M0) with a series (S), a parallel (P) and a mixed (M1) arrangement
-of the same parts for the six cases, also with the battery coolant-rise limit relaxed to 15 K. The reliability model (<code>reliability_model</code>)
-re-solves the loop with one part failed (chiller, radiator fan, boost pump, split valve V1 stuck at x = 0) and reports the auxiliary power
-or that no feasible design exists. The sensitivities (<code>sensitivities_model</code>) vary shaft power (100 / 150 kW), condenser pre-heat of the
-radiator air, the chiller viscosity law, the motor speed and the HV wiring. The tables below are read from the result files.</p>
+<p>유로 배치 모델(<code>flowpath_model</code>)은 통합 루프(M0)를 같은 부품의 직렬(S), 병렬(P), 혼합(M1) 배치와 여섯 케이스에서 비교하며, 배터리 냉각유 온도 상승 한계를 15 K로 완화한 경우도 다룬다. 신뢰성 모델(<code>reliability_model</code>)은 부품 하나(칠러, 라디에이터 팬, 승압 펌프, x = 0에 고착된 분배 밸브 V1)가 고장 난 상태로 루프를 다시 풀어 보조 동력을 보고하거나 실현 가능한 설계가 없음을 보고한다. 민감도(<code>sensitivities_model</code>)는 축 동력(100 / 150 kW), 라디에이터 공기의 응축기 예열, 칠러 점도 법칙, 모터 회전수, HV 배선을 변화시킨다. 아래 표는 결과 파일에서 읽는다.</p>
 </div>
 </div>
 </div>
@@ -10317,11 +10309,11 @@ motor speed 100 kW AC: 90 km/h 6099 rpm, loss 7.77 kW | 120 km/h 8133 rpm, loss 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7-Battery-benchmark-and-feasibility-check">7 Battery benchmark and feasibility check<a class="anchor-link" href="#7-Battery-benchmark-and-feasibility-check">¶</a></h2><p><strong>Files</strong></p>
+<h2 id="7-%EB%B0%B0%ED%84%B0%EB%A6%AC-%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC%EC%99%80-%ED%83%80%EB%8B%B9%EC%84%B1-%EC%A0%90%EA%B2%80">7 배터리 벤치마크와 타당성 점검<a class="anchor-link" href="#7-%EB%B0%B0%ED%84%B0%EB%A6%AC-%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC%EC%99%80-%ED%83%80%EB%8B%B9%EC%84%B1-%EC%A0%90%EA%B2%80">¶</a></h2><p><strong>파일</strong></p>
 <ul>
-<li>Script: <a href="../../calc/phase1/battery/benchmark_battery.py">calc/phase1/battery/benchmark_battery.py</a> (reads <code>best.cont_25.Q_batt</code> of <code>loop_model.json</code>)</li>
-<li>Inputs: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>; industry cold-plate data stored in the script (Goswami &amp; Guggari 2022, Boyd)</li>
-<li>Result: <a href="../../results/phase1/battery/benchmark_battery.json">results/phase1/battery/benchmark_battery.json</a> (<code>cases</code>, <code>limits</code>, <code>definition</code>)</li>
+<li>스크립트: <a href="../../calc/phase1/battery/benchmark_battery.py">calc/phase1/battery/benchmark_battery.py</a> (<code>loop_model.json</code>의 <code>best.cont_25.Q_batt</code>를 읽는다)</li>
+<li>입력: <a href="../../results/phase2/total_design/loop_model.json">results/phase2/total_design/loop_model.json</a>; 스크립트에 저장된 업계 냉각판 데이터(Goswami &amp; Guggari 2022, Boyd)</li>
+<li>결과: <a href="../../results/phase1/battery/benchmark_battery.json">results/phase1/battery/benchmark_battery.json</a> (<code>cases</code>, <code>limits</code>, <code>definition</code>)</li>
 </ul>
 </div>
 </div>
@@ -10362,11 +10354,7 @@ eps = (T_out-T_in)/(T_surf,max-T_in); R = (T_surf,max-T_in)/Q; P = dp*V_dot (Gos
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The battery benchmark compares the immersion-cooled pack at the loop's 55 kW / 25 °C battery heat with an industry cold plate
-(Boyd, EG/water 30/70) and further cooled-pack data, with the effectiveness ε = (T_out − T_in)/(T_surf,max − T_in), the thermal
-resistance R = (T_surf,max − T_in)/Q and the pump power P = Δp·V̇, against the cell limits (USABC 2025: 65 °C; USABC 2020: 52 °C) and the
-5 K uniformity target. The final cell is the feasibility check that ends <code>run_all.sh</code>: every loop case must have a feasible,
-non-relaxed design on the default models.</p>
+<p>배터리 벤치마크는 루프의 55 kW / 25 °C 배터리 발열에서의 침지 냉각 팩을 업계 냉각판(Boyd, EG/물 30/70) 및 다른 냉각 팩 데이터와 비교한다. 지표는 유효도 ε = (T_out − T_in)/(T_surf,max − T_in), 열저항 R = (T_surf,max − T_in)/Q, 펌프 동력 P = Δp·V̇이며, 셀 한계(USABC 2025: 65 °C; USABC 2020: 52 °C)와 5 K 균일성 목표에 대해 평가한다. 마지막 셀은 <code>run_all.sh</code>를 끝맺는 타당성 점검이다. 모든 루프 케이스는 기본 모델에서 완화하지 않은 실현 가능한 설계를 가져야 한다.</p>
 </div>
 </div>
 </div>
