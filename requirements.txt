@@ -16,7 +16,7 @@ kiwisolver==1.5.1
 lazy-loader==0.6
 magika==1.0.3
 markdownify==1.2.3
-markitdown==0.1.7
+markitdown==0.1.9
 matplotlib==3.11.2
 networkx==3.7
 numpy==2.5.4

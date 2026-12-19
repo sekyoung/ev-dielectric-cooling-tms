@@ -73,9 +73,7 @@ import json
 import math
 import os
 import re
-import subprocess
 import sys
-import tempfile
 import warnings
 
 import numpy as np
@@ -107,13 +105,10 @@ MAPS = {
 
 def _map_image(src):
     from PIL import Image
-    if src == "bw":
-        return np.asarray(Image.open(os.path.join(ROOT, "report", "phase1", "motor", "photos", "hvh250_map.png")).convert("RGB")).astype(float)
-    with tempfile.TemporaryDirectory() as d:
-        subprocess.run(["pdftoppm", "-r", "300", "-png", "-f", "2", "-l", "2", "-x", "0", "-y", "0", "-W", "1100", "-H",
-                        "1150", os.path.join(DS, "Remy_HVH250-090-SOM_DataSheet.pdf"), os.path.join(d, "m")], check=True)
-        im = Image.open(os.path.join(d, os.listdir(d)[0])).convert("RGB")
-    return np.asarray(im.crop((150, 300, 1150, 1150))).astype(float)
+    # remy: sheet p. 2 rendered once (pdftoppm 26.08, -r 300, crop 150,300,1150,1150); a run-time render depends on the
+    # poppler version (25.03 moved one map point and every fit downstream by ~1e-4)
+    name = "hvh250_map.png" if src == "bw" else "remy_map_p2.png"
+    return np.asarray(Image.open(os.path.join(ROOT, "report", "phase1", "motor", "photos", name)).convert("RGB")).astype(float)
 
 
 def digitise_motor_map(src="remy", step=3):

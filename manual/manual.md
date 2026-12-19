@@ -38,7 +38,7 @@ python3.14 -m venv .venv            # developed with Python 3.14.8
 .venv/bin/pip install -r requirements.txt
 ```
 
-LaTeX needs TeX Live with `xelatex` and `latexmk` and the font Noto Sans CJK KR (Korean text). CFD needs OpenFOAM v2406 (podman image `docker.io/opencfd/openfoam-default:2406`). The fits in §2 also need `pdftoppm` and `pdfimages` (poppler-utils).
+LaTeX needs TeX Live with `xelatex` and `latexmk` and the font Noto Sans CJK KR (Korean text). CFD needs OpenFOAM v2406 (podman image `docker.io/opencfd/openfoam-default:2406`). The fits in §2 also need `pdfimages` (poppler-utils).
 
 **Tested result.** In the container, `bash calc/phase2/run_all.sh` reproduces `results/phase2/*.json` to last-digit float noise (relative difference below 1e-6) when the stored component fits are used. The OpenFOAM `icoFoam` cavity tutorial runs. The stored outputs of the five notebooks were produced with `refs/` present (so the fitting steps ran); without `refs/datasheets`, as in the public release, the fitting steps are skipped with a message, and the CFD cells that need OpenFOAM or its solver output (notebooks 04 and 05) are skipped too.
 

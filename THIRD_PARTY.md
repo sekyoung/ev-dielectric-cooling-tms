@@ -146,6 +146,7 @@ These files were used in the project but are not redistributed (copyright of the
 - `report/phase1/motor/photos/hvh250.png`
 - `report/phase1/motor/photos/hvh250_map.png`
 - `report/phase1/motor/photos/remy_hvh250_090_map.png`
+- `report/phase1/motor/photos/remy_map_p2.png`
 - `report/phase1/pump/photos/concentric_200_eop.png`
 - `report/phase1/small_parts/photos/v3_amot_model_e.png`
 - `report/phase1/small_parts/photos/v3_rheinmetall_3way_csv.png`

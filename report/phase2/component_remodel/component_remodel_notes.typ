@@ -97,7 +97,7 @@ correction (P4, D92, @cm-rad), the pump slip and torque law, the eP80 viscosity 
 - *BEMF coefficient* vs rotor temperature (Remy sheet): 50 V#sub[rms]/krpm at −40 °C to 36 at 160 °C, linear.
 
 == Digitisation by colour, step by step
-+ Render the page (Remy: `pdftoppm` 300 dpi, crop origin 150, 300 px; BW: the saved crop).
++ Read the map image (Remy: page 2 rendered once with `pdftoppm` 300 dpi, crop origin 150, 300 px, saved as `report/phase1/motor/photos/remy_map_p2.png`; BW: the saved crop).
 + Axis calibration from the gridlines: Remy $x$ = 170 px at 1000 rpm, 0.092857 px/rpm; $y$ = 610 px at 50 N m, −2.202 px/(N m).
   BW $x$ = 135 px at 0 rpm, 0.0707 px/rpm; $y$ = 712.5 px at 0 N m, −1.58 px/(N m).
 + Colour bar: Remy column 887 px, its ends = 94 / 74 %; BW column 960 px, tick-label rows 94 % at 106 px and 74 % at
