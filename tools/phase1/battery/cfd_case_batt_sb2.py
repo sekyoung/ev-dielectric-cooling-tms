@@ -88,6 +88,7 @@ def write_allrun(case: Path, script: str):
 
 def build_gap_fc(case: Path):
     """Case 1: 1-gap immersion transient CHT (600 s, buoyancy-on Boussinesq)."""
+    from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
     dx, dy, dz = 1.0 * MM, 0.1 * MM, 0.5 * MM
     zh, tc, b_cell = 2.5 * MM, 0.5 * MM, T_CELL / 2.0
     a_st = math.sqrt(K_PAR / K_PERP)
@@ -356,6 +357,7 @@ def build_gap_fc(case: Path):
 
 def build_plate_fc(case: Path):
     """Case 2: 4.8 C bottom cold plate (Stage 1 steady flow -> Stage 2 600 s frozenFlow transient CHT)."""
+    from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
     dx, zw, yt = 3.0 * MM, T_CELL / 2.0, 5.5 * MM + L  # 10 mm half-thickness, 131.5 mm height
     ch = [(1.0 * MM, 4.0 * MM), (6.0 * MM, 9.0 * MM)]  # two 3x2 mm channels per half cell
     qv = FF_FC * (V_FC / N_CELLS) / 2.0
@@ -578,6 +580,7 @@ def build_plate_fc(case: Path):
 
 def build_row2d_fc(case: Path):
     """Case 3: 2-D planar row manifold for chosen 4x51 design (1.5x1.5 mm slots, 120 L/min)."""
+    from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
     n_gaps = 51
     a2 = 5.0 * MM
     dz = 1.0 * MM

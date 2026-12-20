@@ -19,6 +19,7 @@ import os
 import sys
 
 case = sys.argv[1]
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 dx = float(sys.argv[2]) * 1e-3 if len(sys.argv) > 2 else 0.0625e-3
 sys.path.insert(0, os.path.join(projpaths.ROOT, "calc"))
 import fluids  # noqa: E402

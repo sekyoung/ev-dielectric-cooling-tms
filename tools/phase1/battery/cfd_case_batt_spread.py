@@ -146,6 +146,7 @@ def build(name):
     trans = mc.endswith("t")
     mc = mc[0]
     case = Path(cfd_case(name))
+    from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
     xs, s = SLOTS[inlet]
     q_gap = FLOW[flow] / 60000 / N_GAPS
     n_in = 1 if inlet in R_X else len(xs)

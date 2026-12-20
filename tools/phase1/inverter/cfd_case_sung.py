@@ -31,6 +31,7 @@ import sys
 from CoolProp.CoolProp import PropsSI
 
 case = sys.argv[1]
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 RE = float(sys.argv[2])
 QEFF = float(sys.argv[3]) * 1e4
 TIN_C = float(sys.argv[4])

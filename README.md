@@ -1,13 +1,15 @@
 # Dielectric-fluid cooling of EV power semiconductors and an integrated thermal management loop
 
+**English** · [한국어](README_ko.md)
+
 Term project, 열시스템 디자인 (Thermal System Design), Fall 2026.
 
 One dielectric coolant (AmpCool AC-110) cools the SiC inverter switches, the traction motor (spray) and an immersion-cooled
 battery in a single shared loop, compared against a separate-loop baseline.
 
 - **Report:** `report/final_report/report.tex` + `sections/`
-- **한국어판 (Korean edition):** branch [`ko`](https://github.com/sekyoung/ev-dielectric-cooling-tms/tree/ko)
-  (report, design record and glossary in Korean; code and results identical)
+- **한국어판 (Korean edition):** [`README_ko.md`](README_ko.md); every Korean file sits next to its English one with a `_ko` suffix
+  (report `report_ko.tex` + `sections_ko/`, design record, glossary, manual, notebooks, project map; code and results are shared)
 - **PDFs:** [English](https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/report.pdf) ·
   [한국어](https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/report_ko.pdf)
 

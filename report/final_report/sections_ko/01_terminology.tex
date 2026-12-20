@@ -1,0 +1,29 @@
+\section{용어 및 기호}\label{sec:terms}
+아래에는 2--5절을 읽는 데 필요한 핵심 루프 태그, 운전 케이스, 결과 표 용어만 정리하였다. 상세한 하드웨어 제원, 표준, 약어, CFD/방법 용어, 전체 기호 목록은 \code{report/final\_report/glossary\_ko.md}에 모아 두었다.
+
+\begin{itemize}
+\item \textbf{보고서 구성:} ``Brief''는 과제 명세서를 가리킨다. Phase~1은 인버터 스위치 냉각기를 비교하고(\cref{sec:inverter,app:inv-select}), Phase~2는 구동계--배터리 통합 루프를 설계한다.
+\item \textbf{내부 기록 태그(건너뛰어도 무방함):} \code{D\#}(결정), \code{[S\#]}(가정), \code{[O\#]}(관찰), \code{B\#}/\code{C\#}(데이터 요청) 코드는 프로젝트 기록을 추적하기 위한 꼬리표일 뿐이다. 각 태그는 \code{report/final\_report/design\_record\_ko.md}("내부 기록 번호 색인" 절)에 색인되어 있다.
+\end{itemize}
+
+\begin{table}[!htbp]\centering\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\caption{미리 필요한 핵심 루프 태그, 운전 케이스 및 결과 표 용어(\cref{fig:loop,fig:pid}; 상세 하드웨어 사양은 \code{report/final\_report/glossary\_ko.md}).}\label{tab:terms-loop}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{용어} & \textbf{의미}\\ \midrule
+AC-110, WEG & AmpCool AC-110 합성 탄화수소계 절연 냉각유(루프 전체); 물--에틸렌글리콜 50/50(카탈로그 정격 기준). \\
+P1, P2 & Concentric~200 e-OP 용적식 펌프: P1은 탱크/스트레이너 F1 뒤의 인버터 유량 $V$(10~L/min)를 구동하고, P2는 흡입 헤더의 배터리 출구 오일을 모터 분기($V_b$)로 승압한다. \\
+모터 / 칠러 분기, 합류 & 모터 분기: V1과 P2, 이어서 42$\times$1.2~mm 분사 링, V3, 라디에이터, 합류($V_m=xV+V_b$). 칠러 분기: V1, 칠러, 합류($V_c=(1-x)V$). 합류 유동은 배터리 입구로 공급된다(목표 30~$^\circ$C). \\
+\code{jetc}, F-2, package E & 선정 인버터 냉각기: 세라믹이 없는 구리 열확산판(E) 위의 제트 공급식 2.5~mm 자이로이드 격자(F-2); 3모듈 $\times$ 6다이. 다른 최종 후보: A\,+\,E(E 위의 핀 방열판), Sung-type(제트 열); 기준 설계: \code{par}(단부 공급식 자이로이드). \\
+55 / 100 / 150~kW 케이스 & \emph{55~kW}: 인버터 AC 출력 $P_\mathrm{ac}=55$~kW, DOE 연속 출력 정격을 가정 속도 90~km/h(6099~rpm, 축 출력 50.6~kW)에 적용한 정격점이며 정속 90~km/h 주행의 주행 부하가 아니다.\newline
+\emph{100~kW}: DOE 2017 피크 출력을 보수적 한계로서 정상 상태로 유지(120~km/h, 8133~rpm, 축 출력 90.0~kW); 40~$^\circ$C가 \emph{사이징점}(칠러와 펌프를 사이징하는 케이스)이다.\newline
+\emph{150~kW}: DOE 2024 피크 출력으로, DOE 정의상 30~s 펄스이다(축 출력 135.4~kW). 정상 상태 150~kW 행을 구성하는 방법은 \cref{sec:basis,sec:p150}을 본다. \\
+성립(Closes) & 배터리 입구 30~$^\circ$C에서 루프가 모든 제약을 만족하는 상태. \\
+$X$~kW 부족(Short) & 배터리 입구 30~$^\circ$C를 유지하기에 칠러 용량이 $X$~kW 부족한 상태. \\
+유지 배터리 입구 & 30~$^\circ$C에 도달할 수 없을 때 루프가 52~$^\circ$C 셀 코어 한계를 제외한 모든 제약을 만족하는 가장 낮은 배터리 입구 온도(셀 코어 한계는 \cref{tab:safe}에서 따로 검사, 30--52~$^\circ$C 구간을 0.5~K 간격으로 탐색, 매뉴얼 노트북 02 \S1.1, 탐색 표). \\
+완화 행 & 칠러 용량을 제외한 모든 제약을 만족하는 루프 상태로, 부족량만 보고한다(매뉴얼 노트북 02 \S1.1, 탐색 표). \\
+$f_\mathrm{wc,tol}$, $f_\mathrm{p5}$, $f_\mathrm{wc}$ & 배터리 최약 간극 유량비(최약 간극 유량 / 평균 간극 유량): 결정론적 최악 공차 값; Monte Carlo 5백분위; 루프 배터리 유량에서 보간한 $f_\mathrm{p5}$, 즉 루프와 과도 모델이 쓰는 $f_\mathrm{wc}(V_\mathrm{bat})$(\cref{sec:battery-manifold}). \\
+기본 / 비관 / 안전 사용 & 맞춘 그대로의 모델 대 모든 모델을 비관 쪽으로 겹쳐 적용한 모델(\code{MC.apply\_pessimistic()}); 30~$^\circ$C 입구와 150~kW 정상 상태에 관한 주장은 비관 모델 검증이나 ``기본 모델 기준'' 단서가 필요하다(\cref{sec:error}). \\
+\bottomrule
+\end{tabularx}
+\end{table}

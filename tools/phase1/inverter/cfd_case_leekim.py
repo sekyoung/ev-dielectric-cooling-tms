@@ -30,6 +30,7 @@ from skimage import measure
 from CoolProp.CoolProp import PropsSI
 
 case, KIND, QML = sys.argv[1], sys.argv[2], float(sys.argv[3])
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 assert KIND in ("pins", "gyroid")
 QQ = (float(sys.argv[4]) if len(sys.argv) > 4 else 400.0) * 1e4
 A_G = (float(sys.argv[5]) if len(sys.argv) > 5 else 90.0) * 1e-6

@@ -29,6 +29,7 @@ WALLS = ("cover", '"base.*"', '"pin.*"')
 
 def copy_case(name, fields_from=None):
     dst = os.path.join(cfd_case(name))
+    from cfdpaths import guard_case; guard_case(dst)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
     if os.path.exists(dst):
         shutil.rmtree(dst)
     shutil.copytree(os.path.join(SRC, "system"), os.path.join(dst, "system"))

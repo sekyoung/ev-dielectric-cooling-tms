@@ -1,0 +1,59 @@
+\section{통합 루프와 분리형 루프 기준안의 비교}\label{sec:separate}
+과제가 요구하는 분리형 냉각 루프와 비교하면, 두 설계가 모두 성립하는 곳에서는 \SI{55}{\kilo\watt}, \SI{25}{\celsius}를 제외하고 분리형 루프의 보조 동력이 적다. 그러나 준정상 상한 비교에서 \SI{40}{\celsius}의 \SI{150}{\kilo\watt}는 통합 루프만 처리한다. 기준안은 같은 부품과 구성품 모델을 두 개의 AC-110 루프, 즉 구동 루프(펌프, 인버터, 모터, 라디에이터)와 배터리 루프(펌프, 배터리, 칠러)에 적용한다. 유도 과정과 전체 케이스는 \cref{app:separate}에 있다. 주요 결과:
+\begin{itemize}
+ \item 두 설계가 모두 성립하는 점 가운데 \SI{55}{\kilo\watt}, \SI{25}{\celsius}를 제외한 모든 점에서 분리형 루프의 보조 동력은 $1.5$--$4.3$배 적다(압축기와 펌프 기준, \SI{0.30}{\kilo\watt} 팬을 포함하면 1.3--2.5배; \SI{40}{\celsius}에서는 $2.6$--$3.1$배, 사이징점에서 $2.6$배). 통합 루프는 라디에이터 출구가 배터리 입구로 돌아올 때 혼합 손실을 치르기 때문이다. \SI{55}{\kilo\watt}, \SI{25}{\celsius}(고부하점, \SI{90}{\kilo\metre\per\hour} 가정)에서만 통합 루프의 소비가 적다(\SI{172}{\watt} 대 \SI{262}{\watt}). 분리형 구동 루프는 통합 루프의 42구멍보다 하나 많은 43구멍 분사 링이 필요한데, 42구멍은 고정 \SI{10}{\litre\per\minute}, \SI{55}{\kilo\watt}, \SI{25}{\celsius}에서 \SI{13.87}{\kilo\pascal}에 이른다(\cref{app:separate}).
+ \item 이 준정상 상한에서는 통합 루프만이 \SI{30}{\second} 펄스의 배터리 발열(\SI{55}{\kilo\watt})로 \SI{40}{\celsius}의 \SI{150}{\kilo\watt}를 처리한다. 분리형 루프는 모터 출구가 \SI{114}{\celsius}에 이르러 \SI{100}{\celsius} 한계를 넘는다. \SI{40}{\celsius}에서 통합 루프는 인버터를 \SIrange{13}{35}{\kelvin}(사이징점에서 반올림 전 \SI{15.2}{\kelvin}) 낮게 운전한다. 배터리 냉각유 온도 상승이 더 작은 점(\SI{10.5}{\kelvin} 대 \SI{18.9}{\kelvin}; 후자에서는 \cref{sec:safe}의 셀 코어 모델로 최약 간극 코어가 \SI{53.1}{\celsius}가 되어 \SI{52}{\celsius} 한계를 넘는다)은 통합의 고유한 장점이 \emph{아니다}. 배터리에는 DOE 유량 상한이 적용되지 않고 펌프 소비도 \SI{25.8}{\watt}에 불과하지만, 선택에 따라 분리형 배터리 루프를 \SI{10}{\litre\per\minute}로 고정했기 때문이다. 이를 \SI{18}{\litre\per\minute}로 운전하면 약 \SI{90}{\watt}(펌프와 압축기)를 더 들여 통합 루프의 온도 상승과 같아지지만(사이징점에서 비는 2.6 대신 2.5), Concentric~200보다 큰 펌프(약 5200~rpm)가 필요하다.
+ \item \textbf{\cref{sec:fc}에 대한 에너지 상충.} \SI{55}{\kilo\watt} 고부하점(\SI{40}{\celsius}, \SI{90}{\kilo\metre\per\hour} 가정)에서 통합은 보조 동력을 $\SI{1536}{\watt}-\SI{501}{\watt}=\SI{1.04}{\kilo\watt}$, 즉 약 \SI{11.5}{\watt\hour\per\kilo\metre} 늘린다. 이는 급속 충전 결정에서 쓴 어림값인 기준 소비 \SI{150}{\watt\hour\per\kilo\metre}(가정)의 $\approx\SI{7.7}{\percent}$이다(\cref{app:history-dropped}). \cref{sec:fc}에서는 차량 탑재 급속 충전 하드웨어 \SI{18.6}{\kilogram}를 제거하여 \SIrange{1.0}{1.7}{\watt\hour\per\kilo\metre}를 아꼈다. 사이징점에서의 손실은 \SI{2.30}{\kilo\watt}(\SI{120}{\kilo\metre\per\hour}에서 \SI{19.2}{\watt\hour\per\kilo\metre})이다. 그 대신 통합 루프는 유압 부품이 하나 적고(10개 대 11개; 분리형 배터리 루프도 급속 충전을 위해 펌프를 차단하면 두 개 적음) 센서가 두 개 적으며(센서와 제어기를 포함하면 16개 대 19개), 습중량이 \SI{4.2}{\kilogram}(건중량 \SI{2.5}{\kilogram}) 가볍고, 외형 체적 약 \SI{5.1}{\litre}와 대략 USD 370--870(예비값)을 절약하며, \SI{40}{\celsius}에서 \SI{150}{\kilo\watt}에 대응한다(\cref{tab:sepsum,app:separate}). 라디에이터 오일을 펌프 흡입부로 되돌리는 배치 M1은 \SI{55}{\kilo\watt}, \SI{40}{\celsius}에서 \SI{694}{\watt}를 필요로 한다(\cref{app:flowpath}). 이 손실의 대부분을 없애며 배터리 온도 상승은 \SI{9.8}{\kelvin}이다.
+ \item \textbf{판단.} 이는 가중 비교의 결과가 아니라 판단이다. 본 수치로는 두 설계가 모두 성립하는 곳(\SI{55}{\kilo\watt}, \SI{25}{\celsius} 제외)에서 분리형 루프가 보조 에너지 면에서 낫고(고장 격리도 제공), 하나의 루프 안에서는 배치 M1이 낫다. 그럼에도 통합 M0를 유지하며, 이유는 세 가지이다. 첫째, 과제가 하나의 공용 루프를 요구한다. 둘째, \cref{sec:p150-steady}의 정상 상한 기준에서 M0는 \SI{40}{\celsius}의 \SI{150}{\kilo\watt}를 성립시키는 반면(모터 출구 \SI{95}{\celsius}) 분리형 구동 루프는 한계를 넘는다(\SI{114}{\celsius}). 단일 루프 배치 가운데 M0만이 셀 코어를 \SI{52}{\celsius} 아래로 두고 \SI{100}{\kilo\watt} 케이스를 성립시킨다. 그때 배터리 온도 상승은 \SI{40}{\celsius}에서 \SI{10.5}{\kelvin}, \SI{25}{\celsius}에서 \SI{12.2}{\kelvin}으로 가정한 $\le\SI{10}{\kelvin}$ 상승을 넘는다(상한 안의 점은 0.11--\SI{0.37}{\kilo\watt}가 더 든다, \cref{app:flowpath}). 셋째, M0는 위에 적은 부품, 질량, 비용을 절약한다.
+ 이 대응 결과는 자체 설정한 \SI{100}{\celsius} 모터 출구 대용값에 대해 기본 모델을 사용한 것이다. 모터 열용량을 포함한 \SI{30}{\second} 펄스는 분리형 루프에서 모의하지 않았고, 기준안은 통합 루프의 라디에이터를 그대로 쓴다(더 큰 구동 루프 라디에이터는 연구하지 않았다). 그 대응이 요구되지 않는다면 수치는 분리형 루프를 지지하며, M1은 분리형 배터리 루프도 운전하는 \SI{18.9}{\kelvin} 상승에서만 \SI{100}{\kilo\watt}를 성립시키며 그때 최약 간극 코어는 \SI{53.1}{\celsius}이다(비관 세트에서 약 \SI{58}{\celsius}, M0는 \SI{53.7}{\celsius}). M0는 과제 요구와 \SI{150}{\kilo\watt} 대응을 위해 \SI{55}{\kilo\watt} 고부하점에서 \SI{11.5}{\watt\hour\per\kilo\metre}를 감수한다.
+\end{itemize}
+
+\subsection{사이징점의 동일 기준 비교}
+\Cref{tab:sepsum}은 \SI{100}{\kilo\watt}, 외기 \SI{40}{\celsius}에서 두 설계를 비교한다. 공통 부품은 차이에서 제외하였다.
+\begin{table}[!htbp]\centering\small
+\caption{통합(배치 M0) 대 분리형 루프, 같은 모델, 사이징점(\code{loop\_model.py}, \code{separate\_model.py}). 보조 동력은 일정한 \SI{0.30}{\kilo\watt} 라디에이터 팬을 제외한다(포함하면 \SI{3999}{\watt} 대 \SI{1698}{\watt}).}\label{tab:sepsum}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.2cm}}\toprule
+항목 & 통합 & 분리형\\\midrule
+유압 부품(펌프, 밸브, 필터, 스트레이너, 릴리프, 탱크; P2 체크와 P1 차단 포함) & 10 & 11\\
+센서(온도, 압력, 막힘 표시기, 레벨 스위치; \cref{sec:comp-sensors}) & 5 & 7\\
+제어 출력(펌프 회전수, 밸브 액추에이터; 위 부품에 내장) & 5 & 3\\
+열 제어기(가정, 차량당 하나) & 1 & 1\\
+센서와 제어기를 포함한 부품 수 & 16 & 19\\
+부대 설비 질량, 건 / 유체 포함$^a$ & 10.0 / \SI{57.4}{\kilo\gram} & 12.5 / \SI{61.6}{\kilo\gram}\\
+AC-110 충전량(회로 용량에 탱크당 예비 \SI{1}{\litre}를 더한 값; 통합은 급속 충전 스터브와 필터 포함 \SI{61.7}{\litre})$^a$ & \SI{58.8}{\litre} & \SI{60.8}{\litre}\\
+서로 다른 부품의 외형 체적(추정) & 기준 & 약 \SI{+5.1}{\litre}\\
+서로 다른 부품의 비용(예비 정가/추정, \cref{sec:cost}) & 기준 & 약 +USD 370--870\\
+보조 동력(압축기와 펌프, 팬 제외) & \SI{3699}{\watt} & \SI{1398}{\watt}\\
+\SI{55}{\kilo\watt}, \SI{40}{\celsius}, \SI{90}{\kilo\metre\per\hour} 가정 고부하 보조 에너지(팬 제외) & \SI{17.1}{\watt\hour\per\kilo\metre} & \SI{5.6}{\watt\hour\per\kilo\metre}\\
+최대 $T_j$ & \SI{77}{\celsius} & \SI{92}{\celsius}\\
+모터 오일 출구 & \SI{82}{\celsius} & \SI{90}{\celsius}\\
+배터리 냉각유 온도 상승(분리형 유량은 선택에 따라 \SI{10}{\litre\per\minute} 고정) & \SI{10.5}{\kelvin} (\SI{18}{\litre\per\minute}) & \SI{18.9}{\kelvin} (\SI{10}{\litre\per\minute})\\
+인버터 다이 간 편차(Phase~1 CFD, \SI{113}{\watt}/die, 표준 격자\textsuperscript{*}) & \SI{4.7}{\kelvin} & \SI{4.7}{\kelvin}\\
+\SI{40}{\celsius}의 \SI{150}{\kilo\watt}(준정상 상한, 배터리 발열은 \SI{55}{\kilo\watt} 값) & 성립 & 불성립(모터 출구 \SI{114}{\celsius})\\\bottomrule
+\end{tabularx}
+{\footnotesize $^a$\,재설계 배터리 입구의 간극 챔버 \SI{+8.75}{\litre}(\SI{40}{\celsius}에서 \SI{+7.06}{\kilogram})와 D114 귀환 수집기 및 2열 귀환 헤더 \SI{+10.55}{\litre}(\SI{+8.51}{\kilogram})를 포함한다(합쳐서 통합 탱크와 분리형 배터리 탱크에서 탱크 용적 \SI{+1.81}{\litre}, 탱크 질량 \SI{+0.27}{\kilogram}). 통합 대 분리형 차이(건 \SI{2.5}{\kilogram}, 습 \SI{4.2}{\kilogram}, 오일 \SI{2.0}{\litre})는 바뀌지 않는다(\cref{app:separate}). \textsuperscript{*}Phase~1 기준 부하(\SI{113}{\watt}/die; 미세 격자는 \SI{4.3}{\kelvin})에서 평가; 사이징점(\SI{47}{\watt}/die)에서는 편차가 비례하여 줄어든다.}
+\end{table}
+체적 추정은 두 번째 필터(\SI{1.3}{\litre}), 추가 호스 \SI{5}{\metre}, 그리고 릴리프와 스트레이너(약 \SI{0.4}{\litre})로 구성된다. 호스는 가정한 호스 길이 통합 \SI{7}{\metre} 대 분리형 \SI{12}{\metre}를 기준으로 약 \SI{2.3}{\litre}를 더한다. 분리형 설계는 계산상 \SI{6.7}{\litre}(공칭 \SI{7}{\litre})인 탱크 하나에 대해 1.7과 \SI{6.1}{\litre}의 탱크 두 개를 가진다(배터리 챔버와 수집기는 통합 탱크와 분리형 배터리 탱크를 똑같이 키우므로 차이 \SI{+1.1}{\litre}와 합계 \SI{+5.1}{\litre}는 바뀌지 않는다). \SI{55}{\kilo\watt}와 \SI{40}{\celsius}에서 배터리 냉각유 온도 상승은 통합 \SI{4.1}{\kelvin} 대 분리형 \SI{7.3}{\kelvin}이다(이 역시 분리형 배터리 유량을 \SI{10}{\litre\per\minute}로 선택한 결과이다).
+
+\subsection{양산차와의 비교}
+양산 데이터는 물--글리콜 시스템에 관한 것이며 배터리, 인버터, 모터가 하나의 절연 루프를 공유하는 양산차는 확인하지 못했다(\cref{tab:cars}).
+\begin{table}[!htbp]\centering\footnotesize
+\caption{양산차와 본 설계의 열 아키텍처.}\label{tab:cars}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}\toprule
+차량 & 배터리 냉각 & 구동 유닛 & 루프 / 통합 & 출처\\\midrule
+Nissan Leaf Plus 2019 & 공랭, 수동; 능동 가열 없음; 실내는 히트 펌프와 양의 온도 계수(PTC) 히터 & 액랭 인버터(물--글리콜) & 분리형 & \cite{alhaddad2025,moreno2022jep}\\
+Chevrolet Bolt 2020 & 칠러가 있는 냉각수 루프, PTC 가열 & 자체 냉각수 루프와 라디에이터 & 배터리와 구동 루프 분리 & \cite{alhaddad2025}\\
+Tesla Model 3 2020 & 글리콜, 칠러, PTC & 글리콜; 모터 열로 배터리 가열 가능 & 통합: 다방향 밸브가 배터리, 모터, 실내 사이에 냉각수를 배분 & \cite{alhaddad2025}\\
+Tesla Model Y & 글리콜, 칠러; 히트 펌프 실내 & 글리콜 & 통합 매니폴드 밸브(``Octovalve'') & \cite{insideevs2020modely}\\
+BMW i3 & 모듈 아래의 냉매 증발기 판 & 물--글리콜, 핀-휜 베이스플레이트 모듈 & 분리형(배터리는 냉매) & \cite{khalaf2025,moreno2022jep}\\
+본 설계 & AC-110 침지, 칠러; 가정한 \SI{3.7}{\kilo\watt} 실내 히터 & 같은 AC-110: 세라믹 없는 Cu 위의 제트 공급식 자이로이드; 모터 분사 & 절연 루프 하나, 펌프 두 개, 분배 밸브 하나 & 본 보고서\\\bottomrule
+\end{tabularx}
+\end{table}
+\begin{itemize}
+ \item \textbf{통합 추세.} Tesla는 통합 냉각수 배분(Model 3)에서 히트 펌프를 갖춘 단일 매니폴드 밸브(Model Y \cite{insideevs2020modely})로 옮겨 갔다. 본 루프는 통합을 배터리, 인버터, 모터에 걸친 하나의 절연 유체로 확장하며 글리콜--오일 계면이 없다.
+ \item \textbf{인버터.} 양산 인버터의 실측 면적당 열저항은 약 124(Leaf), 69(Accord), \SI{50}{\milli\metre\squared\kelvin\per\watt}(i3)이다 \cite{moreno2022jep}. 본 설계는 더 낮은 펌핑 동력에서 \SI{19.4}{\milli\metre\squared\kelvin\per\watt}이며 이득의 대부분은 세라믹 없는 패키지에서 온다(\cref{sec:inverter}).
+ \item \textbf{배터리.} 공랭식 Leaf는 극한 기후에서 셀 간 온도차가 약 \SI{8}{\kelvin}에 이르며 수랭 냉각판 팩은 보통 \SI{5}{\kelvin} 미만으로 유지한다 \cite{khalaf2025}. 본 침지 팩은 구동 케이스에서 냉각유 온도 상승이 \SIrange{4.1}{12.2}{\kelvin}이고 간극의 벽--냉각유 온도 단차가 작다(\SI{2.17}{\kilo\watt}에서 약 \SI{0.36}{\kelvin}, \SI{5.60}{\kilo\watt}에서 \SI{0.92}{\kelvin}). 이 단차는 균일 열유속 기준 $h=\SI{281}{\watt\per\metre\squared\per\kelvin}$를 쓴 값이다. 과도 모델은 더 낮은 균일 벽온 값 \SI{257}{\watt\per\metre\squared\per\kelvin}를 쓴다(\cref{sec:battery-heat}).
+ \item \textbf{최종 감속비.} 양산 감속비 9.04(Model 3), 8.14(Leaf), 7.05(Bolt) \cite{alhaddad2025}(preprint)는 모두 본 설계의 9.07보다 낮고 Model~3의 비가 가장 가깝다(\cref{sec:loads}).
+ \item \textbf{에너지.} \SI{35}{\celsius} 고속도로 사이클의 실측 에어컨 페널티는 에너지의 \SIrange{7}{11}{\percent}이다(Bolt \SI{7.25}{\percent}, Leaf \SI{10}{\percent}, Model 3 \SI{10.8}{\percent}) \cite{alhaddad2025}. 이는 실내 냉방을 포함하므로 본 설계의 \SI{55}{\kilo\watt}, \SI{40}{\celsius} 열 관리 보조 동력 \SI{1.54}{\kilo\watt}와 비교할 수 없다. 본 설계의 수치는 구동 출력의 \SI{2.8}{\percent}이며, \SI{0.30}{\kilo\watt} 라디에이터 팬을 포함하면 \SI{1.84}{\kilo\watt} / \SI{3.3}{\percent}이다.
+ \item \textbf{한계.} 양산 시스템은 실내 공조도 담당하고 히트 펌프를 사용하지만 본 연구는 구동계와 배터리의 열만 모델링하며 냉간 시동의 실내 히터는 가정값이다.
+\end{itemize}

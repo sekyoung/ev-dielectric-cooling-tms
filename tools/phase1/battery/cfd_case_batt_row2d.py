@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(projpaths.ROOT, "calc"))
 import batt_manifold as M  # noqa: E402
 
 case = sys.argv[1]
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 mm = 1e-3
 A2 = float(sys.argv[2]) * mm if len(sys.argv) > 2 else 4.4 * mm
 SLOT = (len(sys.argv) <= 3) or sys.argv[3] == "1"

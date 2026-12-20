@@ -1,0 +1,83 @@
+\section{루프 모델과 유량 분배}\label{sec:loop}
+기본 모델에서 하나의 공용 루프는 여섯 케이스 모두 30~$^\circ$C 배터리 입구를 유지한다.
+\subsection{지배 방정식}\label{sec:loop-eq}
+루프는 $C(\dot V)=\rho c_p\dot V$를 쓰는 정상 상태 열수지의 연쇄로 풀며 AC-110 물성은 국부 온도에서 취한다.
+배터리 입구 온도 $T_\mathrm{bat,in}$에 대해 유동 순서대로 쓰면 다음과 같다.
+\begin{align}
+T_\mathrm{inv,in}&=T_\mathrm{bat,in}+Q_\mathrm{batt}/C(V_\mathrm{bat}) &&\text{battery}\label{eq:lbat}\\
+T_\mathrm{inv,out}&=T_\mathrm{inv,in}+Q_\mathrm{inv}/C(V) &&\text{inverter}\label{eq:linv}\\
+T_\mathrm{m,in}&=\left(xV\,T_\mathrm{inv,out}+V_b\,T_\mathrm{inv,in}\right)/V_m &&\text{motor inlet mixing}\label{eq:lmix}\\
+T_\mathrm{m,out}&=T_\mathrm{m,in}+Q_\mathrm{mot}/C(V_m) &&\text{motor}\label{eq:lmot}\\
+T_\mathrm{rad,out}&=T_\mathrm{amb}+(T_\mathrm{m,out}-T_\mathrm{amb})\,e^{-UA/C(V_m)} &&\text{radiator}\label{eq:rad-model}\\
+T_\mathrm{ch,out}&=\left(V_\mathrm{bat}T_\mathrm{bat,in}-V_mT_\mathrm{rad,out}\right)/V_c &&\text{merge}\label{eq:lmerge}\\
+Q_\mathrm{ch}&=C(V_c)\,(T_\mathrm{inv,out}-T_\mathrm{ch,out})\le Q_\mathrm{max}(T_\mathrm{evap}=0~^\circ\mathrm C) &&\text{chiller}\label{eq:lch}\\
+\mathrm{COP}&=0.445\,\frac{T_\mathrm{evap}}{T_\mathrm{amb}+15~\mathrm K-T_\mathrm{evap}},\qquad W_\mathrm{comp}=\frac{Q_\mathrm{ch}}{\mathrm{COP}}&&\text{compressor}\label{eq:chiller-model}
+\end{align}
+\cref{eq:chiller-model}의 온도 단위는 켈빈이고 응축 온도는 $T_\mathrm{amb}+15$~K로 두며, 이는 출처가 없는 가정 응축기 접근 온도차이다. 제2법칙 효율 $\eta_\mathrm{II}=0.445$는 프로토타입의 가정 COP 두 점, 외기 25~$^\circ$C에서 3.5와 40~$^\circ$C에서 2.5(둘 다 $T_\mathrm{evap}=5~^\circ$C; $3.5/7.95=0.440$, $2.5/5.56=0.449$)의 평균이다. \cref{app:models-chiller}는 이 COP를 실측 R-1234yf 히트펌프 \cite{song2023}와 비교한다. 칠러 여유는 $(Q_\mathrm{max}-Q_\mathrm{ch})/Q_\mathrm{ch}$이다.
+
+맞춘 라디에이터 법칙은 $UA=384\,(V_m/10~\mathrm{L\,min^{-1}})^{0.329}$~W/K이다. 이는 HYDAC OK-ELD 냉각기 계열 \cite{hydac}에 대한 하한 맞춤이다. \cref{eq:rad-model}의 컨덕턴스는 $C_r=0$ 형태($\epsilon=1-e^{-\mathrm{NTU}}$)에 대한 \emph{유효}값이고 맞춤 역시 이 유효 $UA$를 대상으로 한다. 실제 라디에이터는 $C_r=C_\mathrm{oil}/C_\mathrm{air}\approx0.32$--$0.54$인 직교류 장치이다. 여기서 $C_\mathrm{oil}=238$~W/K이며, HYDAC 팬 전체 풍량에서 $C_\mathrm{air}\approx735$~W/K, 팬 풍량의 60~\%만 코어를 지나면 441~W/K이다. 카탈로그는 팬 풍량만 제시한다. 따라서 카탈로그 열량을 먼저 팬 풍량의 가정 공기 비율 $\varphi=0.6$, 0.8, 1.0에서 직교류 $\epsilon$--NTU 관계로 맞춘다. 그런 다음 이를 $C_r=0$ 형태에서 같은 열량을 주는 $UA$로 환산하여 $\varphi$에 대한 최솟값을 취한다(\cref{app:models-rad}). 그러므로 \cref{eq:rad-model}과 이 $UA$의 조합은 카탈로그 조건에서 정의상 일관된다. 이 맞춤은 예열되지 않은 외기 $T_\mathrm{amb}$를 가정하므로, 에어컨 응축기 예열이 없는 병렬 또는 상류 전면 공기 유로가 필요하다(\cref{sec:error,sec:conclusion}). $Q_\mathrm{max}$는 칠러의 판 모델에서 구하며 $T_\mathrm{evap}$은 칠러가 정확히 $Q_\mathrm{ch}$를 내는 증발 온도이다.
+
+루프 코드에는 알려진 편향이 두 가지 있다:
+\begin{itemize}
+\item \emph{첫 번째 편향.} \cref{eq:lmix,eq:lmerge}는 열용량률 $C=\rho c_p\dot V$가 아니라 체적 유량으로 유동을 혼합한다. \cref{sec:fluid}의 물성식에 따르면 $\rho c_p$는 15--80~$^\circ$C에서 $\approx7$~\%(14.4와 49.5~$^\circ$C의 합류 유동 사이에서는 3.7~\%) 변한다. 체적 혼합만으로는 칠러 출구가 $\approx0.3$~K 높게 놓이지만(칠러 부하 $-1.0$~\%), \cref{eq:lch}는 $C$를 고온 입구에서 평가하므로 그만큼 과대 계상한다. 엔탈피에 일관되게 혼합과 부하를 계산하면 사이징점 부하는 계산값보다 0.5~\% 낮으므로, 순 편향은 작고 보수적이다.
+\item \emph{두 번째 편향.} $C(V_m)$은 모터와 라디에이터 모두 모터 입구에서 평가하며, 펌프의 전기적 가열($\sim33$--56~W)은 열수지에서 생략한다.
+\end{itemize}
+두 편향 모두 \code{loop\_model.py}에서 수정하지 않았다. 수정하면 모든 결과가 바뀌어 \code{run\_all.sh} 전체 연쇄 재계산이 필요하기 때문이며, 둘 다 알려진 편향으로 다룬다(\cref{sec:error}).
+아래에 보고하는 최대 0.36~\%의 열수지 잔차는 각 구성품에서 $C$를 평가하는 절점 온도가 다른 데서 나온 것이며 체적 혼합 오차에서 나온 것이 아니다.
+
+\paragraph{제약 조건.}
+모터 출구 $\le100~^\circ$C; 모터 입구 $\le85~^\circ$C; $8\le V_m\le10$~L/min; 분사 $\Delta p\le13.8$~kPa; 인버터
+입구 $\le65~^\circ$C; $T_j\le150~^\circ$C(이 한계는 어떤 선정점도 바꾸지 않음); 칠러 용량; 펌프 출구 $\le170$~kPa 게이지압; P1과 가동 중인 P2의 회전수는 데이터시트 범위
+250--3500~rpm(P2는 정지 가능). 펌프 출구 한계는 릴리프 V4의 설정값으로, DOE 입구 상한 25~psi $\approx172$~kPa 이하이다. 탱크가 대기압이므로 출구 압력은 펌프 양정에서 스트레이너 F1의 흡입 측 강하를 뺀 값이다.
+
+\paragraph{탐색.}
+탐색은 배터리 입구를 30~$^\circ$C로 유지한 채 $x=0$--0.99를 0.01 간격, $V_b=0$--10~L/min을 0.5~L/min 간격으로 수행하며 목적은 최소 보조 동력(압축기와 두 펌프)이다. 풀이 절차와 탐색 격자는 매뉴얼 노트북 02 \S1에 있다. 0.30~kW 라디에이터 팬은 변수가 아니다. HYDAC 장치는 단일 속도 팬이고 $UA$를 카탈로그 풍량에서 맞추었으므로 팬 정지나 가변속 운전은 검토하지 않았다. \cref{sec:p150}의 150~kW 과도 해석은 5~s마다 재최적화하므로 더 성긴 격자($x$ 0.05, $V_b$ 1~L/min 간격, 매뉴얼 노트북 03 \S1)를 쓴다.
+
+\subsection{계산 예: 사이징점, 100~kW, 40~$^\circ$C}\label{sec:loop-worked}
+최적점은 $x=0$, $V_b=8.0$~L/min이다. 인버터 유량 전부가 칠러를 지나고 모터는 승압 펌프가 공급하는 오일로 냉각된다.
+열용량률은 35~$^\circ$C(코드와 같이 배터리 입구에 5~K를 더함)의 18~L/min에서 533~W/K, 40.5~$^\circ$C 인버터 입구(인버터)의 10~L/min에서 297.6~W/K이다. 또한 43.4~$^\circ$C 인버터 출구(칠러)의 10~L/min에서 298.5~W/K, 40.5~$^\circ$C 모터 입구의 8~L/min에서 238.1~W/K이다.
+\begin{table}[!htbp]\centering\small
+\caption{사이징점의 단계별 계산(\code{loop\_model.json}, \code{best.peak\_40}); 열부하는 \cref{sec:loads}.}\label{tab:worked}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}X}
+\toprule 단계 & 값 \\ \midrule
+배터리, \cref{eq:lbat} & $T_\mathrm{inv,in}=30+5604/533=40.5~^\circ$C \\
+인버터, \cref{eq:linv} & $T_\mathrm{inv,out}=40.5+848/297.6=43.4~^\circ$C \\
+모터, 승압 오일 8~L/min, \cref{eq:lmot} & $T_\mathrm{m,in}=40.5~^\circ$C, $T_\mathrm{m,out}=40.5+9994/238.1=82.5~^\circ$C ($\le100$) \\
+라디에이터, \cref{eq:rad-model} & $UA=384\cdot0.8^{0.329}=357$~W/K, NTU $=1.50$, $\epsilon=0.78$; $T_\mathrm{rad,out}=40+42.5\cdot0.223=49.5~^\circ$C; $Q_\mathrm{rad}=7.86$~kW \\
+30~$^\circ$C를 위한 칠러 출구, \cref{eq:lmerge} & $T_\mathrm{ch,out}=(18\cdot30-8\cdot49.5)/10=14.4~^\circ$C \\
+칠러 부하, \cref{eq:lch} & $Q_\mathrm{ch}=298.5\cdot(43.37-14.41)=8.64$~kW \\
+0~$^\circ$C에서의 용량(77매, 간극 1.0~mm, NTU 1.32, $\epsilon$ 0.73) & $Q_\mathrm{max}=9.31$~kW, 여유 7.7~\% \\
+압축기, \cref{eq:chiller-model} & $T_\mathrm{evap}=3.2~^\circ$C, COP $=0.445\cdot276.3/(328.15-276.3)=2.37$, $W_\mathrm{comp}=3.64$~kW \\
+열수지 & 부하 16.45~kW에 대해 $Q_\mathrm{rad}+Q_\mathrm{ch}=16.50$~kW ($+0.36$~\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{전 케이스}\label{sec:loop-cases}
+\begin{table}[!htbp]\centering\scriptsize
+\caption{기본 모델의 전체 구동 케이스(인버터 AC 출력 $P_\mathrm{ac}$로 구분; 축 출력 50.6, 90.0, 135.4~kW); 모든 케이스가 성립한다. 열수지는 0.4~\% 이내이다.
+유량은 모터 / 칠러 / 배터리 순이다. 150~kW 행의 배터리 발열은 55~kW 상태의 값, 즉 30~s 최대 출력의 처음 몇 초에 해당하며(\cref{sec:p150-steady}) 모터 손실은 두 효율 지도 밖으로 외삽한 값이다(\cref{tab:loads}). 보조 동력 $W_\mathrm{aux}$는 압축기와 펌프를 포함한다(일정한 0.30~kW 라디에이터 팬은 제외\protect\footnotemark). $T_j$는 스케일링 법칙의 값(\cref{eq:inv-tj})이며 입구 37.6~$^\circ$C에서 실행한 복합 열전달 CFD 검증은 75.4~$^\circ$C, 같은 조건의 법칙은 73.7~$^\circ$C이다(\cref{app:inv-loopcheck}). 55~kW, 25~$^\circ$C의 칠러 부하 1.17~kW($T_\mathrm{evap}=24.2~^\circ$C, $\mathrm{COP}\approx8.4$, 온도 리프트 16~K)는 일반적인 전동 압축기의 최소 가변 하한보다 작고 일정한 $\eta_\mathrm{II}$를 외삽한 것이며 실제 하드웨어에서는 압축기가 단속 운전하거나 라디에이터만으로 운전할 것이다.}\label{tab:cases}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule 케이스 & $x$/$V_b$ & 유량 & $T_m$ 입구$\to$출구 & $Q_\mathrm{rad}$ & $Q_\mathrm{ch}$/$Q_\mathrm{max}$ & $T_\mathrm{evap}$ & $W_\mathrm{comp}$ & $W_\mathrm{aux}$ & $T_j$ \\
+ & & [L/min] & [$^\circ$C] & [kW] & [kW] & [$^\circ$C] & [W] & [W] & [$^\circ$C] \\ \midrule
+55~kW, 25~$^\circ$C & 0.70/1.0 & 8/3/11 & 37.8$\to$56.2 & 5.76 & 1.17/3.17 & 24.2 & 139 & 172 & 52.3 \\
+55~kW, 40~$^\circ$C & 0/8.0 & 8/10/18 & 34.1$\to$52.6 & 2.32 & 4.61/7.54 & 14.0 & 1480 & 1536 & 49.5 \\
+100~kW, 25~$^\circ$C & 0.25/5.5 & 8/7.5/15.5 & 43.1$\to$85.0 & 11.11 & 5.40/7.95 & 14.7 & 1064 & 1111 & 78.5 \\
+\textbf{100~kW, 40~$^\circ$C} & 0/8.0 & 8/10/18 & 40.5$\to$82.5 & 7.86 & 8.64/9.31 & 3.2 & 3643 & 3699 & 76.6 \\
+150~kW, 25~$^\circ$C & 0.10/7.0 & 8/9/17 & 35.0$\to$96.6 & 13.20 & 5.18/7.93 & 14.0 & 1053 & 1106 & 101.7 \\
+150~kW, 40~$^\circ$C & 0/8.0 & 8/10/18 & 34.1$\to$95.7 & 10.27 & 8.12/8.45 & 1.6 & 3550 & 3606 & 101.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\footnotetext{팬을 포함한 합계(\cref{tab:cases}의 행 순서): 472, 1836, 1411, 3999, 1406, 3906~W. 55~kW, 25~$^\circ$C에서 팬은 표의 보조 동력의 1.7배이다.}
+
+\subsection{고찰}\label{sec:loop-disc}
+\begin{itemize}
+\item 기본 모델에서 여섯 케이스 모두 25와 40~$^\circ$C에서 30~$^\circ$C 배터리 입구를 유지한다. 여기에는 30~s 펄스의 배터리 발열(55~kW; 40~$^\circ$C에서 칠러 여유 약 4~\%)로 정상 유지하는 150~kW도 포함된다.
+\item 안전 사용 규칙에 따라 모든 모델을 비관적으로 두면 55~kW는 여전히 30~$^\circ$C 배터리 입구를 유지하지만 100~kW는 그렇지 못하다(유지 가능한 입구 25~$^\circ$C에서 30.5~$^\circ$C, 40~$^\circ$C에서 39.5~$^\circ$C, 가장 약한 간극의 코어 53.7~$^\circ$C 대 52~$^\circ$C). 이 초과는 \cref{sec:safe}에 공개하고 수용한 것이며, 30~$^\circ$C 입구나 52~$^\circ$C 코어 한계에 기대는 100~kW의 모든 주장은 기본 모델 기준이다.
+\item 배터리 전체 발열을 적용한 150~kW는 40~$^\circ$C에서 정상 상태가 없다. 2.4~min 후 칠러가 용량 한계에 도달하고 30~min에 배터리 입구는 35.5~$^\circ$C이다(\cref{sec:p150}). 모든 모델을 비관적으로 두어도 150~kW는 정상 상태가 없으며 시간 제한 이벤트로서만 허용된다(비관 60~s 과도, \cref{sec:safe}).
+\item 스케일링 법칙에 따르면 모든 케이스에서 $T_j\le102~^\circ$C(사이징점 76.6~$^\circ$C; 입구 37.6~$^\circ$C의 CFD 검증은 75.4~$^\circ$C)로 150~$^\circ$C 목표보다 약 48~K 낮다.
+\item P2가 모터에 차가운 배터리 오일을 공급한다. 40~$^\circ$C에서는 최적점이 인버터 유량 전부를 칠러로 보낸다($x=0$). 25~$^\circ$C에서는 라디에이터 방열이 값싸므로 인버터 유량의 10--70~\%가 모터 분기로 가고 승압 펌프의 부하가 줄어든다(55~kW에서 1~L/min). 모터 출구 온도(53--97~$^\circ$C)가 외기보다 충분히 높으므로 라디에이터가 열의 33--83~\%를 담당한다.
+\item 모터 유량 8~L/min은 55~kW, 40~$^\circ$C에서 동력을 더 쓰게 한다. 모터 입구가 차가워 라디에이터 입구가 53~$^\circ$C에 그치므로 라디에이터는 2.32~kW를 방열하고 압축기는 1480~W를 소비한다. 모터 유량 하한 8~L/min이 없다면 모터는 2.5~L/min, 압축기는 689~W가 된다(\code{loop\_model.json}). 본 설계는 모터의 정격 조건을 유지한다.
+\end{itemize}

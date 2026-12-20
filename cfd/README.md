@@ -33,7 +33,7 @@ Motor, pump, cooling and total_design have no CFD (hand/1-D models in `calc/`).
 | `constant/triSurface/*.stl` | geometry | no (1.6 GB): hashes in `cfd/geometry.json`, files in the release asset `cfd_geometry.tar.xz` (`tools/cfd_geometry.py restore`); a case without it is not run and its stored results are used |
 | `0/`, `<time>/`, `processor*/` | field data and the decomposed run | no (large) |
 
-Rebuild any case with its generator (`generator` in `case_meta.json`, or the table below). Results go to `results/phase1/*/cfd_*.json`.
+Rebuild any case with its generator (`generator` in `case_meta.json`, or the table below). Results go to `results/phase1/*/cfd_*.json`. A generator refuses to write into a case that already has a set-up (`system/controlDict` or `constant/` content other than `triSurface`), because the committed set-up is what ran and some generators have changed since; set `CFD_OVERWRITE=1` to replace it (the results then no longer match the committed run).
 
 ## Case-name families
 

@@ -23,6 +23,7 @@ import os
 import sys
 
 case = sys.argv[1]
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 FLOW = float(sys.argv[2]) * 1e-6                     # unit-cell volumetric flow, JEP Sec. 4.2 (6.17/9.25/13.8 cm3/s)
 TURB = (sys.argv[3] if len(sys.argv) > 3 else "sst").lower()
 dx = float(sys.argv[4]) * 1e-3 if len(sys.argv) > 4 else 0.1e-3

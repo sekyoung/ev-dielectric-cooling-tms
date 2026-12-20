@@ -76,6 +76,7 @@ if "jets" in OPT and not END_FED:
 tag = (f"mod_{FEED}_q{QLPM:.3g}" + ("" if CPA == 16 else f"_c{CPA}")
        + "".join(f"_{k}{v.replace(',', '-')}" for k, v in sorted(OPT.items())))
 case = os.path.join(cfd_case(tag))
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 os.makedirs(os.path.join(case, "constant", "triSurface"), exist_ok=True)
 
 # ------------------------------------------------------------------ lattice level set -> closed STL (as cfd_case_F)

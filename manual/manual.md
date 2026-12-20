@@ -112,7 +112,7 @@ cd cfd/inverter/mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar     # loop-point ca
 NP=16 ./Allrun        # NP = number of cores
 ```
 
-The mesh is regenerated from the case dictionaries; the Python generator named in `case_meta.json` (`tools/phase1/*/cfd_case_*.py`) writes a case folder from scratch. One case takes hours on 16 cores; the whole study is about 160 h of CFD over about 168 logs, so a reader should rerun one case, not all. Do not run `cfd/dispatch*.sh` (the authors' multi-machine queue).
+The mesh is regenerated from the case dictionaries; the Python generator named in `case_meta.json` (`tools/phase1/*/cfd_case_*.py`) writes a case folder from scratch. A generator refuses to overwrite a case that already has a set-up (the committed one is what ran, and some generators have changed since); set `CFD_OVERWRITE=1` to replace it, knowing the stored results then no longer match. One case takes hours on 16 cores; the whole study is about 160 h of CFD over about 168 logs, so a reader should rerun one case, not all. Do not run `cfd/dispatch*.sh` (the authors' multi-machine queue).
 
 **Post-processing.** The scripts read `postProcessing/` and the logs and write `results/phase1/<part>/cfd_*.json`, from which the report tables are made. No solver run is needed:
 

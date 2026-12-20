@@ -32,6 +32,7 @@ import phase15_r1336 as R  # noqa: E402
 H = float(sys.argv[1]) * 1e-3 if len(sys.argv) > 1 else 6e-3
 dx = float(sys.argv[2]) * 1e-3 if len(sys.argv) > 2 else 0.15e-3
 case = os.path.join(cfd_case(f"E3_liq_H{H * 1e3:.0f}"))
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 Z, TSAT, DT_SUB = "R1336mzz(Z)", 63.8, 30.0
 T_in = TSAT - DT_SUB
 p_sat = CP.PropsSI("P", "T", TSAT + 273.15, "Q", 0, Z)

@@ -107,6 +107,7 @@ fl = P["fluid"]
 Pr = fl["mu"] * fl["cp"] / fl["k"]
 tag = name + (f"_q{FLOW:g}" if "flow_scale" in P else "")
 case = cfd_case(tag if cells_per_a == 20 else f"{tag}_c{cells_per_a}")  # was a bare relative path for _c cases (written to the cwd)
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 os.makedirs(os.path.join(case, "constant", "triSurface"), exist_ok=True)
 
 # ------------------------------------------------------------------ gyroid level set and closed STL of the solid

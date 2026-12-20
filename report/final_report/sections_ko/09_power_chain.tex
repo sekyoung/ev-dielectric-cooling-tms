@@ -1,0 +1,15 @@
+\section{배터리에서 축까지의 동력 사슬}\label{sec:chain}
+배터리 동력 가운데 모터 축에 도달하는 비율은 세 구동 케이스에서 83.5--88.0~\%이다.
+동력 사슬은 $P_\mathrm{chem} = P_\mathrm{dc} + Q_\mathrm{batt}$로 닫히며, 여기서 배터리 발열은 \cref{sec:loads-batt}의 실측 방전 에너지 부족분에 맞춘 Stage~1 발열이다. \Cref{tab:chain}는 케이스를 인버터 AC 출력 $P_\mathrm{ac}$로 구분해 나열하며, 축에서 $P_\mathrm{mech}=50.6$, $90.0$, \SI{135.4}{\kilo\watt}를 전달한다(\cref{sec:basis}).
+\begin{table}[!htbp]\centering
+\caption{동력 사슬. $P_\mathrm{ac}$: 인버터 AC 출력; $P_\mathrm{mech}$: 모터 축 출력; $\eta = P_\mathrm{mech}/P_\mathrm{chem}$: 사슬 효율.\protect\footnotemark}\label{tab:chain}
+\begin{tabular}{rrrrrr}\toprule
+$P_\mathrm{ac}$ [kW] & $P_\mathrm{dc}$ [kW] & 배터리 발열 [kW] & $P_\mathrm{chem}$ [kW] & $P_\mathrm{mech}$ [kW] & 사슬 $\eta$ [\%]\\\midrule
+55 & 55.38 & 2.17 & 57.54 & 50.62 & 88.0\\
+100 & 100.85 & 5.60 & 106.45 & 90.01 & 84.6\\
+150 & 151.60 & 10.52 & 162.12 & 135.42 & 83.5\\\bottomrule
+\end{tabular}
+\end{table}
+\footnotetext{모델 정합성에 관한 주(\cref{sec:loads-batt}): Stage~2의 맞춤 전류로 $V_\mathrm{ocv} I$를 계산하면(\SI{100}{\kilo\watt}에서 $654.3~\mathrm{V}\times 161.1~\mathrm{A} = \SI{105.4}{\kilo\watt}$) $P_\mathrm{dc}+Q_\mathrm{batt}=\SI{106.4}{\kilo\watt}$보다 \SI{1.0}{\kilo\watt}(\SI{1.0}{\percent}) 작다. 이 차이는 Stage~2의 전압 강하 저항이 Stage~1의 실측 에너지 부족분에 구속되지 않기 때문에 발생한다.}
+모터가 가장 큰 손실이므로 가정 차량 속도가 중요하다. \SI{100}{\kilo\watt}에서
+\SI{120}{\kilo\metre\per\hour} 대신 \SI{90}{\kilo\metre\per\hour}로 두면 모터 효율은 \SI{92.2}{\percent}이고 손실은 \SI{10.0}{\kilo\watt} 대신 \SI{7.8}{\kilo\watt}이다(\code{sensitivities\_model.json}).

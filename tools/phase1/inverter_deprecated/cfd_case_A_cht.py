@@ -17,6 +17,7 @@ import os
 import sys
 
 case = sys.argv[1]
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 sys.path.insert(0, os.path.join(projpaths.ROOT, "calc"))
 import fluids  # noqa: E402
 

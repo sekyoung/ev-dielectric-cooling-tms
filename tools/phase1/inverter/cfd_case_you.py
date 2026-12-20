@@ -27,6 +27,7 @@ import numpy as np
 from skimage import measure
 
 case = sys.argv[1]
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 V_IN = float(sys.argv[2])
 dx = float(sys.argv[3]) * 1e-3 if len(sys.argv) > 3 else 0.8e-3
 TURB = (sys.argv[4] if len(sys.argv) > 4 else "laminar").lower()

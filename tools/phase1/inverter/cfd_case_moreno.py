@@ -26,6 +26,7 @@ import sys
 import sys as _sys; _sys.path.insert(0, os.path.join(projpaths.ROOT, "calc")); from cfdpaths import cfd_case  # noqa: E402,E702  (cfd/<topic>/<case>, 11-25)
 
 case = sys.argv[1]
+from cfdpaths import guard_case; guard_case(case)  # committed set-up is what ran: CFD_OVERWRITE=1 to replace
 QTOT = float(sys.argv[2])
 MODE = sys.argv[3] if len(sys.argv) > 3 else "device"
 FL = {"device": dict(rho=761.0, cp=2326.0, k=0.13, mu=2.5e-3, name="AC-100 (fluid B)"),

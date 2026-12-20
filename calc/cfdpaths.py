@@ -2,6 +2,7 @@
 
 cfd/<topic>/<case>, topic chosen by the case-name prefix below. New case families must be registered here.
   cfd_case(name)    -> absolute path of the case directory (exists or about to be created)
+  guard_case(case)  -> exit unless the case folder has no set-up yet (or CFD_OVERWRITE=1); generators call it before writing
   cfd_glob(pattern) -> sorted case directories matching a name pattern in any topic folder
   remote_case(name) -> (user@host, absolute case directory) on the desktop worker, from CFD_REMOTE / CFD_REMOTE_DIR
 """
@@ -34,6 +35,18 @@ def cfd_case(name):
     return os.path.join(CFD, topic_of(name), name)
 
 
+def guard_case(case):
+    """Generators call this right before writing a case: refuse to replace a committed set-up (the one that ran).
+    Free: missing/empty folder, or only constant/triSurface (what tools/cfd_geometry.py restore creates)."""
+    d = os.path.abspath(case)
+    const = os.path.join(d, "constant")
+    has = os.path.isfile(os.path.join(d, "system", "controlDict")) or (
+        os.path.isdir(const) and any(e != "triSurface" for e in os.listdir(const)))
+    if has and os.environ.get("CFD_OVERWRITE") != "1":
+        sys.exit(f"{d} already has a case set-up, and that set-up is what ran. Set CFD_OVERWRITE=1 to replace it "
+                 "(the results then no longer match the committed run).")
+
+
 def cfd_glob(pattern):
     return sorted(glob.glob(os.path.join(CFD, "*", pattern)))
 
@@ -42,3 +55,22 @@ def remote_case(name):
     host = os.environ.get("CFD_REMOTE") or sys.exit("set CFD_REMOTE=user@host for desktop runs")
     d = os.environ.get("CFD_REMOTE_DIR", "thermocfd")
     return host, os.path.join(d if d.startswith("/") else f"/home/{host.split('@')[0]}/{d}", name)
+
+
+if __name__ == "__main__":  # self-check: python calc/cfdpaths.py
+    import tempfile
+    t = tempfile.mkdtemp()
+    def refused(c):
+        try:
+            guard_case(c)
+        except SystemExit:
+            return True
+        return False
+    os.environ.pop("CFD_OVERWRITE", None)
+    c = os.path.join(t, "new"); assert not refused(c)                                   # missing
+    os.makedirs(c); assert not refused(c)                                               # empty
+    os.makedirs(os.path.join(c, "constant", "triSurface")); assert not refused(c)       # restored geometry only
+    os.makedirs(os.path.join(c, "system")); open(os.path.join(c, "system", "controlDict"), "w").close()
+    assert refused(c)                                                                   # committed set-up
+    os.environ["CFD_OVERWRITE"] = "1"; assert not refused(c)                            # explicit overwrite
+    print("cfdpaths guard self-check ok")
