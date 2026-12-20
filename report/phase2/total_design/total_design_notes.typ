@@ -1057,3 +1057,60 @@ the models with its own 9 kW-class chiller at $T_"evap"$ ≥ 5 °C; B2 = design 
   inverter (chosen: boost), a higher motor outlet limit, a larger chiller or a second radiator, the motor's own rated flow
   ([O20]), and the case speeds. A pump that only recirculates oil around the motor would not help: same net flow, same bulk
   outlet temperature.
+
+= Review 1220, group G4: reliability and fail-safe changes (12-20, D122)
+
+Design additions (no model rerun; results unchanged):
+- *Pressure switch PS* at the chiller AC-110 outlet detects refrigerant ingress (chiller plate crack). Armed while the
+  compressor runs; provisional set point 100 kPa gauge (engineering estimate, below the 170 kPa V4 relief); response:
+  compressor off, derate to the chiller-lost fallback, warning. One more part (not yet in the separate-loop part count,
+  mass or cost; handed to the separate-loop group).
+- *Fail-safe actions defined:* low level → warn, derate, stop pumps (set point open); F2 clog or high P1 speed for 10 L/min
+  → derate (PT sits upstream of F2); BMS cell-vent flag → ECU opens the HV contactors (proposal).
+- *Open items added:* P2-path filtration (F2 is in the P1 line), P1 isolation valve stuck open in charge, P1-loss numbers
+  (not computed), single failures on the separate baseline (not computed), motor sump / scavenge return (E5).
+- *Model simplification stated (Q4):* the loop model puts spray ring, V3 and radiator in one pressurised series path;
+  a real motor drains to an unpressurised sump and needs a scavenge return. Effect not quantified.
+- Table of failures: derated powers rounded down (70 → 69 kW P2 lost at 40 °C, 95 → 94 kW fan lost at 40 °C).
+- New appendix I (DFMEA, AIAG-VDA S/O/D + AP) in `report/final_report/sections/I_dfmea.tex`.
+
+= Review 1220, group G3: separate-loop baseline matched (12-20, D124)
+
+User decision Q3 option 1 (12-20): the same limits for both designs, and the difference priced. Script
+`calc/phase2/total_design/separate_model.py` (rerun; `--pessimistic` writes `separate_model_pessimistic.json`).
+
+*Motor limits (tab:basis).* The Remy 2010 sheet prints a maximum coolant inlet of 90 °C (Dexron VI); the 2011 manual rates
+peak and continuous output at 100 °C inlet oil (10 L/min), class H insulation (180 °C) and demagnetisation at 180 °C. All are
+for Dexron VI, not AC-110. Hard limit for both designs: 90 °C motor inlet (the DOE 85 °C cap is tighter and stays); the
+100 °C oil outlet stays our common design target ([S12]).
+
+*Changes to the baseline model:*
+- *Cell core (R2c-01).* The battery loop is now held to the 52 °C weakest-gap core (law of `p150_duration_model.cell_core`).
+  Smallest flow: 10.6 L/min at 100 kW (core 51.9 °C, rise 17.9 K, pump 28.4 W at 3027 rpm); 10 L/min stays at 55 and 150 kW
+  (7.3 K, 38.9 °C). Separate auxiliary power at 100 kW: 1398 → 1407 W (40 °C), 763 → 772 W (25 °C). Ratio range
+  1.5–4.3 → 1.4–4.3 (1111/772 = 1.44); 2.6 at the sizing point unchanged.
+- *Matched drive radiator (D1).* HYDAC family fit (`component_models.fit_radiator_ua`): UA at 10 L/min 384 (OK-ELD 4.5),
+  435 (5), 679 W/K (6). Only size 6 closes 150 kW / 40 °C: motor outlet 99.3 °C, inlet 51.9 °C, $T_j$ 116.9 °C,
+  compressor + pumps 501 W. Price of matching: fan 0.60 against 0.30 kW (+0.30 kW at every point), 36.6 against 22.0 kg
+  (+14.6 kg), envelope 532 × 233 × 950 against 454 × 227 × 602 mm (+55.7 L), price about USD 3,560 against 2,140
+  (mass-scaled estimate, +USD 1,420). Size 5/6 curves start at 30 L/min, so the UA at 10 L/min is the family-law extrapolation.
+  At the sizing point the matched baseline needs 1408 + 600 W (fan) against 3699 + 300 W integrated (ratio 2.0 with fans).
+- *Part count (D2, R9-06; G4 handover).* The open P2 over-pressure part is counted as an allowance (V4 unit, 0.2 kg,
+  USD 40–120 estimate): hydraulic parts 11 against 11 (12 against 11 if the separate battery loop also isolates its pump
+  for fast charge). G4's PS is in both (integrated at the chiller outlet, separate in the battery loop): sensors 6 against 8,
+  parts with sensors and controller 18 against 20. Dry / wet delta 2.5 / 4.2 → 2.3 / 4.0 kg.
+- *Envelope (D2).* The +5.1 L gross now has the integrated-only valves deducted (V1 and P1 iso 0.3 L each, P2 check
+  0.05 L, P2 relief 0.2 L, assumed; no dimensions published): +4.2 L net.
+- *Cost.* Saving USD 522–923 minus V1 (50–150) minus the P2 relief (40–120): USD 250–830 (was 370–870), before the
+  radiator; with the matched radiator the separate design costs about USD 1,670–2,250 more.
+
+*D86 check (pessimistic set, `separate_model_pessimistic.json`).* 150 kW / 40 °C is a steady state for neither design
+(integrated 4.6 kW short; separate OK-ELD 6 motor outlet 128 °C, $T_j$ 154 °C). At the sizing point the OK-ELD 4.5 baseline
+breaks the motor outlet (111.8 °C) and the OK-ELD 6 baseline holds it (96.4 °C); with Concentric 200 neither separate
+battery loop reaches the 52 °C core (pump speed limit at 12.2 L/min, 52.5 °C), as the integrated loop does not either
+(56.2 °C at the held inlet, G1).
+
+*What changes elsewhere.* Reason two for keeping M0 is restated as the price of matching (a larger, heavier radiator with
+twice the fan power), not a failure of the baseline. Abstract and conclusion (G5) carry the ratio 1.4–4.3, the part
+count, the mass and cost deltas. Separate-loop schematic redrawn in the fig27 style (controller, signals, L, ΔP, PS, fan,
+V3 bypass).

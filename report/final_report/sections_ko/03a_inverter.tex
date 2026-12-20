@@ -24,11 +24,13 @@ Package E는 절연 냉각유가 전기 절연을 담당하므로, 기존의 구
 W_\mathrm{pump}=\frac{\Delta p\,\dot V}{\eta_\mathrm{pump}} .
 \label{eq:inv-metrics}
 \end{equation}
+Phase~1은 수력 동력 $\Delta p\,\dot V$($\eta_\mathrm{pump}=1$)로 비교한다. 루프 펌프의 축 동력과 전기 동력은 \cref{sec:dp-pump}에 있다.
 \end{itemize}
+핀과 격자는 SiC 다이가 아니라 구리 열확산판 또는 베이스판 위에 둔다. 과제가 제시한 다른 방안인 활성 다이에 필러를 직접 식각하는 안은 취성 다이를 얇게 하고 응력을 주며 통전 반도체를 유체에 노출시키므로, 전기 절연과 기계적 신뢰성을 위해 열확산판/냉각기판 집적안을 우선한다는 과제의 우선순위를 따른다. 패키지 E는 그 위에서 세라믹만 제거한다.
 
 \subsubsection{최종 후보의 CFD 비교}\label{sec:inv-cfdcomp}
 교과서 상관식은 A\,+\,E를 1위로 평가하고 단순 제트 B($T_j=241\,\si{\celsius}$)와 별도 냉매 루프가 필요한 2상 안을 탈락시켰다. 상관식은 핀 채널 자체에서 12--18\,K의 오차를 보였는데 이는 최종 후보 간의 격차보다 크므로, 최종 후보들은 하나의 복합 열전달 CFD 방법으로 비교하였다(\cref{app:inv-cfd}).
-\Cref{tab:inv-headline}은 DOE 유량 상한에서의 결과이다. 실현 가능한 모든 설계는 사이징점에서 150\,\si{\celsius} 목표보다 훨씬 낮다. Sung-type 혼합형은 모든 유량에서 175\,\si{\celsius}를 넘어 실현 불가능하다. 다른 비교 기준(공통 압력 강하, 동일 펌핑 동력)은 \code{jetc}와 A\,+\,E에 10\,L/min을 넘게 필요로 하며 \cref{app:inv-bases}에 제시한다.
+\Cref{tab:inv-headline}\josa{tab:inv-headline}{은}{는} DOE 유량 상한에서의 결과이다. 실현 가능한 모든 설계는 사이징점에서 150\,\si{\celsius} 목표보다 훨씬 낮다. Sung-type 혼합형은 모든 유량에서 175\,\si{\celsius}를 넘어 실현 불가능하다. 공통 코어 압력 강하 또는 동일 수력 동력을 상한에서의 \code{jetc} 값(0.86\,kPa, 모듈당 0.048\,W, 조밀 격자)으로 두면 A\,+\,E는 상한 이하(7.3--8.3\,L/min)에 머물고 \code{jetc}가 13.7\,/\,9.9\,K(표준 격자 9.1\,/\,6.5\,K) 앞선다. 더 높은 수준(3과 10\,kPa, 모듈당 0.3\,W)은 \code{jetc}와 A\,+\,E에 10\,L/min을 넘게 필요로 한다(\cref{app:inv-bases}).
 \begin{table}[!htbp]\centering\small
 \caption{총유량 10\,L/min에서 실현 가능한 냉각기. 기준점: 입구 65\,\si{\celsius}, 113\,W/die(조밀 격자 CFD;
 \code{par}: 표준 격자만). 사이징점: 100\,kW, 외기 40\,\si{\celsius}, 본 보고서의 나머지 부분과 마찬가지로 루프의 법칙 \cref{eq:inv-tj}으로 CFD에서 환산함(열에 대한 선형 환산은 0.2--0.3\,K 더 높음, \cref{app:inv-select}). 두 격자 수준은 \cref{tab:inv-eqflow,tab:inv-final3}에 있다.}\label{tab:inv-headline}
@@ -42,10 +44,10 @@ A\,+\,E 핀 & 156.9 & 0.813 & 1.38 & 78.5\\
 \end{table}
 
 \subsubsection{가중 평가와 선정 설계}
-공통 3\,kPa 코어 압력 강하(\code{jetc}와 A\,+\,E에 10\,L/min 넘게 필요한 기준)에서의 가중 평가 행렬은 A\,+\,E를 1위로 평가한다(\cref{tab:inv-matrix}: \code{jetc} 3.02 대비 3.27, 실현 가능한 설계 중 무작위 가중치 5000세트의 73\,\%에서 승리; 행렬에는 A\,+\,E와 \code{jetc}만 있으며 \code{par}는 앞서 제외되었다). 이 우위는 전적으로 제조성과 비용에 대한 우리의 판단 점수에서 나온다. 열 기준만으로는 실현 가능한 모든 가중치에서 \code{jetc}가 1위이다. 그럼에도 \code{jetc}를 선정하며, 이는 평가 행렬에 대한 명시적 예외 결정이다(D59, D101과 D108에서 재확인). DOE 유량 상한에서 모든 후보가 100\,kW에서 70\,K 넘는 여유를 가지므로 온도로는 결정되지 않으며, 등급화되고 조정 가능한 격자는 가공 핀에는 본 연구에서 주지 않은 추가 최적화 여지를 준다. 이 개발 잠재력은 점수화한 기준이 아니며, 그 이유와 약점은 \cref{app:inv-bases}에 있고 가공 A\,+\,E가 대안으로 남는다. 3.33\,L/min에서도 순위는 같다(2.90 대비 3.19, \cref{tab:inv-final333}). 채점 규칙과 가중치는 \cref{app:inv-select}에 있다.
+공통 3\,kPa 코어 압력 강하(\code{jetc}와 A\,+\,E에 10\,L/min 넘게 필요한 기준)에서의 가중 평가 행렬은 A\,+\,E를 1위로 평가한다(\cref{tab:inv-matrix}: \code{jetc} 3.02 대비 3.27, 실현 가능한 설계 중 무작위 가중치 5000세트의 73\,\%에서 승리; \code{par}는 이 행렬 이전에 제외되었다). 이 우위는 전적으로 제조성과 비용에 대한 우리의 판단 점수에서 나온다. 열 기준만으로는 실현 가능한 모든 가중치에서 \code{jetc}가 1위이다. 그럼에도 \code{jetc}를 선정하며, 이는 평가 행렬에 대한 명시적 예외 결정이다(D59, D101과 D108에서 재확인). DOE 유량 상한에서 모든 후보가 기본 모델로 100\,kW에서 69--74\,K의 여유를 가지므로(비관 모델 세트에서 \code{jetc} 약 45\,K, \cref{tab:inv-loop}) 온도로는 결정되지 않으며, 등급화되고 조정 가능한 격자에 추가 최적화 여지가 있을 것으로 기대한다. 이 기대는 검증되지 않았다. 계산한 두 \code{jetc} 변형안은 모두 기준안보다 나빴고(\cref{sec:inv-feedstudy}), 개발 잠재력은 점수화한 기준이 아니다. 그 이유와 약점은 \cref{app:inv-bases}에 있고 가공 A\,+\,E가 대안으로 남는다. 3.33\,L/min에서도 순위는 같으며(2.90 대비 3.19, \cref{tab:inv-final333}), \code{par}를 추가해도(2.77), 펌핑 동력을 아홉 번째 기준으로 채점해도(3.23 / 3.00 / 2.63) 같다. 채점 규칙과 가중치는 \cref{app:inv-select}에 있다.
 
 \begin{table}[!htbp]\centering\footnotesize
-\caption{공통 $\Delta p$ 3\,kPa에서 최종 후보의 가중 평가(표준 격자, 코어 정압 $\Delta p$). 항목: 값\,/\,점수; 평가 행렬은 $T_j=T_\mathrm{Cu,max}+3.6$\,K를 쓴다. 펌핑 동력과 유량 균일성은 점수화하지 않았다. 이 기준에서 \code{jetc}는 0.96\,W, A\,+\,E는 0.82\,W의 수력 동력이 필요하며(19.2와 16.4\,L/min에서 $3$\,kPa), 균일성은 CFD에 포함되지 않는다. 출처: \code{results/phase1/inverter/cfd\_finalists.json}.}\label{tab:inv-matrix}
+\caption{공통 $\Delta p$ 3\,kPa에서 최종 후보의 가중 평가(표준 격자, 코어 정압 $\Delta p$). 항목: 값\,/\,점수; 평가 행렬은 $T_j=T_\mathrm{Cu,max}+3.6$\,K를 쓴다. 채점 제외: $\Rjf$(공통 입구 온도와 다이 발열에서 $T_{j,\max}$의 선형 변환), 펌핑 동력(19.2와 16.4\,L/min에서 \code{jetc} 0.96\,W, A\,+\,E 0.82\,W, 인버터당; 모듈당 0.32와 0.27\,W; \cref{app:inv-bases}의 3.33\,L/min 점검에서 채점), 유량 균일성(CFD에 포함되지 않음, \cref{sec:inv-manifold}). 출처: \code{results/phase1/inverter/cfd\_finalists.json}.}\label{tab:inv-matrix}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 평가 기준 & 가중치 & A\,+\,E & \code{jetc} & Sung-type\\\midrule
 \multicolumn{5}{@{}l}{\emph{열 기준(CFD, 최종 후보를 변별함)}}\\
@@ -79,7 +81,7 @@ $\Delta p$ [kPa] & 0.085 & 3.0 / 3.80 & 3.0 / 3.80 & 3.0 / 3.80\\
 \end{figure}
 
 \subsubsection{매니폴드 회로망과 유량 균일성}\label{sec:inv-manifold}
-매니폴드는 설계되지 않았으므로 가정 배치의 1차원 회로망으로 추정한다(매뉴얼 노트북 03 \S3). 개념안의 유로(7\,mm 라이저)는 너무 작다. 최악 슬롯이 최선 슬롯 유량의 절반도 받지 못하고(비 2.18), 매니폴드가 3.8\,kPa 예비분에 대해 13.8\,kPa를 소비한다(코어를 더하면 DOE 상한 13.8\,kPa를 넘는다). 8\,mm 핑거를 갖춘 브레이징 16\,mm 라이저는 예비분을 만족한다(3.5\,kPa, 비 1.15, 사이징점에서 최악 다이 $+0.8$\,K). 접합 온도 한계는 모든 변형안에서 만족한다. 아직 어느 변형안도 선정하지 않았다.
+매니폴드는 설계되지 않았으므로 가정 배치의 1차원 회로망으로 추정한다(매뉴얼 노트북 03 \S3). 개념안의 유로(7\,mm 라이저)는 너무 작다. 최악 슬롯이 최선 슬롯 유량의 절반도 받지 못하고(비 2.18), 매니폴드가 3.8\,kPa 예비분에 대해 13.6\,kPa를 소비한다(코어를 더하면 DOE 상한 13.8\,kPa를 넘는다). 8\,mm 핑거를 갖춘 브레이징 16\,mm 라이저는 예비분을 만족한다(3.4\,kPa, 비 1.15, 사이징점에서 최악 다이 $+0.8$\,K). 접합 온도 한계는 모든 변형안에서 만족한다. 아직 어느 변형안도 선정하지 않았다.
 
 \subsubsection{통합 루프에서의 역할과 모델}\label{sec:inv-loop}
 루프는 Infineon FS03MR12A6MA1B 데이터시트 \cite{infineon_hpd_sic}로부터 스위치 손실을 계산하고, 조밀 격자 \code{jetc} CFD에 맞춘 스케일링 법칙으로 접합 온도를 계산한다(\cref{sec:loads-inv,app:models-inv}의 \cref{eq:ipk,eq:pswitch,eq:inv-tj}). 100\,kW에서 인버터는 0.848\,kW(47.1\,W/die)를 방열한다. 압력 강하는 0.86\,kPa 코어에 3.8\,kPa 매니폴드 예비분을 더한 값이다(\cref{sec:inv-manifold}의 브레이징 변형안만 만족하는 예산; \cref{sec:dp}). 스케일링 법칙은 사이징점에서 CFD와 1.7\,K 이내로 일치한다(\cref{app:inv-loopcheck}). 양산 인버터와 비교하면 \code{jetc}의 열저항은 기존 물--글리콜 장치의 0.16--0.39배이다(\cref{sec:inv-bench}).
@@ -90,11 +92,11 @@ $\Delta p$ [kPa] & 0.085 & 3.0 / 3.80 & 3.0 / 3.80 & 3.0 / 3.80\\
 \code{results/phase2/component\_remodel/model\_conservatism.json}.}\label{tab:inv-loop}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 케이스 & $Q_\mathrm{inv}$ [kW] & $T_\mathrm{inv,in}$ [\si{\celsius}] & $T_j$ [\si{\celsius}] & $T_j$ 비관 모델 [\si{\celsius}]\\\midrule
-55\,kW & 0.38 & 36.7 / 34.1 & 52.3 / 49.5 & 56.1 / 54.7\\
-100\,kW & 0.85 / 0.85 & 42.2 / 40.5 & 78.5 / 76.6 & 89.9 / 99.4$^a$\\
-150\,kW(시간 제한 피크) & 1.60 & 34.3 / 34.1 & 101.7 / 101.4 & 127$^b$\\\bottomrule
+55\,kW & 0.38 & 36.7 / 34.1 & 52.3 / 49.5 & 56.9 / 55.6\\
+100\,kW & 0.85 / 0.85 & 42.2 / 40.5 & 78.5 / 76.6 & 95.2 / 105.0$^a$\\
+150\,kW(시간 제한 피크) & 1.60 & 34.3 / 34.1 & 101.7 / 101.4 & 136.9$^b$\\\bottomrule
 \end{tabular}
 
-{\footnotesize $^a$비관 루프가 실제로 유지할 수 있는 배터리 입구 온도(외기 25\,\si{\celsius}에서 30.5\,\si{\celsius}, 40\,\si{\celsius}에서 39.5\,\si{\celsius}) 적용. $^b$인버터 단독 평가; 비관 루프는 150\,kW에서 정상 상태가 없다.}
+{\footnotesize $^a$비관 루프가 실제로 유지할 수 있는 배터리 입구 온도(외기 25\,\si{\celsius}에서 32.0\,\si{\celsius}, 40\,\si{\celsius}에서 41.5\,\si{\celsius}) 적용. $^b$가장 시원한 모터 상태에서 인버터 단독 평가; 비관 루프는 150\,kW에서 정상 상태가 없다. 일방향 CFD 여유를 적용하면 147.6--159.2\,\si{\celsius}(\cref{app:models-pess}).}
 \end{table}
-\noindent 150\,\si{\celsius} 접합 온도 목표는 성립하는 모든 기본 및 비관 운전점에서 만족한다. 비관 루프는 150\,kW에서 정상 상태가 없으므로 그 항목은 인버터 단독 평가 값이다. 최악의 65\,\si{\celsius} 입구에서 150\,\si{\celsius}를 지키기 위해 스위칭 주파수는 약 12.1\,kHz로 제한된다(\cref{app:models-inv}).
+\noindent 150\,\si{\celsius} 접합 온도 목표는 성립하는 모든 기본 운전점과 100\,kW까지의 비관 운전점에서 만족한다. 비관 루프는 150\,kW에서 정상 상태가 없으므로 그 항목은 인버터 단독 평가 값이며, CFD 여유를 적용하면 147.6--159.2\,\si{\celsius}에 이르러 충족한 목표가 아니라 공개한 한계 사례이다(\cref{sec:safe}). 최악의 65\,\si{\celsius} 입구에서 150\,\si{\celsius}를 지키기 위해 스위칭 주파수는 약 12.1\,kHz로 제한된다(\cref{app:models-inv}).

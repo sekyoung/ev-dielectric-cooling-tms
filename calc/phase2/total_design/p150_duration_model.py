@@ -72,8 +72,8 @@ def p150_start():
     """Heat loads at 150 kW (drive + inverter at the loop battery flow, 18 L/min), battery heat QB(T_cell) at that power,
     and the battery heat QB55 of the 55 kW steady state the transient starts from."""
     H0 = L.heat_loads("p150", P2.T_BIN, V_T, vbat=18.0)
-    P_dc = 150e3 + H0["Q_inv"]
-    QB55 = L.PACK.heat(55e3 + L.heat_loads("cont", P2.T_BIN, 10.0)["Q_inv"], T=P2.T_BIN + 2)["Q"]
+    P_dc = L.case_of("p150")["P"] + H0["Q_inv"]        # case_of: > 150 kW under the pessimistic motor (default shaft power)
+    QB55 = L.PACK.heat(L.case_of("cont")["P"] + L.heat_loads("cont", P2.T_BIN, 10.0)["Q_inv"], T=P2.T_BIN + 2)["Q"]
     return H0, (lambda Tc: L.PACK.heat(P_dc, T=Tc)["Q"]), QB55
 
 
@@ -150,7 +150,8 @@ def pessimistic_60s():
     for Ta in (25.0, 40.0):
         hist = run(Ta, t_end=60.0, fine=True)[0]
         at = lambda t: next(h for h in hist if h["t"] >= t)
-        res[str(int(Ta))] = dict(max_Tj=max(h["Tj"] for h in hist), max_T_core=max(h["T_core"] for h in hist),
+        hj = max(hist, key=lambda h: h["Tj"])
+        res[str(int(Ta))] = dict(max_Tj=hj["Tj"], T_inv_in_at_max_Tj=hj["T_inv_in"], max_T_core=max(h["T_core"] for h in hist),
                                  T_mot_out_t0=at(0)["T_mot_out"], T_mot_out_t30=at(30)["T_mot_out"], T_mot_out_t60=at(60)["T_mot_out"],
                                  T_bat_in_t60=at(60)["T_b"], V_battery_t0=hist[0]["V_bat"])
     return res

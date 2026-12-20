@@ -16,6 +16,9 @@ This section answers how one AC-110 loop serves the inverter, motor and battery,
 \end{enumerate}
 A gerotor pump has pressure-driven internal slip (\cref{sec:dp-pump}), and an unpowered wet-rotor pump can windmill, so a stopped pump does \emph{not} positively seal its branch. At the cold start P2 is off while the motor branch is pressurised, and in fast charge P1 sees charger-side head, so the loop includes an inline poppet check valve at the P2 outlet and a normally-open inline shut-off valve on P1 for fast-charge isolation (\cref{sec:comp-small}; both counted in the bill of materials (BOM) and mass comparison, \cref{sec:separate,app:separate}).
 
+\paragraph{Motor spray and drain: a model simplification.}
+The loop model puts the spray ring, V3 and the radiator in one pressurised series path (spray 8.8~kPa, V3, radiator) and returns the oil at the motor-outlet temperature. A real motor drains the sprayed oil by gravity into a sump in its housing, which is not pressurised (the Remy manual \cite{remy2011manual} draws the motor with a sump), so a scavenge pump or a sump pump must lift the oil to V3 and the radiator, and the sump needs a volume and a vent against aeration. This drain and scavenge return is not designed, and the loop model does not count its pump power, its volume or its pressure drop. We keep the series path as a simplification and have not quantified its effect, so no result changes; it is listed as open (\cref{app:open}).
+
 \paragraph{Flow-path selection (series, parallel and mixed).}
 Four layouts were compared on the same models, loads and constraints, with an assumed $\le10$~K battery oil-rise cap (\cref{app:flowpath,tab:fpres}). Series (S, single 10~L/min loop) fails at 100~kW (5.60~kW of battery heat gives an 18.9~K rise). Parallel (P, all parts at 30~$^\circ$C) needs 26--36~L/min, above the 3500~rpm pump limit in every case and the 170~kPa relief at 100~kW (279~kPa, with the rise still 10.5~K). Mixed M1 (radiator return to pump suction) removes the mixing penalty and cuts auxiliary power by 1.0--2.6 times where it closes (battery rise up to 9.8~K), but at 100~kW it closes only at an 18.9~K rise (whole battery flow through the chiller branch), above even a 15~K cap; the separate battery loop runs at the same 18.9~K. Mixed M0 (selected) is the only topology that closes every drive case with the selected hardware, at the cost of a chiller mixing penalty. This holds with the default models and, at 150~kW, with the 55~kW battery heat of the 30~s pulse. The battery rise is over the cap in both 100~kW cases (12.2~K at 25~$^\circ$C, 10.5~K at 40~$^\circ$C).
 The 10~K cap is our assumption, not a sourced limit (it keeps the battery outlet $\le40~^\circ$C, \cref{tab:basis}), so choosing M0 over M1 is a judgement on that cap: at 55 and 150~kW (40~$^\circ$C) M1 needs 2.2--2.6 times less auxiliary power and remains an open option (\cref{app:open}).
@@ -35,16 +38,6 @@ Fast charge at the charger & stopped; P1 isolation valve closed (\cref{sec:arch-
 \end{tabularx}
 \end{table}
 
-\begin{landscape}
-\begin{figure}[p]\centering
-\includegraphics[width=0.96\linewidth,height=0.80\textwidth,keepaspectratio]{fig27_td_loop_pid.png}
-\caption{Full piping and instrumentation diagram after the calculation
-(\code{tools/phase2/total\_design/make\_td\_pid\_fig.py}; numbers from \code{results/phase2/total\_design/loop\_model.json}).
-Top: the sizing point (100~kW, 40~$^\circ$C) with all components and small parts, node temperatures, flows, duties,
-pressure drops, pump operating points, the refrigerant loop and the constraint checks.
-Bottom: all cases. Tags V2 and V5 belonged to dropped on-board fast-charge parts, so the numbering skips them; the V6 bleed/drain screws and the fast-charge couplings are not drawn. For $x>0$ the P1 head is the larger of the two branch drops (\cref{sec:dp}); at the sizing point ($x=0$) P1 carries only the chiller branch (6.9~kPa) and P2 the motor branch (14.7~kPa): the motor branch is spray 8.8 + radiator 4.0 + V3 1.9~kPa (at 82.5~$^\circ$C), the chiller branch is chiller 5.8 + V1 1.1~kPa (at 43.4~$^\circ$C), and filter F2 (12.2~kPa) is evaluated at 40.5~$^\circ$C. The V4 note gives the P1 outlet gauge pressure, 0.5~kPa (strainer F1) below the P1 head. ECU (electronic control unit), BMS (battery management system): \code{report/final\_report/glossary.md}.}\label{fig:pid}
-\end{figure}
-\end{landscape}
 
 \subsection{Control and fail-safes}\label{sec:arch-control}
 The modes of \cref{tab:modes} are normal operation. The control keeps the loop at its set points; the fail-safes act only on
@@ -62,13 +55,26 @@ a fault. Tags are those of \cref{fig:pid}. Control dynamics have not been simula
 \paragraph{Fail-safes.}
 \begin{itemize}
 \item Over-pressure: relief V4 opens at 1.7~bar (170~kPa) from the P1 outlet back to the tank.
-\item Power loss: V3 goes to ``through radiator''; V1 stays where it was.
-\item Warnings: tank low-level switch; clogging indicator on F2.
+\item Power loss: V3 goes to ``through radiator''; V1 stays where it was (anywhere in $x=0$--0.70; stuck-valve cases other than $x=0$ are not simulated, \cref{sec:materials}).
+\item Low level (tank switch L): warn, derate, then stop the pumps; the set point (fraction of the tank volume) is fixed with the tank design (open).
+\item Filter F2: the clogging indicator warns; the ECU also derates when P1 needs more than a limit speed to hold 10~L/min (the PT reading sits upstream of F2 and does not show the filter drop). The module NTC trips the inverter.
+\item Refrigerant ingress: the pressure switch PS at the chiller AC-110 outlet (\cref{fig:pid}) trips when the compressor is on. Response: compressor off, derate to the chiller-lost fallback of \cref{tab:fail}, warning; fluid is quarantined at service (\cref{sec:materials}).
+\item Cell vent: a BMS cell-vent or runaway flag makes the ECU open the high-voltage contactors, which de-energises the \SI{650}{\volt} copper of package~E, and stop the drive (proposal; whether the pumps keep running for cooling is open).
 \item Fast charge starts only after the drive pump has stopped, the charger couplings are latched and flow is measured in
 the charging path; a dielectric/moisture sensor on the vehicle side checks the AC-110 that the charger returns.
 \end{itemize}
-Two items are not yet designed (open). The first is the hydraulic connection of the fast-charge couplings, namely which valves keep the charger flow out of the merge, the chiller and radiator branches and the vented tank. The second is an over-pressure limit for P2, which has no relief valve or pressure sensor of its own.
-Single component failures are computed in \cref{sec:materials}.
+Four items are not yet designed (open). The first is the hydraulic connection of the fast-charge couplings, namely which valves keep the charger flow out of the merge, the chiller and radiator branches and the vented tank; a P1 isolation valve that sticks open during charge is not analysed either. The second is an over-pressure limit for P2, which has no relief valve or pressure sensor of its own. The third is the filtration of the P2 path: F2 sits in the P1 line, so the oil that P2 pushes through the motor branch into the battery restrictors is not filtered at \SI{10}{\micro\metre}. Options are a second filter at the P2 outlet (one more part) or F2 after the merge. The fourth is the motor drain (\cref{sec:arch-path}).
+Four single failures (chiller, fan, boost pump P2, V1 at $x=0$) are simulated in \cref{sec:materials}; the other faults are listed there as not simulated.
 
 \bigskip
 The next sections cover the inverter cooler (\cref{sec:inverter}), the immersed battery (\cref{sec:battery}) and the remaining components (\cref{sec:components}).
+\begin{landscape}
+\begin{figure}[p]\centering
+\includegraphics[width=0.96\linewidth,height=0.80\textwidth,keepaspectratio]{fig27_td_loop_pid.png}
+\caption{Full piping and instrumentation diagram after the calculation
+(\code{tools/phase2/total\_design/make\_td\_pid\_fig.py}; numbers from \code{results/phase2/total\_design/loop\_model.json}).
+Top: the sizing point (100~kW, 40~$^\circ$C) with all components and small parts, node temperatures, flows, duties,
+pressure drops, pump operating points, the refrigerant loop and the constraint checks.
+Bottom: all cases. Tags V2 and V5 belonged to dropped on-board fast-charge parts, so the numbering skips them; the V6 bleed/drain screws and the fast-charge couplings are not drawn. For $x>0$ the P1 head is the larger of the two branch drops (\cref{sec:dp}); at the sizing point ($x=0$) P1 carries only the chiller branch (6.9~kPa) and P2 the motor branch (14.7~kPa): the motor branch is spray 8.8 + radiator 4.0 + V3 1.9~kPa (at 82.5~$^\circ$C), the chiller branch is chiller 5.8 + V1 1.1~kPa (at 43.4~$^\circ$C), and filter F2 (12.2~kPa) is evaluated at 40.5~$^\circ$C. The V4 note gives the P1 outlet gauge pressure, 0.5~kPa (strainer F1) below the P1 head. ECU (electronic control unit), BMS (battery management system): \code{report/final\_report/glossary.md}.}\label{fig:pid}
+\end{figure}
+\end{landscape}

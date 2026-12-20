@@ -1,0 +1,30 @@
+\section{Design failure mode and effects analysis (DFMEA)}\label{app:dfmea}
+Design FMEA of the integrated loop in the AIAG-VDA (2019) format, from review seat R9. S, O, D are severity, occurrence and detection on the 1--10 scales. They are engineering estimates, because no field data exist for this loop. AP is the action priority read from the S/O/D bands: H action needed, M should act, L may accept. ``Control'' is the existing control and the section that describes it; ``Open'' is what is not yet done. The row on a failure that we simulated cites \cref{tab:fail}.
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{1.1cm}c>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule Element, failure mode & Effect & Control (section) & S/O/D & AP & Open\\\midrule\endfirsthead
+\toprule Element, failure mode & Effect & Control (section) & S/O/D & AP & Open\\\midrule\endhead
+\bottomrule\endfoot
+\scriptsize P1 stops & inverter without flow, chiller branch lost, battery on P2 only & none; single point (\cref{sec:materials}) & 9/3/3 & H & P1-loss numbers\\
+\scriptsize P2 stops & motor flow from the split alone, $x=0.8$ & computed (\cref{tab:fail}) & 6/3/3 & M & ---\\
+\scriptsize P2 over-speed or dead-head & spray-ring $\Delta p\propto\dot V^2$, hose over-pressure & none (\cref{sec:arch-control}) & 7/4/8 & H & P2 relief or sensor\\
+\scriptsize P2 check valve stuck & back-flow through a windmilling P2, or motor branch from the split only & none (\cref{sec:arch-path}) & 6/3/7 & M & not simulated\\
+\scriptsize P1 isolation valve open in charge, or closed in drive & charger flow through P1; or P1 dead-headed, V4 opens, inverter flow lost & interlock (\cref{sec:arch-control}) & 8/3/7, 9/3/5 & H & charger hydraulics, not analysed\\
+\scriptsize V1 stuck at $x>0$ (power loss) & chiller starved (3~L/min at $x=0.7$), battery inlet rises & $x=0$ computed (\cref{tab:fail}); other $x$ none & 8/4/6 & H & not simulated\\
+\scriptsize V3 stuck in bypass & motor loses its heat sink & power loss goes to radiator (\cref{sec:arch-control}) & 8/3/5 & H & not simulated\\
+\scriptsize V4 relief stuck & loss of flow, or over-pressure & set at 170~kPa (\cref{sec:arch-control}) & 7/2/6 & M & ---\\
+\scriptsize F2 clogs & inverter flow falls, relief V4 opens & indicator, ECU derate on P1 speed, module NTC (\cref{sec:arch-control,sec:comp-sensors}) & 9/5/6 & H & trip levels\\
+\scriptsize P2 path unfiltered & debris from motor and P2 reaches the 1.5~mm battery restrictors & none (\cref{sec:arch-control}) & 7/5/8 & H & second filter or F2 after merge\\
+\scriptsize F1 clogs or not selected & P1, P2 suction starved, cavitation & specification only (\cref{sec:comp-small}) & 7/4/6 & M & part selection\\
+\scriptsize Inverter jets blocked & hot die, $T_j$ up & F2, 1~mm rule (\cref{sec:materials}) & 9/3/6 & H & manifold design\\
+\scriptsize Fluid insulation: moisture & breakdown at \SI{650}{\volt} & desiccant indicator, service, one sensor at the charger (\cref{sec:materials,sec:comp-sensors}) & 10/4/8 & H & moisture limit of AC-110\\
+\scriptsize Battery restrictor fouling & weakest gap hot, core $>\SI{52}{\celsius}$ & $f_\mathrm{wc}$ budget (\cref{sec:materials}) & 8/4/7 & H & no fouling limit\\
+\scriptsize Cell runaway, vent gas in loop & gas or electrolyte at live copper, \SI{59}{\litre} fire load & BMS flag opens contactors (\cref{sec:arch-control,sec:materials}) & 10/2/7 & M & safety items (\cref{app:open})\\
+\scriptsize Chiller or compressor lost & inlet to \SI{49.5}{\celsius}, core \SI{58.3}{\celsius} at 55~kW, 40~$^\circ$C & computed (\cref{tab:fail}) & 7/4/3 & M & ---\\
+\scriptsize Chiller plate leak, refrigerant in the oil & gas lock, dielectric loss in all three consumers & switch PS, compressor off (\cref{sec:comp-sensors,sec:arch-control}) & 10/2/8 & H & set point, gas-lock analysis\\
+\scriptsize Radiator fan lost or clogged & core \SI{55.4}{\celsius} at 100~kW, 40~$^\circ$C (UA $\times0.3$ assumed) & computed (\cref{tab:fail}) & 6/4/3 & M & factor 0.3 unsourced\\
+\scriptsize Leak, air ingress & all oil lost, pump dry-run, fire load & level switch: warn, derate, stop (\cref{sec:arch-control,sec:materials}) & 9/3/4 & H & level set point\\
+\scriptsize Sensor or ECU fault & wrong viscosity-flow conversion, no trip & locations (\cref{sec:comp-sensors}); dynamics not simulated & 7/4/6 & M & ---\\
+\scriptsize Fluid ageing & film temperature, swelling, dielectric loss & supplier query (\cref{sec:materials}) & 6/3/7 & M & film limit\\
+\scriptsize Motor drain, scavenge fails & sump floods, spray ring starved or aerated & none (\cref{sec:arch-path}); model simplification & 7/4/7 & H & drain not designed\\
+\end{longtable}
+\noindent\textbf{Separate-loop baseline (brief).} Not shared: a leak, the refrigerant leak and moisture are per loop (smaller blast radius), and a drive-pump or battery-pump loss leaves the other loop running (S/O/D 9/3/3 and 8/3/3). Chiller loss leaves the battery loop without a heat sink (8/4/3, H). The F2 clog and moisture rows are the same as above (9/5/6, 10/4/8, H) because the detection gap is the same. The single failures have not been run on \code{separate\_model.py} (\cref{sec:materials}).

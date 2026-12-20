@@ -30,7 +30,7 @@ N_p=\left\lceil\frac{\SI{61200}{Wh}}{N_sV_{\mathrm{nom}}\,\mathrm{Cap}}\right\rc
 $Q_\mathrm{rem}/(\rho c_p\cdot\SI{5}{K})$이다.
 \emph{발열 기준.} 선별 발열 $I^2(1.25\,\mathrm{DCIR})$은 우리가 검증할 수 없었던 팀 조사 DCIR 0.65~m$\Omega$로 Blade~2.0에서
 71.3~kW를 준다. \cref{app:models-batt}의 셀 모델은 30~\si{\celsius}에서 42.0~kW(D117 이전 33.3~kW, D119 이전 36.7~kW)를 준다. 둘 다 측정 범위 563~A를 넘어 외삽하고
-충전 방향 데이터가 없으므로, 아래 급속 충전 CFD는 71.3~kW를 최선 추정이 아닌 고발열 경계(모델의 약 1.9배)로 유지한다.
+충전 방향 데이터가 없으므로, 아래 급속 충전 CFD는 71.3~kW를 최선 추정이 아닌 고발열 경계(모델의 약 1.7배)로 유지한다.
 \emph{LMFP 등급(민감도).} \cref{sec:battery}에서 언급한 두 번째 데이터 세트는 같은 Blade~2.0 셀(\cref{tab:bat-screen}의
 용량, 질량, 셀당 발열)에 시판 LMFP 등급의 전압, 즉 공칭 3.80~V, 최대 4.30~V, 방전 종지 2.50~V를 적용한 것으로,
 \code{calc/phase1/battery/fastcharge\_cells.py}에 입력된 값이다. 이 등급의 출처 문서는 기록에 없다.
@@ -108,7 +108,7 @@ $f_{\mathrm{wc,tol},120}\ge0.91$, \SI{120}{L/min}의 펌프 동력(효율 50\,\%
 두 유량 한계는 실현 가능 하한에 여유 0.01을 더한 값이다(0.868 + 0.01, 0.900 + 0.01; \code{batt\_manifold\_sb2.py}). 가정한
 펌프 효율 50\,\%에서 100~W 상한은 $\Delta p_{120}\le\SI{25}{kPa}$와 같다. 이 여유와 상한은 유도한 값이 아닌 설계 선택이다.
 120~L/min은 충전기 쪽 펌프에 가정한 급속 충전 유량이며(80--120~L/min, D58, D100) 오일 상승 목표가 아닌 설계 입력으로
-정하였다(\cref{tab:bat-screen}는 71.3~kW 경계에서 5~K 상승에 205--308~L/min을 준다).
+정하였다(\cref{tab:bat-screen}\josa{tab:bat-screen}{은}{는} 71.3~kW 경계에서 5~K 상승에 205--308~L/min을 준다).
 
 \begin{table}[!htbp]\centering\footnotesize
 \caption{셀 200개의 패키징(열 피치 \SI{456}{mm}, 간극 피치 \SI{22}{mm}).}\label{tab:bat-pack}
@@ -148,7 +148,7 @@ $6\times34$ & $4\times33$, $2\times34$ & $0.75\times2.74$ & 2.06 & 너무 길고
 \SI{3.29}{K})로 옮긴다. 주행만 고려한 최적안은 $1.5\times\SI{1.0}{mm}$ 슬롯을 쓰며 급속 충전에서 \SI{58.3}{kPa}가 든다.
 
 \Needspace{12\baselineskip}
-\paragraph{선정 형상.}\Cref{tab:bat-geomdata}는 선정 매니폴드 치수를 요약한 것이다.
+\paragraph{선정 형상.}\Cref{tab:bat-geomdata}\josa{tab:bat-geomdata}{은}{는} 선정 매니폴드 치수를 요약한 것이다.
 \begin{table}[!htbp]\centering\footnotesize
 \caption{선정 매니폴드 형상(유량과 압력 강하는 \cref{tab:bat-manifold}).}\label{tab:bat-geomdata}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}\toprule
@@ -217,7 +217,7 @@ $\pm\SI{0.05}{mm}$ & 100 / 100\,\% & 0.889/0.908/0.924 & 235/275/332 & 0.928/0.9
 본 설계 AC-110 냉각판, 4.8\,C, \SI{600}{s} & 22\,980 & 0.22 & 30.6 & $1.3\times10^{-3}$ & -- & 13.9 & 58.1\\\bottomrule
 \end{tabular}
 \end{table}
-\Cref{tab:bat-bench}는 \cite{boyd2022}의 냉각판 지표로 계산한 것이다(스크립트
+\Cref{tab:bat-bench}\josa{tab:bat-bench}{은}{는} \cite{boyd2022}의 냉각판 지표로 계산한 것이다(스크립트
 \code{calc/phase1/battery/benchmark\_battery.py}, 결과 \code{results/phase1/battery/benchmark\_battery.json}).
 지표는 모두 냉각 표면 기준이다: $\varepsilon=(T_\mathrm{out}-T_\mathrm{in})/(T_\mathrm{surf,max}-T_\mathrm{in})$,
 $R=(T_\mathrm{surf,max}-T_\mathrm{in})/Q$, 편차 $=T_\mathrm{surf,max}-T_\mathrm{surf,min}$, 냉각 동력 $\Delta p\dot V$.

@@ -13,7 +13,7 @@ n=\frac{v}{3.6\,r}\,\frac{60}{2\pi}\,G ,
 
 \begin{table}[!htbp]\centering\small
 \caption{120~km/h에서 감속비가 모터 손실에 미치는 영향. 기본 모터 모델, \emph{기계적 축 출력}을 100과 150~kW로 고정
-(9.07에서의 손실: 11.0과 16.1~kW; \cref{tab:loads}은 인버터 AC 출력 $P_\mathrm{ac}$를 100과 150~kW로 고정하여 9.99와 14.58~kW가 되는 점에 주의; \code{sensitivities\_model.json}).}\label{tab:gear}
+(9.07에서의 손실: 11.0과 16.1~kW; \cref{tab:loads}\josa{tab:loads}{은}{는} 인버터 AC 출력 $P_\mathrm{ac}$를 100과 150~kW로 고정하여 9.99와 14.58~kW가 되는 점에 주의; \code{sensitivities\_model.json}).}\label{tab:gear}
 \begin{tabular}{ccccc}
 \toprule 감속비 & 모터 회전수 [rpm] & 100~kW 손실 & 150~kW 손실 & 10\,000~rpm에서 최고 속도 [km/h] \\ \midrule
 7.17 & 6429 & $-20$~\% & $-16$~\% & 187 \\
@@ -28,14 +28,14 @@ n=\frac{v}{3.6\,r}\,\frac{60}{2\pi}\,G ,
 감속비는 9.04(Tesla Model~3), 8.14(Nissan Leaf Plus), 7.05(Chevrolet Bolt)이다.
 
 \subsection{모터 손실}\label{sec:loads-motor}
-디지타이즈한 효율 지도 \cite{bw_hvh250_sheet,remy_hvh250_specs}에 맞춘 HVH250-090 모델의 손실 법칙은 다음과 같다.
+디지타이즈한 효율 지도 \cite{bw_hvh250_sheet,remy_hvh250_som,remy_hvh250_specs}에 맞춘 HVH250-090 모델의 손실 법칙은 다음과 같다.
 \begin{equation}\label{eq:motor-loss}
 P_\mathrm{loss}=c_0+k_cT^2+k_h\omega+k_e\omega^2+k_w\omega^3+k_\mathrm{Fe}T\omega^2 ,
 \end{equation}
 토크 $T$의 단위는 N\,m(여기서 $T$는 온도가 아니라 토크), 각속도 $\omega$의 단위는 rad/s이다. 여섯 항은 상수 손실 $c_0$, 동손 $k_cT^2$, 무부하 철손인 히스테리시스 $k_h\omega$와 와전류 $k_e\omega^2$, 풍손 $k_w\omega^3$, 부하 의존 철손 $k_\mathrm{Fe}T\omega^2$이다. 맞춤은 손실에 대한 비음수 최소제곱으로 수행한다(\cref{app:models-motor}). 기본 계수는 손실에 대해 맞춘 BorgWarner 지도 맞춤에 1.344를 곱한 값이다: $c_0=151$~W, $k_c=0.0481$~W/(N\,m)$^2$, $k_h=k_e=0$, $k_w=2.52\times10^{-6}$~W\,s$^3$,
 $k_\mathrm{Fe}=1.011\times10^{-4}$~W\,s$^2$/(N\,m). 인버터 AC 출력 $P_\mathrm{ac}$가 모터 입력이며
 $P_\mathrm{mech}=P_\mathrm{ac}-P_\mathrm{loss}(P_\mathrm{mech}/\omega,\omega)$를 반복 계산으로 푼다. 모터 손실은 모두
-오일로 간다고 가정한다. $k_h=k_e=0$이므로 이 맞춤은 영 토크에서 무부하 철손을 0으로 두고 9.99~kW 중 7.75~kW를 $k_\mathrm{Fe}T\omega^2$에 배정한다. 150~kW 케이스는 두 효율 지도를 모두 벗어난 외삽이다. 모터 오일 출구 상한 100~$^\circ$C는 권선 핫스폿이나 자석 온도의 추정이 없는 자체 설정 대용값이다(\cref{sec:error}).
+오일로 간다고 가정한다. $k_h=k_e=0$이므로 이 맞춤은 영 토크에서 무부하 철손을 0으로 두고 9.99~kW 중 7.75~kW를 $k_\mathrm{Fe}T\omega^2$에 배정한다. 150~kW 케이스는 두 효율 지도를 모두 벗어난 외삽이다. 모터 오일 출구 상한 100~$^\circ$C는 권선 핫스폿이나 자석 온도의 추정이 없는 공통 설계 목표이며 권선·자석 한계의 대용값이다(\cref{sec:error}).
 
 \paragraph{계산 예.}
 $\omega=8133\cdot2\pi/60=851.7$~rad/s. 해는 $P_\mathrm{mech}=90.01$~kW, $T=105.7$~N\,m에서 수렴한다. 각 항은 동손
@@ -86,7 +86,7 @@ $I=161.1$~A, 단자 전압은 626~V이다. 셀당 $q=2.22+25.80=28.0$~W이므로
 \subsection{고전압 배선 발열(루프 모델에 미포함)}\label{sec:loads-hv}
 하니스를 가정하여 배선 발열을 추정하였다. 팩에서 인버터까지의 DC 케이블은 50~mm$^2$ 구리 $2\times3$~m이다. 인버터에서 모터까지의 AC 케이블은 35~mm$^2$ $3\times1$~m이다. 팩 내부에는 20~$\mu\Omega$의 용접 접합 200개(일반값 10--50), 0.2~m$\Omega$ 접촉기 두 개,
 0.3~m$\Omega$ 퓨즈, 0.05~m$\Omega$ 커넥터 네 개를 둔다. 구리 온도는 90~$^\circ$C로 잡는다.
-\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{table}[!tbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{고전압 배선 발열 추정(가정 하니스; $I_\mathrm{dc}$는 25~$^\circ$C 팩 저항에서 평가하는데, D119 이후 이는 32~$^\circ$C 루프 값과 같으므로 $I_\mathrm{dc}$는 수렴 루프 전류(100~kW에서 161.1~A)이다; \code{sensitivities\_model.json}).}\label{tab:hv}
 \begin{tabular}{lccccccc}
 \toprule 케이스 & $I_\mathrm{dc}$ [A] & $I_\mathrm{ac}$ [A rms] & DC 케이블 & AC 케이블 & 팩 부품 & 합계 & 루프 발열 대비 \\ \midrule
@@ -106,12 +106,12 @@ DC 입구, 접촉기, 퓨즈도 필요하다. 이는 미해결 과제이다.
 
 \subsection{전 케이스의 열부하}\label{sec:loads-all}
 \begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{인버터 AC 출력 $P_\mathrm{ac}$별 열부하(축 출력 50.6, 90.0, 135.4~kW; 괄호 안은 프로토타입 합계). $^\dagger$두 효율 지도 밖(외삽). 첫 번째 150~kW 행은 30~s 최대 출력의 처음 몇 초에 대한 설계 케이스로, 배터리 발열은 아직 그 직전 55~kW 상태의 값이다. 이유는 \cref{sec:p150-steady}에 있다.}\label{tab:loads}
+\caption{인버터 AC 출력 $P_\mathrm{ac}$별 열부하(축 출력 50.6, 90.0, 135.4~kW; 괄호 안은 프로토타입 합계). $^\dagger$두 효율 지도 밖(외삽); $^\ddagger$지도 A의 회전수 범위(7875~rpm) 위이므로 그곳에서 지도 A(비관) 경계는 외삽이다. 첫 번째 150~kW 행은 30~s 최대 출력의 처음 몇 초에 대한 설계 케이스로, 배터리 발열은 아직 그 직전 55~kW 상태의 값이다. 이유는 \cref{sec:p150-steady}에 있다.}\label{tab:loads}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xccccc@{}}
 \toprule 케이스 & 모터 & 모터 $\eta$ / 발열 & 인버터 $\eta$ / 발열 & 배터리 & 합계 \\
  & [rpm] & [\%] / [kW] & [\%] / [kW] & [kW] & [kW] \\ \midrule
 55~kW & 6099 & 92.0 / 4.38 & 99.32 / 0.38 & 2.17 & 6.92 (5.08) \\
-100~kW & 8133 & 90.0 / 9.99 & 99.16 / 0.85 & 5.60 & 16.45 (11.05) \\
+100~kW & 8133 & 90.0 / 9.99$^\ddagger$ & 99.16 / 0.85 & 5.60 & 16.45 (11.05) \\
 150~kW, 배터리 55~kW 발열(30~s 펄스) & 8133 & 90.3 / 14.58$^\dagger$ & 98.95 / 1.60 & 2.17 & 18.34 (11.77) \\
 150~kW, 배터리 150~kW 발열(\cref{sec:p150}) & 8133 & 90.3 / 14.58$^\dagger$ & 98.95 / 1.60 & 10.52 & 26.70 (19.57) \\
 \bottomrule

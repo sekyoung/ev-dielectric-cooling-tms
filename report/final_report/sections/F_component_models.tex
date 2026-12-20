@@ -20,7 +20,7 @@ pessimistic set.}\label{fig:cm}
 
 \subsection{Motor loss}\label{app:models-motor}
 \paragraph{Data.} Map A (``Remy map''): Remy HVH250-090-SOM data sheet p.\,2
-(\code{refs/datasheets/Remy\_HVH250-090-SOM\_DataSheet.pdf}; our variant; the map states no voltage or oil condition,
+\cite{remy_hvh250_som} (our variant; the map states no voltage or oil condition,
 and 70~\si{\celsius} / 15~L/min are assumed from the torque curves on the same page). Map B (``BW map''): BorgWarner HVH250 product sheet
 \cite{bw_hvh250_sheet} (typical series map, voltage not stated; its envelope reaches 420~Nm, above the about 315~Nm
 peak of the -090 machine (about 405~Nm for the -115 stack) \cite{remy_hvh250_specs}, so map B is not the -090 envelope,
@@ -52,7 +52,7 @@ P_\mathrm{loss}=c_0+k_cT^2+k_h\omega+k_e\omega^2+k_w\omega^3+k_\mathrm{Fe}T\omeg
 with shaft torque $T$ in N\,m and speed $\omega$ in rad/s: constant loss, copper loss ($\propto I^2\propto T^2$),
 hysteresis and eddy iron loss, windage, and a load-dependent iron term (hence $k_\mathrm{Fe}$ in W\,s$^2$/(N\,m)).
 Non-negativity keeps every term physical; $k_h$ and $k_e$ end at the zero bound in both maps, i.e.\ the
-$k_\mathrm{Fe}T\omega^2$ and $k_w\omega^3$ terms carry the speed-dependent loss of these maps (the effect of forcing
+$k_\mathrm{Fe}T\omega^2$ and $k_w\omega^3$ terms carry the speed-dependent loss of these maps; in map A also $c_0$ and $k_w$ end at zero, so only $k_c$ and $k_\mathrm{Fe}$ remain and the map-A fit has no zero-torque loss (map B keeps $c_0$, $k_c$, $k_w$, $k_\mathrm{Fe}$), which lowers the A/B ratio at light load (the effect of forcing
 an $\omega^2$ iron term instead was not run). It is fitted by non-negative least squares (\code{scipy.optimize.nnls}) to
 $P_\mathrm{mech}(1/\eta-1)$ in watts (D103). The earlier residual $1/\eta-1$ weights by $1/P$ and left the fit 0.79 (A)
 and 0.24~kW (B) low on average at $\ge5000$~rpm and $\ge40$~kW, where the loop operates; the loss residual gives
@@ -66,7 +66,8 @@ Why this default (D78, ``conservative but not too much''): the two public maps b
 the geometric midpoint lies the same factor (1.344) above map B and below map A. Built on map B, it equals map A
 divided by 1.344 wherever the local A/B ratio equals the median; at the quartile ratios the two constructions differ by
 the factor $r/1.81=0.91$--1.06. Map A alone is the upper bound and is kept for the pessimistic set
-(\cref{app:models-pess}). Reference temperature: the fitted coefficients describe the maps as printed; the scaling below
+(\cref{app:models-pess}); its digitised envelope ends at 7875~rpm and 64~Nm, so at the 8133~rpm of the 100 and 150~kW cases
+map A is extrapolated and the pessimistic motor takes the larger of the factor and the extrapolated map-A fit. Reference temperature: the fitted coefficients describe the maps as printed; the scaling below
 is written relative to an assumed 90~\si{\celsius} map condition, so in the loop (fixed 90~\si{\celsius}) both factors are 1.
 Relative to an assumed 90~\si{\celsius} map condition the copper term scales with $1+0.00393(T_w-90)$ and
 $[k_E(90)/k_E(T_r)]^2$ ($T_w$ winding, $T_r$ rotor-magnet temperature; $0.00393$~K$^{-1}$ is the copper resistance
@@ -75,7 +76,7 @@ $1/k_E^2$), with the back-EMF constant linear from 50 ($-40$~\si{\celsius}) to 3
 (160~\si{\celsius}) as printed on the Remy -090 sheet; in drive-loop runs (\code{loop\_model.py}) the motor is evaluated at the fixed 90~\si{\celsius} reference because no winding/rotor thermal model is coupled (temperature scaling is exercised in cold-start sensitivity only).
 \paragraph{Conservatism.} Against map B the default efficiency is at or below the map at 95.6\,\% of points (mean
 $-1.84$ points); its peak over the 650~V envelope is 95.34\,\% (data sheet 95.8\,\%). Against the older map A it is not
-conservative (9.7\,\% of points, mean $+1.99$ points); map A level is the pessimistic bound. All loss goes to the oil.
+conservative (9.7\,\% of points, mean $+1.99$ points); map A level is the pessimistic bound (a data bound up to 7875~rpm only). All loss goes to the oil.
 
 \subsection{Inverter loss and junction temperature}\label{app:models-inv}
 \paragraph{Data.} Infineon FS03MR12A6MA1B data sheet v1.00 \cite{infineon_hpd_sic}. $R_\mathrm{DS(on)}$ at 400~A:
@@ -109,7 +110,7 @@ for each of six switches (three of our 18 dies each). (4) $T_j$ from the module 
 $T_j=65+87.5\,(Q_\mathrm{die}/113.4)^{0.968}+1.053\,(T_\mathrm{in}-65)$ (this is \cref{eq:inv-tj}; exponents from the Phase~1 correlation/finite-difference sensitivity study of the pin cooler,
 \code{results/phase1/inverter\_deprecated/sens\_AE\_fd.json}, carried over without a refit to the \code{jetc} runs; the check against two
 \code{jetc} CFD points is in \cref{app:inv-loopcheck}, where an inlet slope of 1.0 would match both within 0.6~K; the law was kept because its 1.7~K error is small against the
-73~K margin to 150~\si{\celsius}; because the inlet slope $1.053>1$, extrapolation to 33--38~\si{\celsius} is non-conservative; 1.7~K at the sizing point by CFD, \cref{app:inv-loopcheck}), iterated with $R_\mathrm{DS(on)}(T_j)$.
+73~K margin to 150~\si{\celsius}; because the inlet slope $1.053>1$, extrapolation to 33--38~\si{\celsius} is non-conservative), iterated with $R_\mathrm{DS(on)}(T_j)$.
 At 100~kW and 650~V (converged 40.5~\si{\celsius} inlet): $\hat I=253.2$~A, $R_\mathrm{DS(on)}(T_j,\hat I/2)=3.13$~m$\Omega$ and $50.1+80.9+10.3=141.3$~W per switch, 0.848~kW (47.1~W/die), $\eta=99.16$\,\%,
 $T_j=76.6$~\si{\celsius}. The path is $R_{\mathrm{th},j\text{-}f}=0.772$~K/W per die at the
 CFD reference ($UA=23.3$~W/K for 18 dies) and 0.74--0.77~K/W in the loop cases.
@@ -118,14 +119,14 @@ $R_\mathrm{DS(on)}$ is typical: the maximum ($\times1.345$) raises the 100~kW he
 76.6 to 81.4~\si{\celsius}.
 \paragraph{Loop-point check, frequency and on-resistance.}
 \noindent Supporting detail for \cref{sec:inv-loop}. 
-\noindent The 150\,\si{\celsius} junction target is met in every feasible default and pessimistic point. (The 150\,kW pessimistic entry is for the inverter alone, as in \cref{sec:inv-loop}.) At the sizing point (100\,kW, 40\,\si{\celsius}), the scaling law gives $T_j=76.6\,\si{\celsius}$ against $75.4\,\si{\celsius}$ from conjugate CFD (\cref{app:inv-loopcheck}). The CFD ran at 47.3\,W/die and a 37.6\,\si{\celsius} inlet against the loop's 47.1\,W/die at 40.5\,\si{\celsius}, so the like-for-like difference is $+1.7$\,K against 73.7\,\si{\celsius}. The CFD validation bias is one-sided and optimistic, $+3$ to $+7$\,K at the sizing point ($+8$ to $+17$\,K at the 65\,\si{\celsius} / 113\,W anchor; \cref{app:inv-tjacc,sec:error}). At 20\,kHz the losses rise to 2.84\,kW at 150\,kW and, at the 65\,\si{\celsius} Phase~1 worst-case inlet, $T_j$ would reach 186\,\si{\celsius}. Switching frequency is therefore limited to about 12.1\,kHz for the 150\,\si{\celsius} design target (17.7\,kHz for the 175\,\si{\celsius} device maximum). At the 32.7\,\si{\celsius} Phase~2 loop inlet (the 150\,kW inlet before D117; it is now 34.1\,\si{\celsius}, the table was not rerun), 20\,kHz gives 141.6\,\si{\celsius} and the 150\,\si{\celsius} target is reached at 21.9\,kHz (\cref{tab:inv-fsw}). Using datasheet maximum rather than typical $R_\mathrm{DS(on)}$ raises 100\,kW heat at the converged 40.5\,\si{\celsius} inlet from 0.848 to 0.96\,kW and $T_j$ from 76.6 to 81.4\,\si{\celsius}.
+\noindent By the law, the 150\,\si{\celsius} junction target is met in every default and pessimistic point (pessimistic 150\,kW: 136.9\,\si{\celsius} in the coolest-motor state, 138.8\,\si{\celsius} at the 60\,s transient peak); with the one-sided CFD allowance these become 147.6--159.2 and 149.5--\SI{161.2}{\celsius} (\cref{sec:safe}), so at 150\,kW the pessimistic set is at or up to 11\,K over the target (disclosed, \cref{sec:safe}). At the sizing point (100\,kW, 40\,\si{\celsius}), the scaling law gives $T_j=76.6\,\si{\celsius}$ against $75.4\,\si{\celsius}$ from conjugate CFD (\cref{app:inv-loopcheck}). The CFD ran at 47.3\,W/die and a 37.6\,\si{\celsius} inlet against the loop's 47.1\,W/die at 40.5\,\si{\celsius}, so the like-for-like difference is $+1.7$\,K against 73.7\,\si{\celsius}. The CFD validation bias is one-sided and optimistic, $+3$ to $+7$\,K at the sizing point ($+8$ to $+17$\,K at the 65\,\si{\celsius} / 113\,W anchor; \cref{app:inv-tjacc,sec:error}). At 20\,kHz the losses rise to 2.84\,kW at 150\,kW and, at the 65\,\si{\celsius} Phase~1 worst-case inlet, $T_j$ would reach 186\,\si{\celsius}. Switching frequency is therefore limited to about 12.1\,kHz for the 150\,\si{\celsius} design target (17.7\,kHz for the 175\,\si{\celsius} device maximum). At the 34.1\,\si{\celsius} Phase~2 loop inlet (150\,kW, default models), 20\,kHz gives 143.5\,\si{\celsius} and the 150\,\si{\celsius} target is reached at 21.5\,kHz (\cref{tab:inv-fsw}).
 
 \paragraph{Switching-frequency limits.} The 20~kHz values and the frequency limits of \cref{sec:inv-loop} use procedure
 steps (3)--(4) above at 150~kW and 650~V, with $f_\mathrm{sw}$ as the variable: for a given inlet, $R_\mathrm{DS(on)}$ and
 $T_j$ are iterated as above, and the $f_\mathrm{sw}$ at which $T_j$ reaches the limit is found by bisection between 1 and
 60~kHz (\code{component\_models.py}, \code{f\_sw\_limit}; \code{component\_models.json}, \code{inverter.points},
 \code{inverter.f\_sw\_limits\_150kW}). The switching and recovery terms are proportional to $f_\mathrm{sw}$; the conduction
-term grows only through $R_\mathrm{DS(on)}(T_j)$. 65~\si{\celsius} is the Phase~1 worst-case inlet, 32.7~\si{\celsius} the
+term grows only through $R_\mathrm{DS(on)}(T_j)$. 65~\si{\celsius} is the Phase~1 worst-case inlet, 34.1~\si{\celsius} the
 150~kW loop inlet (\cref{tab:inv-loop}).
 \begin{table}[!htbp]\centering\footnotesize
 \caption{Inverter at 150~kW, 650~V against switching frequency (typical $R_\mathrm{DS(on)}$; loss per switch, six switches;
@@ -137,8 +138,8 @@ Baseline & 65 & 10 & 153.5 / 124.2 / 15.4 & 1.76 & 97.7 & 140.8\\
  & 65 & 15 & 172.4 / 186.3 / 23.1 & 2.29 & 127.3 & 162.9\\
 175~\si{\celsius} rating ref.$^a$ & 65 & 17.7 & 183.9 / 219.7 / 27.2 & 2.59 & 143.6 & 175.0\\
  & 65 & 20 & 194.6 / 248.4 / 30.8 & 2.84 & 157.9 & 185.6\\
-Loop inlet & 32.7 & 20 & 154.2 / 248.4 / 30.8 & 2.60 & 144.5 & 141.6\\
-150~\si{\celsius} target, loop inlet & 32.7 & 21.9 & 161.1 / 272.5 / 33.8 & 2.80 & 155.8 & 150.0\\\bottomrule
+Loop inlet & 34.1 & 20 & 155.6 / 248.4 / 30.8 & 2.61 & 145.0 & 143.5\\
+150~\si{\celsius} target, loop inlet & 34.1 & 21.5 & 161.1 / 267.2 / 33.1 & 2.77 & 153.8 & 150.0\\\bottomrule
 \end{tabular}\par\smallskip{\footnotesize $^a$ Datasheet current-rating condition, not an allowed limit (operating $T_\mathrm{vj,op}\le150$~\si{\celsius}).}
 \end{table}
 
@@ -167,7 +168,7 @@ q=\left(R_hI^2+bI\,\mathrm{asinh}(I/I_0)\right)\max\!\left\{1,\exp\!\left[\frac{
 (\code{scipy} \code{curve\_fit}, weights $\max(0.05q,1~\mathrm{W})$): $R_h=0.0857$~m$\Omega$, $b=71.8$~mV,
 $I_0=35.0$~A, maximum deviation 1.2\,\% (RMSE 0.35~W, NRMSE 0.4\,\%; $kI^n$: 8.7\,\%; $uI+RI^2$: 23.8\,\%; \code{open\_items\_model.json}, \code{fastcharge\_heat}). $E_a=20.4$~kJ/mol comes from the
 $-20$/25~\si{\celsius} resistance ratio of \cite{wu2021}; it is not fitted. Because $E_a$ was obtained from a
-resistance (DCIR) ratio, the same factor $r_\mathrm{fac}(T)=\max\{1,\exp[E_a/R\,(1/T-1/298.15)]\}$ (D119: no credit above the 25~\si{\celsius} data, where it is 1) is applied to the Stage~2
+resistance ratio (EIS $R_\Omega+R_\mathrm{ct}$ of a 40~Ah LFP cell at 100\,\% SOC), the same factor $r_\mathrm{fac}(T)=\max\{1,\exp[E_a/R\,(1/T-1/298.15)]\}$ (D119: no credit above the 25~\si{\celsius} data, where it is 1) is applied to the Stage~2
 resistance $R_0+R_1$ in the current equation (its original meaning) and to the heat law (assumed: heat scales like the
 resistance).
 \paragraph{Stage 2, voltage.} With the heat fixed, a first-order equivalent circuit (Th\'evenin model)
@@ -256,8 +257,7 @@ for them. Evaluated at $T_\mathrm{evap}=5$~\si{\celsius} they give $\eta_{II}=3.
 $2.5\cdot50/278.15=0.449$, mean 0.445 (\code{calibrate\_chiller}). The only data check is the measured heat pump below;
 the pessimistic set multiplies the COP by 0.8 for it. The 15~K approach is held fixed although the condenser duty
 $Q_\mathrm{ch}+W_\mathrm{comp}$ varies about tenfold between the cases (cabin air conditioning not included); a compressor
-map is requested from the supplier (open vendor request). Martin's correlation covers $\mathrm{Re}\approx10$--$10^4$ (VDI Heat Atlas); the AC-110 sizing point
-($\mathrm{Re}=12.0$) is at its low end (\cref{app:sys-sens}).
+map is requested from the supplier (open vendor request). Martin's friction basis (Focke's correlation, laminar with vortices) starts at about $\mathrm{Re}=20$ \cite{martin1996}; the AC-110 points ($\mathrm{Re}\approx11$--14, sizing point 12.0) lie below it and are extrapolated, covered only by the pessimistic capacity $\times0.8$ (\cref{app:sys-sens}).
 \paragraph{Conservatism.} Not demonstrably conservative: a class mid-point, an assumed refrigerant-side $h$ and constant
 65~\si{\celsius} water--glycol properties. Against a measured R-1234yf EV heat pump \cite{song2023} (sink coolant
 temperature taken as ambient, $T_\mathrm{evap}=5$~\si{\celsius}) the model COP is 4.12, 3.09, 2.47 at 20, 30,
@@ -366,40 +366,40 @@ The fitted-parameter and fit-score table, the family checks and the refitting pr
 \code{model\_conservatism.apply\_pessimistic()}).}\label{tab:pess-set}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}X@{}}\toprule
 Model & Default conservative? & Pessimistic setting & What it covers (basis)\\\midrule
-Motor & against map B yes; between the two maps & default $\times1.344$ ($=\text{BW}\times1.81$, map A level) & the other public map (data bound)\\
+Motor & against map B yes; between the two maps & default $\times1.344$ ($=\text{BW}\times1.81$, map A level); outside map A at least the extrapolated map-A fit; at the default shaft power & the other public map (data bound up to 7875~rpm; at 8133~rpm map A is extrapolated)\\
 Inverter & switching energy yes; typical $R_\mathrm{DS(on)}$ no & $R_\mathrm{DS(on)}\times1.345$, switching energy $\times1.3$ (diode recovery energy not scaled, about 5--7\,\% of the switch loss) & maximum/typical $R_\mathrm{DS(on)}$ of the data sheet, 3.70/2.75 (data bound); assumed $m$, $\cos\varphi$, voltage exponent (judgement)\\
-Battery heat & at 25~\si{\celsius}, $\le563$~A yes; no warm-cell credit since D119 & $\times1.10$ (the default already takes no Arrhenius credit above 25~\si{\celsius}) & 662~A extrapolation ($\approx3$\,\% for LFP, Manual, notebook 01 \S2) and the uncertainty of the extrapolated reference-run heat (judgement margin; the reference heat itself is in the default since D117)\\
+Battery heat & at 25~\si{\celsius}, $\le563$~A matches the energy balance ($-0.5$ to $+1.2$\,\%); no warm-cell credit since D119 & $\times1.10$ (the default already takes no Arrhenius credit above 25~\si{\celsius}) & 662~A extrapolation ($\approx3$\,\% for LFP, Manual, notebook 01 \S2) and the uncertainty of the extrapolated reference-run heat (judgement margin; the reference heat itself is in the default since D117)\\
 Chiller & no (class calibration) & capacity $\times0.8$, $\Delta p\times1.3$, COP $\times0.8$ & capacity: class calibration, wall viscosity ($-4$ to $-5$\,\%), refrigerant $h$ ($-10$\,\%) (judgement until B16); $\Delta p$: judgement; COP: measured heat pump at 40~\si{\celsius}, 2.01 against 2.47 (data, \cite{song2023})\\
 Radiator & yes (family lower bound) & $UA\times0.9$ & extra margin on top of the lower bound (judgement; no data source)\\
 AC-110 viscosity & slightly thin near 70~\si{\celsius} & $\times1.12$ & 12.5\,\% gap to two published readings [O26] (judgement: one is an interpolation of the same datasheet, the other unverified, \cref{sec:fluid}; $\times1.12$ covers all but $\approx2$\,\%)\\
 Pumps & partly & slip $\times1.5$, $f_p=f_c=1$, $\eta_\mathrm{mc}=0.75$ & size scaling from the 1.4~cm$^3$/rev pump and unknown AC-110 slip (judgement until B24; B19 resolved in D111)\\\bottomrule
 \end{tabularx}
 \end{table}
-\begin{table}[!htbp]\centering\footnotesize
+\begin{table}[!tbp]\centering\footnotesize
 \caption{Pessimistic set through the loop (\code{results/phase2/component\_remodel/model\_conservatism.json});
-default values in parentheses. As in \cref{tab:cases}, the 150~kW rows carry the battery heat of the 30~s pulse, i.e.\ the
-55~kW battery heat (\cref{sec:p150}), not the full 150~kW battery heat.}\label{tab:pess-loop}
+default values in parentheses. The pessimistic rows keep the default shaft power, so $P_\mathrm{ac}$ is 56.5 / 103.9 / 156.8~kW. As in \cref{tab:cases}, the 150~kW rows carry the battery heat of the 30~s pulse, i.e.\ the
+55~kW battery heat scaled with $P_\mathrm{ac}$ (\cref{sec:p150}), not the full 150~kW battery heat.}\label{tab:pess-loop}
 \begin{tabularx}{\textwidth}{@{}lrrr>{\raggedright\arraybackslash}X@{}}\toprule
 Case & Loop heat [kW] & Aux [W] & $T_j$ [\si{\celsius}] & Battery inlet held (target 30~\si{\celsius})\\\midrule
-55 kW, 25 \si{\celsius} & 8.62 (6.92) & 557 (172) & 56.1 (52.3) & 30.0\\
-55 kW, 40 \si{\celsius} & 8.62 (6.92) & 2782 (1536) & 54.7 (49.5) & 30.0\\
-100 kW, 25 \si{\celsius} & 20.34 (16.45) & 3311 (1111) & 89.3 (78.5) & short 0.05 kW at 30; holds 30.5 ($T_j$ 90, motor out 97~\si{\celsius})\\
-100 kW, 40 \si{\celsius} & 20.34 (16.45) & 6023 (3699) & 89.3 (76.6) & short 2.71 kW at 30; holds 39.5 ($T_j$ 99, motor out 99~\si{\celsius})\\
-150 kW, 25 \si{\celsius} & 23.59 (18.35) & 3639 (1106) & 127.3 (101.7) & no steady state (motor outlet $>100$~\si{\celsius} from a 31~\si{\celsius} inlet)\\
-150 kW, 40 \si{\celsius} & 23.59 (18.34) & 6684 (3606) & 127.3 (101.4) & no steady state up to 52~\si{\celsius}\\\bottomrule
-\end{tabularx}
+55 kW, 25 \si{\celsius} & 8.88 (6.92) & 596 (172) & 56.9 (52.3) & 30.0\\
+55 kW, 40 \si{\celsius} & 8.88 (6.92) & 2878 (1536) & 55.6 (49.5) & 30.0\\
+100 kW, 25 \si{\celsius} & 21.60 (16.45) & 3540 (1111) & 93.0 (78.5) & short 0.49 kW at 30; holds 32.0 ($T_j$ 95, motor out 99.7~\si{\celsius})\\
+100 kW, 40 \si{\celsius} & 21.60 (16.45) & 6351 (3699) & 93.0 (76.6) & short 3.17 kW at 30; holds 41.5 ($T_j$ 105, motor out 99.7~\si{\celsius})\\
+150 kW, 25 \si{\celsius} & 26.39\textsuperscript{$a$} (18.35) & 4096\textsuperscript{$a$} (1106) & 136.9\textsuperscript{$a$} (101.7) & no state: motor outlet $\ge107.8$~\si{\celsius} at every split\\
+150 kW, 40 \si{\celsius} & 26.39\textsuperscript{$a$} (18.34) & 7326\textsuperscript{$a$} (3606) & 136.9\textsuperscript{$a$} (101.4) & no state (as at 25~\si{\celsius})\\\bottomrule
+\end{tabularx}\par\smallskip
+{\footnotesize \textsuperscript{$a$}\,No split meets the motor limits; coolest-motor state with the chiller and motor-outlet limits relaxed (\code{pessimistic\_unclosed}; chiller 2.58 / 5.64~kW short).}
 \end{table}
 \noindent The $T_j$ and auxiliary power of the unclosed rows are those of the 30~\si{\celsius} target column in the
-result file, not of a steady operating state. Up to 55~kW every thermal hard limit holds with all models pessimistic. At 100~kW the stack no longer holds every battery limit (disclosed and accepted; held inlets, cores and the \cref{tab:safe} outcome in \cref{sec:safe}): at 25~\si{\celsius} the 30~\si{\celsius} target is lost, 0.05~kW short; at 40~\si{\celsius} the hot-cell and weakest-gap cores (52.8 and 53.7~\si{\celsius}, the latter including $\approx0.9$~K maldistribution) exceed the 52~\si{\celsius} limit by 0.8 and 1.7~K on the pre-redesign single-slot factor; the redesigned inlet, $f_\mathrm{p5}=0.912$ (on the conservative D113 single-return-header basis; the two D114 return headers raise it to 0.916 / 0.944, \cref{app:battery-return}), adds about 0.17~K. The inverter and motor limits still hold ($T_j$ 99~\si{\celsius} against 150, motor outlet 99~\si{\celsius} against 100). P1 stays at or below about 3000~rpm throughout (table below). The 30~\si{\celsius} battery-inlet target at 40~\si{\celsius} above 55~kW, and any steady state at 150~kW, may be claimed only ``with the default models'' (rule D86). 150~kW is treated as a time-limited event (\cref{sec:p150}).
+result file, not of a steady operating state. Before review 1220 the pessimistic loss was applied at fixed $P_\mathrm{ac}$, which lowered the shaft power (100~kW: 86.97 against 90.01~kW) and raised the motor loss only $\times1.304$; the rows above hold the shaft power. Up to 55~kW every thermal hard limit holds with all models pessimistic. At 100~kW the stack no longer holds every battery limit (disclosed and accepted; held inlets, cores and the \cref{tab:safe} outcome in \cref{sec:safe}): at 25~\si{\celsius} the 30~\si{\celsius} target is lost, 0.49~kW short; at 40~\si{\celsius} the hot-cell and weakest-gap cores (55.3 and 56.2~\si{\celsius}, the latter including $\approx0.9$~K maldistribution) exceed the 52~\si{\celsius} limit by 3.3 and 4.2~K on the pre-redesign single-slot factor; the redesigned inlet, $f_\mathrm{p5}=0.912$ (on the conservative D113 single-return-header basis; the two D114 return headers raise it to 0.916 / 0.944, \cref{app:battery-return}), adds about 0.17~K. The inverter and motor limits still hold in the held states ($T_j$ 105~\si{\celsius} against 150, motor outlet 99.7~\si{\celsius} against 100; the motor outlet now binds the held inlet). At 150~kW no split meets the motor limit (outlet $\ge107.8$~\si{\celsius}), and $T_j$ with the CFD allowance reaches the 150~\si{\celsius} target (\cref{sec:safe}). P1 stays at or below about 3040~rpm throughout (table below). The 30~\si{\celsius} battery-inlet target at 40~\si{\celsius} above 55~kW, and any steady state at 150~kW, may be claimed only ``with the default models'' (rule D86). 150~kW is treated as a time-limited event (\cref{sec:p150}).
 
 \paragraph{Secondary checks under the pessimistic set.}
-\noindent The pessimistic coolant rise is \SI{10.9}{\kelvin} at \SI{100}{\kilo\watt}, \SI{40}{\celsius} and \SI{11.6}{\kelvin} at \SI{25}{\celsius}; M0 exceeds the \SI{10}{\kelvin} cap already with the default models (10.5 and \SI{12.2}{\kelvin}), so M0 against M1 (\cref{app:flowpath}) is not settled here. No hydraulic limit is reached under the pessimistic set (\code{model\_conservatism.json}): main pump P1 stays below its \SI{3500}{rpm} limit in every case:
+\noindent The pessimistic coolant rise is \SI{11.2}{\kelvin} at \SI{100}{\kilo\watt}, \SI{40}{\celsius} and \SI{12.3}{\kelvin} at \SI{25}{\celsius} (held states); M0 exceeds the \SI{10}{\kelvin} cap already with the default models (10.5 and \SI{12.2}{\kelvin}), so M0 against M1 (\cref{app:flowpath}) is not settled here. No hydraulic limit is reached under the pessimistic set (\code{model\_conservatism.json}): main pump P1 stays below its \SI{3500}{rpm} limit in every case:
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}\toprule
 Pessimistic case & P1 at battery-inlet oil $T$ & P1 at warm suction $T$\\\midrule
-\SI{100}{\kilo\watt}, \SI{25}{\celsius} & \SI{2929}{rpm} (\SI{30}{\celsius} oil) & \SI{2961}{rpm} (\SI{41.6}{\celsius} suction)\\
-\SI{100}{\kilo\watt}, \SI{40}{\celsius} (held state) & \SI{2954}{rpm} (\SI{39.5}{\celsius} oil) & \SI{2985}{rpm} (\SI{50.4}{\celsius} suction)\\
-\SI{150}{\kilo\watt} / \SI{30}{\celsius} (unclosed target) & \SI{2965}{rpm} & ---\\\bottomrule
+\SI{100}{\kilo\watt}, \SI{25}{\celsius} (unclosed target) & \SI{2940}{rpm} (\SI{30}{\celsius} oil) & \SI{2977}{rpm} (\SI{42.3}{\celsius} suction)\\
+\SI{100}{\kilo\watt}, \SI{40}{\celsius} (held state) & \SI{2995}{rpm} (\SI{41.5}{\celsius} oil) & \SI{3037}{rpm} (\SI{52.7}{\celsius} suction)\\\bottomrule
 \end{tabular}
 \end{center}
 

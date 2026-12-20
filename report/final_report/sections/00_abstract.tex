@@ -1,23 +1,20 @@
 \begin{abstract}
-We design dielectric-fluid cooling for the silicon carbide (SiC) switches of an electric-vehicle traction inverter and extend it to an
-integrated thermal management system for the traction drive. We selected a jet-fed gyroid lattice (\code{jetc}) on a ceramic-free copper package. At the 10~L/min inverter flow cap of the U.S. Department of Energy (DOE)
-all three feasible designs keep more than 70~K margin to the 150~$^\circ$C junction limit at the 100~kW, 40~$^\circ$C sizing point.
+We design dielectric-fluid cooling for the silicon carbide switches of an electric-vehicle traction inverter and extend it to an
+integrated thermal management system for the traction drive. We chose a jet-fed gyroid lattice (\code{jetc}) on a ceramic-free copper package. At the 10~L/min inverter flow cap of the U.S. Department of Energy (DOE)
+all three feasible designs keep 69--74~K below the 150~$^\circ$C junction limit at the 100~kW, 40~$^\circ$C sizing point with the default models (\code{jetc} 45~K, all models pessimistic).
 The weighted matrix ranks a machined pin-fin design first; we keep the lattice for
-its development potential, not for a thermal lead.
+untested development potential, not for a thermal lead.
 
 In the main design one loop of the hydrocarbon coolant AmpCool AC-110 cools the immersed battery, the inverter and an
 oil-sprayed motor, with a radiator, a 12~kW-class chiller on a separate refrigerant loop and a motor-branch boost pump.
-Component values come from models fitted to public data of the selected parts; assumptions are stated where none exist. Full-width computational fluid dynamics (CFD) showed that a single
-inlet slot per battery gap jets through at 4.8\,C fast charge, so each gap is fed through a restrictor, a chamber and five
-exits, which holds the nominal hottest core at 64.8~$^\circ$C on the 71.3~kW constant-resistance bound; the weakest gap ($f=0.93$) reaches 65.4~$^\circ$C, above the 65~$^\circ$C limit.
+Component models are fitted to public data of the selected parts (chiller pack: a model variant). Computational fluid dynamics (CFD) shows one
+inlet slot per battery gap jets through at 4.8\,C fast charge; a restrictor, chamber and five
+exits per gap hold the nominal hottest core at 64.8~$^\circ$C on the 71.3~kW constant-resistance bound, but the weakest gap ($f=0.93$) reaches 65.4~$^\circ$C, over the limit.
 
-With the default models all six drive cases (inverter AC output $P_\mathrm{ac}$ of 55, 100 and 150~kW at 25 and 40~$^\circ$C ambient) hold the
-30~$^\circ$C battery inlet. At the 100~kW, 40~$^\circ$C sizing point the junction temperature is 76.6~$^\circ$C, the
-auxiliary power (compressor and pumps) 3.70~kW and the chiller margin 7.7~\%. The 150~kW cases start a 30~s pulse with the battery heat of the preceding 55~kW state; with the full battery heat, 150~kW at 40~$^\circ$C is a
-time-limited event. Two separate loops would need 1.40~kW at the sizing point, but they fail the steady 150~kW bound at
-40~$^\circ$C (default models), run the inverter 13--35~K hotter at 40~$^\circ$C and add one hydraulic part and 4.2~kg.
+With the default models, no cabin air-conditioning load and unpreheated radiator air, all six drive cases (inverter AC output $P_\mathrm{ac}$ of 55, 100 and 150~kW at 25 and 40~$^\circ$C ambient) hold the
+30~$^\circ$C battery-inlet target. At the 100~kW, 40~$^\circ$C sizing point the junction temperature is 76.6~$^\circ$C, the
+auxiliary power (compressor and pumps) 3.70~kW and the chiller margin 7.7~\% (2.2--3.1~\% with wall viscosity). The 150~kW cases are the quasi-steady start of a 30~s pulse; with the full battery heat, 150~kW at 40~$^\circ$C is time-limited. Two separate loops need 1.41~kW at the sizing point; with the same radiator they miss the 100~$^\circ$C motor-outlet target at 150~kW, 40~$^\circ$C (two radiator sizes up: $+0.30$~kW fan, $+14.6$~kg, about USD 1,420), and run the inverter 13--35~K hotter at 40~$^\circ$C, with the same hydraulic part count, two more sensors and 4.0~kg more.
 
-All results are computed, not measured. With every model set pessimistic at once, the 100~kW, 40~$^\circ$C case
-exceeds the 52~$^\circ$C cell-core limit by 1.7~K. We keep the design because a steady 100~kW is
-already a conservative reading of a peak rating; this is a reason, not a resolution; the allowed duration was not assessed. Full-system manufacturing and original-equipment-manufacturer cost remain open.
+All results are computed, not measured. With every model pessimistic at once, 100~kW holds only a 32.0 / 41.5~$^\circ$C battery inlet (25 / 40~$^\circ$C), and at 40~$^\circ$C the weakest-gap cell core exceeds its 52~$^\circ$C limit by 4.2~K, and 150~kW has no steady state: in a 60~s pulse the motor outlet reaches 109.0~$^\circ$C and $T_j$ up to 161.2~$^\circ$C with the CFD allowance. We keep the design because a steady 100~kW is
+already a conservative reading of a peak rating; this is a reason, not a resolution. Full-system manufacturing and original-equipment-manufacturer cost remain open.
 \end{abstract}

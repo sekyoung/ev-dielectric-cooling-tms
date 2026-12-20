@@ -53,8 +53,8 @@ Components and what the data allows (evidence level in brackets):
    Voltage and bench thermal, stage 2 (heat fixed): OCV(SOC) - R0 - R1||C1 and a two-node (core/surface) lumped cell to
    energy, runtime and surface temperature; the temperatures are then an independent check of the stage-1 heat.
    OCV: generic LFP shape (ASSUMED, literature-typical plateau) shifted by a fitted dV; capacity 140.88 Ah and mass 2.50 kg
-   measured (Batemo); c_p 1420 J/kgK (calc/phase1/total_design_deprecated/phase2_loop.py); R(T) Arrhenius, Ea 20.4 kJ/mol from the Wu 2021 -20/25 C DCIR
-   ratio used in calc/phase1/total_design_deprecated/power_chain.py (not fitted: all runs start at 25 C).  hA and R_c belong to Batemo's bench, not to our
+   measured (Batemo); c_p 1420 J/kgK (calc/phase1/total_design_deprecated/phase2_loop.py); R(T) Arrhenius, Ea 20.4 kJ/mol from the Wu 2021 -20/25 C EIS (R_ohm + R_ct,
+   40 Ah LFP cell, 100 % SOC) ratio used in calc/phase1/total_design_deprecated/power_chain.py (not fitted: all runs start at 25 C).  hA and R_c belong to Batemo's bench, not to our
    immersion pack.  Pack: 200S1P.
 6. Inverter  SiC MOSFET switches of the Infineon FS03MR12A6MA1B (HybridPACK Drive) on our package E + jetc cooler
    [datasheet tables + charts read by eye]
@@ -906,8 +906,8 @@ def main():
         "65C_target_150C": f_sw_limit(150e3, 65.0, 150.0),
         "65C_max_175C": f_sw_limit(150e3, 65.0, 175.0),
         "65C_at_15kHz": Inverter(f_sw=15e3).operate(150e3, 65.0),
-        "32.7C_loop_target_150C": f_sw_limit(150e3, 32.7, 150.0),
-        "32.7C_loop_at_20kHz": Inverter(f_sw=20e3).operate(150e3, 32.7),
+        "34.1C_loop_target_150C": f_sw_limit(150e3, 34.1, 150.0),   # 150 kW default loop inverter inlet (loop_model.json p150_40)
+        "34.1C_loop_at_20kHz": Inverter(f_sw=20e3).operate(150e3, 34.1),
     }
     print(f"INVERTER E_tot = {inv.ea*1e6:.1f} uJ/A I + {inv.eb*1e9:.2f} nJ/A2 I^2; R_ds 25/150 C {inv.rds(25,400)*1e3:.2f}/{inv.rds(150,400)*1e3:.2f} mOhm")
     for k, v in pts.items():
@@ -915,7 +915,7 @@ def main():
               f"Q {v['Q']/1e3:4.2f} kW  eta {v['eta']*100:5.2f} %  Q_die {v['Q_die']:5.1f} W  Tj {v['Tj']:5.1f} C (65 C in)")
     print(f"   150 kW f_sw limits (65 C in): 150 C target -> {fsw_lim['65C_target_150C']['f_sw_kHz']:.2f} kHz "
           f"(Q {fsw_lim['65C_target_150C']['Q']/1e3:.2f} kW); 175 C max -> {fsw_lim['65C_max_175C']['f_sw_kHz']:.2f} kHz; "
-          f"at 15 kHz Tj = {fsw_lim['65C_at_15kHz']['Tj']:.1f} C; at 32.7 C loop in: 150 C -> {fsw_lim['32.7C_loop_target_150C']['f_sw_kHz']:.2f} kHz")
+          f"at 15 kHz Tj = {fsw_lim['65C_at_15kHz']['Tj']:.1f} C; at 34.1 C loop in: 150 C -> {fsw_lim["34.1C_loop_target_150C"]['f_sw_kHz']:.2f} kHz")
     out["inverter"] = dict(E_fit=[inv.ea, inv.eb], rds_poly=inv.rc.tolist(), points=pts, f_sw_limits_150kW=fsw_lim,
                            assumptions=dict(f_sw="10 kHz (20 kHz shown)", m=0.9, pf=0.9, KV=1.3))
 

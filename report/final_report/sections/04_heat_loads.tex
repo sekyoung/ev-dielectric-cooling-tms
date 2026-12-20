@@ -29,14 +29,14 @@ choice for the cooling design, and 8.28 is a margin. A sedan with a 150~kW drive
 drives reported by Argonne \cite{alhaddad2025} (preprint) are 9.04 (Tesla Model~3), 8.14 (Nissan Leaf Plus) and 7.05 (Chevrolet Bolt).
 
 \subsection{Motor loss}\label{sec:loads-motor}
-The loss law of the HVH250-090 model, fitted to digitised efficiency maps \cite{bw_hvh250_sheet,remy_hvh250_specs}, is
+The loss law of the HVH250-090 model, fitted to digitised efficiency maps \cite{bw_hvh250_sheet,remy_hvh250_som,remy_hvh250_specs}, is
 \begin{equation}\label{eq:motor-loss}
 P_\mathrm{loss}=c_0+k_cT^2+k_h\omega+k_e\omega^2+k_w\omega^3+k_\mathrm{Fe}T\omega^2 ,
 \end{equation}
 with the torque $T$ in N\,m (here $T$ is torque, not temperature) and the angular speed $\omega$ in rad/s. The six terms are a constant loss $c_0$, copper loss $k_cT^2$, hysteresis $k_h\omega$ and eddy-current $k_e\omega^2$ no-load iron loss, windage $k_w\omega^3$, and a load-dependent iron loss $k_\mathrm{Fe}T\omega^2$. The fit is non-negative least squares on the loss (\cref{app:models-motor}). The default coefficients are the BorgWarner-map fit times 1.344, fitted on the loss: $c_0=151$~W, $k_c=0.0481$~W/(N\,m)$^2$, $k_h=k_e=0$, $k_w=2.52\times10^{-6}$~W\,s$^3$,
 $k_\mathrm{Fe}=1.011\times10^{-4}$~W\,s$^2$/(N\,m). The inverter AC output $P_\mathrm{ac}$ is the motor input, and
 $P_\mathrm{mech}=P_\mathrm{ac}-P_\mathrm{loss}(P_\mathrm{mech}/\omega,\omega)$ is solved iteratively. All motor loss is
-assumed to go into the oil. Because $k_h=k_e=0$, the fit assigns zero open-circuit iron loss at zero torque and puts 7.75 of 9.99~kW into $k_\mathrm{Fe}T\omega^2$. The 150~kW case extrapolates beyond both efficiency maps. The 100~$^\circ$C motor oil-outlet cap is a self-chosen surrogate with no winding hot-spot or magnet temperature estimate (\cref{sec:error}).
+assumed to go into the oil. Because $k_h=k_e=0$, the fit assigns zero open-circuit iron loss at zero torque and puts 7.75 of 9.99~kW into $k_\mathrm{Fe}T\omega^2$. The 150~kW case extrapolates beyond both efficiency maps. The 100~$^\circ$C motor oil-outlet cap is the common design target, a surrogate for the winding and magnet limits, with no winding hot-spot or magnet temperature estimate (\cref{sec:error}).
 
 \paragraph{Worked example.}
 $\omega=8133\cdot2\pi/60=851.7$~rad/s. The solution converges at $P_\mathrm{mech}=90.01$~kW, $T=105.7$~N\,m. The terms are
@@ -87,7 +87,7 @@ so $I=161.1$~A and the terminal voltage is 626~V. Per cell $q=2.22+25.80=28.0$~W
 \subsection{High-voltage wiring heat (not in the loop model)}\label{sec:loads-hv}
 We estimated the harness heat with an assumed harness. The DC pack-to-inverter cable is $2\times3$~m of 50~mm$^2$ copper. The AC inverter-to-motor cable is $3\times1$~m of 35~mm$^2$. In the pack there are 200 welded joints of 20~$\mu\Omega$ (typical 10--50), two contactors of
 0.2~m$\Omega$, a 0.3~m$\Omega$ fuse and four 0.05~m$\Omega$ connectors. Copper is taken at 90~$^\circ$C.
-\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{table}[!tbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Estimated high-voltage wiring heat (assumed harness; $I_\mathrm{dc}$ evaluated at 25~$^\circ$C pack resistance, which since D119 equals the 32~$^\circ$C loop value, so $I_\mathrm{dc}$ is the converged loop current, 161.1~A at 100~kW; \code{sensitivities\_model.json}).}\label{tab:hv}
 \begin{tabular}{lccccccc}
 \toprule Case & $I_\mathrm{dc}$ [A] & $I_\mathrm{ac}$ [A rms] & DC cables & AC cables & Pack parts & Total & of loop heat \\ \midrule
@@ -108,12 +108,12 @@ contactors and fuse rated for 662~A over 10~min. This is open.
 
 \subsection{Heat loads of all cases}\label{sec:loads-all}
 \begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Heat loads by inverter AC output $P_\mathrm{ac}$ (shaft powers 50.6, 90.0 and 135.4~kW; in brackets the prototype totals). $^\dagger$Outside both efficiency maps (extrapolated). The first 150~kW row is the design case of the first seconds of a 30~s peak, with the battery heat still that of the 55~kW state before it; \cref{sec:p150-steady} explains why.}\label{tab:loads}
+\caption{Heat loads by inverter AC output $P_\mathrm{ac}$ (shaft powers 50.6, 90.0 and 135.4~kW; in brackets the prototype totals). $^\dagger$Outside both efficiency maps (extrapolated); $^\ddagger$above the speed range of map A (7875~rpm), so the map-A (pessimistic) bound is extrapolated there. The first 150~kW row is the design case of the first seconds of a 30~s peak, with the battery heat still that of the 55~kW state before it; \cref{sec:p150-steady} explains why.}\label{tab:loads}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xccccc@{}}
 \toprule Case & Motor & Motor $\eta$ / heat & Inverter $\eta$ / heat & Battery & Total \\
  & [rpm] & [\%] / [kW] & [\%] / [kW] & [kW] & [kW] \\ \midrule
 55~kW & 6099 & 92.0 / 4.38 & 99.32 / 0.38 & 2.17 & 6.92 (5.08) \\
-100~kW & 8133 & 90.0 / 9.99 & 99.16 / 0.85 & 5.60 & 16.45 (11.05) \\
+100~kW & 8133 & 90.0 / 9.99$^\ddagger$ & 99.16 / 0.85 & 5.60 & 16.45 (11.05) \\
 150~kW, battery at 55~kW heat (30~s pulse) & 8133 & 90.3 / 14.58$^\dagger$ & 98.95 / 1.60 & 2.17 & 18.34 (11.77) \\
 150~kW, battery at 150~kW heat (\cref{sec:p150}) & 8133 & 90.3 / 14.58$^\dagger$ & 98.95 / 1.60 & 10.52 & 26.70 (19.57) \\
 \bottomrule

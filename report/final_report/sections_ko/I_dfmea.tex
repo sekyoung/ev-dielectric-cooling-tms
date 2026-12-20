@@ -1,0 +1,30 @@
+\section{설계 고장 모드 영향 분석(DFMEA)}\label{app:dfmea}
+검토 좌석 R9의 결과로 만든 통합 루프의 AIAG-VDA(2019) 형식 설계 FMEA이다. S, O, D는 심각도, 발생도, 검출도(1--10 척도)이며 이 루프에는 현장 데이터가 없으므로 공학적 추정이다. AP는 S/O/D 구간에서 읽은 조치 우선순위이다(H 조치 필요, M 조치 권장, L 수용 가능). ``관리''는 기존 관리 수단과 이를 설명하는 절이고, ``미해결''은 아직 하지 않은 일이다. 모의한 고장의 행은 \cref{tab:fail}에서 확인한다.
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{1.1cm}c>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule 요소, 고장 모드 & 영향 & 관리(절) & S/O/D & AP & 미해결\\\midrule\endfirsthead
+\toprule 요소, 고장 모드 & 영향 & 관리(절) & S/O/D & AP & 미해결\\\midrule\endhead
+\bottomrule\endfoot
+\scriptsize P1 정지 & 인버터 무유동, 칠러 분기 상실, 배터리는 P2만 남음 & 없음; 단일 고장점(\cref{sec:materials}) & 9/3/3 & H & P1 상실 수치\\
+\scriptsize P2 정지 & 모터 유량이 분배만으로 공급됨, $x=0.8$ & 계산함(\cref{tab:fail}) & 6/3/3 & M & ---\\
+\scriptsize P2 과속 또는 막힌 출구 & 분사 링 $\Delta p\propto\dot V^2$, 호스 과압 & 없음(\cref{sec:arch-control}) & 7/4/8 & H & P2 릴리프 또는 센서\\
+\scriptsize P2 체크 밸브 고착 & 역회전하는 P2로 역류, 또는 모터 분기가 분배만으로 공급됨 & 없음(\cref{sec:arch-path}) & 6/3/7 & M & 미모의\\
+\scriptsize P1 차단 밸브가 충전 중 열림, 또는 주행 중 닫힘 & 충전기 유량이 P1로 흐름; 또는 P1이 막혀 V4가 열리고 인버터 유량 상실 & 인터록(\cref{sec:arch-control}) & 8/3/7, 9/3/5 & H & 충전기 유압, 미분석\\
+\scriptsize V1이 $x>0$에 고착(전원 상실) & 칠러 유량 부족($x=0.7$에서 3~L/min), 배터리 입구 상승 & $x=0$은 계산함(\cref{tab:fail}); 그 밖의 $x$는 없음 & 8/4/6 & H & 미모의\\
+\scriptsize V3가 바이패스에 고착 & 모터가 방열처를 잃음 & 전원 상실 시 라디에이터 통과(\cref{sec:arch-control}) & 8/3/5 & H & 미모의\\
+\scriptsize V4 릴리프 고착 & 유량 상실 또는 과압 & 170~kPa 설정(\cref{sec:arch-control}) & 7/2/6 & M & ---\\
+\scriptsize F2 막힘 & 인버터 유량 감소, 릴리프 V4 개방 & 표시기, P1 회전수에 따른 ECU 출력 제한, 모듈 NTC(\cref{sec:arch-control,sec:comp-sensors}) & 9/5/6 & H & 작동 수준\\
+\scriptsize P2 경로 무여과 & 모터와 P2의 이물이 1.5~mm 배터리 리스트릭터에 도달 & 없음(\cref{sec:arch-control}) & 7/5/8 & H & 두 번째 필터 또는 합류 후 F2\\
+\scriptsize F1 막힘 또는 미선정 & P1, P2 흡입 부족, 캐비테이션 & 사양만(\cref{sec:comp-small}) & 7/4/6 & M & 부품 선정\\
+\scriptsize 인버터 제트 막힘 & 다이 과열, $T_j$ 상승 & F2, 1~mm 규칙(\cref{sec:materials}) & 9/3/6 & H & 매니폴드 설계\\
+\scriptsize 유체 절연: 수분 & \SI{650}{\volt}에서 절연 파괴 & 제습제 표시기, 정비, 충전기 센서 1개(\cref{sec:materials,sec:comp-sensors}) & 10/4/8 & H & AC-110 수분 한계\\
+\scriptsize 배터리 리스트릭터 파울링 & 최약 간극 과열, 코어 $>\SI{52}{\celsius}$ & $f_\mathrm{wc}$ 예산(\cref{sec:materials}) & 8/4/7 & H & 파울링 한계 없음\\
+\scriptsize 셀 폭주, 루프 내 분출 가스 & 가스나 전해액이 통전 구리에 닿음, 화재 하중 \SI{59}{\litre} & BMS 신호로 접촉기 개방(\cref{sec:arch-control,sec:materials}) & 10/2/7 & M & 안전 과제(\cref{app:open})\\
+\scriptsize 칠러 또는 압축기 상실 & 55~kW, 40~$^\circ$C에서 입구 \SI{49.5}{\celsius}, 코어 \SI{58.3}{\celsius} & 계산함(\cref{tab:fail}) & 7/4/3 & M & ---\\
+\scriptsize 칠러 판 누설, 오일 내 냉매 & 기체 잠김, 세 소비처 모두 절연 저하 & 스위치 PS, 압축기 정지(\cref{sec:comp-sensors,sec:arch-control}) & 10/2/8 & H & 설정값, 기체 잠김 분석\\
+\scriptsize 라디에이터 팬 상실 또는 막힘 & 100~kW, 40~$^\circ$C에서 코어 \SI{55.4}{\celsius}(UA $\times0.3$ 가정) & 계산함(\cref{tab:fail}) & 6/4/3 & M & 계수 0.3 무출처\\
+\scriptsize 누설, 공기 유입 & 오일 전량 상실, 펌프 공회전, 화재 하중 & 레벨 스위치: 경고, 출력 제한, 정지(\cref{sec:arch-control,sec:materials}) & 9/3/4 & H & 레벨 설정값\\
+\scriptsize 센서 또는 ECU 고장 & 점도--유량 환산 오류, 차단 없음 & 위치(\cref{sec:comp-sensors}); 동특성 미모의 & 7/4/6 & M & ---\\
+\scriptsize 유체 열화 & 막 온도, 팽윤, 절연 저하 & 공급사 문의(\cref{sec:materials}) & 6/3/7 & M & 막 온도 한계\\
+\scriptsize 모터 배유, 소기 실패 & 섬프 범람, 분사 링 부족 또는 기포 혼입 & 없음(\cref{sec:arch-path}); 모델 단순화 & 7/4/7 & H & 배유 미설계\\
+\end{longtable}
+\noindent\textbf{분리형 기준안(요약).} 공유하지 않는 것: 누설, 냉매 누설, 수분은 루프별이며(피해 범위가 작다), 구동 펌프나 배터리 펌프를 잃어도 다른 루프는 계속 돈다(S/O/D 9/3/3, 8/3/3). 칠러를 잃으면 배터리 루프는 방열처가 없다(8/4/3, H). F2 막힘과 수분 행은 검출 공백이 같으므로 위와 같다(9/5/6, 10/4/8, H). 단일 고장은 \code{separate\_model.py}로 돌리지 않았다(\cref{sec:materials}).

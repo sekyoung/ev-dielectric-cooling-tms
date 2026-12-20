@@ -26,6 +26,18 @@
     "theta": 86.1288795644386,
     "inv_lpm": 9.820106975420513,
     "extrap": true
+   },
+   "eqdp_jetc_cap": {
+    "theta": 100.18069511113511,
+    "level": 0.9104344999999884,
+    "inv_lpm": 3.2408412836349196,
+    "extrap": true
+   },
+   "eqPhyd_jetc_cap": {
+    "theta": 94.4857463142083,
+    "level": 0.050529114749999354,
+    "inv_lpm": 4.978587921274004,
+    "extrap": true
    }
   },
   "jetc": {
@@ -53,6 +65,18 @@
    "eqPhyd_0.3W": {
     "theta": 84.03156464840656,
     "inv_lpm": 18.748066305616756,
+    "extrap": false
+   },
+   "eqdp_jetc_cap": {
+    "theta": 94.99781616666672,
+    "level": 0.9104344999999884,
+    "inv_lpm": 9.99,
+    "extrap": false
+   },
+   "eqPhyd_jetc_cap": {
+    "theta": 94.99781616666672,
+    "level": 0.050529114749999354,
+    "inv_lpm": 9.99,
     "extrap": false
    }
   },
@@ -82,6 +106,18 @@
     "theta": 91.2223683299248,
     "inv_lpm": 17.006862618371088,
     "extrap": false
+   },
+   "eqdp_jetc_cap": {
+    "theta": 104.07953301092206,
+    "level": 0.9104344999999884,
+    "inv_lpm": 7.715781348032513,
+    "extrap": false
+   },
+   "eqPhyd_jetc_cap": {
+    "theta": 101.49877620019166,
+    "level": 0.050529114749999354,
+    "inv_lpm": 8.549399889581887,
+    "extrap": false
    }
   },
   "jetc_c24": {
@@ -110,6 +146,18 @@
     "theta": 74.96576882986413,
     "inv_lpm": 19.136788083822132,
     "extrap": false
+   },
+   "eqdp_jetc_cap": {
+    "theta": 87.5016276666667,
+    "level": 0.8589883333333419,
+    "inv_lpm": 9.989999999999998,
+    "extrap": false
+   },
+   "eqPhyd_jetc_cap": {
+    "theta": 87.5016276666667,
+    "level": 0.047673852500000474,
+    "inv_lpm": 9.990000000000002,
+    "extrap": false
    }
   },
   "pins_c24": {
@@ -137,6 +185,18 @@
    "eqPhyd_0.3W": {
     "theta": 83.4857746638378,
     "inv_lpm": 16.50677274294816,
+    "extrap": false
+   },
+   "eqdp_jetc_cap": {
+    "theta": 101.21458436748614,
+    "level": 0.8589883333333419,
+    "inv_lpm": 7.3298468282043086,
+    "extrap": false
+   },
+   "eqPhyd_jetc_cap": {
+    "theta": 97.41678753327726,
+    "level": 0.047673852500000474,
+    "inv_lpm": 8.283535469175684,
     "extrap": false
    }
   }

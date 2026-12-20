@@ -7,6 +7,8 @@ This manual lets a reader go from opening the files to a finished analysis: set 
 
 ## 1 Environment
 
+On Windows, set up WSL2 first: see [windows_setup.md](windows_setup.md).
+
 Everything runs in one container defined in `.devcontainer/`:
 
 | Part | Content |

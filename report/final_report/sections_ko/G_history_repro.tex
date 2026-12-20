@@ -11,7 +11,7 @@
 \end{itemize}
 
 \subsection{미해결 과제 점검표}\label{app:open}
-\Cref{tab:open}은 \cref{sec:conclusion}에 요약한 미해결 공학 과제를 항목별로 보관한 것이다.
+\Cref{tab:open}\josa{tab:open}{은}{는} \cref{sec:conclusion}에 요약한 미해결 공학 과제를 항목별로 보관한 것이다.
 {\small
 \begin{longtable}{>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{11cm}}
 \caption{미해결 과제 점검표.}\label{tab:open}\\\toprule
@@ -23,6 +23,7 @@
 배터리 간극 내 확산(대응함; 여유는 미해결) & \emph{입구 재설계}(\cref{app:battery-spread,sec:battery-fc}). \SI{71.3}{kW}에서 \SI{65}{\degreeCelsius}까지 공칭 여유는 \SI{0.2}{K}뿐이며(최약 간극 $f=0.93$: \SI{65.4}{\degreeCelsius}), D114 수집기(\cref{app:battery-return})에서는 약 \SI{0.1}{K}, $\approx\SI{64.9}{\degreeCelsius}$이다. 그 밖에 미해결: 어긋나게 둔 리스트릭터로 들어가는 헤더 횡유동, 추가 하드웨어의 비용과 질량, 수집기의 3-D CFD와 시험(약 \SI{4}{Pa} 이내의 동일 배출 압력); 팩 $\Delta p$는 D113 단일 헤더 기준 \SI{25.2}{kPa}(한계 \SI{24.7}{kPa}보다 $+2\,\%$), D114 헤더에서는 \SI{24.4}{kPa}.\\
 급속 충전 DC 경로 & \SI{662}{\ampere} 인입구--팩 케이블은 극당 약 $2\times$\SIrange{95}{120}{\milli\metre\squared} 또는 액냉 필요; 인입구, 접촉기, 퓨즈는 \SI{662}{\ampere}, 10분 정격 필요.\\
 모터 지도와 열 모델 & \SIrange{650}{700}{\volt}의 HVH250-090 손실 지도(공급업체 요청); \SI{60}{\second}를 넘는 \SI{100}{\kilo\watt}와 \SI{150}{\kilo\watt}의 권선 열점과 자석 열 모델.\\
+인버터 격자 공차 & F-2의 통과 가능 구 1.02\,mm는 공칭값이며 제작 후 최솟값도 $\ge1$\,mm를 유지해야 한다. 적층 제조 공차는 평가하지 않았다.\\
 셀의 저온 출력 & 온도와 저온 차단 전압에 대한 Blade 2.0 출력 지도.\\
 단일 고장 대체 운전 & 칠러 또는 승압 펌프 상실에 대한 디레이팅 전략(기본 모델 기준 지속 가능 출력은 40, \SI{25}{\celsius}에서 칠러 상실 시 41, \SI{72}{\kilo\watt}, 승압 펌프 상실 시 70, \SI{91}{\kilo\watt}, \cref{tab:fail}); 비관 세트로는 점검하지 않았고 검출과 제어는 설계하지 않음.\\
 주 펌프 & 선도 오일의 등급과 점도, AC-110에서의 유량과 모터 전류(B24; 배제 용적 문제 B19는 데이터시트 선도로 해결: 맞춤 회전당 \SI{3.55}{\centi\metre\cubed}, 필요 \SI{2.93}{\centi\metre\cubed}).\\
@@ -33,6 +34,9 @@
 유체 한계와 화재 안전 & AC-110 탄성체 팽윤 시험, \SI{650}{\volt} 절연의 수분 문턱값, 막 온도 한계, 탄화수소 화재 하중 평가(구동 루프 $\approx\SI{59}{\litre}$, 열폭주 시 급속 충전 스터브 포함 \SI{62}{\litre}), 셀과 통전 인버터 구리 사이의 배출 가스/전해액 격리.\\
 펌프 역류 차단 & P2 체크 밸브와 P1 차단 밸브는 자재 명세서(BOM)에 들어 있음(D107, \cref{sec:arch-path,app:separate}); 개방 압력과 정지 순서의 벤치 검증은 미해결.\\
 급속 충전 유압 격리; P2 과압 보호 & \SI{120}{\litre\per\minute} 충전기 유량이 합류부, 칠러·라디에이터 분기, 대기 개방 탱크로 흐르지 않도록 막는 밸브 구성 설계(현재는 탱크 압력 귀환만 정해짐, D75), 그리고 승압 펌프 P2의 릴리프 밸브나 압력 센서(\cref{sec:arch-control}).\\
+모터 분사와 배유 & 모델은 분사 오일을 V3와 라디에이터를 거치는 하나의 가압 직렬 경로로 되돌리지만, 실제 모터는 섬프에서 중력이나 스캐벤지 펌프로 배유한다(Remy 매뉴얼). 배유, 스캐벤지, 귀환 경로를 설계하고 분사, V3, 라디에이터 압력을 이에 맞추어 확인해야 하며, 결과에 미치는 영향은 정량화하지 않았다(\cref{sec:arch-path}).\\
+P2 경로 여과 & F2는 P1 라인에 있으므로 P2가 모터 분기를 거쳐 배터리 오리피스로 보내는 오일은 \SI{10}{\micro\metre}로 여과되지 않는다. P2 출구의 두 번째 필터 또는 합류 후 F2 중에서 선택해야 한다(\cref{sec:arch-path}).\\
+P1 차단 밸브 열림 고착 & 충전기 급속 충전 중 P1 차단 밸브가 닫히지 않는 고장은 분석하지 않았다. 충전기 유량에 미치는 영향과 대체 조치를 확인해야 한다(\cref{sec:arch-path}).\\
 배치 M1 & \SI{100}{\kilo\watt} 미만에서 쓰는 전환식 M0/M1 회수로만 후보(\cref{app:flowpath}, \cref{sec:separate}).\\
 \bottomrule
 \end{longtable}}

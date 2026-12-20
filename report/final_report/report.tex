@@ -6,13 +6,13 @@
 \setmainhangulfont{Noto Sans CJK KR}[AutoFakeSlant=0.2,BoldFont=*,ItalicFont=*,SmallCapsFont=*]
 \setsanshangulfont{Noto Sans CJK KR}[AutoFakeSlant=0.2,BoldFont=*,ItalicFont=*,SmallCapsFont=*]
 \xetexkofontregime{latin}
-\usepackage[margin=20mm]{geometry}
+\usepackage[margin=19mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx,booktabs,tabularx,threeparttable,float,array,longtable,multirow,needspace}
 \usepackage{pdflscape}
 \usepackage[per-mode=symbol,detect-all,retain-explicit-plus]{siunitx}
 \DeclareSIUnit{\revolution}{rev}
-\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
 \usepackage{xcolor}
 \usepackage{xurl}
 \usepackage[backend=biber,style=ieee,sorting=none,maxbibnames=3,minbibnames=1,isbn=false]{biblatex}
@@ -26,6 +26,7 @@
 \usepackage[capitalise,noabbrev]{cleveref}
 \graphicspath{{../../figs/phase1/inverter_deprecated/}{../../figs/phase1/inverter/}{../../figs/phase1/battery/}{../../figs/phase1/total_design_deprecated/}{../../figs/phase2/total_design/}{../../figs/team_brief/}{../../figs/external/}{../phase2/total_design/}{../phase2/component_remodel/}{../phase1/battery/figs/}{../phase1/battery/}{../phase1/inverter/figs/}{../phase1/}}
 \setlength{\parskip}{2pt}\setlength{\emergencystretch}{3em}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\textfloatsep}{10pt plus 2pt minus 4pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}% page budget (G6, 12-20)
 \newcommand{\TBD}[1][]{\textcolor{red!70!black}{\textbf{TBD}\ifx&#1&\else: #1\fi}}
 \newcommand{\Rjf}{R_{\mathrm{th},j\text{-}f}}
 \ExplSyntaxOn
@@ -113,4 +114,5 @@ progress if it is running, and otherwise moves on to post-processing of the stor
 % note: H_system_models = App. G, G_history_repro = App. H (input order)
 \input{sections/H_system_models}
 \input{sections/G_history_repro}
+\input{sections/I_dfmea}
 \end{document}

@@ -35,16 +35,21 @@ conservative in heat.
 W_\mathrm{pump}=\frac{\Delta p\,\dot V}{\eta_\mathrm{pump}} .
 \label{eq:inv-metrics}
 \end{equation}
+Phase~1 compares hydraulic power $\Delta p\,\dot V$ ($\eta_\mathrm{pump}=1$); shaft and electrical pump power of the loop are in \cref{sec:dp-pump}.
 \end{itemize}
+Pins and lattices sit on the copper spreader or baseplate, never on the SiC die. Etching pillars into the active die, the
+brief's other route, would thin and stress the brittle die and wet the live semiconductor, so we follow the brief's priority
+(spreader or substrate first, for insulation and mechanical reliability); package E then removes only the ceramic.
 
 \subsubsection{CFD comparison of the finalists}\label{sec:inv-cfdcomp}
 Textbook correlations ranked A\,+\,E first and dropped the plain jet B ($T_j=241\,\si{\celsius}$) and the two-phase
 options, which need a separate refrigerant loop. They were off by 12--18\,K for the pin channel, more than the gap
 between finalists, so the finalists were compared with one conjugate CFD method (\cref{app:inv-cfd}).
 \Cref{tab:inv-headline} gives the result at the DOE flow cap. All feasible designs are far below the 150\,\si{\celsius}
-target at the sizing point. The Sung-type hybrid exceeds 175\,\si{\celsius} at every flow and is infeasible. Other
-comparison bases (common pressure drop, equal pumping power) need more than 10\,L/min for \code{jetc} and A\,+\,E and are given in
-\cref{app:inv-bases}.
+target at the sizing point. The Sung-type hybrid exceeds 175\,\si{\celsius} at every flow and is infeasible. At a common
+core pressure drop or equal hydraulic power set to \code{jetc}'s values at the cap (0.86\,kPa, 0.048\,W per module, fine mesh),
+A\,+\,E stays below the cap (7.3--8.3\,L/min) and \code{jetc} leads by 13.7\,/\,9.9\,K (9.1\,/\,6.5\,K on the standard mesh);
+the higher levels (3 and 10\,kPa, 0.3\,W per module) need more than 10\,L/min for \code{jetc} and A\,+\,E (\cref{app:inv-bases}).
 \begin{table}[!htbp]\centering\small
 \caption{Feasible coolers at 10\,L/min total. Reference point: 65\,\si{\celsius} inlet, 113\,W/die (fine-mesh CFD;
 \code{par}: standard mesh only). Sizing point: 100\,kW, 40\,\si{\celsius} ambient, scaled from the CFD with the loop's law \cref{eq:inv-tj}, as in the rest of the report (linear scaling in heat gives 0.2--0.3\,K more, \cref{app:inv-select}). Both mesh
@@ -60,13 +65,14 @@ A\,+\,E pins & 156.9 & 0.813 & 1.38 & 78.5\\
 
 \subsubsection{Weighted evaluation and selected design}
 The weighted matrix at a common 3\,kPa core pressure drop (a basis that needs more than 10\,L/min for \code{jetc} and A\,+\,E) ranks A\,+\,E first (\cref{tab:inv-matrix}: 3.27 against 3.02
-for \code{jetc}, winning 73\,\% of 5000 random weightings; the matrix holds only A\,+\,E and \code{jetc}, \code{par} having been dropped earlier). That lead comes entirely from our judgement scores for
+for \code{jetc}, winning 73\,\% of 5000 random weightings; \code{par} was dropped before this matrix). That lead comes entirely from our judgement scores for
 manufacturing and cost; on thermal criteria alone \code{jetc} wins every feasible weighting. At 3.33\,L/min the order is
-the same (3.19 against 2.90, \cref{tab:inv-final333}). Scoring rules and weights are in \cref{app:inv-select}.
-We nevertheless select \code{jetc}, as a stated override of the matrix (D59, confirmed as D101 and D108): at the DOE flow cap every candidate keeps more than 70\,K margin at 100\,kW, so temperature does not decide, and the graded, tunable lattice leaves room for further optimisation that machined pins were not given in this study. That development potential is not a scored criterion; the reasons and their weaknesses are in \cref{app:inv-bases}, and machined A\,+\,E stays the fallback.
+the same (3.19 against 2.90, \cref{tab:inv-final333}), also with \code{par} added (2.77) and with pumping power scored as a
+ninth criterion (3.23 / 3.00 / 2.63). Scoring rules and weights are in \cref{app:inv-select}.
+We nevertheless select \code{jetc}, as a stated override of the matrix (D59, confirmed as D101 and D108): at the DOE flow cap every candidate keeps 69--74\,K margin at 100\,kW with the default models (\code{jetc} 45\,K with the pessimistic set, \cref{tab:inv-loop}), so temperature does not decide, and we expect the graded, tunable lattice to leave room for further optimisation. That expectation is untested: both \code{jetc} variants we computed were worse than the baseline (\cref{sec:inv-feedstudy}), and development potential is not a scored criterion; the reasons and their weaknesses are in \cref{app:inv-bases}, and machined A\,+\,E stays the fallback.
 
 \begin{table}[!htbp]\centering\footnotesize
-\caption{Weighted evaluation of the finalists at the common $\Delta p$ of 3\,kPa (standard mesh, static core $\Delta p$). Entries: value\,/\,score; the matrix uses $T_j=T_\mathrm{Cu,max}+3.6$\,K. Pumping power and flow uniformity are not scored: at this basis \code{jetc} needs 0.96\,W and A\,+\,E 0.82\,W of hydraulic power ($3$\,kPa at 19.2 and 16.4\,L/min), and uniformity is not part of the CFD. Source: \code{results/phase1/inverter/cfd\_finalists.json}.}\label{tab:inv-matrix}
+\caption{Weighted evaluation of the finalists at the common $\Delta p$ of 3\,kPa (standard mesh, static core $\Delta p$). Entries: value\,/\,score; the matrix uses $T_j=T_\mathrm{Cu,max}+3.6$\,K. Not scored: $\Rjf$, a linear map of $T_{j,\max}$ at the common inlet and die heat; pumping power, 0.96 and 0.82\,W per inverter (0.32 and 0.27\,W per module) for \code{jetc} and A\,+\,E at 19.2 and 16.4\,L/min, scored in the 3.33\,L/min check of \cref{app:inv-bases}; flow uniformity, not part of the CFD (\cref{sec:inv-manifold}). Source: \code{results/phase1/inverter/cfd\_finalists.json}.}\label{tab:inv-matrix}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 Criterion & Weight & A\,+\,E & \code{jetc} & Sung-type\\\midrule
 \multicolumn{5}{@{}l}{\emph{Thermal criteria (CFD, differentiate finalists)}}\\
@@ -104,8 +110,8 @@ module is the CFD geometry; manifold body and headers are a concept only. The di
 \subsubsection{Manifold network and flow uniformity}\label{sec:inv-manifold}
 The manifold is not designed, so we estimate it with a one-dimensional network of an assumed layout
 (Manual, notebook 03 \S3). The concept passages (7\,mm riser) are too small: the worst slot gets less than half the flow of
-the best (ratio 2.18), and the manifold takes 13.8\,kPa against a reserve of 3.8\,kPa (with the core, above the DOE 13.8\,kPa cap). A brazed 16\,mm riser with
-8\,mm fingers meets the reserve (3.5\,kPa, ratio 1.15, worst die $+0.8$\,K at the sizing point). The junction limit holds
+the best (ratio 2.18), and the manifold takes 13.6\,kPa against a reserve of 3.8\,kPa (with the core, above the DOE 13.8\,kPa cap). A brazed 16\,mm riser with
+8\,mm fingers meets the reserve (3.4\,kPa, ratio 1.15, worst die $+0.8$\,K at the sizing point). The junction limit holds
 in every variant. No variant is selected yet.
 
 \subsubsection{Role and model in the integrated loop}\label{sec:inv-loop}
@@ -122,13 +128,13 @@ production inverters, \code{jetc} has 0.16--0.39 times the thermal resistance of
 \code{results/phase2/component\_remodel/model\_conservatism.json}.}\label{tab:inv-loop}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 Case & $Q_\mathrm{inv}$ [kW] & $T_\mathrm{inv,in}$ [\si{\celsius}] & $T_j$ [\si{\celsius}] & $T_j$ pessimistic models [\si{\celsius}]\\\midrule
-55\,kW & 0.38 & 36.7 / 34.1 & 52.3 / 49.5 & 56.1 / 54.7\\
-100\,kW & 0.85 / 0.85 & 42.2 / 40.5 & 78.5 / 76.6 & 89.9 / 99.4$^a$\\
-150\,kW (time-limited peak) & 1.60 & 34.3 / 34.1 & 101.7 / 101.4 & 127$^b$\\\bottomrule
+55\,kW & 0.38 & 36.7 / 34.1 & 52.3 / 49.5 & 56.9 / 55.6\\
+100\,kW & 0.85 / 0.85 & 42.2 / 40.5 & 78.5 / 76.6 & 95.2 / 105.0$^a$\\
+150\,kW (time-limited peak) & 1.60 & 34.3 / 34.1 & 101.7 / 101.4 & 136.9$^b$\\\bottomrule
 \end{tabular}
 
-{\footnotesize $^a$With the battery inlet the pessimistic loop can actually hold (30.5\,\si{\celsius} at 25\,\si{\celsius} ambient, 39.5\,\si{\celsius} at 40\,\si{\celsius}). $^b$Inverter evaluated alone; the pessimistic loop has no steady state at 150\,kW.}
+{\footnotesize $^a$With the battery inlet the pessimistic loop can actually hold (32.0\,\si{\celsius} at 25\,\si{\celsius} ambient, 41.5\,\si{\celsius} at 40\,\si{\celsius}). $^b$Inverter evaluated alone in the coolest-motor state; the pessimistic loop has no steady state at 150\,kW. With the one-sided CFD allowance 147.6--159.2\,\si{\celsius} (\cref{app:models-pess}).}
 \end{table}
-\noindent The 150\,\si{\celsius} junction target is met in every feasible default and pessimistic point. The
-pessimistic loop has no steady state at 150\,kW, so that entry is for the inverter alone. The switching frequency is
+\noindent The 150\,\si{\celsius} junction target is met in every feasible default point and in the pessimistic points up to 100\,kW. The
+pessimistic loop has no steady state at 150\,kW, so that entry is for the inverter alone; with the CFD allowance it reaches 147.6--159.2\,\si{\celsius} and is a disclosed limit case, not a met target (\cref{sec:safe}). The switching frequency is
 limited to about 12.1\,kHz for 150\,\si{\celsius} at the worst-case 65\,\si{\celsius} inlet (\cref{app:models-inv}).

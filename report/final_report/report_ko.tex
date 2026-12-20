@@ -11,13 +11,13 @@
     {\setmainhangulfont{UnBatang.ttf}[BoldFont=UnBatangBold.ttf,AutoFakeSlant=0.2,ItalicFont=*,SmallCapsFont=*]}}
 \setsanshangulfont{Noto Sans CJK KR}[AutoFakeSlant=0.2,BoldFont=*,ItalicFont=*,SmallCapsFont=*]
 \xetexkofontregime{latin}
-\usepackage[margin=20mm]{geometry}
+\usepackage[margin=19mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx,booktabs,tabularx,threeparttable,float,array,longtable,multirow,needspace}
 \usepackage{pdflscape}
 \usepackage[per-mode=symbol,detect-all,retain-explicit-plus,range-phrase={\text{--}}]{siunitx}
 \DeclareSIUnit{\revolution}{rev}
-\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
 \usepackage{xcolor}
 \usepackage{xurl}
 \usepackage[backend=biber,style=ieee,sorting=none,maxbibnames=3,minbibnames=1,isbn=false]{biblatex}
@@ -31,6 +31,7 @@
 \usepackage[capitalise,noabbrev]{cleveref}
 \graphicspath{{../../figs/phase1/inverter_deprecated/}{../../figs/phase1/inverter/}{../../figs/phase1/battery/}{../../figs/phase1/total_design_deprecated/}{../../figs/phase2/total_design/}{../../figs/team_brief/}{../../figs/external/}{../phase2/total_design/}{../phase2/component_remodel/}{../phase1/battery/figs/}{../phase1/battery/}{../phase1/inverter/figs/}{../phase1/}}
 \setlength{\parskip}{2pt}\setlength{\emergencystretch}{3em}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\textfloatsep}{10pt plus 2pt minus 4pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}% page budget (G6, 12-20)
 % Korean names for captions, headings and cross-references
 \AtBeginDocument{\renewcommand{\abstractname}{초록}\renewcommand{\contentsname}{목차}%
   \renewcommand{\figurename}{그림}\renewcommand{\tablename}{표}\renewcommand{\appendixname}{부록}}
@@ -40,6 +41,14 @@
   \crefrangeformat{#1}{#2##3##1##4--##5##2##6#3}%
   \crefmultiformat{#1}{#2##2##1##3}{, ##2##1##3#3}{, ##2##1##3}{, ##2##1##3#3}%
   \crefrangemultiformat{#1}{#2##3##1##4--##5##2##6}{, ##3##1##4--##5##2##6#3}{, ##3##1##4--##5##2##6}{, ##3##1##4--##5##2##6#3}}
+% Josa after a table/figure reference chosen from the final digit's batchim (review 1220 R5-03; numbers move when tables are added)
+\usepackage{refcount}
+\ExplSyntaxOn
+\NewDocumentCommand{\josa}{mmm}{% label, form after batchim, form after vowel
+  \tl_set:Nx \l_tmpa_tl { \getrefnumber{#1} }
+  \tl_set:Nx \l_tmpa_tl { \tl_item:Nn \l_tmpa_tl {-1} }
+  \exp_args:NnV \str_if_in:nnTF {013678} \l_tmpa_tl {#2}{#3}}
+\ExplSyntaxOff
 \kocref{section}{}{절}
 \kocref{subsection}{}{절}
 \kocref{subsubsection}{}{절}
@@ -135,4 +144,5 @@ Jupyter 노트북 다섯 개(옆에 HTML 사본)에 있으며, 본문에서는 `
 \input{sections_ko/F_component_models}
 \input{sections_ko/H_system_models}
 \input{sections_ko/G_history_repro}
+\input{sections_ko/I_dfmea}
 \end{document}

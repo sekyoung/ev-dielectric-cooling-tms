@@ -5,7 +5,9 @@ Inputs: results/phase1/inverter/cfd_module.json (module CFD, AC-110 at 65 C, 6 x
 Bases (log-log interpolation along each flow sweep 1.67/3.33/6.67 L/min per module; '*' = extrapolated):
   equal flow 3.33 L/min/module (= DOE 10 L/min inverter cap; all designs stay under the 13.8 kPa DOE dp limit there),
   equal core dp 3 kPa (matrix basis of D59) and 10 kPa (= DOE 13.8 kPa minus the 3.8 kPa manifold reserve),
-  equal hydraulic power 0.3 W per module; plus the inverter flow each basis implies (3 modules).
+  equal hydraulic power 0.3 W per module; plus the inverter flow each basis implies (3 modules);
+  common core dp and equal hydraulic power at jetc's own values at the DOE cap (same mesh; review 1220 B1, the levels
+  at which every design stays within 10 L/min).
 150 kW in the integrated loop (case p150 of calc/phase1/total_design_deprecated/phase2_loop.py): T_j = 65 + theta_j(Q) (150/100)^S_Q + dTj/dTin (T_in - 65),
   S_Q and dTj/dTin from the A + E FD sensitivity (as in phase2_loop, [O6]); T_in = 30 C + Q_batt,cont / C(flow) + storage rise.
   ASSUMED for a 5-min 'turbo' at 150 kW: battery heat 7.21 kW, of which (7.21 - 0.97) kW is stored in the 704.3 kJ/K pack
@@ -58,6 +60,11 @@ for f, s in DESIGNS:
         b[f"eqdp_{dp:g}"] = dict(theta=th, inv_lpm=3 * at(p, dp, "dp", "q")[0], extrap=ex)
     th, ex = at(p, 0.3, "ph", "th")
     b["eqPhyd_0.3W"] = dict(theta=th, inv_lpm=3 * at(p, 0.3, "ph", "q")[0], extrap=ex)
+    j = {k: at(sweep("jetc", s), 3.33, "q", k)[0] for k in ("dp", "ph")}                  # jetc at the DOE cap, same mesh
+    th, ex = at(p, j["dp"], "dp", "th")
+    b["eqdp_jetc_cap"] = dict(theta=th, level=j["dp"], inv_lpm=3 * at(p, j["dp"], "dp", "q")[0], extrap=ex)
+    th, ex = at(p, j["ph"], "ph", "th")
+    b["eqPhyd_jetc_cap"] = dict(theta=th, level=j["ph"], inv_lpm=3 * at(p, j["ph"], "ph", "q")[0], extrap=ex)
     res["bases"][name] = b
     rows = {}
     for V in (10, 15, 20, 30):

@@ -20,7 +20,7 @@ temperature at which it delivers exactly $Q_\mathrm{ch}$.
 
 The loop code has two known biases:
 \begin{itemize}
-\item \emph{First bias.} \cref{eq:lmix,eq:lmerge} mix streams by volumetric flow rather than capacity rate $C=\rho c_p\dot V$. By the \cref{sec:fluid} property laws, $\rho c_p$ varies by $\approx7$~\% across 15--80~$^\circ$C (and by 3.7~\% between the 14.4 and 49.5~$^\circ$C merge streams). The volumetric merge alone places the chiller outlet $\approx0.3$~K too high (chiller duty $-1.0$~\%), but \cref{eq:lch} evaluates $C$ at the hot inlet, which over-counts by about as much; with enthalpy-consistent merge and duty the sizing-point duty is 0.5~\% lower than computed, so the net bias is small and conservative.
+\item \emph{First bias.} \cref{eq:lmix,eq:lmerge} mix streams by volumetric flow rather than capacity rate $C=\rho c_p\dot V$. By the \cref{sec:fluid} property laws, $\rho c_p$ varies by $\approx7$~\% across 15--80~$^\circ$C (and by 3.8~\% between the 14.4 and 49.5~$^\circ$C merge streams). The volumetric merge alone places the chiller outlet $\approx0.5$~K too high (chiller duty $-1.7$~\% at fixed $C$), but \cref{eq:lch} evaluates $C$ at the hot inlet, which over-counts by about as much; with enthalpy-consistent merge and duty the sizing-point duty is 0.7~\% lower than computed, so the net bias is small and conservative.
 \item \emph{Second bias.} $C(V_m)$ is evaluated at the motor inlet for both motor and radiator, and pump electrical heating ($\sim33$--56~W) is omitted from the thermal balance.
 \end{itemize}
 Neither bias is corrected in \code{loop\_model.py}, because a correction changes every result and needs the full \code{run\_all.sh} chain. Both are carried as known biases (\cref{sec:error}).

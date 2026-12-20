@@ -4,7 +4,8 @@ Hydraulics and constraints come from calc/phase1/total_design_deprecated/phase2_
 piping, DP_*, CD_NOZ, T_MOT_MAX, INV_RUNS); every component value is computed at the operating point by
 calc/phase2/component_remodel/component_models.py:
   motor     Motor("conservative") (BW map loss x 1.344) at the motor speed of each case; P_ac = inverter AC output = motor
-            electrical input, P_mech solved from P_ac = P_mech + loss.
+            electrical input, P_mech solved from P_ac = P_mech + loss.  A variant motor (the pessimistic set) keeps the
+            default shaft power: P_ac and the battery heat basis grow by its extra loss (case_of).
   inverter  Inverter(f_sw 10 kHz): SiC switch losses + T_j from the jetc CFD scaling, solved with R_ds(T_j).
   battery   Pack().heat(P_dc) (BYD Blade 2.0, Batemo energy-balance heat), P_dc = P_ac + Q_inv, cell at T_bat,in + 2 K.
   chiller   Chiller() (12 kW glycol class): the duty must fit the plate model capacity at the minimum evaporating
@@ -47,6 +48,7 @@ CASES = {"cont": dict(P=55e3, v_kmh=90, P_heat_basis=55e3), "peak": dict(P=100e3
          "p150": dict(P=150e3, v_kmh=120, P_heat_basis=55e3)}
 
 MOT, PACK, PUMP = CM.Motor("conservative"), CM.Pack(), CM.concentric200()
+MOT0 = MOT   # default motor; a variant MOT (pessimistic set) is run at MOT0's shaft power, see case_of
 CH = CM.Chiller(77, 1.0e-3)   # 1.0 mm gap (DOE 1 mm rule); 77 plates = capacity of the 12 kW 0.6 mm pack at the sizing point (open_items_model.py)
 INV_RUN = "mod_jetc_q3.33_c24"
 INV = CM.Inverter(f_sw=F_SW, run=INV_RUN)
@@ -54,15 +56,23 @@ DP_CORE = P2.INV_RUNS[INV_RUN]["dp_kPa"] * 1e3
 
 
 def case_of(case):
-    """A case is a key of CASES or, for a what-if, a dict with the same fields."""
-    return case if isinstance(case, dict) else CASES[case]
+    """A case is a key of CASES or, for a what-if, a dict with the same fields.  With a variant motor (MOT is not MOT0) the
+    case keeps the default motor's shaft power: P_ac (and the battery heat basis, in proportion) grows by the extra loss."""
+    c = case if isinstance(case, dict) else CASES[case]
+    if MOT is MOT0:
+        return c
+    n = rpm(c["v_kmh"])
+    Pm = motor(c["P"], n, MOT0)["P_mech"]
+    P = Pm + float(MOT.loss(Pm / (n * CM.RPM), n))
+    return dict(c, P=P, P_heat_basis=c["P_heat_basis"] * P / c["P"], P_ac_default=c["P"])
 
 
-def motor(P_ac, n):
+def motor(P_ac, n, m=None):
+    m = m or MOT
     Pm = 0.95 * P_ac
     for _ in range(30):
-        Pm = P_ac - float(MOT.loss(Pm / (n * CM.RPM), n))
-    r = MOT.at_power(Pm, n)
+        Pm = P_ac - float(m.loss(Pm / (n * CM.RPM), n))
+    r = m.at_power(Pm, n)
     return dict(r, P_mech=Pm, n=n, Q=P_ac - Pm)
 
 

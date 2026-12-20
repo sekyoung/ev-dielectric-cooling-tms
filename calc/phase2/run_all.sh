@@ -18,6 +18,8 @@ for f in $FIT total_design/loop_model \
     echo "== $f"
     .venv/bin/python "calc/phase2/$f.py" > /dev/null
 done
+echo "== total_design/separate_model --pessimistic (D86 check of the separate baseline, own process)"
+.venv/bin/python calc/phase2/total_design/separate_model.py --pessimistic > /dev/null
 echo "== total_design/flowpath_model (DT_BAT_MAX=15, cited in total design Appendix B, flow-path alternatives)"
 DT_BAT_MAX=15 .venv/bin/python calc/phase2/total_design/flowpath_model.py > /dev/null
 echo "== phase1/battery/benchmark_battery (reads loop_model.json best.cont_25.Q_batt)"

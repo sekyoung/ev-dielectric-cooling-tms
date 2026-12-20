@@ -203,6 +203,10 @@ TEX = r"""\documentclass[border=6pt]{standalone}
 \node[sns] (dpf) at (11.55,1.35) {$\Delta$P};
 \draw[ctrl, line width=0.65pt] (dpf.west) -| ($(f2.west)+(-0.22,0)$);
 \draw[ctrl, line width=0.65pt] (dpf.east) -| ($(f2.east)+(0.22,0)$);
+% PS: refrigerant-ingress pressure switch at the chiller AC-110 outlet (E3, D122)
+\node[sns] (ps) at (29.6,-1.15) {PS};
+\draw[ctrl, line width=0.65pt] (ps.south) -- (29.6,-2.4);
+\node[tl, text=ctrl, anchor=east] at (ps.west) {refrigerant ingress};
 % T2: motor outlet
 \node[sns] (t5) at (23.75,4.95) {T2};
 \draw[ctrl, line width=0.65pt] (t5.south) -- (23.75,3.8);
@@ -210,7 +214,7 @@ TEX = r"""\documentclass[border=6pt]{standalone}
 % ---------- Thermal Control Unit (ECU) & dashed actuator signals
 \node[ecu, minimum width=46mm] (ecu) at (13.65,-2.65) {%
   \textbf{Thermal Control Unit (ECU)}\\
-  Inputs: T1, T2, PT, $\Delta$P, L\\
+  Inputs: T1, T2, PT, PS, $\Delta$P, L\\
   Outputs: P1, P2, ISO, V1, V3, Fan, Comp./EXV};
 
 % Signal lines (dashed teal) to P1, ISO, P2, V1, V3, Fan, Compressor, EXV
@@ -232,10 +236,10 @@ TEX = r"""\documentclass[border=6pt]{standalone}
 \textbf{$\Delta p$ [kPa]:} battery <<dpb>>, piping <<dppipe>>, F1 <<dpf1>>, F2 <<dpf2>>, P1 iso <<dpiso>>, inv.\ <<dpi>>, motor branch <<dpmb>>, chiller branch <<dpcb>> (P1 head = <<dptot>>\,kPa); P2 check <<dpchk>> (P2 head <<dpboost>>\,kPa).\\
 \textbf{Note:} at $x$ = 0 the V1 motor port carries no P1 flow, so the P1 head counts only the chiller branch (<<dpcb>>\,kPa; the motor branch, <<dpmb>>\,kPa, is P2's; D117); F2 <<dpf2>>\,kPa is evaluated at the P1 outlet / inverter inlet, <<Tii>>\dC.\\
 \textbf{Checks:} $T_{m,\mathrm{out}}\!\le\!100$\dC{} <<c_mout>>;\; $T_{m,\mathrm{in}}\!\le\!85$\dC{} <<c_min>>;\; $V_m\in[8,10]$\,L/min <<c_mflow>>;\; spray $\Delta p\!\le\!13.8$\,kPa <<c_mdp>>;\; $T_{i,\mathrm{in}}\!\le\!65$\dC{} <<c_inv>>;\; $Q_\mathrm{ch}\!\le\!Q_\mathrm{ch,max}$ <<c_cap>>;\; $p_\mathrm{P1}\!\le\!170$\,kPa <<c_rel>>;\; $T_j\!\le\!150$\dC{} \checkmark.\\
-\textbf{Instrumentation (D112):} T1 battery inlet, T2 motor outlet; PT P1 discharge pressure and temperature; $\Delta$P F2 clogging indicator; L tank level. Module, winding and cell temperatures come from the inverter, motor and BMS sensors; moisture is checked at the charger interface. Fast charge couples externally to battery ports (P1 isolated by ISO, P2 stopped).};
+\textbf{Instrumentation (D112):} T1 battery inlet, T2 motor outlet; PT P1 discharge pressure and temperature; PS pressure switch at the chiller AC-110 outlet (refrigerant ingress: compressor off, derate); $\Delta$P F2 clogging indicator; L tank level. Module, winding, cell temperatures from inverter, motor, BMS; moisture checked at the charger. Fast charge couples externally to battery ports (P1 isolated by ISO, P2 stopped).};
 
 % ---------- all-case operating-point table (>= 7.5 pt at landscape text width)
-\node[anchor=north west, font=\fontsize{10.5}{12.6}\selectfont] at (-1.7,-7.55) {%
+\node[anchor=north west, font=\fontsize{10.5}{12.6}\selectfont] at (-1.7,-7.80) {%
 \setlength{\tabcolsep}{5.2pt}%
 \begin{tabular}{l r c c r r r r c r r r r r r l}
 \toprule

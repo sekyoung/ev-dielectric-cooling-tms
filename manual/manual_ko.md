@@ -7,6 +7,8 @@
 
 ## 1 환경
 
+Windows에서는 먼저 WSL2를 구성한다: [windows_setup_ko.md](windows_setup_ko.md) 참조.
+
 모든 작업은 `.devcontainer/`에 정의한 컨테이너 하나에서 실행한다.
 
 | 구성 | 내용 |

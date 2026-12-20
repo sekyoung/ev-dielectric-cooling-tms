@@ -369,6 +369,8 @@ def heat_points(d, Q_ah, knee=2.5, floor=0.85):
     I = Q_ah * 3600 / t[k]
     q = (E[r] - E[k]) * 3600 / t[k]
     # the reference run's own heat, iterated from the fitted law (as fit_cell_heat)
+    if len(I) < 3:                      # 3-parameter law: too few plateau points (LG-E63B has 2), no reference-run heat
+        return I, q
     h, p = 0.0, [3e-4 * 140 / Q_ah, 0.05, 50 * Q_ah / 140]
     for _ in range(20):
         p, _ = curve_fit(HEAT, I, q + h * I / Q_ah, p0=p, sigma=np.maximum(0.05 * q, 0.2), maxfev=40000, bounds=([0, 0, 0.1], [1, 1, 1e4]))
@@ -385,6 +387,10 @@ def part_f():
         d = batemo(name)
         I, q = heat_points(d, Qah)
         r = dict(n=len(I), I_max=float(I.max()), C_max=float(I.max() / Qah))
+        if len(I) < 3:
+            r.update(fit="skipped: fewer points than the 3 parameters of HEAT", I=I.tolist(), q=q.tolist())
+            out[name] = r
+            continue
         try:
             p, _ = curve_fit(HEAT, I, q, p0=[3e-4 * 140 / Qah, 0.05, 50 * Qah / 140], sigma=np.maximum(0.05 * q, 0.2), maxfev=40000,
                              bounds=([0, 0, 0.1], [1, 1, 1e4]))

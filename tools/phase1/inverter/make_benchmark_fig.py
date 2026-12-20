@@ -18,14 +18,15 @@ for key, col, lab in (("jetc_c24", BLUE, "ours: jetc gyroid (CFD, AC-110 65 °C)
                       ("pins_c24", AQUA, "ours: A + E pins (CFD, AC-110 65 °C)")):
     p = B["ours"][key]
     ax.plot([x["PP_inv_W"] for x in p], [x["R_jf"] for x in p], "-o", color=col, lw=2, ms=6, label=lab)
-    for x in p:
-        if key == "jetc_c24":
-            ax.annotate(f"{x['flow_inv_lpm']:.0f} L/min", (x["PP_inv_W"], x["R_jf"]), textcoords="offset points",
-                        xytext=(0, 9) if x["flow_inv_lpm"] < 6 else (0, -13), ha="center", fontsize=7.5, color="#333")
+    for x in p:  # flow labels on both curves (jetc above for the low flow, below otherwise; A + E above, coloured like the curve)
+        up = key != "jetc_c24" or x["flow_inv_lpm"] < 6
+        ax.annotate(f"{x['flow_inv_lpm']:.0f} L/min", (x["PP_inv_W"], x["R_jf"]), textcoords="offset points",
+                    xytext=(0, 9) if up else (0, -13), ha="center", fontsize=7.5, color=col)
 for key, col in (("design_point_jetc", BLUE), ("design_point_pins", AQUA)):
     d = B["ours"][key]
     ax.plot(d["PP_inv_W"], d["R_jf"], "*", ms=15, color=col, mec="white", mew=1.2)
-ax.plot([], [], "*", ms=12, color=GREY, label="ours: design points, 10 L/min, core + 3.8 kPa manifold budget")
+ax.plot([], [], "*", ms=12, color=BLUE, mec="white", label="ours: jetc design point, 10 L/min, core + 3.8 kPa manifold budget")
+ax.plot([], [], "*", ms=12, color=AQUA, mec="white", label="ours: A + E design point, 10 L/min, core + 3.8 kPa manifold budget")
 pr = B["nrel_ac110_prototype"]
 ax.plot([x["PP"] for x in pr["points"]], [x["R_jf"] for x in pr["points"]], "s", ms=6, mfc="none", mec=GREY, mew=1.5,
         label="NREL AC-110 prototype, test 1–4 L/min (70 °C)")

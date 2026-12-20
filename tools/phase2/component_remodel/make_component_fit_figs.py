@@ -124,7 +124,7 @@ for c in ("cont", "peak", "p150"):
         vals.append(h["T_bat_in"] if h else np.nan)
 y = np.arange(len(labs))[::-1]
 v = np.array(vals)
-ax[1, 2].barh(y[~np.isnan(v)], v[~np.isnan(v)] - 25, left=25, color=C1, height=0.60)
+ax[1, 2].plot(v[~np.isnan(v)], y[~np.isnan(v)], "o", color=C1, ms=7)   # dots: the axis starts at 25 C, bar lengths would mislead
 for yy, vv in zip(y, v):
     ax[1, 2].text(30.8 if np.isnan(vv) else vv + 0.5, yy, "none ≤ 52 °C" if np.isnan(vv)
                   else f"{vv:.1f}", va="center", fontsize=7.5, color=INK if not np.isnan(vv) else MUTED)

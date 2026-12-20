@@ -52,7 +52,7 @@ KV_V5, M_V5 = 23.2 / 1.156, 1.60 * 0.4536
 # P2 boost-branch check valve (16 mm / 1/2" NPT line, Circle Seal 200-series -4PP Al, CircleSeal_CheckValves_Catalog.pdf pp. 6-7):
 # Cv = 6.6 -> Kv = 5.71 m3/h, mass 0.32 lb = 0.145 kg, cracking pressure 0.5 psig = 3.45 kPa (0.1 psig option available).
 KV_CHK_P2, M_CHK_P2, DP_CRACK_P2 = 6.6 / 1.156, 0.32 * 0.4536, 0.5 * PSI
-# P1 fast-charge isolation valve (16 mm line, Rheinmetall/Pierburg 2-Way Inline CSV 776.65.8 NO, Rheinmetall_F0054b_2WayInlineCSV.pdf):
+# P1 fast-charge isolation valve (16 mm line, Rheinmetall/Pierburg 2-Way Inline CSV NO (brochure F0054b), Rheinmetall_F0054b_2WayInlineCSV.pdf):
 # 70 mbar at 25 L/min water -> Kv = 5.67 m3/h, <= 60 L/min, 3.0 bar closed, < 0.05 L/min leakage; mass 0.5 kg ASSUMED (same as V1/V3).
 KV_ISO_P1, M_ISO_P1 = 1.5 / math.sqrt(0.07), 0.5
 P_RELIEF = 170e3                                 # Pa gauge, V4 set point (DOE inverter inlet <= 25 psi = 172 kPa)

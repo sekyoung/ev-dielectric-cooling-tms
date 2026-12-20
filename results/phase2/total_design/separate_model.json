@@ -44,6 +44,9 @@
      "feasible": true
     },
     "battery": {
+     "V": 10.0,
+     "T_core_wg": 38.94284090859999,
+     "rise": 7.319254407624827,
      "Q_ch": 2165.6916345377113,
      "Q_ch_max": 7977.49377518615,
      "T_evap": 27.37428376356729,
@@ -62,10 +65,19 @@
      "ok": {
       "chiller_cap": true,
       "p_relief": true,
-      "pump_speed": true
+      "pump_speed": true,
+      "cell_core": true
      },
      "feasible": true
     },
+    "feasible": true
+   },
+   "separate_matched": {
+    "aux": 263.79718151702,
+    "Tj": 41.77888549738535,
+    "T_inv_in": 26.79719018651212,
+    "T_mot_out": 42.87004677447978,
+    "T_mot_in": 28.0667101340604,
     "feasible": true
    }
   },
@@ -113,6 +125,9 @@
      "feasible": true
     },
     "battery": {
+     "V": 10.0,
+     "T_core_wg": 38.94284090859999,
+     "rise": 7.319254407624827,
      "Q_ch": 2165.6916345377113,
      "Q_ch_max": 7977.49377518615,
      "T_evap": 27.37428376356729,
@@ -131,10 +146,19 @@
      "ok": {
       "chiller_cap": true,
       "p_relief": true,
-      "pump_speed": true
+      "pump_speed": true,
+      "cell_core": true
      },
      "feasible": true
     },
+    "feasible": true
+   },
+   "separate_matched": {
+    "aux": 502.0975186768361,
+    "Tj": 57.79163554601375,
+    "T_inv_in": 41.842742125753965,
+    "T_mot_out": 57.67782558392623,
+    "T_mot_in": 43.105508313174866,
     "feasible": true
    }
   },
@@ -148,9 +172,9 @@
     "short": 0.0
    },
    "separate": {
-    "aux": 763.10099164107,
-    "W_comp": 708.2364781630746,
-    "W_pumps": 54.8645134779953,
+    "aux": 771.7193544438184,
+    "W_comp": 714.2244616901924,
+    "W_pumps": 57.49489275362592,
     "Tj": 74.9181754744611,
     "drive": {
      "n_holes": 43,
@@ -182,28 +206,40 @@
      "feasible": true
     },
     "battery": {
+     "V": 10.6,
+     "T_core_wg": 51.906217940254606,
+     "rise": 17.87155901691624,
      "Q_ch": 5605.289927876819,
-     "Q_ch_max": 10546.18612542441,
-     "T_evap": 23.333410030313107,
-     "COP": 7.914432679908046,
-     "W_comp": 708.2364781630746,
-     "T_bat_out": 48.943852557931216,
-     "dp": 23806.60301461985,
+     "Q_ch_max": 10705.873992211491,
+     "T_evap": 23.20005737860786,
+     "COP": 7.848078900311054,
+     "W_comp": 714.2244616901924,
+     "T_bat_out": 47.87155901691624,
+     "dp": 25910.817003582615,
      "pump": {
-      "n": 2854.374140176921,
-      "P_el": 25.76447533445453,
-      "eta_vol": 0.9872190904993663,
-      "eta_hm": 0.1949940432719623,
+      "n": 3026.6722191521303,
+      "P_el": 28.394854610085147,
+      "eta_vol": 0.9868812956573606,
+      "eta_hm": 0.20419314950262216,
       "feasible": true
      },
-     "W_pump": 25.76447533445453,
+     "W_pump": 28.394854610085147,
      "ok": {
       "chiller_cap": true,
       "p_relief": true,
-      "pump_speed": true
+      "pump_speed": true,
+      "cell_core": true
      },
      "feasible": true
     },
+    "feasible": true
+   },
+   "separate_matched": {
+    "aux": 774.710009384648,
+    "Tj": 64.0703581212895,
+    "T_inv_in": 29.176499828007938,
+    "T_mot_out": 65.3049175082308,
+    "T_mot_in": 31.958147402745812,
     "feasible": true
    }
   },
@@ -217,9 +253,9 @@
     "short": 0.0
    },
    "separate": {
-    "aux": 1398.3431152549774,
-    "W_comp": 1345.6522417816784,
-    "W_pumps": 52.69087347329891,
+    "aux": 1407.2483046676784,
+    "W_comp": 1351.927051918749,
+    "W_pumps": 55.321252748929524,
     "Tj": 91.8453844665283,
     "drive": {
      "n_holes": 43,
@@ -251,28 +287,40 @@
      "feasible": true
     },
     "battery": {
+     "V": 10.6,
+     "T_core_wg": 51.906217940254606,
+     "rise": 17.87155901691624,
      "Q_ch": 5605.289927876819,
-     "Q_ch_max": 10546.18612542441,
-     "T_evap": 23.333410030313107,
-     "COP": 4.1654818041660375,
-     "W_comp": 1345.6522417816784,
-     "T_bat_out": 48.943852557931216,
-     "dp": 23806.60301461985,
+     "Q_ch_max": 10705.873992211491,
+     "T_evap": 23.20005737860786,
+     "COP": 4.146148211119381,
+     "W_comp": 1351.927051918749,
+     "T_bat_out": 47.87155901691624,
+     "dp": 25910.817003582615,
      "pump": {
-      "n": 2854.374140176921,
-      "P_el": 25.76447533445453,
-      "eta_vol": 0.9872190904993663,
-      "eta_hm": 0.1949940432719623,
+      "n": 3026.6722191521303,
+      "P_el": 28.394854610085147,
+      "eta_vol": 0.9868812956573606,
+      "eta_hm": 0.20419314950262216,
       "feasible": true
      },
-     "W_pump": 25.76447533445453,
+     "W_pump": 28.394854610085147,
      "ok": {
       "chiller_cap": true,
       "p_relief": true,
-      "pump_speed": true
+      "pump_speed": true,
+      "cell_core": true
      },
      "feasible": true
     },
+    "feasible": true
+   },
+   "separate_matched": {
+    "aux": 1408.2747133362025,
+    "Tj": 80.78641341042962,
+    "T_inv_in": 44.28231390586294,
+    "T_mot_out": 79.92256672486488,
+    "T_mot_in": 47.08404072014416,
     "feasible": true
    }
   },
@@ -320,6 +368,9 @@
      "feasible": true
     },
     "battery": {
+     "V": 10.0,
+     "T_core_wg": 38.947968396564235,
+     "rise": 7.323450992274597,
      "Q_ch": 2166.933360506434,
      "Q_ch_max": 7978.414053805308,
      "T_evap": 27.372796194626474,
@@ -338,10 +389,19 @@
      "ok": {
       "chiller_cap": true,
       "p_relief": true,
-      "pump_speed": true
+      "pump_speed": true,
+      "cell_core": true
      },
      "feasible": true
     },
+    "feasible": true
+   },
+   "separate_matched": {
+    "aux": 261.86555321217065,
+    "Tj": 98.02510273021744,
+    "T_inv_in": 31.3432642462584,
+    "T_mot_out": 84.67827541635066,
+    "T_mot_in": 36.56845872076363,
     "feasible": true
    }
   },
@@ -389,6 +449,9 @@
      "feasible": false
     },
     "battery": {
+     "V": 10.0,
+     "T_core_wg": 38.947968396564235,
+     "rise": 7.323450992274597,
      "Q_ch": 2166.933360506434,
      "Q_ch_max": 7978.414053805308,
      "T_evap": 27.372796194626474,
@@ -407,11 +470,20 @@
      "ok": {
       "chiller_cap": true,
       "p_relief": true,
-      "pump_speed": true
+      "pump_speed": true,
+      "cell_core": true
      },
      "feasible": true
     },
     "feasible": false
+   },
+   "separate_matched": {
+    "aux": 501.2563215783215,
+    "Tj": 116.92737531027171,
+    "T_inv_in": 46.51632114170822,
+    "T_mot_out": 99.27849305530644,
+    "T_mot_in": 51.89063077452745,
+    "feasible": true
    }
   }
  },
@@ -425,17 +497,18 @@
     "strainer F1": 1,
     "filter F2": 1,
     "check valve P2": 1,
-    "isolation valve P1": 1
+    "isolation valve P1": 1,
+    "relief P2": 1
    },
    "tanks_L": [
     6.707592157827974
    ],
    "hose_m": 7.0,
-   "parts_kg": 9.967770823674197,
+   "parts_kg": 10.167770823674196,
    "fluid_L": 58.81906550880824,
    "fluid_kg": 47.4558258758051,
-   "total_kg": 57.42359669947929,
-   "n_parts": 10
+   "total_kg": 57.62359669947929,
+   "n_parts": 11
   },
   "separate": {
    "count": {
@@ -446,7 +519,8 @@
     "strainer F1": 2,
     "filter F2": 2,
     "check valve P2": 0,
-    "isolation valve P1": 0
+    "isolation valve P1": 0,
+    "relief P2": 0
    },
    "tanks_L": [
     1.7243989284239771,
@@ -469,16 +543,87 @@
     "dp_total_8Lpm_Pa": 4226.786961817237
    },
    "isolation_valve_P1": {
-    "part": "Rheinmetall 2-Way Inline CSV 776.65.8 NO",
+    "part": "Rheinmetall 2-Way Inline CSV NO (brochure F0054b)",
     "mass_kg": 0.5,
     "Kv": 5.669467095138408,
     "dp_10Lpm_Pa": 1235.0144287424714
    },
-   "delta_parts": 1,
-   "delta_dry_kg": 2.5355028660529975,
-   "delta_wet_kg": 4.1534072770440815,
-   "note": "If the separate battery loop also carries a matching fast-charge isolation valve (common to both), delta becomes 2 fewer parts, 3.04 kg dry, 4.65 kg wet."
+   "delta_parts": 0,
+   "delta_dry_kg": 2.335502866052998,
+   "delta_wet_kg": 3.9534072770440787,
+   "delta_parts_fc_iso": 1,
+   "note": "delta_parts_fc_iso: if the separate battery loop also carries a matching fast-charge isolation valve (common to both)."
+  },
+  "envelope_L": {
+   "added": {
+    "filter_F2": 1.323972,
+    "hose": 2.261946710584651,
+    "relief_strainer": 0.4,
+    "tanks": 1.094499107019982
+   },
+   "integrated_only": {
+    "split valve V1": 0.3,
+    "isolation valve P1": 0.3,
+    "check valve P2": 0.05,
+    "relief P2": 0.2
+   },
+   "gross": 5.0804178176046335,
+   "net": 4.230417817604634
   }
  },
- "n_holes": 43
+ "n_holes": 43,
+ "radiator_resize": {
+  "size": "OK-ELD 6",
+  "closes_p150_40": {
+   "OK-ELD 4.5": false,
+   "OK-ELD 5": false,
+   "OK-ELD 6": true
+  },
+  "UA10": {
+   "OK-ELD 4.5": 384.2265805759717,
+   "OK-ELD 5": 435.2127345149503,
+   "OK-ELD 6": 679.4279296896179
+  },
+  "n": {
+   "OK-ELD 4.5": 0.3288340838552676,
+   "OK-ELD 5": 0.45384267476026335,
+   "OK-ELD 6": 0.32321724489706555
+  },
+  "ua_ratio": 1.7683001750454825,
+  "d_fan_W": 300.0,
+  "d_mass_kg": 14.600000000000001,
+  "d_envelope_L": 55.717284,
+  "price_USD": 3560.181818181818,
+  "d_price_USD": 1420.1818181818185,
+  "data": {
+   "OK-ELD 4.5": {
+    "fan_kW": 0.3,
+    "mass_kg": 22.0,
+    "dims_mm": [
+     454,
+     227,
+     602
+    ]
+   },
+   "OK-ELD 5": {
+    "fan_kW": 0.46,
+    "mass_kg": 30.3,
+    "dims_mm": [
+     480,
+     232,
+     810
+    ]
+   },
+   "OK-ELD 6": {
+    "fan_kW": 0.6,
+    "mass_kg": 36.6,
+    "dims_mm": [
+     532,
+     233,
+     950
+    ]
+   }
+  },
+  "note": "UA from the HYDAC family fit below the 30 L/min start of the size-5/6 curves (extrapolated by the family law); price scaled from the 4.5 list price by mass (estimate)"
+ }
 }

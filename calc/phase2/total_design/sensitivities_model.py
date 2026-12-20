@@ -8,6 +8,8 @@ Three small checks kept separate from loop_model.py so the baseline model stays 
   (c) chiller_viscosity_sensitivity() chiller Q_max at the sizing point (Re ~ 12) with the Sieder-Tate
                                       (mu/mu_w)^0.14 and Martin (mu/mu_w)^(1/6) wall-viscosity factors, plus a laminar
                                       Leveque check and Martin (1996) validity notes.
+  (d) t_bin_sweep()                   battery-inlet target 30/33/35/38 C at the sizing point, default and (child process)
+                                      pessimistic models.
 
 Writes results/phase2/total_design/sensitivities_model.json.
 Run: .venv/bin/python calc/phase2/total_design/sensitivities_model.py
@@ -16,6 +18,8 @@ import sys as _s, pathlib as _p; _s.path.insert(0, str(next(q for q in _p.Path(_
 import json
 import math
 import os
+import subprocess
+import sys
 
 import component_models as CM
 import fluids as F
@@ -167,6 +171,12 @@ def chiller_viscosity_sensitivity():
     A = 2 * n_ch * ch.L * ch.W * ch.ENL
     UA_lam = A / (1.0 / h_lam + ch.T_PL / ch.K_PL + 1.0 / ch.H_REF)
     Q_lam = (1.0 - math.exp(-UA_lam / C)) * C * (T_in - T_evap)
+    # the same blend on a flat 1 mm channel (D_h = 2B, no 1.17 area enlargement): the smooth-channel lower estimate (review 1220 R3-07)
+    dh_f = 2 * ch.B
+    Re_f = base["Re"] * dh_f / ch.dh
+    Nu_f = (7.54 ** 3 + (1.841 * (ch.L / (dh_f * Re_f * p["Pr"])) ** (-1.0 / 3.0)) ** 3) ** (1.0 / 3.0) * st14["visc_factor"]
+    UA_f = 2 * n_ch * ch.L * ch.W / (dh_f / (Nu_f * p["k"]) + ch.T_PL / ch.K_PL + 1.0 / ch.H_REF)
+    Q_f = (1.0 - math.exp(-UA_f / C)) * C * (T_in - T_evap)
 
     w_cal = ch.run("WEG", 35.0, 10.0, 5.0)
     for d in (base, st14, m16):
@@ -185,11 +195,17 @@ def chiller_viscosity_sensitivity():
             sizing_margin_pct=100.0 * (Q_lam / Q_req - 1.0),
             closes_sizing=bool(Q_lam >= Q_req),
         ),
+        laminar_flat_channel_leveque_0p14=dict(
+            D_h=dh_f, Re=Re_f, Nu=Nu_f, UA=UA_f, Q_max=Q_f,
+            dQ_pct_vs_default=100.0 * (Q_f / base["Q_max"] - 1.0),
+            sizing_margin_pct=100.0 * (Q_f / Q_req - 1.0),
+            closes_sizing=bool(Q_f >= Q_req),
+        ),
         weg_calibration_Re=w_cal["Re"],
         martin_validity_note=(
             f"AC-110 sizing Re = {base['Re']:.1f} (Pr = {base['Pr']:.0f}) vs WEG rating Re = {w_cal['Re']:.0f}; "
-            "Martin (1996) chevron correlation covers Re ~ 10-10^4 (VDI Heat Atlas N6), so Re ~ 12 sits at the extreme "
-            "lower end of its laminar-chevron data while the 0.374 exponent is steeper than the laminar Leveque 1/3."
+            "Martin (1996) builds xi from Focke's 'laminar, with vortices' correlation, vortices from Re ~ 20, so Re ~ 11-14 "
+            "is extrapolated below that regime, while the 0.374 exponent is steeper than the laminar Leveque 1/3."
         ),
     )
 
@@ -220,6 +236,31 @@ def motor_speed_sensitivity():
         p100_ac_90kmh=dict(n_rpm=m90["n"], eta=m90["eta"], loss_W=m90["Q"], P_mech_W=m90["P_mech"]),
         p100_ac_120kmh=dict(n_rpm=m120["n"], eta=m120["eta"], loss_W=m120["Q"], P_mech_W=m120["P_mech"]),
     )
+
+
+T_BIN_SWEEP = (30.0, 33.0, 35.0, 38.0)
+
+
+def t_bin_sweep():
+    """Battery-inlet target 30/33/35/38 C at the sizing point (100 kW, 40 C) on the models in force (review 1220 Q1).
+    A target the loop cannot close is reported with its shortfall and the lowest inlet it holds (reliability_model.held)."""
+    rows, held = {}, None
+    for t in T_BIN_SWEEP:
+        b = L.best("peak", 40.0, t_bin=t)[0]
+        closes = bool(b is not None and b["feasible"] and not b.get("relaxed"))
+        e = dict(t_bin=t, closes=closes, shortfall_W=max(0.0, b["Q_ch"] - b["Q_ch_max"]) if b else None)
+        if not closes:
+            if held is None:
+                held = R.held("peak", 40.0)
+            t, b = held
+            e["held_T_bat_in"] = t
+        if b is not None:
+            e.update(W_aux=b["W_aux"], Q_ch=b["Q_ch"], Q_ch_max=b["Q_ch_max"],
+                     chiller_margin=(b["Q_ch_max"] / b["Q_ch"] - 1.0) if b["Q_ch"] > 0 else None,
+                     T_mot_out=b["T_mot_out"], T_inv_in=b["T_inv_in"], Tj=b["Tj_inv"], P_ac=L.case_of("peak")["P"],
+                     **PD.cell_core(b, t))
+        rows[f"{e['t_bin']:.0f}"] = e
+    return rows
 
 
 def hv_wiring_sensitivity():
@@ -266,6 +307,14 @@ def main():
         motor_speed=motor_speed_sensitivity(),
         hv_wiring=hv_wiring_sensitivity(),
     )
+    pr = subprocess.run([sys.executable, os.path.abspath(__file__), "--pessimistic"], capture_output=True, text=True, check=True)
+    out["t_bin_sweep"] = dict(default=t_bin_sweep(), pessimistic=json.loads(pr.stdout.strip().splitlines()[-1]))
+    print("=== (d) Battery-inlet target sweep, 100 kW / 40 C ===")
+    for m, rows in out["t_bin_sweep"].items():
+        for k, r in rows.items():
+            print(f"  {m:11s} {k} C: closes={r['closes']} " + ("" if r["closes"] else f"(short {r['shortfall_W']/1e3:.2f} kW, holds {r['held_T_bat_in']} C) ")
+                  + f"W_aux {r['W_aux']:.0f} W, chiller {r['Q_ch']/1e3:.2f}/{r['Q_ch_max']/1e3:.2f} kW, mot out {r['T_mot_out']:.1f}, "
+                  f"core wg {r['T_core_wg']:.1f}, Tj {r['Tj']:.1f}")
     print("=== (a) Shaft power sensitivity ===")
     for lab, rows in out["shaft_power"].items():
         for ta, r in rows.items():
@@ -293,7 +342,7 @@ def main():
     cv = out["chiller_viscosity"]
     print(f"=== (c) Chiller viscosity-ratio sensitivity (Re={cv['default_martin']['Re']:.1f}, "
           f"WEG Re={cv['weg_calibration_Re']:.0f}) ===")
-    for lab in ("default_martin", "sieder_tate_0p14", "martin_0p167", "laminar_flat_plate_leveque_0p14"):
+    for lab in ("default_martin", "sieder_tate_0p14", "martin_0p167", "laminar_flat_plate_leveque_0p14", "laminar_flat_channel_leveque_0p14"):
         r = cv[lab]
         vf = f"fac={r['visc_factor']:.3f} Tw={r['Tw_C']:.1f}C " if "visc_factor" in r else ""
         print(f"  {lab:32s}: {vf}Q_max={r['Q_max']/1e3:.2f} kW ({r['dQ_pct_vs_default']:+.1f}%), margin={r['sizing_margin_pct']:+.1f}%")
@@ -303,4 +352,9 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--pessimistic" in sys.argv:           # child process: the pessimistic set is not undone, so it runs here
+        import model_conservatism as MC
+        MC.apply_pessimistic()
+        print(json.dumps(t_bin_sweep()))
+        sys.exit(0)
     main()

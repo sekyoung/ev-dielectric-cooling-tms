@@ -5,10 +5,10 @@
 All cases were solved with OpenFOAM v2406 (\code{chtMultiRegionSimpleFoam}, steady conjugate heat transfer) \cite{openfoam2406}; module cases are laminar, and the turbulent paper reproductions use standard $k$--$\varepsilon$ \cite{launder1974} or $k$--$\omega$ SST \cite{menter1994}. The CFD set-up (software, governing equations, geometry and domain, meshes, boundary conditions, properties, numerics, convergence and data reduction), the condensed trial log and the reproduction steps are in Manual, notebook 04; this appendix keeps the mesh and property checks, the validation and the limits.
 
 \subsection{Mesh convergence and property sensitivity}
-\Cref{tab:inv-sweeps} (\cref{app:inv-select}) gives the standard (\code{c16}) and fine (\code{c24}) module meshes side by side; the maximum copper temperature is $T_\mathrm{Cu,max}=T_j-3.63$\,K.
-Refinement lowers the temperatures by 1.7--9\,K for \code{jetc} and A\,+\,E and by 9--19\,K for the Sung-type, so the solutions are not mesh-independent; only two levels exist, and no grid-convergence index is claimed. The ranking is unchanged, and
+\Cref{tab:inv-sweeps} (\cref{app:inv-select}) gives the standard (\code{c16}) and fine (\code{c24}) module meshes side by side (die-column section: \cref{fig:inv-cfdsec}); the maximum copper temperature is $T_\mathrm{Cu,max}=T_j-3.63$\,K.
+Refinement lowers the temperatures by 1.7--9\,K for \code{jetc} and A\,+\,E and by 9--19\,K for the Sung-type, so the solutions are not mesh-independent; only two levels exist, so the grid-convergence index (GCI) below rests on an assumed order (\cref{app:inv-tjacc}). The ranking is unchanged, and
 \code{jetc}'s lead over A\,+\,E at a common static $\Delta p$ of 1\,/\,3\,/\,10\,kPa grows from 8.5\,/\,8.0\,/\,9.6\,K to
-12.3\,/\,9.9\,/\,10.2\,K. For the F-2 lattice on a straight domain, refining from $a/28$ to $a/36$ lowers $R''$ by
+12.3\,/\,9.9\,/\,10.1\,K. For the F-2 lattice on a straight domain, refining from $a/28$ to $a/36$ lowers $R''$ by
 5.6\,\% (54.74 to 51.66\,mm$^2$K/W) and raises $\Delta p$ by 3.3\,\% (3.38 to 3.49\,kPa; \code{cfd\_F.json}, \code{F2f\_c28}/\code{F2f\_c36}). A temperature-dependent
 viscosity $\mu(T)$ (tabulated every 2\,K from the datasheet fit; extrapolated above 100\,\si{\celsius}) at 3.33\,L/min
 changes \code{jetc} from 156.4 to 151.2\,\si{\celsius} and 0.91 to 0.80\,kPa, and A\,+\,E from 159.1 to
@@ -70,7 +70,7 @@ $\Delta p$ back-calculated from pumping power assuming a 1.8\,mm wide cell). The
 abstract gives a 1.6\,mm ``periodic width'', its text a 1.8\,mm domain; our baseline uses 1.6\,mm (Manual, notebook 04 \S11).
 We therefore varied the cell size and the reading of ``0.4\,m/s'' (\cref{tab:inv-kemvar}). No single reading reconciles
 both quantities.
-\begin{table}[!htbp]\centering\footnotesize
+\begin{table}[!tbp]\centering\footnotesize
 \caption{Kemerli variants (\code{results/phase1/inverter/cfd\_F.json}, \code{kemerli\_variants}, \code{kemerli\_grid\_28\_40};
 generator \code{.venv/bin/python tools/phase1/inverter/cfd\_case\_F.py <preset> <cells per a>}). ``Flow ratio'' is the
 volume flow relative to $0.4\,\mathrm{m/s}\times4\,\mathrm{mm}\times$ cell width; $\Delta p$ ratio against the paper's
@@ -85,10 +85,9 @@ Preset, cells per $a$ & flow definition & flow ratio & $h$ vs paper & $\Delta p$
 \end{table}
 \noindent The open-face reading brings the pressure drop to the paper's level (its pumping power is 35\,\% below the
 paper's, because the flow is 0.60 times smaller) but loses 38\,\% in $h$. Between 28 and 40 cells per period $h$ changes by $+3.8$\,\% and $\Delta p$ by $+1.7$\,\%. We keep the pressure drop as computed
-(conservative for the pump) and treat lattice $\Delta p$ as uncertain by this factor. For the other mismatches the
-papers' pressure definitions include manifolds, ports or entry losses that our domains do not.
+(conservative for the pump) and treat lattice $\Delta p$ as uncertain by this factor. Our CFD also over-predicts $\Delta p$ against Osman ($+30$ to $+43$\,\%) and Lee and Kim ($\times2.5$--4.5), with no identified cause; only You's lower measured value fits a manifold or port difference. The over-prediction is conservative for pump sizing; whether it differs between designs, and so biases the equal-$\Delta p$ comparisons, is not known.
 
-\paragraph{Assessment.} Against both measured pin/fin references (\cref{tab:inv-val}, Osman fine mesh and Moreno), our CFD \emph{under-predicts} thermal resistance by 8--17\,\% (an optimistic bias, mostly outside the papers' $\pm$5--10\,\% uncertainty bands); laminar/microscale cases and transitional jets deviate more (up to about 60\,\% with SST, which behaved like laminar flow here). Comparisons between our own designs share mesh rules, model and data reduction, and we rely on them more than on absolute values.
+\paragraph{Assessment.} Against Osman (fine mesh) and Moreno (single mesh), the two measured pin/fin references at moderate Reynolds number (\cref{tab:inv-val}), our CFD \emph{under-predicts} thermal resistance by 8--17\,\% (an optimistic bias, mostly outside the papers' $\pm$5--10\,\% uncertainty bands); the third, Lee and Kim (microscale pins at low Reynolds number, not refined), reads $+1$ to $+35$\,\% hotter, and transitional jets deviate more (up to about 60\,\% with SST, which behaved like laminar flow here). Comparisons between our own designs share mesh rules, model and data reduction, and we rely on them more than on absolute values.
 
 \subsubsection{Absolute accuracy of the junction temperature}\label{app:inv-tjacc}
 The main text (\cref{sec:inverter,sec:error}) quotes an absolute $T_j$ accuracy of about $\pm6$\,K at the sizing point
@@ -99,7 +98,7 @@ uncertainty analysis exists.
 temperature is a boundary condition. Sizing point (fine mesh, \cref{tab:inv-loopcheck}): $\theta_j=75.39-37.6=37.8$\,K
 ($\theta_\mathrm{Cu}=T_\mathrm{Cu,max}-T_\mathrm{in}=36.3$\,K plus the 1.5\,K die-and-sinter step; the one-sided shift of item~5 is applied to $\theta_\mathrm{Cu}$ only, since the die-and-sinter step is not a CFD result). Anchor (\code{jetc}
 \code{c24}, 3.33\,L/min, \cref{tab:inv-sweeps}): $\theta_j=152.5-65=87.5$\,K ($\theta_\mathrm{Cu}=83.9$\,K).
-\item \emph{Validation term.} Against the two measured references reproduced at fine resolution (\cref{tab:inv-val}: Osman
+\item \emph{Validation term.} Against the two measured pin/fin references at moderate Reynolds number (\cref{tab:inv-val}: Osman
 fine mesh $-17/-12.5/-9.5$\,\%, Moreno $-13/-11.2/-8.5$\,\%) our CFD gives a thermal resistance lower than measured by
 $d=8.5$--17\,\%, mean 12\,\%. Both are pin or fin structures in liquid at moderate Reynolds number, the closest available
 analogues of the module; the only measured TPMS data we reproduced (You et al., \cref{tab:inv-val}) are read \emph{hotter} by our CFD ($+5$ to $+50$\,\%), and Kemerli's $-9$\,\% is against their CFD.
@@ -107,13 +106,14 @@ analogues of the module; the only measured TPMS data we reproduced (You et al., 
 ($91.4\to83.9$\,K, 8.2\,\%) and, assuming the same ratio (0.918), by 8.2\,\% at 150\,kW, which was solved on \code{c16} only (\cref{tab:inv-loopcheck}).
 Richardson extrapolation of the anchor pair (refinement ratio $r=24/16=1.5$,
 $\theta_\infty=\theta_f+(\theta_f-\theta_c)/(r^p-1)$) gives 77.9\,K for order $p=2$ and 68.9\,K for $p=1$, i.e.\ the
-mesh-converged solution would lie a further 6--15\,K \emph{lower}; with two levels the order is unknown.
-\item \emph{Combination used for the quoted band.} The validation deviations were obtained with the same meshing rules,
-so they already contain a discretisation error of the kind in item~3; we therefore did not add the mesh term again and
-took the half-width as $|d|\,\theta_j$: at the sizing point $0.12$--$0.17\times37.8=4.5$--6.4\,K, quoted as
+mesh-converged solution would lie a further 6--15\,K \emph{lower}; with two levels the order is unknown. The two-grid GCI of the Celik et al.\ (2008) procedure~\cite{celik2008} (safety factor $F_s=3$, $e_a=7.5/83.9=8.9$\,\%) is 21.5\,\% of $\theta_\mathrm{Cu}$ for $p=2$ and 54\,\% for $p=1$, i.e.\ $\pm18$\,K at the anchor and $\approx\pm8$\,K at the sizing point for $p=2$; the relative change is flow-dependent (4.4\,\% at 1.67 and 12.5\,\% at 6.67\,L/min).
+\item \emph{Combination used for the quoted band.} The quoted band is the validation term alone and excludes the
+discretisation error of item~3 (the Moreno mesh, one level at 25\,\si{\micro\metre}, is finer than the module's 78\,/\,52\,\si{\micro\metre} wall cells,
+so the validation deviations need not contain the module's mesh error). Half-width $|d|\,\theta_j$ with $d$ from the mean to the maximum
+(0.12--0.17; the full range is 0.085--0.17): at the sizing point $0.12$--$0.17\times37.8=4.5$--6.4\,K, quoted as
 $\approx\pm6$\,K (upper end); at the anchor $0.12$--$0.17\times87.5=10.5$--14.9\,K, quoted as $\pm10$--15\,K. The mesh
 shift (8.2\,\%) lies inside the 8.5--17\,\% band. Adding it in quadrature instead ($\sqrt{0.17^2+0.082^2}=0.189$) would give
-7.1\,K and 16.5\,K, so the quoted figures are rounded estimates, not bounds.
+7.1\,K and 16.5\,K, and with the $p=2$ GCI ($\sqrt{0.17^2+0.215^2}=0.274$) $\pm10$\,K and $\pm24$\,K, so the quoted figures are rounded estimates, not bounds. The mesh error has the opposite sign to the validation bias (item~5); the 64\,K sizing-point margin of item~5 holds with either combination.
 \item \emph{Direction.} The two terms have opposite signs: the measured references say the CFD is optimistic (true
 $T_j$ higher), the mesh study says further refinement would lower the computed value. The validation evidence is the
 one tied to measurements, so the band is better read one-sided: with $R_\mathrm{true}=R_\mathrm{CFD}/(1-d)$ the true
@@ -121,8 +121,8 @@ $\theta_\mathrm{Cu}$ is higher by $d/(1-d)=9$--20\,\%, i.e.\ $+3.4$ to $+7.4$\,K
 $\to$ about 79--83\,\si{\celsius}) and $+7.8$ to $+17$\,K at the anchor. Even the upper value leaves about 64\,K to the
 150\,\si{\celsius} target at the loop's sizing point (inlet now 40.5\,\si{\celsius}, law 76.6\,\si{\celsius} plus the 1.7\,K gap). Other references in \cref{tab:inv-val} (Lee and Kim, You TPMS) show the opposite sign, so the shift is a conservative allowance, not a measured bias.
 \item \emph{Why the fine mesh is the anchor.} The law of \cref{eq:inv-tj} and the loop-point check use \code{c24} because
-it is the closer of the two meshes to the mesh-converged solution and because the validation deviations of item~2 are
-quoted for fine meshes; the band of item~4 belongs to that pairing. The good agreement of the \emph{standard} Osman mesh
+it is the closer of the two meshes to the mesh-converged solution and because the Osman deviation of item~2 is
+quoted for its fine mesh (Moreno was run on one mesh); the band of item~4 belongs to that pairing. The good agreement of the \emph{standard} Osman mesh
 ($-9.8$ to $+2.0$\,\%) is partly a cancellation of its mesh error (too hot) against the model bias (too cool), so it is
 not used as evidence of accuracy.
 \end{enumerate}
@@ -133,7 +133,7 @@ base, load, fluid and flow, and the result corrected by (paper)/(our CFD of the 
 assumes that our CFD's bias for the paper's structure carries over multiplicatively to the gyroid in the same envelope
 (same mesh rules, fluid and flow regime); it is an assumption, which is why the uncorrected values are listed too and the
 selection rests on CFD-against-CFD comparisons.
-\begin{table}[!htbp]\centering\footnotesize
+\begin{table}[!tbp]\centering\footnotesize
 \caption{F-2 gyroid against published structures (equal flow unless stated; negative = gyroid cooler).}
 \label{tab:inv-envelope}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X@{}}\toprule
@@ -182,9 +182,9 @@ cf.\ 5134\,s for the sizing-point \code{c24} run).
 choice: a real die has a hotter centre, so its local peak would be somewhat higher; the effect was not quantified and is
 the same for every finalist (\cref{tab:inv-limits}). Data reduction is as in the convergence and data-reduction subsection above: second-half means, $R_{\mathrm{th},j\text{-}f}=(T_{j,\max}-T_\mathrm{in})/Q_\mathrm{die}$ per die.
 Both runs are converged: the hottest die changes by less than 0.001\,K from iteration 250 to 500, and the energy
-imbalance is $+1.5$\,\% (\code{c24}) and $+1.9$\,\% (\code{c16}), as in the other module cases. Because these are steady laminar solves at slot Reynolds numbers $\mathrm{Re}_\mathrm{slot}\approx 300$--$355$ at the inlet temperatures of these two runs
+imbalance is $+1.5$\,\% (\code{c24}) and $+1.9$\,\% (\code{c16}), as in the other module cases (imbalance $=\dot m c_p(\bar T_\mathrm{out}-\bar T_\mathrm{in})/\sum Q_\mathrm{die}-1$ from the patch heat fluxes; positive: the coolant carries 1--2\,\% more than the dies inject, every module case misses the 1\,\% target; cause not identified, candidates are the outlet-patch interpolation and the solid--fluid interface flux). Bound: in the coolant rise alone it is at most 2\,\% of the 6.7\,K bulk rise ($<0.15$\,K); as excess wall flux at most 2\,\% of $\theta_\mathrm{Cu}$ (1.8\,K at the anchor, 0.7\,K at the sizing point), conservative in sign. Because these are steady laminar solves at slot Reynolds numbers $\mathrm{Re}_\mathrm{slot}\approx 300$--$355$ at the inlet temperatures of these two runs
 ($\approx730$ at the \SI{65}{\celsius} anchor; hydraulic diameter of the $1\times5$\,mm slot) (where confined planar impinging jets can become unsteady), convergence demonstrates that a steady numerical solution exists rather than physical steadiness; no transient check was run.
-\begin{table}[!htbp]\centering\footnotesize
+\begin{table}[!tbp]\centering\footnotesize
 \caption{CFD against \cref{eq:inv-tj} at the loop operating points (\code{results/phase1/inverter/cfd\_module.json}).
 150\,kW \code{c24}-scaled: $T_\mathrm{Cu,max}-T_\mathrm{in}$ multiplied by 0.918, the \code{c24}/\code{c16} ratio of the
 65\,\si{\celsius} \code{jetc} pair (\cref{tab:inv-sweeps}).}\label{tab:inv-loopcheck}
@@ -210,7 +210,7 @@ instead of 1.053 the law gives 75.16 and 101.8\,\si{\celsius}, within 0.6\,K of 
 Assumption & consequence\\\midrule
 constant properties at inlet temperature & conservative for both finalists; $\mu(T)$ widens the \code{jetc} lead from 2.7 to 6.3\,K at equal flow\\
 laminar flow & module Reynolds numbers are low (pins $\mathrm{Re}_{d,\max}$ 42--169; jet slots a few hundred); turbulence models were not validated for these oils\\
-two mesh levels, no prism layers & at $\mathrm{Pr}\approx58$ the thermal boundary layer ($\delta_t\sim20$--30\,\si{\micro\metre}) is thinner than the wall cells (78\,\si{\micro\metre} on \code{c16}, 52\,\si{\micro\metre} on \code{c24}), which is the likely cause of the 6--9\,K mesh sensitivity; absolute temperatures remain uncertain by several kelvin or more while the ranking stays stable\\
+two mesh levels, no prism layers & at $\mathrm{Pr}\approx58$ the thermal boundary layer ($\delta_t\sim20$--30\,\si{\micro\metre}) is thinner than the wall cells (78\,\si{\micro\metre} on \code{c16}, 52\,\si{\micro\metre} on \code{c24}), which is the likely cause of the 1.7--9\,K mesh sensitivity; absolute temperatures remain uncertain by several kelvin or more while the ranking stays stable\\
 uniform die flux, die and sinter 1-D, no radiation, no buoyancy & common to all finalists\\
 symmetry planes: equal flow per slot and die, no manifold & flow distribution and manifold pressure drop unknown; static $\Delta p$ favours the slot-fed design (Manual, notebook 04 \S6.1)\\
 smooth surfaces, ideal lattice & printed roughness raises both $h$ and $\Delta p$; not modelled\\
@@ -223,7 +223,7 @@ single phase, no wall-temperature chemistry & AC-110 film temperature limit is a
 \noindent Remaining risks:
 \begin{enumerate}\itemsep0pt
 \item \textbf{Manifold} not designed: with the concept bores it distributes poorly and exceeds the 3.8\,kPa reserve (the DOE 13.8\,kPa per component minus the 10\,kPa allotted to the core in Phase~1). Larger cover passages (\cref{sec:inv-manifold}) and a 3-D check are required.
-\item \textbf{CFD accuracy}: fine-mesh CFD under-predicts $R''$ by 8--17\,\% against measured pin/fin tests (\cref{tab:inv-val}, optimistic bias). Two-mesh refinement (\code{c16}$\to$\code{c24}) still shifts $T_\mathrm{Cu,max}$ by 7.5\,K, and $\Delta p$ uncertainty is $\pm30$\,\% (up to 3--4$\times$ for lattices/manifolds). The mesh shift lies inside the validation band and is not added to it; the validation bias alone makes the CFD one-sided optimistic. True $T_j$ is estimated about $+3$ to $+7$\,K higher ($+3.4$ to $+7.4$\,K) at the sizing point and $+8$ to $+17$\,K higher at the 65\,\si{\celsius} / 113\,W anchor (derivation in \cref{app:inv-tjacc}; \cref{sec:error}).
+\item \textbf{CFD accuracy}: fine-mesh CFD under-predicts $R''$ by 8--17\,\% against measured pin/fin tests (\cref{tab:inv-val}, optimistic bias). Two-mesh refinement (\code{c16}$\to$\code{c24}) still shifts $T_\mathrm{Cu,max}$ by 7.5\,K, and $\Delta p$ is over-predicted by 30--43\,\% against Osman and by $\times2.5$--4.5 against Lee and Kim's pins (up to $\times3$ for lattices). The quoted band excludes the mesh error (two-grid GCI 21.5\,\% of $\theta_\mathrm{Cu}$, opposite in sign); the validation bias alone makes the CFD one-sided optimistic. True $T_j$ is estimated about $+3$ to $+7$\,K higher ($+3.4$ to $+7.4$\,K) at the sizing point and $+8$ to $+17$\,K higher at the 65\,\si{\celsius} / 113\,W anchor (derivation in \cref{app:inv-tjacc}; \cref{sec:error}).
 \item \textbf{Wall temperature of AC-110}: no supplier film-temperature limit is published (flash point 193\,\si{\celsius}). Against our provisional 145--160\,\si{\celsius} limit, the 65\,\si{\celsius}-inlet anchor's die-side copper peak (149--156\,\si{\celsius}, used conservatively) sits near the limit. The wetted copper wall is about 20\,K cooler, $\approx129$--137\,\si{\celsius} (\cref{tab:inv-breakdown}), or $\approx137$--154\,\si{\celsius} with the $+8$ to $+17$\,K one-sided CFD bias above. Loop operating points stay well below the limit, with die-side copper $\approx98$\,\si{\celsius} at 150\,kW and $\approx125$\,\si{\celsius} with pessimistic models.
 \item \textbf{Manufacturing and insulation}: printed-copper powder removal from a 1.02\,mm passage is unverified and relies on the 10\,\si{\micro\metre} loop filter. That passage is the largest sphere that passes the lattice at its densest, 0.5-porosity root (Manual, notebook 04 \S3). Live-copper insulation requires clean, dry AC-110 (\cref{sec:materials}). In a half-bridge module the high-side and low-side dies sit at different potentials. The CFD models one continuous spreader, and the electrical split of package E into separately insulated copper islands (and its thermal effect) is not yet designed.
 \end{enumerate}

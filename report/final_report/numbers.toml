@@ -461,7 +461,7 @@ id = "pess.peak_25.T_bat_in_held"
 json = "model_conservatism.json"
 path = "pessimistic_hold.peak_25.T_bat_in"
 digits = 1
-files = ["15_conclusion", "10_error"]
+files = ["15_conclusion", "10_error", "00_abstract"]
 
 [[n]]
 id = "pess.peak_25.T_core_wg"
@@ -475,7 +475,7 @@ id = "pess.peak_40.T_bat_in_held"
 json = "model_conservatism.json"
 path = "pessimistic_hold.peak_40.T_bat_in"
 digits = 1
-files = ["15_conclusion", "10_error"]
+files = ["15_conclusion", "10_error", "00_abstract"]
 
 [[n]]
 id = "pess.peak_40.T_core_wg"
@@ -533,7 +533,7 @@ files = ["10_error"]
 [[n]]
 id = "pess.p150_40.short_kW"
 json = "model_conservatism.json"
-path = "pessimistic.p150_40.short"
+path = "pessimistic_unclosed.p150_40.short"
 scale = 0.001
 digits = 2
 files = ["10_error"]
@@ -541,7 +541,7 @@ files = ["10_error"]
 [[n]]
 id = "pess.p150_25.short_kW"
 json = "model_conservatism.json"
-path = "pessimistic.p150_25.short"
+path = "pessimistic_unclosed.p150_25.short"
 scale = 0.001
 digits = 1
 files = ["10_error"]
@@ -560,7 +560,7 @@ near_ko = "평균 오일"
 [[n]]
 id = "pess.p150.Tj"
 json = "model_conservatism.json"
-path = "pessimistic.p150_25.Tj"
+path = "pessimistic_unclosed.p150_25.Tj"
 digits = 1
 files = ["10_error"]
 
@@ -1515,3 +1515,119 @@ files = ["15_conclusion"]
 near = "preheat"
 near_ko = "예열"
 
+# review 1220 (G1): battery-inlet target sweep (tab:tbin), 150 kW T_j CFD band, Leveque held state
+[[n]]
+id = "tbin.default_38.W_aux"
+json = "sensitivities_model.json"
+path = "t_bin_sweep.default.38.W_aux"
+digits = 0
+files = ["10_error"]
+
+[[n]]
+id = "tbin.default_38.core_wg"
+json = "sensitivities_model.json"
+path = "t_bin_sweep.default.38.T_core_wg"
+digits = 1
+files = ["10_error"]
+
+[[n]]
+id = "tbin.pess_30.short_kW"
+json = "sensitivities_model.json"
+path = "t_bin_sweep.pessimistic.30.shortfall_W"
+scale = 0.001
+digits = 2
+files = ["10_error"]
+
+[[n]]
+id = "pess.p150.tj_band_top"
+json = "model_conservatism.json"
+path = "p150_tj_cfd_band.points.transient60s_25.Tj_high"
+digits = 1
+files = ["10_error", "00_abstract", "15_conclusion"]
+
+[[n]]
+id = "pess.p150.mot_out_min"
+json = "model_conservatism.json"
+path = "pessimistic_unclosed.p150_40.T_mot_out_min"
+digits = 1
+files = ["10_error"]
+
+[[n]]
+id = "pess.leveque.peak_40.T_core_wg"
+json = "model_conservatism.json"
+path = "pessimistic_hold_leveque.points.peak_40.T_core_wg"
+digits = 1
+files = ["10_error", "15_conclusion"]
+
+# review 1220 G3: separate baseline held to the cell core, matched drive radiator, envelope net of the integrated-only valves
+[[n]]
+id = "sep.peak_40.core_sep"
+json = "separate_model.json"
+path = "points.peak_40.separate.battery.T_core_wg"
+digits = 1
+files = ["14_separate_summary", "A_separate_loop"]
+
+[[n]]
+id = "sep.peak_40.vbat_sep"
+json = "separate_model.json"
+path = "points.peak_40.separate.battery.V"
+digits = 1
+files = ["14_separate_summary", "A_separate_loop"]
+
+[[n]]
+id = "sep.envelope_net_L"
+json = "separate_model.json"
+path = "parts.envelope_L.net"
+digits = 1
+files = ["14_separate_summary", "A_separate_loop"]
+near = ["\\litre"]
+
+[[n]]
+id = "sep.rad6.d_mass_kg"
+json = "separate_model.json"
+path = "radiator_resize.d_mass_kg"
+digits = 1
+files = ["14_separate_summary", "A_separate_loop"]
+
+[[n]]
+id = "sep.rad6.d_envelope_L"
+json = "separate_model.json"
+path = "radiator_resize.d_envelope_L"
+digits = 1
+files = ["14_separate_summary", "A_separate_loop"]
+
+[[n]]
+id = "sep.matched.p150_40.T_mot_out"
+json = "separate_model.json"
+path = "points.p150_40.separate_matched.T_mot_out"
+digits = 1
+files = ["14_separate_summary", "A_separate_loop"]
+
+# review 1220 G5: pessimistic 150 kW pulse and Leveque held inlet in abstract / conclusion
+[[n]]
+id = "pess.p150.mot_out_60s_max"
+json = "p150_duration_model.json"
+path = "pessimistic_60s.25.T_mot_out_t60"
+digits = 1
+files = ["00_abstract", "15_conclusion"]
+
+[[n]]
+id = "pess.p150.mot_out_60s_min"
+json = "p150_duration_model.json"
+path = "pessimistic_60s.40.T_mot_out_t60"
+digits = 1
+files = ["15_conclusion"]
+
+[[n]]
+id = "pess.p150.tj_band_low"
+json = "model_conservatism.json"
+path = "p150_tj_cfd_band.points.transient60s_25.Tj_low"
+digits = 1
+files = ["15_conclusion"]
+
+[[n]]
+id = "pess.leveque.peak_40.T_bat_in"
+json = "model_conservatism.json"
+path = "pessimistic_hold_leveque.points.peak_40.T_bat_in"
+digits = 1
+files = ["15_conclusion"]

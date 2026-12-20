@@ -32,7 +32,7 @@
 
 #align(center)[#text(size: 17pt, weight: "bold")[Component models: derivation, validation and conservatism] \
   #text(size: 11pt)[Equivalent models of the selected parts, reverse-engineered from their public data] \
-  #text(size: 9pt, fill: gray)[`report/phase2/component_remodel/component_remodel_notes.typ`, built with `tools/build_notes.py`. Last change 2026-12-19 (D119: no Arrhenius credit above 25 °C, stage 2 refitted, @cm-batt; numbers refreshed to D119; before that, numbers refreshed to D117 and D111 from `component_models.json`, `model_conservatism.json`, `model_summary.json`: summary and status tables, inverter UA table, battery stage-2 fit, chiller sizing margin and wall-viscosity check, pessimistic table and safe-use conclusions, fitted-parameter and fit-score tables; dated entries below are left as written; motor model name `Motor("conservative")`, `conservative_K`; inverter pessimistic values at the 39.0 °C inlet). Previous: 2026-12-18 (D117: battery stage-1 heat includes the C/10 reference heat, +18 % at 100 kW, @tab-heatforms). Previous: 2026-12-04 (D111: Concentric 200 fitted to the data-sheet flow chart, @cm-pump-d111, replacing the single-spec-point calibration; before: D107: chiller wall-viscosity sensitivity $(mu\/mu_w)^(0.14)$ and Martin $"Re"$ = 11.3 validity check in @cm-chiller; battery $C_"pack"$ aligned to 704.3 kJ/K → $tau$ 221 s; pessimistic table and flow-dependent $f_"wc"(V_"bat")$ cell core rerun in @cm-safety: 100 kW / 40 °C weakest-gap core 51.3 → 51.0 °C). Previous: 2026-12-03 (D106: cell core of the pessimistic held states, @cm-safety; before: D103: motor loss fitted on the loss, @cm-motor-refit, pessimistic table rerun; thermal-path UA of inverter and battery, @cm-inv-ua, @cm-batt-ua; past → revised equations in @cm-fam-adopted; fitted parameters and fit scores, @cm-scores; loop rerun with the 1.0 mm chiller, D98, and without the 20 L/min turbo, D99: pessimistic table updated; D96: pessimistic AC-110 viscosity × 1.12; D95: compressor COP against measured data, pessimistic COP × 0.8; PAO 2/4 and AC-110 70 °C viscosity hold-outs; earlier 12-02: family checks merged as a section, @cm-family; pump and eP80 models from them, D93; radiator model corrected, D92; safety check rerun; clarity pass).]]
+  #text(size: 9pt, fill: gray)[`report/phase2/component_remodel/component_remodel_notes.typ`, built with `tools/build_notes.py`. Last change 2026-12-20 (review 1220, @cm-1220: pessimistic motor at the default shaft power with the map-A floor outside map A, pessimistic table and held states rerun, 150 kW $T_j$ CFD band, battery-inlet target sweep). Previous: 2026-12-19 (D119: no Arrhenius credit above 25 °C, stage 2 refitted, @cm-batt; numbers refreshed to D119; before that, numbers refreshed to D117 and D111 from `component_models.json`, `model_conservatism.json`, `model_summary.json`: summary and status tables, inverter UA table, battery stage-2 fit, chiller sizing margin and wall-viscosity check, pessimistic table and safe-use conclusions, fitted-parameter and fit-score tables; dated entries below are left as written; motor model name `Motor("conservative")`, `conservative_K`; inverter pessimistic values at the 39.0 °C inlet). Previous: 2026-12-18 (D117: battery stage-1 heat includes the C/10 reference heat, +18 % at 100 kW, @tab-heatforms). Previous: 2026-12-04 (D111: Concentric 200 fitted to the data-sheet flow chart, @cm-pump-d111, replacing the single-spec-point calibration; before: D107: chiller wall-viscosity sensitivity $(mu\/mu_w)^(0.14)$ and Martin $"Re"$ = 11.3 validity check in @cm-chiller; battery $C_"pack"$ aligned to 704.3 kJ/K → $tau$ 221 s; pessimistic table and flow-dependent $f_"wc"(V_"bat")$ cell core rerun in @cm-safety: 100 kW / 40 °C weakest-gap core 51.3 → 51.0 °C). Previous: 2026-12-03 (D106: cell core of the pessimistic held states, @cm-safety; before: D103: motor loss fitted on the loss, @cm-motor-refit, pessimistic table rerun; thermal-path UA of inverter and battery, @cm-inv-ua, @cm-batt-ua; past → revised equations in @cm-fam-adopted; fitted parameters and fit scores, @cm-scores; loop rerun with the 1.0 mm chiller, D98, and without the 20 L/min turbo, D99: pessimistic table updated; D96: pessimistic AC-110 viscosity × 1.12; D95: compressor COP against measured data, pessimistic COP × 0.8; PAO 2/4 and AC-110 70 °C viscosity hold-outs; earlier 12-02: family checks merged as a section, @cm-family; pump and eP80 models from them, D93; radiator model corrected, D92; safety check rerun; clarity pass).]]
 #v(0.5em)
 #outline(depth: 2, indent: auto)
 
@@ -408,38 +408,90 @@ model (shape borrowed).
 = Safety check: the whole loop with every model pessimistic
 <cm-safety>
 `calc/phase2/component_remodel/model_conservatism.py` (`apply_pessimistic()`) applies all of these at once and reruns the loop (boost, split and chiller as in the total
-design): motor loss at the Remy level (× 1.81 / 1.344 = × 1.344); inverter $R_"DS(on)"$ × 1.345 and switching energy × 1.3; battery
+design): motor loss at the Remy level (× 1.81 / 1.344 = × 1.344; outside map A at least the extrapolated map-A fit; at the default shaft power since 12-20, see @cm-1220); inverter $R_"DS(on)"$ × 1.345 and switching energy × 1.3; battery
 heat × 1.10 with no Arrhenius credit above 25 °C; chiller capacity × 0.8 and $Delta p$ × 1.3; compressor COP × 0.8 (D95);
 AC-110 viscosity × 1.12 (D96, [O26]); radiator $U A$ × 0.9; pump slip × 1.5, both friction readings in full and motor + controller 0.75.
 
 #figure(
   table(columns: (1fr, 0.9fr, 0.9fr, 0.8fr, 0.8fr, 1fr, 1.4fr),
     [Case], [Loop heat [kW] (default)], [Aux [W] (default)], [$T_j$ [°C] (default)], [Motor out [°C]], [At 30 °C battery inlet], [Battery inlet it can hold, with $T_j$ / motor out],
-    [55 kW, 25 °C], [8.62 (6.92)], [557 (172)], [56.1 (52.3)], [60.8], [closes], [30.0 °C],
-    [55 kW, 40 °C], [8.62 (6.92)], [2782 (1536)], [54.7 (49.5)], [58.8], [closes], [30.0 °C],
-    [100 kW, 25 °C], [20.34 (16.45)], [3311 (1111)], [89.3 (78.5)], [96.3], [short 0.05 kW], [*30.5 °C*, 90 / 97 °C],
-    [100 kW, 40 °C], [20.34 (16.45)], [6023 (3699)], [89.3 (76.6)], [96.3], [short 2.71 kW], [*39.5 °C*, 99 / 99 °C],
-    [150 kW, 25 °C], [23.59 (18.35)], [3639 (1106)], [127.3 (101.7)], [99.9], [short 1.60 kW], [no steady state (motor outlet > 100 °C from 31 °C)],
-    [150 kW, 40 °C], [23.59 (18.34)], [6684 (3606)], [127.3 (101.4)], [99.9], [short 4.64 kW], [no steady state ≤ 52 °C],
+    [55 kW, 25 °C], [8.88 (6.92)], [596 (172)], [56.9 (52.3)], [61.4], [closes], [30.0 °C],
+    [55 kW, 40 °C], [8.88 (6.92)], [2878 (1536)], [55.6 (49.5)], [59.6], [closes], [30.0 °C],
+    [100 kW, 25 °C], [21.60 (16.45)], [3540 (1111)], [93.0 (78.5)], [99.7], [short 0.49 kW], [*32.0 °C*, 95 / 99.7 °C],
+    [100 kW, 40 °C], [21.60 (16.45)], [6351 (3699)], [93.0 (76.6)], [99.7], [short 3.17 kW], [*41.5 °C*, 105 / 99.7 °C],
+    [150 kW, 25 °C], [26.39#super[a] (18.35)], [4096#super[a] (1106)], [136.9#super[a] (101.7)], [≥ 107.8], [no state], [none: motor outlet ≥ 107.8 °C at every split],
+    [150 kW, 40 °C], [26.39#super[a] (18.34)], [7326#super[a] (3606)], [136.9#super[a] (101.4)], [≥ 107.8], [no state], [none],
   ),
-  caption: [Pessimistic set through the whole loop (`results/phase2/component_remodel/model_conservatism.json`). The loop heat rises 24--29 % (values refreshed to D119, 2026-12-19). The COP × 0.8 (D95) adds 0.1--1.2 kW of auxiliary power; the viscosity × 1.12 (D96) adds ≤ 0.06 kW, raises the held battery inlet by 0.5 K at 100 kW / 40 °C and 150 kW / 25 °C. Rerun 12-03 with the 1.0 mm chiller (D98: held inlet 0.5 K lower again) and without the 20 L/min turbo cases (D99); rerun after the D103 motor refit (held inlet at 100 kW / 40 °C 36.5 → 38.0 °C; 150 kW / 25 °C held 31.5 °C before) and 12-04 D107 (consistent $Q_"inv"$ and flow-dependent $f_"wc"$).],
+  caption: [Pessimistic set through the whole loop (`results/phase2/component_remodel/model_conservatism.json`), at the default shaft power (12-20, @cm-1220: $P_"ac"$ 56.5 / 103.9 / 156.8 kW). #super[a] No split meets the motor limits; values of the coolest-motor state with the chiller and motor-outlet limits relaxed (`pessimistic_unclosed`; 2.58 / 5.64 kW chiller shortfall). Before 12-20: the loop heat rose 24--29 % (values refreshed to D119, 2026-12-19). The COP × 0.8 (D95) adds 0.1--1.2 kW of auxiliary power; the viscosity × 1.12 (D96) adds ≤ 0.06 kW, raises the held battery inlet by 0.5 K at 100 kW / 40 °C and 150 kW / 25 °C. Rerun 12-03 with the 1.0 mm chiller (D98: held inlet 0.5 K lower again) and without the 20 L/min turbo cases (D99); rerun after the D103 motor refit (held inlet at 100 kW / 40 °C 36.5 → 38.0 °C; 150 kW / 25 °C held 31.5 °C before) and 12-04 D107 (consistent $Q_"inv"$ and flow-dependent $f_"wc"$).],
 ) <tab-pess>
 
 *What is safe to conclude.*
 + *Cell core in the held states (D106/D107, 12-04):* `pessimistic_hold` stores it (`p150_duration_model.cell_core`: pack-mean
   cell / cell at the oil outlet / that cell in the weakest gap, oil rise ÷ $f_"wc"(V_"bat")$ from the manifold Monte Carlo p5):
-  55 kW 33.8 / 36.7 / 37.2 °C (25 °C, 14 L/min, $f_"wc"$ 0.915) and 33.2 / 35.4 / 35.8 °C (40 °C, 18 L/min, 0.923);
-  100 kW / 25 °C (held inlet 30.5 °C, 18 L/min, 0.923) 38.7 / 44.5 / 45.4 °C; 100 kW / 40 °C (held inlet 39.5 °C, 19 L/min, $f_"wc"$ 0.925)
-  *47.3 / 52.8 / 53.7 °C*, i.e. 1.7 K *above* the 52 °C operating limit (disclosed and accepted, D117). P1 speed (D111) is 2930 rpm at held 100 kW / 25 °C (2961 rpm at the warm suction), 2954 rpm at held 100 kW / 40 °C (2985 rpm), and 2965 rpm at the unclosed 150 kW / 30 °C target: under the 3500 rpm limit.
+  55 kW 33.9 / 36.8 / 37.3 °C (25 °C) and 33.3 / 35.6 / 36.0 °C (40 °C);
+  100 kW / 25 °C (held inlet 32.0 °C, 18 L/min, $f_"wc"$ 0.923) 40.7 / 46.8 / 47.8 °C; 100 kW / 40 °C (held inlet 41.5 °C, 19.5 L/min, $f_"wc"$ 0.925)
+  *49.6 / 55.3 / 56.2 °C*, i.e. 4.2 K *above* the 52 °C operating limit (disclosed, D117; was 1.7 K before 12-20). P1 speed (D111) is 2947 rpm at held 100 kW / 25 °C (2985 rpm at the warm suction) and 2995 rpm at held 100 kW / 40 °C (3037 rpm): under the 3500 rpm limit.
 + *Continuous driving (55 kW) is safe even when every model is pessimistic*: the 30 °C target holds at 25 and 40 °C; at
-  25 °C it holds at 100 kW only at a 30.5 °C inlet (0.05 kW short at 30 °C).
-+ *100 kW, held as steady state, stays inside the $T_j$ and motor-outlet limits but not the cell limit*: $T_j$ ≤ 100 °C (target 150 °C), motor outlet ≤ 99 °C (≤ 100 °C), but the weakest-gap cell core reaches 53.7 °C at 40 °C against our 52 °C limit from the USABC operating-environment maximum (design limit 65 °C core); battery inlet held 30.5 / 39.5 °C.
-+ *150 kW* has no steady state at 25 or 40 °C (since D103; before, 25 °C held 31.5 °C): at 25 °C the chiller is 1.6 kW
-  short at a 30 °C battery inlet, and from 31 °C on the motor outlet passes 100 °C. It is a time-limited event (DOE peak
-  30 s, motor 60 s): at 40 °C a 4.7 kW shortfall for 60 s into ≈ 66 kJ/K of AC-110 is ≈ +4 K at the battery inlet, and
-  the cells (704 kJ/K) barely move.
+  25 °C it holds at 100 kW only at a 32.0 °C inlet (0.49 kW short at 30 °C).
++ *100 kW, held as steady state, stays inside the $T_j$ and motor-outlet limits but not the cell limit*: $T_j$ 105 °C (target 150 °C), motor outlet 99.7 °C (≤ 100 °C, the limit that now binds the held inlet), but the weakest-gap cell core reaches 56.2 °C at 40 °C against our 52 °C limit from the USABC operating-environment maximum (design limit 65 °C core); battery inlet held 32.0 / 41.5 °C.
++ *150 kW* has no state at 25 or 40 °C under the pessimistic set (12-20): even at the 30 °C target the coolest split leaves
+  the motor outlet at 107.8 °C. It is a time-limited event (DOE peak 30 s, motor 60 s); the pessimistic 60 s transient
+  keeps the cell core ≤ 35.4 °C but the motor outlet reaches 107.5--109.0 °C (over the 100 °C surrogate) and $T_j$ 138.8 °C
+  (149.5--161.2 °C with the CFD allowance, @cm-1220).
 + *Not safe to claim:* that the 30 °C battery-inlet target holds above 55 kW in the worst case, or that the 52 °C cell limit holds at 100 kW / 40 °C, or that 150 kW
   can run indefinitely at any ambient. Any conclusion of that kind must be checked with the pessimistic set.
+
+== Review 1220 change (2026-12-20): pessimistic motor, $T_j$ band, battery-inlet target
+<cm-1220>
+*Change (C1, user decision Q2).* Two errors made the pessimistic motor milder than stated. (1) `loop_model.motor` solves
+$P_"mech" = P_"ac" - P_"loss"$ at fixed $P_"ac"$, so the larger pessimistic loss lowered the shaft power (100 kW: 86.97 instead
+of 90.01 kW) and raised the loss only × 1.304. Now a variant motor keeps the default motor's shaft power
+(`loop_model.case_of`: $P_"ac"$ and the battery heat basis grow by the extra loss; inverter and battery see the extra power).
+(2) Map A ends at 7875 rpm / 64 N m, so at 8133 rpm (100 and 150 kW) the median factor is carried outside its data. The
+pessimistic motor (`model_conservatism.PessMotor`, on the instance) now takes $max("default" times 1.344, "map-A fit")$
+outside map A's envelope (extrapolated map-A fit; inside map A the factor alone). Pessimistic motor heat 5.88 / 13.85 /
+21.38 kW at 55 / 100 / 150 kW (was 5.74 / 13.03 / 18.98), $P_"ac"$ 56.5 / 103.9 / 156.8 kW. `p150_duration_model.p150_start`
+now takes $P_"ac"$ from `case_of` as well.
+
+*Effect on the safety check.* 55 kW unchanged in substance. 100 kW: held inlet 30.5 → 32.0 °C (25 °C) and 39.5 → 41.5 °C
+(40 °C), weakest-gap core 45.4 → 47.8 and 53.7 → 56.2 °C (+4.2 K over 52 °C); the motor outlet (99.7 °C) now binds.
+150 kW: no state at all (motor outlet ≥ 107.8 °C); 60 s transient motor outlet 107.5--109.0 °C (was 99.5--100.8), $T_j$
+max 137.1 / 138.8 °C (was 127.7 / 129.6). With the Lévêque chiller estimate (× 0.754 instead of × 0.8,
+`pessimistic_hold_leveque`) the held inlets are 33.5 °C (core 48.9 °C) and 43.0 °C (core 57.3 °C).
+
+*$T_j$ band at 150 kW (C2).* The one-sided CFD allowance, true $theta_j = (theta_"law" + 1.1 "K") \/ (1 - d)$ with
+$d$ = 0.085--0.17 (inverter CFD appendix; +1.1 K law gap at 150 kW, `p150_tj_cfd_band`), applied to the pessimistic
+150 kW states: coolest-motor steady state 136.9 → 147.6--159.2 °C; 60 s transient peak 138.8 → 149.5--161.2 °C (25 °C)
+and 137.1 → 147.8--159.4 °C (40 °C). The top of the band passes the 150 °C $T_"vj,op"$ by up to 11 K and stays 14 K
+below the 175 °C rating; the bottom is at the limit. 150 kW $T_j$ is therefore a disclosed limit case of the pessimistic set,
+not a surviving statement. Levers: lower $f_"sw"$ during the pulse (switching and recovery ≈ 47 % of the 150 kW loss at 10 kHz)
+or a lower inverter inlet.
+
+*Battery-inlet target sweep (Q1, user decision).* `sensitivities_model.t_bin_sweep` at 100 kW / 40 °C:
+
+#figure(
+  table(columns: (0.8fr, 0.8fr, 1.2fr, 0.9fr, 0.9fr, 1fr, 0.7fr),
+    [Target [°C]], [$W_"aux"$ [W]], [Chiller duty / capacity [kW] (margin)], [Motor out [°C]], [$T_j$ [°C]], [Weakest-gap core [°C]], [Closes],
+    [30], [3699], [8.64 / 9.31 (+7.7 %)], [82.5], [76.6], [43.5], [yes],
+    [33], [3034], [8.11 / 9.97 (+22.9 %)], [85.3], [79.9], [46.5], [yes],
+    [35], [2633], [7.75 / 10.41 (+34.3 %)], [87.2], [82.1], [48.5], [yes],
+    [38], [2091], [7.21 / 11.07 (+53.6 %)], [90.1], [85.4], [51.4], [yes],
+  ),
+  caption: [Default models. Under the pessimistic set no target from 30 to 38 °C closes (shortfall 3.17 / 2.34 / 1.86 / 0.95 kW); the loop holds 41.5 °C at best ($W_"aux"$ 5489 W, motor out 99.7 °C, $T_j$ 105 °C, core 56.2 °C), so the target sweep moves nothing there.],
+) <tab-tbin>
+
+Raising the target trades auxiliary power (−43 % at 38 °C) against cell temperature: the 52 °C core limit is reached near
+38 °C with the default models. Everything quoted with the 30 °C target (7.7 % margin, 3.70 kW aux) holds only with the
+default models and without the cabin A/C load.
+
+*Smaller fixes in the same session.* $f_"sw"$ table at the 34.1 °C 150 kW loop inlet (was 32.7 °C): 20 kHz gives
+$T_j$ 143.5 °C, the 150 °C target is reached at 21.5 kHz; flat-channel Lévêque estimate ($D_h = 2B$, no area
+enlargement) 5.88 kW, −36.9 %, the lower bound (the 7.02 kW value keeps the chevron $D_h$ and area); Martin's ξ basis
+(Focke, vortices from Re ≈ 20) does not reach the AC-110 Re 11--14; $E_a$ is from an EIS ($R_Omega + R_"ct"$) ratio;
+LG-E63B (2 plateau points) is no longer fitted with the 3-parameter law; panel (f) of the validation figure uses dots.
+
+*Opens / closes.* Closes review items C1, C2, Q1. Opens: the 150 kW pessimistic motor outlet and $T_j$ band (disclosed limit
+cases), and a motor loss at 8133 rpm measured or from a map that reaches it.
 
 = Family checks: what one datasheet does not state
 <cm-family>

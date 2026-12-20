@@ -642,6 +642,45 @@ numerically but made its $k_s = 0.7$ sensitivity impose an unphysical 140 % Bern
   (5.9 kPa total ≪ 13.8 kPa cap) while `16 / 8 mm` meets the 3.8 kPa reserve only with brazed/printed risers or enlarged
   y-flanges. 3-D manifold CFD remains an open item.
 
+== Review 1220: DOE-compliant comparison bases and the unscored criteria (B1--B3, 2026-12-20)
+<inv-review-1220>
+*Why.* Review 1220 (`report/team_brief/1220_agent_brief/out/summary.md`, B1--B3) found that the common-Δp and
+equal-power bases of `tab:inv-common` were evaluated only at levels above the DOE 10 L/min cap, that the weighted matrix
+leaves out three brief criteria and `par`, and that no computed `jetc` variant supports "development potential".
+No design change: `jetc` stays selected, A + E the fallback.
+
+*1. DOE-compliant common bases* (`calc/phase1/inverter/inv_basis_check.py`, new keys `eqdp_jetc_cap`, `eqPhyd_jetc_cap`
+in `results/phase1/inverter/inv_basis_check.json`). Levels = `jetc`'s own values at the cap, same mesh, so every design
+stays at or below 10 L/min. $theta_j = T_j - 65$ °C [K] (total inverter flow, L/min; \* extrapolated):
+
+#figure(
+  table(columns: 4,
+    [Basis], [`par` (`c16`)], [`jetc`], [A + E],
+    [core Δp 0.91 kPa (`c16`)], [100.2\* (3.2)], [95.0 (10.0)], [104.1 (7.7)],
+    [core Δp 0.86 kPa (`c24`)], [--], [87.5 (10.0)], [101.2 (7.3)],
+    [W#sub[hyd] 0.051 W/module (`c16`)], [94.5\* (5.0)], [95.0 (10.0)], [101.5 (8.5)],
+    [W#sub[hyd] 0.048 W/module (`c24`)], [--], [87.5 (10.0)], [97.4 (8.3)],
+  ),
+  caption: [`jetc` leads A + E by 9.1 / 13.7 K (common Δp, `c16` / `c24`) and 6.5 / 9.9 K (equal power), all values
+  interpolated. `par` is extrapolated below its sweep. At 3 kPa `jetc` would need 6.39 L/min per module, 3.55 m/s through
+  its 30 mm² of slots, above the 2 m/s Phase 1 jet limit.],
+) <tab-inv-1220-bases>
+
+*2. Matrix at the DOE cap with `par` and pumping power* (`calc/phase1/inverter/inv_matrix_extended.py` →
+`results/phase1/inverter/inv_matrix_extended.json`; rules and weights as `cfd_finalists_matrix.py`; `par` takes `jetc`'s
+judgement scores 2/2/3/2, same printed lattice). 8 criteria: A + E 3.19, `jetc` 2.90, `par` 2.77; Dirichlet wins among the
+three 70 / 29 / 2 %. With hydraulic pumping power as a 9th criterion (0 W → 5, the 0.25 W/module correlation-stage ceiling
+→ 1, weight 0.085 like Δp, all rescaled): 3.23 / 3.00 / 2.63, wins 66 / 34 / 0 %. The order does not change.
+$R_(t h,j-f)$ is not scored separately: at the common 65 °C inlet and 113 W per die it is $(T_(j,max) - 65)/113$, a linear
+map of $T_(j,max)$ (A + E 0.864, `jetc` 0.840, `par` 0.760 K/W). Flow uniformity is not scored: the CFD imposes equal slot
+flow and a manifold estimate exists for `jetc` only.
+
+*3. Development potential.* Both computed `jetc` variants are worse than the baseline (three slots per die 169.0 °C vs
+160.0 °C; open lattice 165.6 °C copper maximum vs 156.4 °C). Reason (ii) of the selection is therefore an untested
+expectation, now stated so in App. C and §3.1.
+- *Closes:* review 1220 B1--B3. *Opens:* nothing new (a computed `jetc` variant that improves on the baseline stays an open
+  development item).
+
 #pagebreak()
 #counter(heading).update(0)
 #set heading(numbering: "A.1")
