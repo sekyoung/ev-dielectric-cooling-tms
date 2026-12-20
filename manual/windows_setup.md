@@ -56,7 +56,7 @@ $(uv python find 3.14) -m venv .venv
 bash calc/phase2/run_all.sh
 ```
 
-It ends with `ok, 6 cases` and `197 numbers checked, 0 failures`. With `refs/` present the first steps refit the component models, so `results/**/*.json` change in the last digits (about 0.2 to 1 %, [manual.md](manual.md) §2, "About `refs/`"); `git checkout -- results report/phase2` puts the committed files back, and `git status` should be clean afterwards. What each step does is in [manual.md](manual.md) §2.
+It ends with `ok, 6 cases` and `… numbers checked, 0 failures`; `.venv/bin/python tools/compare_results.py` then compares every result with the committed one. With `refs/` present the first steps refit the component models, so `results/**/*.json` change in the last digits (about 0.2 to 1 %, [manual.md](manual.md) §2, "About `refs/`"); `git checkout -- results report/phase2` puts the committed files back, and `git status` should be clean afterwards. What each step does is in [manual.md](manual.md) §2.
 
 ### 2.3 Notebooks (goal 3)
 
@@ -83,8 +83,8 @@ The final report needs TeX Live and Korean fonts, the same packages as `.devcont
 sudo apt install -y texlive-xetex texlive-latex-extra texlive-pictures texlive-science texlive-lang-korean \
     texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-nanum
 cd report/final_report
-latexmk -xelatex report.tex            # English, 95 pages
-latexmk -xelatex report_ko.tex         # Korean, 87 pages
+latexmk -xelatex report.tex            # English, 97 pages
+latexmk -xelatex report_ko.tex         # Korean, 91 pages
 ```
 
 The Korean edition takes NanumMyeongjo (package `fonts-nanum`) as serif Hangul font and Noto Sans CJK KR (`fonts-noto-cjk`) as sans; `pdffonts report_ko.pdf` should list `NanumMyeongjo`. The fonts of Windows (Malgun Gothic, Batang) are not used and need not be copied into WSL. Built PDFs are not tracked (`.gitignore`); open them from the file panel of VS Code, or `explorer.exe report.pdf` from Ubuntu.
@@ -103,7 +103,7 @@ NP=4 bash cfd/<topic>/<case>/Allrun
 # B. container: Docker Desktop (WSL integration) or podman in Ubuntu; image docker.io/opencfd/openfoam-default:2406
 ```
 
-Before starting any case read `cfd/dispatch.log` and `cfd/dispatch_pending.txt`, and follow [manual.md](manual.md) §3 (other people's cases must not be stopped or restarted).
+The public release has no solver logs or `postProcessing/` in git (release asset `cfd_logs.tar.xz`), and the STL geometry is the asset `cfd_geometry.tar.xz`; memory, a 3-minute check case and root/`OMPI_ALLOW_RUN_AS_ROOT` are in [manual.md](manual.md) §3. Before starting any case read `cfd/dispatch.log` and `cfd/dispatch_pending.txt`, and follow [manual.md](manual.md) §3 (other people's cases must not be stopped or restarted).
 
 ## 3 Native Windows (without WSL)
 
@@ -113,7 +113,7 @@ Not supported. `calc/phase2/run_all.sh` is a POSIX shell script that calls `.ven
 
 | Pitfall | What happens | Do |
 |---|---|---|
-| CRLF line endings | Cloned with Git for Windows' default `core.autocrlf=true`, the `.sh` files get `\r`; `sh calc/phase2/run_all.sh` stops at line 5 with `set: Illegal option -` (`bash` says `$'\r': command not found`). Python files with CRLF mostly still work, which hides the problem | Clone inside WSL with `core.autocrlf input` (§2.1). Repair an existing clone: `git config core.autocrlf input && git rm -rq --cached . && git reset -q --hard` (commit or save your changes first), or `sed -i 's/\r$//' <file>` for one file. The repository has no `.gitattributes` |
+| CRLF line endings | Cloned with Git for Windows' default `core.autocrlf=true`, the `.sh` files get `\r`; `sh calc/phase2/run_all.sh` stops at line 5 with `set: Illegal option -` (`bash` says `$'\r': command not found`). Python files with CRLF mostly still work, which hides the problem | Clone inside WSL with `core.autocrlf input` (§2.1). Repair an existing clone: `git config core.autocrlf input && git rm -rq --cached . && git reset -q --hard` (commit or save your changes first), or `sed -i 's/\r$//' <file>` for one file. Since 12-20 the repository's `.gitattributes` keeps `.sh` and `Allrun`/`Allclean` files LF even then; other files can still get CRLF |
 | Path length | Windows stops at 260 characters; the longest tracked path is 241 characters (a Korean-named `.xlsx` under `report/team_brief/`) before your own folder prefix is added | Inside WSL the limit does not apply. If you must clone on Windows: `git config --global core.longpaths true` and a short folder such as `C:\src\tp` |
 | Symlinks | None are tracked (checked), so none are needed | Nothing to do. (A Windows-side clone without developer mode would otherwise turn symlinks into text files) |
 | OneDrive, Desktop, Documents | OneDrive "backs up" these folders, locks files during a build and syncs the 1.7 GB tree and every `.venv` file | Keep the repository in the WSL home. Never put it under `C:\Users\<you>\OneDrive`, `Desktop` or `Documents` |

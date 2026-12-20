@@ -872,6 +872,27 @@ $T_j$ 50.3 °C, motor oil 36.1 → 54.6 °C, $Q_"rad"$ 5.45 kW, $Q_"ch"$ 0.73 of
 battery rise 4.81 K. Flow paths (M0 / P / M1, 55/25): 121 / 270 / 107 W; M1 at 55/40 463 W. These replace the matching
 values of the D111 table and of the sections above and below.
 
+= Review 1220, stage 6b: warm-up battery heat, enclosure pressure (12-20)
+
+*Warm-up with the voltage-consistent battery heat (F08).* The warm-up uses the Stage 1 heat law (× Arrhenius), the larger
+of the two battery models; that is conservative for cooling but optimistic for warm-up. `coldstart_model.py` now also runs
+the default case with the heat $I (V_"ocv" - V_"term")$ of the same pack (Stage 2 voltage model; new key
+`warmup_volt_heat`, existing keys unchanged): battery heat at −20 °C 8.04 kW instead of 12.24 kW, warm-up to 15 °C
+52.0 min instead of 41.8 min (+24 %). The 41.8 min therefore is not a lower bound on the heat side; the honest band is
+about 42–52 min before the ambient-loss and metal-mass corrections (which lengthen it further). No design change.
+
+*Battery enclosure pressure (F17).* Flow order (§3): tank → F1 → P1 → F2 → inverter → split → merge → battery → tank
+(vented, ≈ 0 kPa gauge). The pack therefore sees only its own drop plus the return line; the loop model places the whole
+6 m of piping in that leg (§6), so the pack-inlet gauge pressure below is an upper bound (from `loop_model.json`,
+`best.*.dp` battery + piping; `coldstart_model.json`, `cold_point.dp`):
+- drive, default models: 8.4–24.8 kPa (sizing point 100 kW / 40 °C: 0.77 + 23.0 = 23.8 kPa);
+- −20 °C start at the relief-limited 8.54 L/min: 3.09 + 70.7 = 73.8 kPa (P1 outlet at the 170 kPa relief); a relief
+  event returns P1 flow to the tank upstream of the pack, so it does not raise the pack pressure;
+- fast charge: the charger pumps 120 L/min through the pack (internal drop about 25 kPa); the inlet pressure is set by
+  the charger and its return, not by our loop.
+No source gives an allowable gauge pressure for the immersion enclosure; none is set. *Open item:* enclosure design pressure ≥ 74 kPa at −20 °C (or a cold-start P1
+speed limit), and the charger's inlet-pressure limit.
+
 = Open items
 <td-open>
 Status after the 12-03 reruns (D98--D100, D103 motor refit; `calc/phase2/total_design/open_items_model.py`, `calc/phase2/total_design/p150_duration_model.py`, `calc/phase2/total_design/coldstart_model.py`,
@@ -891,6 +912,7 @@ Status after the 12-03 reruns (D98--D100, D103 motor refit; `calc/phase2/total_d
     [Charger heat exchanger], [open], [the ≥ 61 kW peak covers 58.9 kW at 120 L/min (20-corrector CFD); ≈ 63 kW estimated at 160 L/min. To be tested empirically (bench test with AC-110, user 12-04).],
     [Fast-charge DC path (662 A)], [open], [@td-batt (HV wiring): inlet → pack cable needs ≈ 2 × 95--120 mm² per pole or a liquid-cooled inlet and cable; DC inlet, contactors and fuse need a 662 A, 10 min rating.],
     [Pipe routing], [estimate], [@td-pipes: 9.2 m, 11.9 kPa main path (placeholder 23.4 kPa). Needs the vehicle layout (CAD).],
+    [Battery enclosure pressure (stage 6b F17)], [open], [pack-inlet gauge ≤ 24.8 kPa in drive, 73.8 kPa at the −20 °C start (upper bounds, all piping downstream); no allowable set: enclosure design pressure, or a cold-start P1 speed limit, and the charger inlet-pressure limit.],
     [EPR on the cabin evaporator at 0 °C], [open], [refrigerant-side detail (cooling notes §8).],
     [Radiator rating in AC-110], [open], [the D92 model is a lower bound from the catalogue family (oil-side regime unknown: ×1.06--2.4); a HYDAC calculation run in a 4--5 cSt oil (B22, C2) would fix it.],
     [Chiller class], [question], [with the D92 radiator and the 1.0 mm pack the 12 kW class has 14 % margin at the sizing point (D103); the pessimistic set still leaves 100 kW / 40 °C 2.5 kW short of 30 °C, so a smaller class is not proposed.],

@@ -536,7 +536,7 @@ json = "model_conservatism.json"
 path = "pessimistic_unclosed.p150_40.short"
 scale = 0.001
 digits = 2
-files = ["10_error"]
+files = ["10_error", "A_separate_loop"]
 
 [[n]]
 id = "pess.p150_25.short_kW"
@@ -1301,7 +1301,7 @@ json = "loop_model.json"
 path = "best.peak_40.dp.filter"
 scale = 0.001
 digits = 1
-files = ["06_pressure_pumps"]
+files = ["06_pressure_pumps", "03c_components"]
 
 [[n]]
 id = "dp.peak_40.strainer_kPa"
@@ -1536,7 +1536,7 @@ json = "sensitivities_model.json"
 path = "t_bin_sweep.pessimistic.30.shortfall_W"
 scale = 0.001
 digits = 2
-files = ["10_error"]
+files = ["10_error", "G_history_repro"]
 
 [[n]]
 id = "pess.p150.tj_band_top"
@@ -1631,3 +1631,60 @@ json = "model_conservatism.json"
 path = "pessimistic_hold_leveque.points.peak_40.T_bat_in"
 digits = 1
 files = ["15_conclusion"]
+
+# stage 6b F13 (12-20): stale numbers corrected, now registered
+[[n]]
+id = "pess.hold_40.F_wc"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.F_wc"
+digits = 3
+files = ["03b_battery", "10_error"]
+
+[[n]]
+id = "pess.hold_40.V_battery"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.V_battery"
+digits = 1
+files = ["03b_battery", "10_error"]
+near = "L/min"
+
+[[n]]
+id = "pess.hold_40.P1_rpm_suction"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.P1_rpm_suction"
+digits = 0
+files = ["F_component_models"]
+
+[[n]]
+id = "pess.hold_40.P1_rpm"
+json = "model_conservatism.json"
+path = "pessimistic_hold.peak_40.P1_rpm"
+digits = 0
+files = ["F_component_models"]
+
+[[n]]
+id = "rel.p2_lost_40.P_kW"
+json = "reliability_model.json"
+path = "boost.sustain.40.P"
+scale = 0.001
+offset = -0.5        # derated powers are printed rounded down (G4, 69.57 -> 69)
+digits = 0
+files = ["12_materials", "G_history_repro"]
+near = "91"
+
+[[n]]
+id = "cold.warmup_volt_heat_min"
+json = "coldstart_model.json"
+path = "warmup_volt_heat.warmup_min"
+digits = 1
+files = ["11_cold_start", "15_conclusion"]
+
+[[n]]
+id = "cold.pack_inlet_kPa"
+json = "coldstart_model.json"
+path = "cold_point.dp.piping"
+scale = 0.001
+digits = 1
+files = ["11_cold_start"]
+near = "3.1+"
+

@@ -72,6 +72,10 @@ for title, rx in FAM:
         out += [f'#align(center)[#image("figs/cfd_cases/{f}", width: 90%)]' for f in stack] + [""]
 out += ["// gallery:end"]
 s = open(NOTES).read()
+gone = [f for f in re.findall(r'image\("figs/cfd_cases/([^"]+)"', re.search(r"// gallery:start.*?// gallery:end", s, flags=re.S).group(0))
+        if not os.path.isfile(os.path.join(ROOT, "report", "phase1", "inverter", "figs", "cfd_cases", f))]
+if gone:                                 # public release: most gallery PNGs are not redistributed; never shrink the tracked notes
+    raise SystemExit(f"{len(gone)} gallery figures missing (e.g. {gone[0]}): {os.path.relpath(NOTES, ROOT)} left unchanged")
 s = re.sub(r"// gallery:start.*?// gallery:end", lambda _: "\n".join(out), s, flags=re.S)
 open(NOTES, "w").write(s)
 print(f"gallery: {len(done)} cases, {sum(len(v) for v in cases.values())} figures")

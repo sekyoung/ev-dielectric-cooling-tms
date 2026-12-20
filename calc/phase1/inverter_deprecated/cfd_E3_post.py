@@ -22,6 +22,7 @@ import e2_hybrid_chf as E
 
 ROOT = projpaths.ROOT
 import sys as _sys; _sys.path.insert(0, os.path.join(projpaths.ROOT, "calc")); from cfdpaths import cfd_case  # noqa: E402,E702  (cfd/<topic>/<case>, 11-25)
+import cfdpaths; cfdpaths.need_solver_output("results/phase1/inverter_deprecated/cfd_E3.json", "inverter_deprecated")   # public release: no solver output, keep the stored result  # noqa: E402,E702
 E34 = json.load(open(os.path.join(ROOT, "results", "phase1", "inverter_deprecated", "e3_e4_slots.json")))
 E5 = json.load(open(os.path.join(ROOT, "results", "phase1", "inverter_deprecated", "e5_height.json")))
 W_BAND = dict(mid=2.5e-3, out=5e-3, full=17e-3)

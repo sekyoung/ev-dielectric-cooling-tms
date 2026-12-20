@@ -107,7 +107,7 @@ def p_max(pack, T, soc=0.5, v_cut=None):
     return I * (V - I * R)
 
 
-def rates(T, dT_wind=40.0, dT_j=30.0, pack=L.PACK, p_cab=P_CAB, p_ac=P_AC):
+def rates(T, dT_wind=40.0, dT_j=30.0, pack=L.PACK, p_cab=P_CAB, p_ac=P_AC, q_volt=False):
     Pm = 0.9 * p_ac
     for _ in range(30):
         Pm = p_ac - float(L.MOT.loss(Pm / (N * CM.RPM), N, T_wind=T + dT_wind, T_rotor=T + dT_wind))
@@ -115,7 +115,9 @@ def rates(T, dT_wind=40.0, dT_j=30.0, pack=L.PACK, p_cab=P_CAB, p_ac=P_AC):
     Qi = INV.losses(p_ac, 650.0, T + dT_j)["Q"]
     P_bat = p_ac + Qi + p_cab + cold_point()["W_pump"] / ETA_DCDC
     b = pack.heat(P_bat, T=T)
-    return dict(Q_mot=Qm, Q_inv=Qi, Q_batt=b["Q"], Q_in=Qm + Qi + b["Q"], P_bat=P_bat, I=b["I"])
+    # q_volt: voltage-consistent heat I (V_ocv - V_term) of the same pack (lower than the Stage 1 heat law; stage 6b F08)
+    Qb = b["I"] * (pack.NS * pack.cell.ocv(0.5) - b["V_term"]) if q_volt else b["Q"]
+    return dict(Q_mot=Qm, Q_inv=Qi, Q_batt=Qb, Q_in=Qm + Qi + Qb, P_bat=P_bat, I=b["I"])
 
 
 def warmup(**kw):
@@ -198,6 +200,13 @@ if __name__ == "__main__":
               f"inv {r0['Q_inv']/1e3:.2f} kW, {r0['P_bat']/1e3:.1f} kW (max {pm/1e3:.0f}) at {r0['I']:.0f} A = {c0:.2f} C (EVE-like map needs "
               f"{c0/0.3:.1f} C pulse / {c0/0.1:.1f} C cont. at 25 C) | at 15 C: batt {r1['Q_batt']/1e3:.2f} mot "
               f"{r1['Q_mot']/1e3:.2f} inv {r1['Q_inv']/1e3:.2f} kW{flag}")
+    # Stage 6b F08: base case with the voltage-consistent battery heat (warm-up is longer: the Stage 1 law is the larger)
+    tv, _ = warmup(q_volt=True)
+    rv = rates(T0, q_volt=True)
+    out["warmup_volt_heat"] = dict(warmup_min=tv, Q_batt_m20=rv["Q_batt"], Q_batt_m20_stage1=rates(T0)["Q_batt"],
+                                   rise_vs_base=tv / out["cases"]["base (winding +40 K, Tj +30 K)"]["warmup_min"] - 1)
+    print(f"voltage-consistent battery heat: warm-up {tv:.1f} min, Q_batt at -20 C {rv['Q_batt']/1e3:.2f} kW "
+          f"(Stage 1 law {out['warmup_volt_heat']['Q_batt_m20_stage1']/1e3:.2f} kW), {100*out['warmup_volt_heat']['rise_vs_base']:+.0f} %")
     old_w = {k: v["warmup_min"] for k, v in json.load(open(projpaths.res("power_chain.json")))["cold_m20"].items()}
     print(f"C = {C/1e3:.0f} kJ/K (pack {C_PACK/1e3:.0f} + coolant {C_COOL/1e3:.0f}); pump {W_PUMP:.0f} W; "
           f"prototype record: {old_w['R_wu2021']:.0f} min ({min(old_w.values()):.0f}-{max(old_w.values()):.0f})")

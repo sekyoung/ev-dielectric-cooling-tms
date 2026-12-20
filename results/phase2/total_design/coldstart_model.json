@@ -699,6 +699,12 @@
    }
   }
  },
+ "warmup_volt_heat": {
+  "warmup_min": 52.02658072989399,
+  "Q_batt_m20": 8043.04309881073,
+  "Q_batt_m20_stage1": 12236.907560451677,
+  "rise_vs_base": 0.24441612170998162
+ },
  "cutoff_sensitivity": {
   "T_C": -20.0,
   "soc": 0.5,

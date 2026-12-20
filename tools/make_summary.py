@@ -8,7 +8,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table,
                                 TableStyle, PageBreak, KeepTogether)
 
-OUT = sys.argv[1]
+OUT = sys.argv[1] if len(sys.argv) > 1 else str(_p.Path(projpaths.ROOT) / "literature_summary.pdf")
 ss = getSampleStyleSheet()
 H1 = ParagraphStyle("H1", parent=ss["Heading1"], fontSize=15, spaceBefore=10, spaceAfter=6,
                     textColor=colors.HexColor("#1f3b57"))

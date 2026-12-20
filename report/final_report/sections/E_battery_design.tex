@@ -79,7 +79,7 @@ charge needs its own flow path whatever the cell. Only Blade~2.0 meets every scr
 
 \subsection{Manifold network and optimisation}\label{app:battery-manifold}
 
-The network model (pressure-drop laws, header and node equations) is in Manual, notebook 05 \S7. The network was checked against a 2-D CFD of one row (flow shares within 0.0008, network $\Delta p$ \SI{10.9}{\percent} above the CFD, cause not traced; Manual, notebook 05 \S5).
+The network model (pressure-drop laws, header and node equations) is in Manual, notebook 05 \S7. The network was checked against a 2-D CFD of one row (flow shares within 0.0008, network $\Delta p$ \SI{10.9}{\percent} above the CFD, cause not traced; Manual, notebook 05 \S5). That row was fed near-uniformly (CFD gap shares 0.998--1.006), so the check does not cover the maldistributed regime ($f\approx0.87$--0.93) in which the weakest-gap factors are used; their error there is not quantified.
 
 \subsubsection{Design grid, constraints and choice}
 \code{calc/phase1/battery/batt\_manifold\_sb2.py} $\to$ \code{results/phase1/battery/batt\_manifold\_sb2.json}.

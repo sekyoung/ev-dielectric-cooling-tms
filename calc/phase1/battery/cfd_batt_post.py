@@ -19,6 +19,7 @@ import os
 
 ROOT = projpaths.ROOT
 import sys as _sys; _sys.path.insert(0, os.path.join(projpaths.ROOT, "calc")); from cfdpaths import cfd_case  # noqa: E402,E702  (cfd/<topic>/<case>, 11-25)
+import cfdpaths; cfdpaths.need_solver_output("results/phase1/battery/cfd_batt.json", "battery")   # public release: no solver output, keep the stored result  # noqa: E402,E702
 CASES = ["P2", "P4", "R4", "W4", "W4_coarse", "P2g", "W4g", "P2v", "S2", "F2"]   # S2/F2: tools/phase1/battery/cfd_case_batt_ripple.py (2-D)
 NU_H = 8.235
 

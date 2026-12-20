@@ -45,6 +45,7 @@ def post(case):
 
 
 if __name__ == "__main__":
+    import cfdpaths; cfdpaths.need_solver_output("results/phase1/battery/cfd_batt_sameop.json", "battery")   # public release: no solver output, keep the stored result
     out = {}
     for c in ("batt_CPA_f919", "batt_cP2", "batt_cP4", "batt_cR4"):
         d = os.path.join(cfd_case(c))

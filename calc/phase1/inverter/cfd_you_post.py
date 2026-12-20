@@ -19,6 +19,7 @@ import numpy as np
 
 ROOT = projpaths.ROOT
 import sys as _sys; _sys.path.insert(0, os.path.join(projpaths.ROOT, "calc")); from cfdpaths import cfd_case  # noqa: E402,E702  (cfd/<topic>/<case>, 11-25)
+import cfdpaths; cfdpaths.need_solver_output("results/phase1/inverter/cfd_you.json", "inverter")   # public release: no solver output, keep the stored result  # noqa: E402,E702
 CFD = os.path.join(ROOT, "cfd")
 N_SKIP = 250
 REF = dict(v=[0.1, 0.2, 0.3, 0.4, 0.5], R_meas=[87.2, 67.0, 58.9, 52.5, 49.8], R_cfd=[85.1, 67.8, 59.5, 53.5, 50.3],

@@ -43,6 +43,7 @@ def post(case):
 
 
 if __name__ == "__main__":
+    import cfdpaths; cfdpaths.need_solver_output("results/phase1/battery/cfd_batt_plate.json", "battery")   # public release: no solver output, keep the stored result
     out = {}
     for c in ("batt_CPW", "batt_CPA"):
         r = post(os.path.join(cfd_case(c)))

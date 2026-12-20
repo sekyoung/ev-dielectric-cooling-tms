@@ -367,4 +367,5 @@ def main():
 
 
 if __name__ == "__main__":
+    import cfdpaths; cfdpaths.need_solver_output("results/phase1/battery/cfd_batt_sb2.json", "battery")   # public release: no solver output, keep the stored result
     main()

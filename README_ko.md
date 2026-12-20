@@ -37,30 +37,50 @@ PDF는 저장소에 넣지 않았다. 위 링크에서 내려받거나 "재현"�
 
 ```bash
 git clone https://github.com/sekyoung/ev-dielectric-cooling-tms && cd ev-dielectric-cooling-tms
-python3.14 -m venv .venv && .venv/bin/pip install -r requirements.txt     # Python 3.14 (3.14.8에서 개발)
-sh calc/phase2/run_all.sh                       # Phase 2 계산 전체, 데이터시트 기반 맞춤 없이 약 2분; results/phase2/**에 기록
+# Python 3.14(3.14.8에서 개발): 배포판에 python3.14가 있으면 그것을, 없으면(Ubuntu 24.04는 3.12) uv로 받는다
+curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv python install 3.14
+$(~/.local/bin/uv python find 3.14) -m venv .venv
+.venv/bin/pip install -r requirements.txt -r manual/requirements-notebooks.txt   # 두 번째 파일은 노트북용 Jupyter
+sh calc/phase2/run_all.sh                       # Phase 2 계산 전체, 데이터시트 기반 맞춤 없이 약 2.5분; results/phase2/**에 기록
+.venv/bin/python tools/compare_results.py       # 다시 만든 결과를 커밋된 결과와 비교(상대 차이 1e-6 이하)
 (cd report/final_report && latexmk -xelatex report_ko.tex)
 ```
 
-LaTeX: TeX Live(`xelatex`, `latexmk`, `biber`), 한글 글꼴 Noto Sans CJK KR.
-CFD: OpenFOAM v2406 (`docker.io/opencfd/openfoam-default:2406`). 각 케이스는 `Allrun`으로 실행한다.
+Windows: WSL2 Ubuntu 24.04를 쓰고, `/mnt/c`나 Git for Windows가 아니라 Linux 홈(`~`) 안에서 clone한다. `manual/windows_setup_ko.md` 참고.
+LaTeX(`.devcontainer/Dockerfile`과 같은 Ubuntu 패키지): `texlive-xetex texlive-latex-extra texlive-pictures texlive-science
+texlive-lang-korean texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-nanum poppler-utils`.
+CFD: OpenFOAM v2406(`docker.io/opencfd/openfoam-default:2406`, 또는 openfoam.com Debian 저장소의 `openfoam2406-default`를
+직접 설치). 각 케이스는 `Allrun`으로 실행한다(메모리, 코어 수, 3분짜리 점검 케이스는 `manual/manual_ko.md` §3).
 CFD와 시스템 모델 설정은 모두 보고서 부록 D, E, G, H에 있다.
 
 ## 포함하지 않은 것
 
-CFD 형상: CFD 케이스의 STL 표면(1.6 GB, 서로 다른 형상 26개)은 git에 넣지 않고 릴리스 첨부 파일
-[`cfd_geometry.tar.xz`](https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/cfd_geometry.tar.xz)(약 200 MB)로
-배포한다. `.venv/bin/python tools/cfd_geometry.py restore cfd_geometry.tar.xz`로 복원한다. 모두 우리 케이스 생성기가 만든 것이다.
-형상이 없는 케이스는 실행하지 않고(`tools/cfd_geometry.py status`) 저장된 결과를 쓴다.
+git에 없는 것은 릴리스 첨부 파일 두 개에 있다. 저장소 루트에 내려받고(git은 거기 있는 이 파일을 무시한다) 복원한다.
+
+```bash
+curl -LO https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/cfd_geometry.tar.xz   # 약 200 MB
+curl -LO https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/download/cfd_logs.tar.xz       # 약 56 MB
+.venv/bin/python tools/cfd_geometry.py restore cfd_geometry.tar.xz
+.venv/bin/python tools/cfd_geometry.py restore cfd_logs.tar.xz
+```
+
+- `cfd_geometry.tar.xz`: CFD 케이스의 STL 표면(풀면 1.6 GB, snappyHexMesh 케이스 126개 중 120개의 STL 파일 120개, 서로 다른
+  파일 37개, 공유하는 케이스는 한 번만 저장). 모두 우리 케이스 생성기가 만든 것이다. 형상이 없는 케이스는 실행하지 않고
+  (`tools/cfd_geometry.py status`) 저장된 결과를 쓴다.
+- `cfd_logs.tar.xz`: CFD 케이스의 솔버·메시 로그(`log.*`)와 `postProcessing/`(파일 3047개, 풀면 495 MB, 호스트 이름과 경로는
+  지움). CFD 후처리 스크립트와 노트북 04–05의 로그 셀이 이것을 읽는다. 없으면 스크립트는 "no CFD solver output ... keeping
+  stored ..."를 출력하고 `results/`를 바꾸지 않는다.
 
 논문, 데이터시트, 과제 안내문, 제품 사진, 제3자 자료에서 잘라 낸 그림은 저작권 때문에 재배포하지 않으며
 `THIRD_PARTY_ko.md`에 목록이 있다. Phase 1 작업 노트의 CFD 이미지 갤러리도 용량 때문에 뺐다(보고서가 쓰는 세 장만 남김).
-그래서 그 노트는 여기서 빌드되지 않는다. 모든 자료는 `report/final_report/refs.bib`에 인용되어 있다.
+그래서 `tools/build_notes.py`는 여기서 Typst 노트 11개 중 7개를 빌드하고 나머지 4개(인버터 노트 두 개: 갤러리,
+`total_design_deprecated_notes` 영문·국문: 모터 사진)는 건너뛰었다고 출력한다. 모든 자료는 `report/final_report/refs.bib`에 인용되어 있다.
 스크립트 다섯 개(`calc/phase2/component_remodel/`의 `digitise_concentric200.py`, `component_models.py`, `family_priors.py`,
 `model_conservatism.py`, `model_summary.py`)는 데이터시트, 논문 또는 사진을 직접 읽는다. `refs/` 없이 실행하면
 "not found: keeping the stored ….json"을 출력하고 끝나며, `run_all.sh`도 같은 방식으로 건너뛴다(결과는 `results/`에 있으므로
-계산 사슬은 이들 없이 돈다). 노트북 04와 05는 OpenFOAM과 CFD 솔버 출력이 필요하지만 공개판에는 넣지 않았다.
-해당 OpenFOAM 셀은 메시지를 출력하고 건너뛴다.
+계산 사슬은 이들 없이 돈다). 노트북 04와 05의 OpenFOAM 셀은 OpenFOAM이 있을 때만, 로그 셀은 `cfd_logs.tar.xz`를 복원했을 때만 실행되고,
+아니면 메시지를 출력하고 건너뛴다. 어느 단계에 어떤 빠진 파일이 필요한지와 그림 스크립트별 필요 자료는
+`manual/manual_ko.md` §5 "공개판"에 있다.
 
 ## 라이선스
 

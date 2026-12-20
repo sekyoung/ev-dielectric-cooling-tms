@@ -1,0 +1,4 @@
+# Shell scripts must keep LF even when cloned with Git for Windows (core.autocrlf=true breaks run_all.sh)
+*.sh text eol=lf
+Allrun* text eol=lf
+Allclean* text eol=lf

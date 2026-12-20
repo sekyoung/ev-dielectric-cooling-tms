@@ -47,6 +47,15 @@ RAD_PRICE_45 = 2140.0      # USD, single-unit list price of the OK-ELD 4.5 (tab:
 CASES = {k: v for k, v in L.CASES.items()}
 
 
+def rad_fits():
+    """UA10 and n of each radiator size: fitted from the HYDAC catalogue in refs/, or, without refs/ (public release), the
+    stored fit in separate_model.json, as run_all.sh does for the component fits."""
+    if os.path.isdir(os.path.join(ROOT, "refs", "datasheets")):
+        return {s: CM.fit_radiator_ua(s) for s in RAD_SIZES}
+    r = json.load(open(projpaths.res("separate_model.json")))["radiator_resize"]
+    return {s: dict(UA10=r["UA10"][s], n=r["n"][s]) for s in RAD_SIZES}
+
+
 def drive(case, Ta, H, n_holes, ua=None):
     ua = ua or CM.radiator_ua                             # looked up at call time (the pessimistic set patches it)
     c = CASES[case]
@@ -167,9 +176,9 @@ def pessimistic(n_holes):
     -> results/phase2/total_design/separate_model_pessimistic.json"""
     import model_conservatism as MC
     MC.apply_pessimistic()
-    out = {}
+    out, fits = {}, rad_fits()
     for s in ("OK-ELD 4.5", json.load(open(projpaths.res("separate_model.json")))["radiator_resize"]["size"]):
-        f = CM.fit_radiator_ua(s)
+        f = fits[s]
         for case in ("peak", "p150"):
             H = L.heat_loads(case, P2.T_BIN, V)
             d, b = drive(case, 40.0, H, n_holes, lambda v, f=f: 0.9 * f["UA10"] * (v / 10.0) ** f["n"]), battery(case, 40.0, H)
@@ -189,7 +198,7 @@ elif __name__ == "__main__":
     n_holes = next(n for n in range(L.N_HOLES, 80) if all(drive(c, Ta, H, n)["ok"]["motor_dp"] for c, Ta, H in pts))
     print(f"separate drive spray ring: {n_holes} x 1.2 mm (integrated {L.N_HOLES})")
     out = dict(points={}, parts=parts_mass(), n_holes=n_holes)
-    fits = {s: CM.fit_radiator_ua(s) for s in RAD_SIZES}
+    fits = rad_fits()
     ua_of = lambda s: (lambda v, f=fits[s]: f["UA10"] * (v / 10.0) ** f["n"])
     H150 = L.heat_loads("p150", P2.T_BIN, V)
     closes = {s: drive("p150", 40.0, H150, n_holes, ua_of(s))["feasible"] for s in RAD_SIZES}

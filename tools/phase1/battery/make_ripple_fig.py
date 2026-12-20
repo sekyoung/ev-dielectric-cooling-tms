@@ -21,6 +21,7 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
 ROOT = projpaths.ROOT
 import sys as _sys; _sys.path.insert(0, os.path.join(projpaths.ROOT, "calc")); from cfdpaths import cfd_case  # noqa: E402,E702  (cfd/<topic>/<case>, 11-25)
+import cfdpaths; cfdpaths.need_solver_output("figs/phase1/battery/fig18_ripple.png", "battery")   # public release: panel (b) needs the S2 CFD planes  # noqa: E402,E702
 INK, SUB, AL, CAN = "#1a1a1a", "#5a5a5a", "#b9bec6", "#8f959e"
 A, P, G, TC = 0.4, 2.0, 2.0, 0.5
 CB = json.load(open(os.path.join(ROOT, "results", "phase1", "battery", "cfd_batt.json")))

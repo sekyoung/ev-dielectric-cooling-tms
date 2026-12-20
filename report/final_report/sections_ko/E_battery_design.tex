@@ -75,7 +75,7 @@ Blade~2.0~\cite{batemo_blade2,byd2026}; E63~\cite{lge63,batemo_e63b}. $^\dagger$
 
 \subsection{매니폴드 네트워크와 최적화}\label{app:battery-manifold}
 
-네트워크 모델(압력 강하 법칙, 헤더와 절점 방정식)은 매뉴얼 노트북 05 \S7에 있다. 이 네트워크는 한 열의 2-D CFD와 대조하였다(유량 분담은 0.0008 이내, 네트워크 $\Delta p$는 CFD보다 \SI{10.9}{\percent} 높으며 원인은 추적하지 않음; 매뉴얼 노트북 05 \S5).
+네트워크 모델(압력 강하 법칙, 헤더와 절점 방정식)은 매뉴얼 노트북 05 \S7에 있다. 이 네트워크는 한 열의 2-D CFD와 대조하였다(유량 분담은 0.0008 이내, 네트워크 $\Delta p$는 CFD보다 \SI{10.9}{\percent} 높으며 원인은 추적하지 않음; 매뉴얼 노트북 05 \S5). 그 열은 거의 균일하게 공급되었으므로(CFD 간극 분담 0.998--1.006) 이 대조는 최약 간극 계수를 쓰는 불균일 영역($f\approx0.87$--0.93)을 포괄하지 않으며, 그 영역의 오차는 정량화하지 않았다.
 
 \subsubsection{설계 격자, 제약 조건, 선택}
 \code{calc/phase1/battery/batt\_manifold\_sb2.py} $\to$ \code{results/phase1/battery/batt\_manifold\_sb2.json}.
@@ -393,9 +393,9 @@ $5\times\varnothing\SI{1.2}{mm}$, \SI{15}{mm} 플레넘 & 0.903 / 0.927(실패) 
 후보(\code{batt\_spread\_*}) & 다섯 출구 유량 / 평균 & \SI{71.3}{kW} [\si{\degreeCelsius}] & \SI{71.3}{kW}($f=0.93$) [\si{\degreeCelsius}] & \SI{33.3}{kW} [\si{\degreeCelsius}] & CFD $\Delta p$ [kPa]\\\midrule
 재설계 전, 중앙 단일 슬롯(\code{centre}) & -- & 88.7 / 94.2 & -- & 57.4 / 60.0 & 15.4 / 16.1\\
 $5\times\varnothing\SI{1.2}{mm}$, 균등 공급(\code{five}) & 경계 조건상 균등 & 65.8 / 66.8 & 66.4 / 67.4 & 46.7 / 47.2 & 2.9 / 3.0\\
-챔버, 가운데 출구 아래 리스트릭터(\code{chamber}) & 0.63, 0.63, 2.48, 0.63, 0.63 & 69.4 / -- & 70.2 / -- & 48.4 / -- & 13.2\\
-챔버, 어긋난 리스트릭터, $\varnothing\SI{1.2}{mm}$(\code{chamberoff}) & $1.000\pm0.002$ & 66.5 / 66.7 & 67.1 / 67.3 & 47.0 / 47.2 & 14.7 / 16.0\\
-\textbf{챔버, 어긋난 리스트릭터, $\varnothing\SI{2.0}{mm}$(\code{chamberbig})} & \textbf{0.99--1.01} & \textbf{64.8 / 64.8} & \textbf{65.4 / 65.4} & \textbf{46.3 / 46.3} & \textbf{16.0 / 17.1}\\\bottomrule
+챔버, 가운데 출구 아래 $r=\SI{1.6}{mm}$ 리스트릭터(\code{chamber}) & 0.63, 0.63, 2.48, 0.63, 0.63 & 69.4 / -- & 70.2 / -- & 48.4 / -- & 13.2\\
+챔버, 어긋난 $r=\SI{1.6}{mm}$ 리스트릭터, $\varnothing\SI{1.2}{mm}$(\code{chamberoff}) & $1.000\pm0.002$ & 66.5 / 66.7 & 67.1 / 67.3 & 47.0 / 47.2 & 14.7 / 16.0\\
+\textbf{챔버, 어긋난 $r=\SI{1.50}{mm}$ 리스트릭터, $\varnothing\SI{2.0}{mm}$(\code{chamberbig})} & \textbf{0.99--1.01} & \textbf{64.8 / 64.8} & \textbf{65.4 / 65.4} & \textbf{46.3 / 46.3} & \textbf{16.0 / 17.1}\\\bottomrule
 \end{tabular}}
 \end{table}
 

@@ -29,6 +29,7 @@ import os
 
 ROOT = projpaths.ROOT
 import sys as _sys; _sys.path.insert(0, os.path.join(projpaths.ROOT, "calc")); from cfdpaths import cfd_case  # noqa: E402,E702  (cfd/<topic>/<case>, 11-25)
+import cfdpaths; cfdpaths.need_solver_output("results/phase1/inverter/cfd_repro.json", "inverter")   # public release: no solver output, keep the stored result  # noqa: E402,E702
 CFD = os.path.join(ROOT, "cfd")
 
 REF = {

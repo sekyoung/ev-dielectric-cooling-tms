@@ -1,7 +1,8 @@
 """CFD geometry (STL surfaces) that the case set-ups need but git does not track (cfd/**/triSurface/ is ignored: 1.6 GB).
   manifest   scan every case's snappyHexMeshDict, hash the STLs it names (symlinks followed) -> cfd/geometry.json
   pack OUT   OUT (.tar.xz) with every available redistributable STL; identical files are stored once (hard links)
-  restore T  unpack T into cfd/ and check every file against the manifest
+  restore T  unpack T into cfd/ and check every file against the manifest; T may also be the release asset cfd_logs.tar.xz
+             (solver logs and postProcessing/ that the post scripts read; files already present are kept)
   status     one line per case: present / restorable / bypass
 check(case) -> (state, message) is what manual/notebooks/cfd_run.py asks before starting a case:
   present     every STL the case needs is in place (or it needs none)
@@ -39,6 +40,7 @@ SOURCES = [
     ("C1", "our design C1 jet on pins, cfd_case_C1.py", True),
     ("E3", "our design E3 slot flow over pins, cfd_case_E3.py", True),
 ]
+LOGS = re.compile(r"cfd/[^/]+/[^/]+/(?:log\.[^/]+|postProcessing/.+)$")          # members of cfd_logs.tar.xz
 GEOM = re.compile(r"([\w.-]+\.(?:stl|obj))\s*\{")
 
 
@@ -119,6 +121,12 @@ def pack(dst):
 def restore(src):
     man, n = load(), 0
     with tarfile.open(src, "r:xz") as tar:
+        ms = [m for m in tar.getmembers() if m.isfile() or m.islnk()]
+        if ms and all(LOGS.match(m.name) for m in ms):                                   # the solver-output asset
+            new = [m for m in ms if not (ROOT / m.name).exists()]
+            tar.extractall(ROOT, members=new, filter="data")
+            print(f"restored {len(new)} solver log / postProcessing files under cfd/ ({len(ms) - len(new)} already here, kept)")
+            return
         for m in tar.getmembers():
             if not (m.isfile() or m.islnk()):
                 continue

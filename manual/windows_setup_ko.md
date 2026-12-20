@@ -56,7 +56,7 @@ $(uv python find 3.14) -m venv .venv
 bash calc/phase2/run_all.sh
 ```
 
-끝에 `ok, 6 cases`와 `197 numbers checked, 0 failures`가 나온다. `refs/`가 있으면 앞 단계가 부품 모델을 다시 맞추므로 `results/**/*.json`이 끝자리에서 달라진다(약 0.2~1 %, [manual_ko.md](manual_ko.md) §2 "`refs/`에 대하여"). `git checkout -- results report/phase2`로 커밋된 파일을 되돌리면 `git status`가 깨끗해야 한다. 각 단계가 하는 일은 [manual_ko.md](manual_ko.md) §2에 있다.
+끝에 `ok, 6 cases`와 `… numbers checked, 0 failures`가 나온다. 그 뒤 `.venv/bin/python tools/compare_results.py`가 모든 결과를 커밋된 결과와 비교한다. `refs/`가 있으면 앞 단계가 부품 모델을 다시 맞추므로 `results/**/*.json`이 끝자리에서 달라진다(약 0.2~1 %, [manual_ko.md](manual_ko.md) §2 "`refs/`에 대하여"). `git checkout -- results report/phase2`로 커밋된 파일을 되돌리면 `git status`가 깨끗해야 한다. 각 단계가 하는 일은 [manual_ko.md](manual_ko.md) §2에 있다.
 
 ### 2.3 노트북 (목표 3)
 
@@ -83,8 +83,8 @@ Typst 부품 노트는 venv만 있으면 된다(`typst` Python 패키지가 `req
 sudo apt install -y texlive-xetex texlive-latex-extra texlive-pictures texlive-science texlive-lang-korean \
     texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-nanum
 cd report/final_report
-latexmk -xelatex report.tex            # 영어판, 95쪽
-latexmk -xelatex report_ko.tex         # 한국어판, 87쪽
+latexmk -xelatex report.tex            # 영어판, 97쪽
+latexmk -xelatex report_ko.tex         # 한국어판, 91쪽
 ```
 
 한국어판은 명조체에 NanumMyeongjo(`fonts-nanum` 패키지), 고딕체에 Noto Sans CJK KR(`fonts-noto-cjk`)을 쓴다. `pdffonts report_ko.pdf`에 `NanumMyeongjo`가 보여야 한다. Windows 글꼴(맑은 고딕, 바탕)은 쓰지 않으며 WSL로 복사할 필요가 없다. 빌드한 PDF는 추적하지 않는다(`.gitignore`). VS Code 파일 패널에서 열거나 Ubuntu에서 `explorer.exe report.pdf`로 연다.
@@ -103,7 +103,7 @@ NP=4 bash cfd/<주제>/<케이스>/Allrun
 # B. 컨테이너: Docker Desktop(WSL integration) 또는 Ubuntu 안의 podman, 이미지 docker.io/opencfd/openfoam-default:2406
 ```
 
-케이스를 시작하기 전에 `cfd/dispatch.log`와 `cfd/dispatch_pending.txt`를 읽고 [manual_ko.md](manual_ko.md) §3을 따른다(다른 사람의 케이스를 멈추거나 다시 시작하면 안 된다).
+공개판에는 솔버 로그와 `postProcessing/`이 git에 없고(릴리스 첨부 파일 `cfd_logs.tar.xz`), STL 형상은 첨부 파일 `cfd_geometry.tar.xz`에 있다. 메모리, 3분짜리 점검 케이스, root와 `OMPI_ALLOW_RUN_AS_ROOT`는 [manual_ko.md](manual_ko.md) §3에 있다. 케이스를 시작하기 전에 `cfd/dispatch.log`와 `cfd/dispatch_pending.txt`를 읽고 [manual_ko.md](manual_ko.md) §3을 따른다(다른 사람의 케이스를 멈추거나 다시 시작하면 안 된다).
 
 ## 3 Windows 네이티브(WSL 없이)
 
@@ -113,7 +113,7 @@ NP=4 bash cfd/<주제>/<케이스>/Allrun
 
 | 문제 | 증상 | 대처 |
 |---|---|---|
-| CRLF 줄바꿈 | Git for Windows 기본값 `core.autocrlf=true`로 clone하면 `.sh` 파일에 `\r`이 들어가 `sh calc/phase2/run_all.sh`가 5행에서 `set: Illegal option -`로 멈춘다(`bash`는 `$'\r': command not found`). CRLF인 Python 파일은 대개 그대로 돌아가서 문제가 가려진다 | WSL 안에서 `core.autocrlf input`으로 clone한다(§2.1). 이미 clone했다면 `git config core.autocrlf input && git rm -rq --cached . && git reset -q --hard`(먼저 변경 사항을 커밋하거나 저장), 파일 하나는 `sed -i 's/\r$//' <파일>`. 저장소에는 `.gitattributes`가 없다 |
+| CRLF 줄바꿈 | Git for Windows 기본값 `core.autocrlf=true`로 clone하면 `.sh` 파일에 `\r`이 들어가 `sh calc/phase2/run_all.sh`가 5행에서 `set: Illegal option -`로 멈춘다(`bash`는 `$'\r': command not found`). CRLF인 Python 파일은 대개 그대로 돌아가서 문제가 가려진다 | WSL 안에서 `core.autocrlf input`으로 clone한다(§2.1). 이미 clone했다면 `git config core.autocrlf input && git rm -rq --cached . && git reset -q --hard`(먼저 변경 사항을 커밋하거나 저장), 파일 하나는 `sed -i 's/\r$//' <파일>`. 12-20부터 저장소의 `.gitattributes`가 `.sh`와 `Allrun`/`Allclean` 파일을 그래도 LF로 유지한다. 다른 파일은 여전히 CRLF가 될 수 있다 |
 | 경로 길이 | Windows는 260자에서 막힌다. 추적되는 가장 긴 경로는 241자(`report/team_brief/` 아래 한글 이름의 `.xlsx`)이고 여기에 내 폴더 경로가 더해진다 | WSL 안에서는 해당 없음. Windows에 꼭 clone해야 하면 `git config --global core.longpaths true`와 `C:\src\tp` 같은 짧은 폴더를 쓴다 |
 | 심볼릭 링크 | 추적되는 것이 없음(확인함), 필요 없음 | 할 일 없음. (개발자 모드가 꺼진 Windows clone은 심볼릭 링크를 텍스트 파일로 바꾼다) |
 | OneDrive, 바탕 화면, 문서 | OneDrive가 이 폴더를 "백업"하면서 빌드 중 파일을 잠그고 1.7 GB 트리와 `.venv`의 모든 파일을 동기화한다 | 저장소는 WSL 홈에 둔다. `C:\Users\<이름>\OneDrive`, `바탕 화면`, `문서` 아래에는 두지 않는다 |

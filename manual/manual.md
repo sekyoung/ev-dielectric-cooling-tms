@@ -1,7 +1,7 @@
 # Analysis and coding manual
 
 
-Build this manual as PDF (from the repository root): `.venv/bin/python manual/build_manual.py`
+Build this manual as PDF (from the repository root): `.venv/bin/python manual/build_manual.py` (Korean edition: `.venv/bin/python manual/build_manual.py ko`)
 
 This manual lets a reader go from opening the files to a finished analysis: set up the environment (§1), rerun the calculation chain (§2), rerun or inspect the CFD (§3), rebuild the report (§4) and know what the submitted archive holds (§5). All commands run from the repository root. For an overview first, open `manual/map/overview.html` (project map: what feeds what) and `manual/map/report_trace.md` (which script makes each number and figure a report section uses). Five notebooks in `manual/notebooks/` are the entry point to the analysis: each holds the model and CFD set-up (equations, tables), links the scripts, inputs, results, case dictionaries and figures of its step, and runs or loads them, with stored outputs (and an `.html` export) so they can be read without running anything.
 
@@ -13,7 +13,7 @@ Everything runs in one container defined in `.devcontainer/`:
 
 | Part | Content |
 |---|---|
-| `Dockerfile` | `FROM docker.io/opencfd/openfoam-default:2406` (OpenFOAM v2406), Python 3.14 installed with `uv`, TeX Live (`xelatex`, `latexmk`), Noto CJK and UnBatang fonts for the Korean text, `poppler-utils` |
+| `Dockerfile` | `FROM docker.io/opencfd/openfoam-default:2406` (OpenFOAM v2406), Python 3.14 installed with `uv`, TeX Live (`xelatex`, `latexmk`), the Korean fonts Noto Sans CJK KR (`fonts-noto-cjk`) and NanumMyeongjo (`fonts-nanum`), `poppler-utils` |
 | User | `sudofoam` (the user of the OpenFOAM image) |
 | `devcontainer.json` | after creation it runs `python3.14 -m venv .venv` and installs `requirements.txt` and `manual/requirements-notebooks.txt` (Jupyter) into `.venv` |
 
@@ -33,16 +33,19 @@ python3.14 -m venv .venv && .venv/bin/pip install -r requirements.txt -r manual/
 
 (`docker` works the same, without `--userns`.)
 
-**Manual setup without a container** (from `README.md`, "Setup"; "Reproduce" in the public README):
+**Manual setup without a container** (the same steps as "Reproduce" in `README.md`):
 
 ```bash
-python3.14 -m venv .venv            # developed with Python 3.14.8
-.venv/bin/pip install -r requirements.txt
+# Python 3.14: python3.14 if the distribution has it; Ubuntu 24.04 ships 3.12, so take 3.14 from uv as the Dockerfile does
+curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH="$HOME/.local/bin:$PATH"
+uv python install 3.14
+$(uv python find 3.14) -m venv .venv            # developed with Python 3.14.8 (3.14.11 reproduces the results too)
+.venv/bin/pip install -r requirements.txt -r manual/requirements-notebooks.txt    # the second file: Jupyter, for §2 notebooks
 ```
 
-LaTeX needs TeX Live with `xelatex` and `latexmk` and the font Noto Sans CJK KR (Korean text). CFD needs OpenFOAM v2406 (podman image `docker.io/opencfd/openfoam-default:2406`). The fits in §2 also need `pdfimages` (poppler-utils).
+LaTeX, on Ubuntu 24.04 the packages of the Dockerfile: `sudo apt install texlive-xetex texlive-latex-extra texlive-pictures texlive-science texlive-lang-korean texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-nanum poppler-utils` (`poppler-utils` gives `pdfimages`, which the fits in §2 need). CFD needs OpenFOAM v2406: the podman image `docker.io/opencfd/openfoam-default:2406`, or natively `curl -s https://dl.openfoam.com/add-debian-repo.sh | sudo bash && sudo apt install openfoam2406-default` (it installs to `/usr/lib/openfoam/openfoam2406`, where `Allrun` looks).
 
-**Tested result.** In the container, `bash calc/phase2/run_all.sh` reproduces `results/phase2/*.json` to last-digit float noise (relative difference below 1e-6) when the stored component fits are used. The OpenFOAM `icoFoam` cavity tutorial runs. The stored outputs of the five notebooks were produced with `refs/` present (so the fitting steps ran); without `refs/datasheets`, as in the public release, the fitting steps are skipped with a message, and the CFD cells that need OpenFOAM or its solver output (notebooks 04 and 05) are skipped too.
+**Tested result.** In the container, `bash calc/phase2/run_all.sh` reproduces `results/phase2/*.json` to last-digit float noise (relative difference below 1e-6) when the stored component fits are used; `.venv/bin/python tools/compare_results.py` checks that (every result JSON against the committed one: largest relative difference per file, and any value that changed type or went missing; exit 1 beyond `--tol`, default 1e-6). The OpenFOAM `icoFoam` cavity tutorial runs. The stored outputs of the five notebooks were produced with `refs/` present (so the fitting steps ran); without `refs/datasheets`, as in the public release, the fitting steps are skipped with a message, and the CFD cells that need OpenFOAM or its solver output (notebooks 04 and 05) are skipped too.
 
 Check the install:
 
@@ -83,7 +86,7 @@ Paths: scripts in `calc/phase2/` (step 15 in `calc/phase1/`), results in `result
 
 **Model set-ups.** The equations, set-up tables and fit scores behind these steps are in the notebooks: component models and fits in notebook 01, the steady loop and small parts in 02, the transients, cold start, inverter manifold, open items and auxiliary checks in 03.
 
-Notebooks (`manual/notebooks/`): `01_component_models.ipynb` (steps 1–3, 13, 14), `02_loop_model.ipynb` (4–5), `03_checks_and_transients.ipynb` (6–12, 15 and the feasibility check). The key scripts (`component_models.py`, `loop_model.py`, `gap_spread_model.py` and the scripts that draw every figure shown) appear in the notebooks as step-by-step walk-throughs: their code split into cells, identical to the `.py` file, with the explanation and equations between the cells; running the cells runs the script. `.venv/bin/python manual/check_notebook_code.py` confirms the cells still match the files. Open them in VS Code (Jupyter extension) or run `.venv/bin/jupyter nbconvert --to notebook --execute --inplace manual/notebooks/0*.ipynb`. They rewrite the result JSON and figures they depend on.
+Notebooks (`manual/notebooks/`): `01_component_models.ipynb` (steps 1–3, 13, 14), `02_loop_model.ipynb` (4–5), `03_checks_and_transients.ipynb` (6–12, 15 and the feasibility check). The key scripts (`component_models.py`, `loop_model.py`, `gap_spread_model.py` and the scripts that draw every figure shown) appear in the notebooks as step-by-step walk-throughs: their code split into cells, identical to the `.py` file, with the explanation and equations between the cells; running the cells runs the script. `.venv/bin/python manual/check_notebook_code.py` confirms the cells still match the files. Open them in VS Code (Jupyter extension) or run `.venv/bin/jupyter nbconvert --to notebook --execute --inplace manual/notebooks/0*.ipynb` (with several files nbconvert stops at the first failing one; run them one by one to see every result). They rewrite the result JSON and figures they depend on; to check them without touching the stored notebooks, use `--output-dir /tmp/nbout` instead of `--inplace`, then `tools/compare_results.py` and `git status`.
 
 ## 3 CFD cases
 
@@ -107,6 +110,8 @@ Motor, pump, cooling and total design have no CFD (1-D models in `calc/`).
 | `log.*`, `run.out` (mesh and solver logs) | |
 | `postProcessing/` (T, Δp, heat flux, probes) | |
 
+In the public release (GitHub) the `log.*` and `postProcessing/` rows are not in git: they are the release asset `cfd_logs.tar.xz` (§5, "Public release"). `run.out` is in git.
+
 **Run a case.** `Allrun` works natively in the container (it sources OpenFOAM 2406 itself). The notebook helper `cfd_run()` only reports a case that was never run; it starts `Allrun` only when `CFD_START=1` is set and OpenFOAM (or podman with the image) is available. It builds the mesh and solves:
 
 ```bash
@@ -114,9 +119,11 @@ cd cfd/inverter/mod_jetc_q3.33_c24_qdie47.32_tin37.6_viscvar     # loop-point ca
 NP=16 ./Allrun        # NP = number of cores
 ```
 
+Resources: `snappyHexMesh` meshes this case serially to 4.4 M cells (NP does not speed up the mesh stage); it did not fit in a 6 GB container, so give it more memory than that. To check the solver chain cheaply, run `cfd/battery/batt_sb2_gap_fc` (69 300 cells, steady flow then a 600 s transient, about 3 min on 4 cores, under 1 GB): its post-processing reproduces `results/phase1/battery/cfd_batt_sb2.json`. Run as root (a bare container), `mpirun` needs `OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1`. `Allrun` writes NP into the tracked `system/decomposeParDict` (and `system/*/decomposeParDict`), so `git status` shows them changed afterwards (`git checkout -- cfd/<topic>/<case>/system` restores them); the two-stage battery cases (`batt_sb2_*`) swap `system/` with `system_s1/`/`system_s2/` and leave the set-up broken if interrupted, so run them on a copy (`cp -r cfd/battery/<case> /tmp/`) and post-process the copy with the post script's function, e.g. `cfd_batt_sb2_post.post_gap_fc("/tmp/batt_sb2_gap_fc")`.
+
 The mesh is regenerated from the case dictionaries; the Python generator named in `case_meta.json` (`tools/phase1/*/cfd_case_*.py`) writes a case folder from scratch. A generator refuses to overwrite a case that already has a set-up (the committed one is what ran, and some generators have changed since); set `CFD_OVERWRITE=1` to replace it, knowing the stored results then no longer match. One case takes hours on 16 cores; the whole study is about 160 h of CFD over about 168 logs, so a reader should rerun one case, not all. Do not run `cfd/dispatch*.sh` (the authors' multi-machine queue).
 
-**Post-processing.** The scripts read `postProcessing/` and the logs and write `results/phase1/<part>/cfd_*.json`, from which the report tables are made. No solver run is needed:
+**Post-processing.** The scripts read `postProcessing/` and the logs and write `results/phase1/<part>/cfd_*.json`, from which the report tables are made. No solver run is needed, but the solver output must be there (public release: restore `cfd_logs.tar.xz` first). Without it a script prints "no CFD solver output under cfd/<topic>/ … keeping stored …" and exits 0 without writing:
 
 ```bash
 ls calc/phase1/*/cfd_*post*.py
@@ -134,7 +141,7 @@ ls calc/phase1/*/cfd_*post*.py
 | `inverter/cfd_leekim_post.py`, `cfd_module_post.py`, `cfd_repro_post.py`, `cfd_sung_post.py`, `cfd_you_post.py` | `inverter/cfd_leekim.json`, `cfd_module.json`, `cfd_repro.json`, `cfd_sung.json`, `cfd_you.json` |
 | `inverter_deprecated/cfd_C1_post.py`, `cfd_E3_post.py` | `inverter_deprecated/cfd_C1.json`, `cfd_E3.json` |
 
-Notebooks `04_inverter_cfd.ipynb` (§10) and `05_battery.ipynb` (§10) run them (11 of 13 run from the archive) and print the key numbers. Set-up tables of the stored cases (cells, non-orthogonality, boundary conditions, properties, solver, run time) are generated from the case files by `tools/cfd_case_cards.py` (`--md <case>` for one case, `--json` → `results/cfd_case_cards.json`, `--check` self-test); notebooks 04 §11 and 05 §11 show them.
+Notebooks `04_inverter_cfd.ipynb` (§10) and `05_battery.ipynb` (§10) run them (11 of 13 run from the archive or with `cfd_logs.tar.xz` restored) and print the key numbers. Set-up tables of the stored cases (cells, non-orthogonality, boundary conditions, properties, solver, run time) are generated from the case files by `tools/cfd_case_cards.py` (`--md <case>` for one case, `--json` → `results/cfd_case_cards.json`, `--check` self-test; they read the git-tracked logs, so where no log is tracked, as in the public release, the stored `results/cfd_case_cards.json` is used and `--json` leaves it unchanged); notebooks 04 §11 and 05 §11 show them.
 
 The set-up (governing equations, geometry, meshes, boundary conditions, numerics, convergence, trial log) is in notebook 04 for the inverter and notebook 05 for the battery, which also runs the battery network, 2-D transient and Hele-Shaw models. Notebook 04 §1 regenerates and checks one mesh as a pipeline test.
 
@@ -148,7 +155,7 @@ latexmk -xelatex report.tex          # English report
 latexmk -xelatex report_ko.tex       # Korean edition
 ```
 
-The Korean edition uses the font HCR Batang if installed, otherwise UnBatang (installed in the container).
+The Korean edition's serif Hangul font is NanumMyeongjo (`fonts-nanum`, installed in the container) if present, else HCR Batang, else UnBatang (TeX Live); the sans Hangul font is Noto Sans CJK KR (`fonts-noto-cjk`). The warning `Font shape TU/UnDotum.ttf(0)/m/it undefined` is harmless (an upright shape is used).
 
 Part notes (Typst, one working file per component under `report/phase1/` and `report/phase2/`):
 
@@ -157,7 +164,9 @@ Part notes (Typst, one working file per component under `report/phase1/` and `re
 .venv/bin/python tools/build_notes.py report/phase2/total_design/total_design_notes.typ   # one file
 ```
 
-Figures are regenerated from `results/` by the `tools/**/make_*.py` scripts (§2) into `figs/` and `report/phase2/`.
+With no argument every note is tried and failures are listed at the end; a note that needs a file not in the public release is reported as skipped, and the exit code is 1 only for other failures (public release: 7 of 11 build, §5).
+
+Figures are regenerated from `results/` by the `tools/**/make_*.py` scripts (§2) into `figs/` and `report/phase2/`; the ones the notebooks show are run there. There is no runner for all of them, and some need files the public release does not have (§5, "Public release"). `tools/phase1/inverter_deprecated/make_process_numbers.py` (Phase 1 record) needs more than 6 GB of memory.
 
 ## 5 Submitted files
 
@@ -184,5 +193,18 @@ Item 2 (all original analysis and design files) is one zip with the repository c
 | Built PDFs (report, notes) and LaTeX build files | regenerated by §4; the final PDFs are submitted separately |
 | `refs/` third-party papers and datasheets | copyright; `md/` keeps the text extracts and `refs_priority.md` lists them |
 | SVG copies of figures, `.venv/` | regenerable |
+
+**Public release.** The GitHub repository is this archive minus the items below. Two release assets restore the CFD part (download into the repository root, where git ignores them, then `.venv/bin/python tools/cfd_geometry.py restore <file>`); files already present are kept.
+
+| Not in the public repository | Needed by | Without it | Get it |
+|---|---|---|---|
+| CFD geometry `cfd/**/constant/triSurface/*.stl` (not in git anywhere) | running or meshing a case (§3, notebook 04 §1) | the case is not run; its stored results are used | release asset `cfd_geometry.tar.xz` (about 200 MB; 120 STL files, 37 distinct) |
+| CFD solver logs `cfd/*/*/log.*` and `postProcessing/` | the 13 post scripts (§3); the log cells of notebooks 04–05; figure scripts `make_ripple_fig.py`, `make_wavy_fin_fig.py`, `make_batt_final_fig.py` (battery) | post scripts and `make_ripple_fig.py` print "no CFD solver output … keeping stored …" and exit 0; the other two figure scripts stop with an error before writing; `cfd_case_cards.py` uses the stored cards | release asset `cfd_logs.tar.xz` (about 56 MB; 3047 files, 495 MB unpacked; host names and paths removed) |
+| CFD fields and the planes sampled from them (`<time>/`, `postProcessing/fig*/`; not in git in any copy) | `make_case_figs.py`, `make_iso_fig.py`, `make_stack_fig.py` (inverter gallery), `make_cfd_fig.py` (inverter_deprecated) | they stop with an error before writing | rerun the case with OpenFOAM (§3) |
+| `refs/` papers and datasheets, `md/` | §2 steps 1–3, 13, 14 (fits) and the fit cells of notebooks 01–02 | the fits are skipped with "not found: keeping the stored …"; the stored fits are used | publisher or vendor (`THIRD_PARTY.md`, `report/final_report/refs.bib`) |
+| product photos, paper figure crops, the CFD image gallery | Typst notes `inverter_report.typ`, `appendix_cfd_notes.typ` (gallery), the two `total_design_deprecated_notes` files, EN and KO (motor photo); `make_chiller_figs.py`, `make_small_parts_figs.py`, `make_project_map.py`, `make_fig_gallery.py` | `build_notes.py` lists the notes as skipped; `make_fig_gallery.py` leaves `appendix_cfd_notes.typ` unchanged; the others stop before writing | not redistributed |
+| `report/team_brief/` (meeting decks), `report/phase1/inverter_deprecated/` (old Phase 1 record) | `tools/make_tikz_figs.py` (reads deck TikZ), `make_sens_AE_table.py`, `make_validation_fig.py`, `make_process_numbers.py`, `tools/team_brief/*` | they fail | not published |
+
+Run in a public clone, a script never overwrites a committed result with empty values; after any run, `tools/compare_results.py` and `git status` show what changed.
 
 **CAD files.** The repository holds none (`git ls-files | grep -iE '\.(step|stp|stl|iges|igs|f3d|sldprt|dxf)$'` returns nothing). Geometry is generated from parameters by the case generators in `tools/phase1/*/cfd_case_*.py`, so the generators are the design files for the CFD geometry; the meshes they produce are excluded as above. The STL surfaces are the release asset `cfd_geometry.tar.xz` (`.venv/bin/python tools/cfd_geometry.py restore cfd_geometry.tar.xz`; checksums in `cfd/geometry.json`). `cfd_run()` in notebooks 04–05 starts a case only when its geometry is present; otherwise it prints how to restore it, or that the case falls back to its stored results.

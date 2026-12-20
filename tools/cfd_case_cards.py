@@ -1,5 +1,7 @@
 """Case cards of the stored OpenFOAM cases (cfd/{inverter,battery,inverter_deprecated}): set-up tables from the committed files.
 A case = a git-tracked directory with system/controlDict. Only tracked text files are read; missing fields stay None / "?".
+Without tracked solver logs (public release: they are the cfd_logs.tar.xz asset, untracked once restored) build() returns
+the stored results/cfd_case_cards.json and --json does not rewrite it.
   .venv/bin/python tools/cfd_case_cards.py --json            -> results/cfd_case_cards.json
   .venv/bin/python tools/cfd_case_cards.py --md [id|glob ..]  -> Markdown table (id = path below cfd/, e.g. inverter/F2f_c28)
   .venv/bin/python tools/cfd_case_cards.py --check            -> assert-based self-check against the report's mesh table
@@ -224,8 +226,22 @@ def card(cid, files, geom):
     return c
 
 
+STORED = ROOT / "results" / "cfd_case_cards.json"
+
+
+def _ls():
+    return subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z", "cfd"], capture_output=True, text=True, check=True).stdout.split("\0")
+
+
+def logs_tracked(ls=None):
+    return any(f.rsplit("/", 1)[-1].startswith("log.") for f in (ls if ls is not None else _ls()))
+
+
 def build():
-    ls = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z", "cfd"], capture_output=True, text=True, check=True).stdout.split("\0")
+    ls = _ls()
+    if not logs_tracked(ls):
+        print(f"no solver logs tracked under cfd/ (public release): using the stored {STORED.relative_to(ROOT)}")
+        return json.loads(STORED.read_text())
     by = defaultdict(set)
     for f in ls:
         parts = f.split("/")
@@ -313,8 +329,10 @@ if __name__ == "__main__":
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     cards = build()
-    if a.json:
-        projpaths.dump(cards, str(ROOT / "results" / "cfd_case_cards.json"))
+    if a.json and not logs_tracked():
+        print(f"{STORED.relative_to(ROOT)} kept (it is built from tracked solver logs)")
+    elif a.json:
+        projpaths.dump(cards, str(STORED))
         gap = sum(1 for c in cards.values() if c["gaps"])
         print(f"{len(cards)} cases, {gap} with gaps, {sum('error' in c for c in cards.values())} errors")
     if a.md is not None:
