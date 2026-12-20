@@ -21,13 +21,13 @@ M1(혼합, 라디에이터를 흡입으로) & M0와 같되 라디에이터 출�
 
 \paragraph{배터리 냉각유 온도 상승 상한.} 배터리 냉각유 온도 상승이 \SI{10}{\kelvin} 이하, 즉 \SI{30}{\celsius} 입구에서 배터리 출구 $\le\SI{40}{\celsius}$라는 제약을 추가한다(\code{flowpath\_model.py}의 \code{DT\_BAT\_MAX}). 이는 본 설계의 \emph{가정}으로, 프로젝트 기록에는 추가 유도 없이 균일성 기준으로만 남아 있다. 과제에는 값이 없고 기록의 어떤 출처도 \SI{10}{\kelvin}를 셀 노화나 셀 간 온도 편차 한계와 연결하지 않는다(\cref{sec:separate}의 \SI{5}{\kelvin} 냉각판 수치는 양산 관행이지 본 기준이 아니다). 이 상한은 열적 하드 한계에 필요하지도 않다. \cref{sec:safe}의 가장 뜨거운 셀 코어는 $T_\mathrm{bat,in}+\Delta T_\mathrm{oil}/f_\mathrm{wc}+Q_\mathrm{batt}/UA_\mathrm{core}$이며, \SI{100}{\kilo\watt}, \SI{40}{\celsius}에서 배터리 상승 \SI{15}{\kelvin}(\SI{15}{\kelvin} 상한; \SI{12.6}{\litre\per\minute}에서 $f_\mathrm{wc}\approx0.91$, $Q_\mathrm{batt}=\SI{5.60}{\kilo\watt}$, $UA_\mathrm{core}=\SI{2.62}{\kilo\watt\per\kelvin}$, \cref{sec:battery-heat})에 대해 손계산하면 $30+16.5+2.1\approx\SI{48.6}{\celsius}$로 기본 모델에서 \SI{52}{\celsius}보다 낮다. 따라서 이 상한은 계산된 한계가 아니라 균일한 팩에 대한 선호이며, \SI{15}{\kelvin}로 둔 계산은 민감도를 보여 준다(\code{flowpath\_model\_dT15.json}).
 \begin{table}[!htbp]\centering\footnotesize
-\caption{배치별 보조 동력 또는 불성립 이유(\code{flowpath\_model.json}). 굵은 글씨: 행에서 가장 낮은 실현 가능 값(\SI{100}{\kilo\watt}에서는 M0가 \SI{10}{\kelvin} 상한을 넘으므로 없음).}\label{tab:fpres}
+\caption{배치별 보조 동력 또는 불성립 이유(\code{flowpath\_model.json}). 굵은 글씨: 행에서 가장 낮은 실현 가능 값. \SI{100}{\kilo\watt}에서 최적화기의 M0 점은 \SI{10}{\kelvin} 상한을 넘으며(최적화기는 M0에 상한을 강제하지 않음), 굵은 값은 상한 안의 가장 싼 M0 점이다($x=0$, $V_b=\SI{9}{\litre\per\minute}$, \SI{9.97}{\kelvin}).}\label{tab:fpres}
 \begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
 케이스 & M0 & S & P\textsuperscript{*} & M1\\\midrule
 55\,kW, 25\,°C & \textbf{172\,W} & 불성립: 분사 13.82\,kPa & 343\,W (26\,L/min, 168\,kPa) & 176\,W (9.8\,K)\\
 55\,kW, 40\,°C & 1536\,W & 불성립: 분사 13.82\,kPa & 2178\,W & \textbf{694\,W} (9.8\,K)\\
-100\,kW, 25\,°C & 1111\,W (12.2\,K, 상한 초과) & 불성립: 배터리 상승 18.9\,K & 불성립: 배터리 상승(18\,L/min에서 10.5\,K) & 불성립: 배터리 상승\\
-100\,kW, 40\,°C & 3699\,W (10.5\,K, 상한 초과) & 불성립: 배터리 상승 18.9\,K & 불성립: 배터리 상승(10.5\,K) & 불성립: 배터리 상승\\
+100\,kW, 25\,°C & 1111\,W (12.2\,K, 상한 초과); \textbf{1220\,W} (9.97\,K) & 불성립: 배터리 상승 18.9\,K & 불성립: 배터리 상승(18\,L/min에서 10.5\,K) & 불성립: 배터리 상승\\
+100\,kW, 40\,°C & 3699\,W (10.5\,K, 상한 초과); \textbf{4065\,W} (9.97\,K, 칠러 여유 1.9\,\%) & 불성립: 배터리 상승 18.9\,K & 불성립: 배터리 상승(10.5\,K) & 불성립: 배터리 상승\\
 150\,kW, 25\,°C & 1106\,W & 482\,W & 1387\,W & \textbf{463\,W} ($T_j$ 111\,°C)\\
 150\,kW, 40\,°C & 3606\,W & 1942\,W & 4793\,W & \textbf{1385\,W} ($T_j$ 120\,°C)\\\bottomrule
 \end{tabularx}

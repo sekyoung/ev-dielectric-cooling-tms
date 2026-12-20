@@ -31,7 +31,7 @@ plates in the chiller branch. The P1 isolation valve is in the P1 path, the P2 c
 
 \paragraph{Hand check.}
 P1: $0.77+4.66+23.0+12.2+0.47+6.88+1.24=49.2$~kPa. P2: $0.47+0.77+23.0+14.7+4.23=43.2$~kPa. Piping at 18~L/min and 43.4~$^\circ$C:
-$u=1.49$~m/s, $\mathrm{Re}\approx3250$ (applying Blasius directly in the transitional regime is conservative), $f=0.0418$, $(0.0418\cdot6/0.016+10)\cdot\tfrac12\cdot805\cdot1.49^2=23.0$~kPa.
+$u=1.49$~m/s, $\mathrm{Re}\approx3250$ (Blasius applied directly in the transitional regime; it lies far above laminar $64/\mathrm{Re}=0.020$, but Colebrook with hose roughness gives 1.5--2.8\,\% more, \cref{sec:dp}), $f=0.0418$, $(0.0418\cdot6/0.016+10)\cdot\tfrac12\cdot805\cdot1.49^2=23.0$~kPa.
 Spray at 8~L/min and 40.5~$^\circ$C: $u_\mathrm{jet}=1.33\times10^{-4}/(0.6\cdot4.75\times10^{-5})=4.68$~m/s,
 $\Delta p=\tfrac12\cdot807\,u_\mathrm{jet}^2=\tfrac12\cdot807\cdot4.68^2=8.83$~kPa. The rest of the motor branch is the radiator ($5\cdot8/10=4.00$~kPa, fixed) plus the V3 through-port at the 82.5~$^\circ$C motor outlet ($K_v=3.35$~m$^3$/h, $F_v=0.92$, 1.88~kPa; V1 carries no motor flow at $x=0$). The total is $8.83+4.00+1.88\approx14.71$~kPa. The chiller branch is the plates (5.83~kPa at 43.4~$^\circ$C inlet, $T_\mathrm{evap}=3.2~^\circ$C) plus the V1 port at the 43.4~$^\circ$C inverter outlet ($K_v=6.09$~m$^3$/h, $F_v=0.86$, 1.06~kPa). The total is 6.88~kPa. With the 1.0~mm chiller the chiller branch sets the head of P1 at $x=0$ and the motor branch at $x>0$.
 

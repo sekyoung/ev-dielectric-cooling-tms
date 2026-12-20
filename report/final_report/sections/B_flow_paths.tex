@@ -21,13 +21,13 @@ The free flows are searched on grids (M0: \code{loop\_model.best}, \cref{sec:loo
 
 \paragraph{Battery coolant-rise cap.} We add the constraint that the battery coolant rises by at most \SI{10}{\kelvin}, i.e.\ a battery outlet $\le\SI{40}{\celsius}$ at the \SI{30}{\celsius} inlet (\code{DT\_BAT\_MAX} in \code{flowpath\_model.py}). This is our \emph{assumption}, a uniformity criterion without derivation: the brief gives no value and no source in our record ties \SI{10}{\kelvin} to cell ageing or cell-to-cell spread (the \SI{5}{\kelvin} cold-plate figure of \cref{sec:separate} is a production practice, not our criterion). It is not needed by the hard thermal limit: the hottest cell core of \cref{sec:safe} is $T_\mathrm{bat,in}+\Delta T_\mathrm{oil}/f_\mathrm{wc}+Q_\mathrm{batt}/UA_\mathrm{core}$, which for a battery rise of \SI{15}{\kelvin} at \SI{100}{\kilo\watt} and \SI{40}{\celsius} (the \SI{15}{\kelvin} cap; $f_\mathrm{wc}\approx0.91$ at \SI{12.6}{\litre\per\minute}, $Q_\mathrm{batt}=\SI{5.60}{\kilo\watt}$, $UA_\mathrm{core}=\SI{2.62}{\kilo\watt\per\kelvin}$, \cref{sec:battery-heat}) gives by hand $30+16.5+2.1\approx\SI{48.6}{\celsius}$, below \SI{52}{\celsius} with the default models. The cap therefore expresses a preference for a uniform pack, not a computed limit; a run with \SI{15}{\kelvin} shows the sensitivity (\code{flowpath\_model\_dT15.json}).
 \begin{table}[!htbp]\centering\footnotesize
-\caption{Auxiliary power of each layout, or the reason it fails (\code{flowpath\_model.json}). Bold: lowest feasible value of the row (none at \SI{100}{\kilo\watt}, where M0 exceeds the \SI{10}{\kelvin} cap).}\label{tab:fpres}
+\caption{Auxiliary power of each layout, or the reason it fails (\code{flowpath\_model.json}). Bold: lowest feasible value of the row. At \SI{100}{\kilo\watt} the optimiser's M0 point exceeds the \SI{10}{\kelvin} cap (the optimiser does not enforce it on M0); the bold value is the cheapest M0 point inside the cap ($x=0$, $V_b=\SI{9}{\litre\per\minute}$, \SI{9.97}{\kelvin}).}\label{tab:fpres}
 \begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
 Case & M0 & S & P\textsuperscript{*} & M1\\\midrule
 55\,kW, 25\,°C & \textbf{172\,W} & fails: spray 13.82\,kPa & 343\,W (26\,L/min, 168\,kPa) & 176\,W (9.8\,K)\\
 55\,kW, 40\,°C & 1536\,W & fails: spray 13.82\,kPa & 2178\,W & \textbf{694\,W} (9.8\,K)\\
-100\,kW, 25\,°C & 1111\,W (12.2\,K, over the cap) & fails: battery rise 18.9\,K & fails: battery rise (10.5\,K at 18\,L/min) & fails: battery rise\\
-100\,kW, 40\,°C & 3699\,W (10.5\,K, over the cap) & fails: battery rise 18.9\,K & fails: battery rise (10.5\,K) & fails: battery rise\\
+100\,kW, 25\,°C & 1111\,W (12.2\,K, over the cap); \textbf{1220\,W} (9.97\,K) & fails: battery rise 18.9\,K & fails: battery rise (10.5\,K at 18\,L/min) & fails: battery rise\\
+100\,kW, 40\,°C & 3699\,W (10.5\,K, over the cap); \textbf{4065\,W} (9.97\,K, chiller margin 1.9\,\%) & fails: battery rise 18.9\,K & fails: battery rise (10.5\,K) & fails: battery rise\\
 150\,kW, 25\,°C & 1106\,W & 482\,W & 1387\,W & \textbf{463\,W} ($T_j$ 111\,°C)\\
 150\,kW, 40\,°C & 3606\,W & 1942\,W & 4793\,W & \textbf{1385\,W} ($T_j$ 120\,°C)\\\bottomrule
 \end{tabularx}

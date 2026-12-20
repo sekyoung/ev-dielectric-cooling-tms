@@ -58,7 +58,7 @@ def rad_fits():
 
 def drive(case, Ta, H, n_holes, ua=None):
     ua = ua or CM.radiator_ua                             # looked up at call time (the pessimistic set patches it)
-    c = CASES[case]
+    c = L.case_of(case)                                  # pessimistic motor raises P_ac (as heat_loads does)
     inv = L.INV
     Qm = H["Q_mot"]
     T_ii = Ta + 20.0

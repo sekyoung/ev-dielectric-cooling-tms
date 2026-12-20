@@ -1127,8 +1127,8 @@ for Dexron VI, not AC-110. Hard limit for both designs: 90 °C motor inlet (the 
   radiator; with the matched radiator the separate design costs about USD 1,670–2,250 more.
 
 *D86 check (pessimistic set, `separate_model_pessimistic.json`).* 150 kW / 40 °C is a steady state for neither design
-(integrated 4.6 kW short; separate OK-ELD 6 motor outlet 128 °C, $T_j$ 154 °C). At the sizing point the OK-ELD 4.5 baseline
-breaks the motor outlet (111.8 °C) and the OK-ELD 6 baseline holds it (96.4 °C); with Concentric 200 neither separate
+(integrated 5.64 kW short; separate OK-ELD 6 motor outlet 129 °C, $T_j$ 165 °C). At the sizing point the OK-ELD 4.5 baseline
+breaks the motor outlet (112.2 °C) and the OK-ELD 6 baseline holds it (96.7 °C); with Concentric 200 neither separate
 battery loop reaches the 52 °C core (pump speed limit at 12.2 L/min, 52.5 °C), as the integrated loop does not either
 (56.2 °C at the held inlet, G1).
 
@@ -1136,3 +1136,12 @@ battery loop reaches the 52 °C core (pump speed limit at 12.2 L/min, 52.5 °C),
 twice the fan power), not a failure of the baseline. Abstract and conclusion (G5) carry the ratio 1.4–4.3, the part
 count, the mass and cost deltas. Separate-loop schematic redrawn in the fig27 style (controller, signals, L, ΔP, PS, fan,
 V3 bypass).
+
+= Final red team: pessimistic separate drive loop at the pessimistic $P_"ac"$ (12-20)
+
+`separate_model.drive()` sized the inverter at the nominal case power (`CASES[case]`) while the heat loads used
+`loop_model.case_of()`, which with the pessimistic motor raises $P_"ac"$ (103.85 kW at 100 kW, 156.80 kW at 150 kW).
+Now both use `case_of()` (found by the blind agy red team, F06). Default runs are unchanged (`case_of` returns the
+nominal case there); only `separate_model_pessimistic.json` moves: OK-ELD 6 at 150 kW / 40 °C motor outlet 128 → 129 °C,
+$T_j$ 154 → 165 °C; sizing point OK-ELD 6 96.4 → 96.7 °C, OK-ELD 4.5 111.8 → 112.2 °C. No verdict changes (size 6 still
+holds the sizing-point motor outlet; neither design has a steady state at 150 kW pessimistic). Appendix A.4 updated.
