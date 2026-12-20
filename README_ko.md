@@ -36,6 +36,7 @@ PDF는 저장소에 넣지 않았다. 위 링크에서 내려받거나 "재현"�
 ## 재현
 
 ```bash
+sudo apt install -y git curl ca-certificates      # 맨 Ubuntu 24.04에는 git도 curl도 없다(root라면 sudo 없이)
 git clone https://github.com/sekyoung/ev-dielectric-cooling-tms && cd ev-dielectric-cooling-tms
 # Python 3.14(3.14.8에서 개발): 배포판에 python3.14가 있으면 그것을, 없으면(Ubuntu 24.04는 3.12) uv로 받는다
 curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv python install 3.14
@@ -48,7 +49,7 @@ sh calc/phase2/run_all.sh                       # Phase 2 계산 전체, 데이�
 
 Windows: WSL2 Ubuntu 24.04를 쓰고, `/mnt/c`나 Git for Windows가 아니라 Linux 홈(`~`) 안에서 clone한다. `manual/windows_setup_ko.md` 참고.
 LaTeX(`.devcontainer/Dockerfile`과 같은 Ubuntu 패키지): `texlive-xetex texlive-latex-extra texlive-pictures texlive-science
-texlive-lang-korean texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-nanum poppler-utils`.
+texlive-lang-korean texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-nanum poppler-utils`. 노트북 02도 P&ID fig27을 다시 그리는 데 `xelatex`를 쓴다. TeX Live가 없으면 저장된 그림을 그대로 둔다.
 CFD: OpenFOAM v2406(`docker.io/opencfd/openfoam-default:2406`, 또는 openfoam.com Debian 저장소의 `openfoam2406-default`를
 직접 설치). 각 케이스는 `Allrun`으로 실행한다(메모리, 코어 수, 3분짜리 점검 케이스는 `manual/manual_ko.md` §3).
 CFD와 시스템 모델 설정은 모두 보고서 부록 D, E, G, H에 있다.
@@ -69,7 +70,9 @@ curl -LO https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/d
   (`tools/cfd_geometry.py status`) 저장된 결과를 쓴다.
 - `cfd_logs.tar.xz`: CFD 케이스의 솔버·메시 로그(`log.*`)와 `postProcessing/`(파일 3047개, 풀면 495 MB, 호스트 이름과 경로는
   지움). CFD 후처리 스크립트와 노트북 04–05의 로그 셀이 이것을 읽는다. 없으면 스크립트는 "no CFD solver output ... keeping
-  stored ..."를 출력하고 `results/`를 바꾸지 않는다.
+  stored ..."를 출력하고 `results/`를 바꾸지 않는다. 복원한 파일은 git이 무시하므로 `git status`에는 여전히 직접 바꾼 것만
+  나온다. 모든 케이스에 로그가 있지는 않다. 인버터 케이스 폴더 142개 중 42개는 설정만 생성하고 풀지 않았다. `tools/cfd_case_cards.py`는
+  git이 추적하는 로그만 읽으므로 저장된 케이스 카드를 그대로 쓴다(`manual/manual_ko.md` §3).
 
 논문, 데이터시트, 과제 안내문, 제품 사진, 제3자 자료에서 잘라 낸 그림은 저작권 때문에 재배포하지 않으며
 `THIRD_PARTY_ko.md`에 목록이 있다. Phase 1 작업 노트의 CFD 이미지 갤러리도 용량 때문에 뺐다(보고서가 쓰는 세 장만 남김).

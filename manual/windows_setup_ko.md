@@ -7,8 +7,8 @@ Windows를 쓰는 팀원용 안내서이다. 이 프로젝트는 Linux 프로젝
 | 목표 | 필요한 것 | 시간 / 용량 |
 |---|---|---|
 | 1 clone | WSL2, git | 저장소 약 1 GB, `.git` 약 0.7 GB |
-| 2 계산 체인(`run_all.sh`) | Python 3.14 venv | `refs/`가 있으면 4분, 없으면 조금 덜 걸림 |
-| 3 노트북 | 같은 venv, VS Code | 노트북당 수 초 |
+| 2 계산 체인(`run_all.sh`) | Python 3.14 venv | `refs/` 없이(공개판) 약 2.5분, 있으면 약 5분 |
+| 3 노트북 | 같은 venv, VS Code(노트북 02는 TeX Live가 있어야 fig27을 다시 그림, 목표 4) | 01, 02, 04는 수 초, 03은 약 2.5분, 05는 약 7분 |
 | 4 보고서 PDF | TeX Live + 한글 글꼴(Typst 노트는 venv만) | 설치 후 보고서당 41초, TeX 설치 약 1.5 GB |
 | 5 CFD(선택) | OpenFOAM v2406 | 큼, 케이스를 돌릴 때만 |
 
@@ -35,7 +35,7 @@ git clone <저장소 URL> ~/thermoproject          # 팀 원격 저장소(이 �
 cd ~/thermoproject
 ```
 
-`poppler-utils`는 `pdftoppm`과 `pdfimages`를 제공한다(§4). clone 인증은 원격 저장소가 요구하는 방식(SSH 키 또는 토큰)을 따르며, Windows가 아니라 Ubuntu에서 설정한다.
+root로 쓰는 컨테이너(`sudo`가 설치되지 않은 맨 `ubuntu:24.04` 이미지 등)에서는 이 쪽의 모든 명령에서 `sudo`를 뺀다. `poppler-utils`는 `pdftoppm`과 `pdfimages`를 제공한다(§4). clone 인증은 원격 저장소가 요구하는 방식(SSH 키 또는 토큰)을 따르며, Windows가 아니라 Ubuntu에서 설정한다.
 
 ### 2.2 Python 3.14와 venv (목표 2)
 
@@ -67,7 +67,7 @@ VS Code(WSL 창)에서 `manual/notebooks/02_loop_model_ko.ipynb`를 열고 "Sele
 .venv/bin/python manual/check_notebook_code.py     # 노트북의 스크립트 따라하기가 스크립트와 같은지 확인
 ```
 
-노트북을 실행하면 일부 그림과 `results/` 파일을 덮어쓰므로 커밋 전에 `git status`를 확인한다. OpenFOAM이 없으면 노트북 04, 05의 OpenFOAM 셀은 건너뛴다(§2.5).
+노트북을 실행하면 일부 그림과 `results/` 파일을 덮어쓰므로 커밋 전에 `git status`를 확인한다. 노트북 02는 `xelatex`와 `pdftoppm`이 설치되어 있을 때만 P&ID fig27을 다시 그린다(§2.4). 없으면 "xelatex not found: keeping the stored …"를 출력하고 커밋된 그림을 그대로 둔다. nbconvert로 실행하면 노트북 03과 05는 약 2.5분과 7분 걸리며, 오래 걸리는 셀이 도는 동안 아무것도 출력하지 않는다. OpenFOAM이 없으면 노트북 04, 05의 OpenFOAM 셀은 건너뛴다(§2.5).
 
 ### 2.4 보고서 PDF (목표 4)
 
@@ -135,5 +135,8 @@ NP=4 bash cfd/<주제>/<케이스>/Allrun
 | §2.4의 TeX Live와 글꼴 패키지, `report.tex`(95쪽, 41초)와 `report_ko.tex`(87쪽, 42초)의 `latexmk -xelatex`, NanumMyeongjo 임베드 | 통과 |
 | `run_all.sh`의 CRLF 실패와 `sed` 복구 | `sh`로 재현함. `git rm --cached` 복구 줄은 임시 저장소에서 시험(CRLF 사라짐, status 깨끗), 이 저장소에서는 실행하지 않음 |
 | OpenFOAM 방법 A | 저장소 등록과 `openfoam2406-default`가 확인되는지(`apt-get install -s`)까지만. 설치하지 않았고 케이스도 돌리지 않음 |
+
+두 번째 시험, 2026-12-20, 팀 노트북: WSL2 배포판이 Ubuntu가 아니라 Fedora여서 Ubuntu 쪽은 podman `docker.io/library/ubuntu:24.04` 컨테이너에서 root로 돌렸고, clone 대신 작업 사본을 마운트했다. §2.1 apt 줄을 `sudo` 없이(45초), §2.2 `uv` 0.14.0, Python 3.14.11, venv, `pip install`(30초), import 확인: 통과(첫 `venv` 호출이 한 번 `No such file or directory: '.venv/bin/python3.14'`로 실패했으나 같은 명령을 다시 실행하자 되었고 그 뒤로 재현되지 않았다). `refs/`가 있는 `sh calc/phase2/run_all.sh`: 4분 45초, `220 numbers checked, 0 failures`. `refs/`가 없는 사본(공개판)에서는 2분 8초, `compare_results.py`에서 1e-6을 넘는 파일 0개. `manual/check_notebook_code.py`: 동일. `nbconvert`로 노트북 02(6초, "xelatex not found: keeping the stored …"), 03(121초), 그리고 `cfd_logs.tar.xz`를 복원한 공개판 같은 사본에서 05: 통과. 실행하지 않은 것: TeX, OpenFOAM.
+
 
 시험하지 못한 것(여기에는 Windows 기기가 없음): `wsl --install`, VS Code WSL 확장과 커널 선택, Docker Desktop 연동, OneDrive와 경로 길이 동작, `\\wsl$` 접근, Ubuntu에서의 `explorer.exe`, VHDX 압축, `/mnt/c`의 성능, §3의 Windows 네이티브 관련 내용(스크립트를 보고 추론했을 뿐 실행하지 않음). WSL의 systemd는 어느 단계에도 필요하지 않다. 컨테이너에서도 돌리지 않은 것: `make_td_pid_fig.py`(xelatex와 `pdftoppm`이 필요하고 시험 환경에는 둘 다 설치됨)와 CFD 계산.

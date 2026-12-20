@@ -7841,7 +7841,9 @@ a.anchor-link {
     <span class="n">t</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
     <span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">PY</span><span class="p">,</span> <span class="n">script</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">ok</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">returncode</span> <span class="o">==</span> <span class="mi">0</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'ok     '</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">(</span><span class="s1">'skipped'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">optional</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'FAILED '</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">script</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s)"</span><span class="p">)</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="p">[</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="s2">"keeping stored"</span> <span class="ow">in</span> <span class="n">l</span><span class="p">]</span>   <span class="c1"># an input is missing: the script kept its stored result</span>
+    <span class="n">tag</span> <span class="o">=</span> <span class="s2">"skipped"</span> <span class="k">if</span> <span class="n">kept</span> <span class="ow">or</span> <span class="p">(</span><span class="ow">not</span> <span class="n">ok</span> <span class="ow">and</span> <span class="n">optional</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"ok     "</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">"FAILED "</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">script</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s)"</span> <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">": </span><span class="si">{</span><span class="n">kept</span><span class="p">[</span><span class="mi">0</span><span class="p">][:</span><span class="mi">160</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">kept</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">optional</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stderr</span><span class="p">[</span><span class="o">-</span><span class="mi">1500</span><span class="p">:]);</span> <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">script</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">ok</span>
@@ -8247,19 +8249,25 @@ $q''$을 발생 열로 잡으면 311 W/(m² K), 실제 오일에 닿는 열유�
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>dispatch.log: 2026-12-04T02:01:19Z [manual] start battery/batt_sb2_gap_fc (worker D rerun, nOuterCorrectors 20, NP=6, outside pool)
 dispatch.log: 2026-12-04T02:03:43Z [manual] end battery/batt_sb2_gap_fc: rc=0 DONE Time = 600
-cfd/battery/batt_sb2_gap_fc: already finished (Time = ?, ExecutionTime = 130.36 s  ClockTime = 130 s; log.cht). Go on to the post-processing.
+cfd/battery/batt_sb2_gap_fc: running. Time = ?  ExecutionTime = 130.36 s  ClockTime = 130 s
+  
+  initial residuals: {'h': '4.8651073e-06'}
+  log: /home/<host>/orca./fix-G9-hq/cfd/battery/batt_sb2_gap_fc/log.cht. Rerun this cell or watch('batt_sb2_gap_fc') to refresh.
 dispatch.log: 2026-11-30T01:06:21Z [local] end battery/batt_sb2_gap_fc_T20: DONE Time = 600
 dispatch.log: 2026-12-04T02:03:43Z [manual] start battery/batt_sb2_gap_fc_T20 (worker D rerun, nOuterCorrectors 20, NP=6, outside pool)
 dispatch.log: 2026-12-04T02:06:05Z [manual] end battery/batt_sb2_gap_fc_T20: rc=0 DONE Time = 600
-cfd/battery/batt_sb2_gap_fc_T20: already finished (Time = ?, ExecutionTime = 129.52 s  ClockTime = 130 s; log.cht). Go on to the post-processing.
-2 cases: {'finished': 2}
+cfd/battery/batt_sb2_gap_fc_T20: running. Time = ?  ExecutionTime = 129.52 s  ClockTime = 130 s
+  
+  initial residuals: {'h': '4.9095223e-06'}
+  log: /home/<host>/orca./fix-G9-hq/cfd/battery/batt_sb2_gap_fc_T20/log.cht. Rerun this cell or watch('batt_sb2_gap_fc_T20') to refresh.
+2 cases: {'running': 2}
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>{'batt_sb2_gap_fc': 'finished', 'batt_sb2_gap_fc_T20': 'finished'}</pre>
+<pre>{'batt_sb2_gap_fc': 'running', 'batt_sb2_gap_fc_T20': 'running'}</pre>
 </div>
 </div>
 </div>
@@ -9111,35 +9119,35 @@ x-y sections: [('canA', 630), ('canB', 630), ('coreA', 5040), ('coreB', 5040), (
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>wrote ./report/phase1/battery/figs/batt_sb2_final_thermal.png
+<pre>wrote /home/<host>/orca./fix-G9-hq/report/phase1/battery/figs/batt_sb2_final_thermal.png
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>wrote ./report/phase1/battery/figs/batt_sb2_sameop_gap_fc.png
+<pre>wrote /home/<host>/orca./fix-G9-hq/report/phase1/battery/figs/batt_sb2_sameop_gap_fc.png
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>wrote ./report/phase1/battery/figs/batt_sb2_sameop_plate_fc.png
+<pre>wrote /home/<host>/orca./fix-G9-hq/report/phase1/battery/figs/batt_sb2_sameop_plate_fc.png
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>wrote ./report/phase1/battery/figs/batt_sb2_row2d.png
+<pre>wrote /home/<host>/orca./fix-G9-hq/report/phase1/battery/figs/batt_sb2_row2d.png
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>wrote ./report/phase1/battery/figs/batt_sb2_p150_thermal.png
+<pre>wrote /home/<host>/orca./fix-G9-hq/report/phase1/battery/figs/batt_sb2_p150_thermal.png
 </pre>
 </div>
 </div>
@@ -9995,19 +10003,25 @@ $f_\mathrm{min}$ 0.921 / 0.937 / 0.950(5번째 / 50번째 / 95번째 백분위�
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>dispatch.log: 2026-12-04T00:21:37Z [manual] start battery/batt_sb2_gap_p150
 dispatch.log: 2026-12-04T00:25:48Z [manual] end battery/batt_sb2_gap_p150: rc=0 DONE Time = 1800
-cfd/battery/batt_sb2_gap_p150: already finished (Time = ?, ExecutionTime = 481.35 s  ClockTime = 482 s; log.cht). Go on to the post-processing.
+cfd/battery/batt_sb2_gap_p150: running. Time = ?  ExecutionTime = 481.35 s  ClockTime = 482 s
+  
+  initial residuals: {'h': '5.3715797e-06'}
+  log: /home/<host>/orca./fix-G9-hq/cfd/battery/batt_sb2_gap_p150/log.cht. Rerun this cell or watch('batt_sb2_gap_p150') to refresh.
 dispatch.log: 2026-12-04T00:36:38Z [manual] battery/batt_sb2_plate_p150: client timeout at t=1521 left own container running; it finished: Time = 1800
 dispatch.log: 2026-12-04T01:23:45Z [manual] start battery/batt_sb2_plate_p150 (oc20)
 dispatch.log: 2026-12-04T01:45:12Z [manual] end battery/batt_sb2_plate_p150: rc=0 DONE Time = 1800
-cfd/battery/batt_sb2_plate_p150: already finished (Time = ?, ExecutionTime = 1196.8 s  ClockTime = 1197 s; log.cht). Go on to the post-processing.
-2 cases: {'finished': 2}
+cfd/battery/batt_sb2_plate_p150: running. Time = ?  ExecutionTime = 1196.8 s  ClockTime = 1197 s
+  
+  initial residuals: {'h': '5.0941697e-08'}
+  log: /home/<host>/orca./fix-G9-hq/cfd/battery/batt_sb2_plate_p150/log.cht. Rerun this cell or watch('batt_sb2_plate_p150') to refresh.
+2 cases: {'running': 2}
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[23]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>{'batt_sb2_gap_p150': 'finished', 'batt_sb2_plate_p150': 'finished'}</pre>
+<pre>{'batt_sb2_gap_p150': 'running', 'batt_sb2_plate_p150': 'running'}</pre>
 </div>
 </div>
 </div>
@@ -10229,15 +10243,18 @@ $\rho(\nu d+fu/2)uL_p=0.47+20.69=21.16$ kPa). 그러므로
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>cfd/battery/batt_sb2_row2d_fc: already finished (Time = 323, ExecutionTime = 672.64 s  ClockTime = 672 s; log.cht). Go on to the post-processing.
-1 cases: {'finished': 1}
+<pre>cfd/battery/batt_sb2_row2d_fc: running. Time = 323  ExecutionTime = 672.64 s  ClockTime = 672 s
+  
+  initial residuals: {'p': '1.194241879e-09', 'Ux': '2.77919541e-12', 'Uy': '7.608548729e-10'}
+  log: /home/<host>/orca./fix-G9-hq/cfd/battery/batt_sb2_row2d_fc/log.cht. Rerun this cell or watch('batt_sb2_row2d_fc') to refresh.
+1 cases: {'running': 1}
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[26]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>{'batt_sb2_row2d_fc': 'finished'}</pre>
+<pre>{'batt_sb2_row2d_fc': 'running'}</pre>
 </div>
 </div>
 </div>
@@ -11600,7 +11617,7 @@ $$\sum_\mathrm{faces} K\frac{\Delta y}{\Delta x}(p_P-p_N)=q_\mathrm{in,P}+\text{
         <span class="n">qf</span> <span class="o">=</span> <span class="p">(</span><span class="n">Ts</span> <span class="o">-</span> <span class="n">To</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">H_FILM</span> <span class="o">+</span> <span class="n">T_HALF</span> <span class="o">/</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">K_PERP</span><span class="p">))</span>
         <span class="n">surf</span> <span class="o">=</span> <span class="n">To</span> <span class="o">+</span> <span class="n">qf</span> <span class="o">/</span> <span class="n">H_FILM</span>
         <span class="n">core</span> <span class="o">=</span> <span class="n">Ts</span> <span class="o">+</span> <span class="n">qf</span> <span class="o">*</span> <span class="n">T_HALF</span> <span class="o">/</span> <span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="n">K_PERP</span><span class="p">)</span>
-    <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">To</span><span class="p">))</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">To</span> <span class="o">&gt;=</span> <span class="n">To</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="mf">1e-9</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">To</span><span class="o">.</span><span class="n">max</span><span class="p">()))[</span><span class="mi">0</span><span class="p">])</span>   <span class="c1"># first of mirror-symmetric ties (argmax flips on float noise across CPUs)</span>
     <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">oil_max</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">To</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span> <span class="n">oil_max_rise</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">To</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">T_IN</span><span class="p">),</span> <span class="n">oil_mean_rise</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">To</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">T_IN</span><span class="p">),</span>
                 <span class="n">oil_max_xy_mm</span><span class="o">=</span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">k</span> <span class="o">%</span> <span class="n">g</span><span class="o">.</span><span class="n">nx</span><span class="p">])</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">k</span> <span class="o">//</span> <span class="n">g</span><span class="o">.</span><span class="n">nx</span><span class="p">])</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)],</span>
                 <span class="n">face_max</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">surf</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span> <span class="n">core_max</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">core</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
@@ -11881,7 +11898,7 @@ $$\sum_\mathrm{faces} K\frac{\Delta y}{\Delta x}(p_P-p_N)=q_\mathrm{in,P}+\text{
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>grid {'0.75mm': {'centre': {'outlet_share_10bins': [0.049, 0.0623, 0.0921, 0.1311, 0.1655, 0.1655, 0.1311, 0.0921, 0.0623, 0.049], 'outlet_flux_min_over_mean': 0.46967750056977325, 'outlet_flux_max_over_mean': 1.7349276086060281, 'area_below_10pct': 0.008158508158508158, 'oil_max': 77.92568219100669, 'oil_max_rise': 47.925682191006686, 'oil_mean_rise': 7.992052921385735, 'oil_max_xy_mm': [428.6, 125.6], 'face_max': 78.64103192614567, 'core_max': 79.4394662284163}, 'end': {'outlet_share_10bins': [0.3243, 0.2534, 0.1708, 0.1028, 0.0614, 0.0365, 0.0218, 0.0135, 0.0087, 0.0068], 'outlet_flux_min_over_mean': 0.06478796119008602, 'outlet_flux_max_over_mean': 3.404921269661763, 'area_below_10pct': 0.2085518648018648, 'oil_max': 329.19382681479743, 'oil_max_rise': 299.19382681479743, 'oil_mean_rise': 37.222966238236125, 'oil_max_xy_mm': [428.6, 125.6], 'face_max': 329.90917654993643, 'core_max': 330.70761085220704}}, '0.5mm': {'centre': {'outlet_share_10bins': [0.0493, 0.0628, 0.09, 0.1315, 0.1664, 0.1664, 0.1315, 0.09, 0.0628, 0.0493], 'outlet_flux_min_over_mean': 0.4696788379973149, 'outlet_flux_max_over_mean': 1.7349052756408905, 'area_below_10pct': 0.008158508158508158, 'oil_max': 78.19834017642177, 'oil_max_rise': 48.198340176421766, 'oil_mean_rise': 7.990528202902247, 'oil_max_xy_mm': [428.8, 125.8], 'face_max': 78.91368991156075, 'core_max': 79.71212421383137}, 'end': {'outlet_share_10bins': [0.326, 0.2541, 0.1668, 0.1039, 0.0619, 0.0366, 0.0218, 0.0132, 0.0088, 0.0068], 'outlet_flux_min_over_mean': 0.06478708396174133, 'outlet_flux_max_over_mean': 3.4048937128966585, 'area_below_10pct': 0.20858308358308358, 'oil_max': 329.9155172597008, 'oil_max_rise': 299.9155172597008, 'oil_mean_rise': 37.22821911352429, 'oil_max_xy_mm': [428.8, 125.8], 'face_max': 330.6308669948398, 'core_max': 331.4293012971104}}} {'1.5mm': {'centre': {'outlet_share_10bins': [0.085, 0.0811, 0.0913, 0.108, 0.1345, 0.1345, 0.108, 0.0913, 0.0811, 0.085], 'outlet_flux_min_over_mean': 0.8247109461844998, 'outlet_flux_max_over_mean': 1.3794934474335927, 'area_below_10pct': 0.0010822510822510823, 'oil_max': 41.25384949639932, 'oil_max_rise': 11.253849496399319, 'oil_mean_rise': 6.393870503566525, 'oil_max_xy_mm': [428.2, 125.2], 'face_max': 41.27959656303524, 'core_max': 41.30860846261893, 'buoy_iterations': 13}, 'end': {'outlet_share_10bins': [0.2894, 0.2113, 0.1378, 0.0787, 0.0514, 0.0388, 0.0365, 0.0439, 0.0515, 0.0608], 'outlet_flux_min_over_mean': 0.3627656762814853, 'outlet_flux_max_over_mean': 3.007028363981045, 'area_below_10pct': 0.0009157509157509158, 'oil_max': 53.32771239997932, 'oil_max_rise': 23.32771239997932, 'oil_mean_rise': 10.898079297109483, 'oil_max_xy_mm': [428.2, 125.2], 'face_max': 53.340493660097465, 'core_max': 53.35488117601102, 'buoy_iterations': 15}}, '0.75mm': {'centre': {'outlet_share_10bins': [0.0837, 0.0826, 0.0912, 0.1101, 0.1324, 0.1324, 0.1101, 0.0912, 0.0826, 0.0837], 'outlet_flux_min_over_mean': 0.8252085263895256, 'outlet_flux_max_over_mean': 1.380100470764216, 'area_below_10pct': 0.0010822510822510823, 'oil_max': 41.2504912559428, 'oil_max_rise': 11.250491255942798, 'oil_mean_rise': 6.383367276006659, 'oil_max_xy_mm': [0.4, 125.6], 'face_max': 41.27536461546787, 'core_max': 41.30355543467653, 'buoy_iterations': 13}, 'end': {'outlet_share_10bins': [0.285, 0.2157, 0.1377, 0.0798, 0.0503, 0.0382, 0.0371, 0.0439, 0.0525, 0.0598], 'outlet_flux_min_over_mean': 0.3626220596870901, 'outlet_flux_max_over_mean': 3.0081409990269212, 'area_below_10pct': 0.0009365634365634366, 'oil_max': 53.330061825636555, 'oil_max_rise': 23.330061825636555, 'oil_mean_rise': 10.889263979956702, 'oil_max_xy_mm': [428.6, 125.6], 'face_max': 53.34226274042572, 'core_max': 53.356088142183665, 'buoy_iterations': 15}}}
+<pre>grid {'0.75mm': {'centre': {'outlet_share_10bins': [0.049, 0.0623, 0.0921, 0.1311, 0.1655, 0.1655, 0.1311, 0.0921, 0.0623, 0.049], 'outlet_flux_min_over_mean': 0.46967750056977325, 'outlet_flux_max_over_mean': 1.7349276086060281, 'area_below_10pct': 0.008158508158508158, 'oil_max': 77.92568219100669, 'oil_max_rise': 47.925682191006686, 'oil_mean_rise': 7.992052921385735, 'oil_max_xy_mm': [0.4, 125.6], 'face_max': 78.64103192614567, 'core_max': 79.4394662284163}, 'end': {'outlet_share_10bins': [0.3243, 0.2534, 0.1708, 0.1028, 0.0614, 0.0365, 0.0218, 0.0135, 0.0087, 0.0068], 'outlet_flux_min_over_mean': 0.06478796119008602, 'outlet_flux_max_over_mean': 3.404921269661763, 'area_below_10pct': 0.2085518648018648, 'oil_max': 329.19382681479743, 'oil_max_rise': 299.19382681479743, 'oil_mean_rise': 37.222966238236125, 'oil_max_xy_mm': [428.6, 125.6], 'face_max': 329.90917654993643, 'core_max': 330.70761085220704}}, '0.5mm': {'centre': {'outlet_share_10bins': [0.0493, 0.0628, 0.09, 0.1315, 0.1664, 0.1664, 0.1315, 0.09, 0.0628, 0.0493], 'outlet_flux_min_over_mean': 0.4696788379973149, 'outlet_flux_max_over_mean': 1.7349052756408905, 'area_below_10pct': 0.008158508158508158, 'oil_max': 78.19834017642177, 'oil_max_rise': 48.198340176421766, 'oil_mean_rise': 7.990528202902247, 'oil_max_xy_mm': [0.2, 125.8], 'face_max': 78.91368991156075, 'core_max': 79.71212421383137}, 'end': {'outlet_share_10bins': [0.326, 0.2541, 0.1668, 0.1039, 0.0619, 0.0366, 0.0218, 0.0132, 0.0088, 0.0068], 'outlet_flux_min_over_mean': 0.06478708396174133, 'outlet_flux_max_over_mean': 3.4048937128966585, 'area_below_10pct': 0.20858308358308358, 'oil_max': 329.9155172597008, 'oil_max_rise': 299.9155172597008, 'oil_mean_rise': 37.22821911352429, 'oil_max_xy_mm': [428.8, 125.8], 'face_max': 330.6308669948398, 'core_max': 331.4293012971104}}} {'1.5mm': {'centre': {'outlet_share_10bins': [0.085, 0.0811, 0.0913, 0.108, 0.1345, 0.1345, 0.108, 0.0913, 0.0811, 0.085], 'outlet_flux_min_over_mean': 0.8247109461844998, 'outlet_flux_max_over_mean': 1.3794934474335927, 'area_below_10pct': 0.0010822510822510823, 'oil_max': 41.25384949639932, 'oil_max_rise': 11.253849496399319, 'oil_mean_rise': 6.393870503566525, 'oil_max_xy_mm': [0.8, 125.2], 'face_max': 41.27959656303524, 'core_max': 41.30860846261893, 'buoy_iterations': 13}, 'end': {'outlet_share_10bins': [0.2894, 0.2113, 0.1378, 0.0787, 0.0514, 0.0388, 0.0365, 0.0439, 0.0515, 0.0608], 'outlet_flux_min_over_mean': 0.3627656762814853, 'outlet_flux_max_over_mean': 3.007028363981045, 'area_below_10pct': 0.0009157509157509158, 'oil_max': 53.32771239997932, 'oil_max_rise': 23.32771239997932, 'oil_mean_rise': 10.898079297109483, 'oil_max_xy_mm': [428.2, 125.2], 'face_max': 53.340493660097465, 'core_max': 53.35488117601102, 'buoy_iterations': 15}}, '0.75mm': {'centre': {'outlet_share_10bins': [0.0837, 0.0826, 0.0912, 0.1101, 0.1324, 0.1324, 0.1101, 0.0912, 0.0826, 0.0837], 'outlet_flux_min_over_mean': 0.8252085263895256, 'outlet_flux_max_over_mean': 1.380100470764216, 'area_below_10pct': 0.0010822510822510823, 'oil_max': 41.2504912559428, 'oil_max_rise': 11.250491255942798, 'oil_mean_rise': 6.383367276006659, 'oil_max_xy_mm': [0.4, 125.6], 'face_max': 41.27536461546787, 'core_max': 41.30355543467653, 'buoy_iterations': 13}, 'end': {'outlet_share_10bins': [0.285, 0.2157, 0.1377, 0.0798, 0.0503, 0.0382, 0.0371, 0.0439, 0.0525, 0.0598], 'outlet_flux_min_over_mean': 0.3626220596870901, 'outlet_flux_max_over_mean': 3.0081409990269212, 'area_below_10pct': 0.0009365634365634366, 'oil_max': 53.330061825636555, 'oil_max_rise': 23.330061825636555, 'oil_mean_rise': 10.889263979956702, 'oil_max_xy_mm': [428.6, 125.6], 'face_max': 53.34226274042572, 'core_max': 53.356088142183665, 'buoy_iterations': 15}}}
 </pre>
 </div>
 </div>
@@ -12138,7 +12155,7 @@ $$\sum_\mathrm{faces} K\frac{\Delta y}{\Delta x}(p_P-p_N)=q_\mathrm{in,P}+\text{
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>wrote ./report/phase1/battery/gap_spread.png
+<pre>wrote /home/<host>/orca./fix-G9-hq/report/phase1/battery/gap_spread.png
 </pre>
 </div>
 </div>
@@ -12331,7 +12348,7 @@ ok      calc/phase1/battery/cfd_batt_sameop_post.py  (0 s)
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>ok      calc/phase1/battery/cfd_batt_spread_post.py  (221 s)
+<pre>skipped calc/phase1/battery/cfd_batt_spread_post.py  (0 s): no field data (&lt;time&gt;/C, T, U) in 14 batt_spread_* cases (batt_spread_centre_drive_c, batt_spread_centre_drive_f, batt_spread_centre_fc_ct, ...): keeping stored
 5 of 5 ran
 </pre>
 </div>
@@ -12409,7 +12426,7 @@ results/phase1/battery/cfd_batt_spread.json: 14 entries, first keys: ['batt_spre
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [61]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cfd_case_cards</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">CC</span>            <span class="c1"># tools/cfd_case_cards.py: reads the committed case files</span>

@@ -141,7 +141,7 @@ def temps(g, Q, To, Ts):
         qf = (Ts - To) / (1 / H_FILM + T_HALF / (3 * K_PERP))
         surf = To + qf / H_FILM
         core = Ts + qf * T_HALF / (6 * K_PERP)
-    k = int(np.argmax(To))
+    k = int(np.flatnonzero(To >= To.max() - 1e-9 * abs(To.max()))[0])   # first of mirror-symmetric ties (argmax flips on float noise across CPUs)
     return dict(oil_max=float(To.max()), oil_max_rise=float(To.max() - T_IN), oil_mean_rise=float(To.mean() - T_IN),
                 oil_max_xy_mm=[round(float(g.x[k % g.nx]) * 1e3, 1), round(float(g.y[k // g.nx]) * 1e3, 1)],
                 face_max=float(surf.max()), core_max=float(core.max()))

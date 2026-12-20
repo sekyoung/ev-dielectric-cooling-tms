@@ -6,6 +6,7 @@ cfd/<topic>/<case>, topic chosen by the case-name prefix below. New case familie
   cfd_glob(pattern) -> sorted case directories matching a name pattern in any topic folder
   remote_case(name) -> (user@host, absolute case directory) on the desktop worker, from CFD_REMOTE / CFD_REMOTE_DIR
   need_solver_output(stored, topic) -> exit 0 (stored result kept) when cfd/<topic>/ has no log.* or postProcessing/
+  keep_stored(stored, missing, how) -> exit 0 (stored result kept) for any other missing input (field data, git history)
 """
 import sys as _s, pathlib as _p; _s.path.insert(0, str(next(q for q in _p.Path(__file__).resolve().parents if (q / "calc" / "projpaths.py").is_file()) / "calc")); import projpaths  # noqa: E401,E402,E702
 import glob
@@ -68,7 +69,12 @@ def need_solver_output(stored, topic):
     d = os.path.join(CFD, topic)
     if glob.glob(os.path.join(d, "*", "postProcessing")) or glob.glob(os.path.join(d, "*", "log.*")):
         return
-    print(f"no CFD solver output under cfd/{topic}/ (log.*, postProcessing/): keeping stored {stored}. To get it: {LOGS_HINT}")
+    keep_stored(stored, f"CFD solver output under cfd/{topic}/ (log.*, postProcessing/)", LOGS_HINT)
+
+
+def keep_stored(stored, missing, how):
+    """An input the release does not ship is missing (field data, older git commits): print what and exit 0 without writing."""
+    print(f"no {missing}: keeping stored {stored}. To get it: {how}")
     sys.exit(0)
 
 

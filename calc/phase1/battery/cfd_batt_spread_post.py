@@ -200,14 +200,22 @@ def one(case):
     return name, out, mid
 
 
-def main():
-    res, fields = {}, {}
+def used_cases(verbose=False):
+    out = []
     for case in cfd_glob("batt_spread_*"):
         if not Path(case, "run.out").is_file() or not Path(case, "run.out").read_text().rstrip().endswith("DONE"):
-            print("skip (not finished)", Path(case).name)
+            if verbose:
+                print("skip (not finished)", Path(case).name)
             continue
         if Path(case).name == "batt_spread_centre_fc_c":      # steady solver did not converge; use ..._ct
             continue
+        out.append(case)
+    return out
+
+
+def main():
+    res, fields = {}, {}
+    for case in used_cases(verbose=True):
         name, out, mid = one(case)
         res[name] = out
         fields.update({f"{name}/{k}": v for k, v in mid.items()})
@@ -218,4 +226,13 @@ def main():
 
 if __name__ == "__main__":
     import cfdpaths; cfdpaths.need_solver_output("results/phase1/battery/cfd_batt_spread.json", "battery")   # public release: no solver output, keep the stored result
+    def last_time(c):                                       # the folder load() reads C, T, U from
+        t = [int(d) for d in os.listdir(c) if d.isdigit() and d != "0"]
+        return Path(c, str(max(t))) if t else None
+    no_fields = [Path(c).name for c in used_cases()
+                 if not (last_time(c) and all((last_time(c) / f).is_file() for f in ("C", "T", "U")))]
+    if no_fields:
+        cfdpaths.keep_stored("results/phase1/battery/cfd_batt_spread.json and batt_spread_fields.npz",
+                             f"field data (<time>/C, T, U) in {len(no_fields)} batt_spread_* cases ({', '.join(no_fields[:3])}, ...)",
+                             "rerun the cases with OpenFOAM (tools/phase1/battery/cfd_case_batt_spread.py, then Allrun); the fields are not in git or the release")
     main()

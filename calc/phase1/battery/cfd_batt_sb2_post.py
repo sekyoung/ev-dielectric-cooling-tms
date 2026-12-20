@@ -9,6 +9,8 @@ Also evaluates the 4x51 Z/U pack map at 120 L/min using calc/phase1/battery/batt
 with the 2-D row CFD and for the final pack thermal figure.
 Writes results/phase1/battery/cfd_batt_sb2.json.
 Run: .venv/bin/python calc/phase1/battery/cfd_batt_sb2_post.py
+Check case (manual.md §3): .venv/bin/python calc/phase1/battery/cfd_batt_sb2_post.py --check-case /tmp/batt_sb2_gap_fc
+  post-processes a copy of batt_sb2_gap_fc run elsewhere and compares it with the stored entry; writes nothing.
 """
 import sys as _s, pathlib as _p; _s.path.insert(0, str(next(q for q in _p.Path(__file__).resolve().parents if (q / "calc" / "projpaths.py").is_file()) / "calc")); import projpaths  # noqa: E401,E402,E702  (tree 12-02: all calc/ + tools/ folders on sys.path, projpaths.ROOT)
 import glob
@@ -366,6 +368,31 @@ def main():
     print(f"Wrote {OUT_JSON}")
 
 
+def check_case(case_dir, tol=1e-5):
+    """post_gap_fc + the energy audit main() adds, compared with the stored batt_sb2_gap_fc entry (exit 1 beyond tol)."""
+    from compare_results import diff
+    new = post_gap_fc(case_dir)
+    new["energy"] = energy_audit(new, json.load(open(os.path.join(case_dir, "case_meta.json"))), SB2.Q_FC_PACK, True)
+    num, struct = [], []
+    diff(json.load(open(OUT_JSON))["batt_sb2_gap_fc"], new, "", num, struct)
+    worst = max(num, default=(0.0, "-"))
+    print(f"{case_dir} vs stored batt_sb2_gap_fc: {len(num)} numbers differ, max rel. difference {worst[0]:.1e} at {worst[1]}; "
+          f"missing or changed entries: {struct or 'none'}")
+    ok = not struct and worst[0] <= tol
+    print("check case reproduced" if ok else f"check case NOT reproduced (tolerance {tol:g})")
+    return ok
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--check-case"]:
+        sys.exit(0 if check_case(sys.argv[2]) else 1)
     import cfdpaths; cfdpaths.need_solver_output("results/phase1/battery/cfd_batt_sb2.json", "battery")   # public release: no solver output, keep the stored result
+    try:                                                    # superseded_oc3 needs the commit before 1712aa2 (not in the public history)
+        has_oc3 = subprocess.run(["git", "-C", ROOT, "cat-file", "-e", f"{OC3_COMMIT}:results/phase1/battery/cfd_batt_sb2.json"],
+                                 capture_output=True).returncode == 0
+    except FileNotFoundError:                               # no git installed
+        has_oc3 = False
+    if not has_oc3:
+        cfdpaths.keep_stored("results/phase1/battery/cfd_batt_sb2.json", f"git commit {OC3_COMMIT} (the superseded nOuterCorrectors 3 runs)",
+                             "use the full project history; to check the batt_sb2_gap_fc case alone, call post_gap_fc() (manual.md §3)")
     main()

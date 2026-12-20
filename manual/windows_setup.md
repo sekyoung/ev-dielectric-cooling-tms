@@ -7,8 +7,8 @@ For team members on Windows. The project is a Linux project (shell scripts, Open
 | Goal | Needs | Time / size |
 |---|---|---|
 | 1 Clone | WSL2, git | repository about 1 GB, `.git` about 0.7 GB |
-| 2 Calculation chain (`run_all.sh`) | Python 3.14 venv | 4 min with `refs/`, a few minutes less without |
-| 3 Notebooks | the same venv, VS Code | seconds per notebook |
+| 2 Calculation chain (`run_all.sh`) | Python 3.14 venv | about 2.5 min without `refs/` (public release), about 5 min with |
+| 3 Notebooks | the same venv, VS Code (notebook 02 redraws fig27 only with TeX Live, goal 4) | seconds for 01, 02, 04; 03 about 2.5 min, 05 about 7 min |
 | 4 Report PDFs | TeX Live + Korean fonts (Typst notes: only the venv) | 41 s per report after the install; TeX install about 1.5 GB |
 | 5 CFD (optional) | OpenFOAM v2406 | large; only if you run cases |
 
@@ -35,7 +35,7 @@ git clone <repository URL> ~/thermoproject      # the URL from the team's remote
 cd ~/thermoproject
 ```
 
-`poppler-utils` provides `pdftoppm` and `pdfimages` (see §4). Authentication for the clone is whatever the remote asks for (SSH key or token); set it up in Ubuntu, not in Windows.
+In a container where you are root (no `sudo` installed, e.g. a bare `ubuntu:24.04` image), drop `sudo` from every command of this page. `poppler-utils` provides `pdftoppm` and `pdfimages` (see §4). Authentication for the clone is whatever the remote asks for (SSH key or token); set it up in Ubuntu, not in Windows.
 
 ### 2.2 Python 3.14 and the venv (goal 2)
 
@@ -67,7 +67,7 @@ In VS Code (WSL window): open `manual/notebooks/02_loop_model.ipynb`, "Select Ke
 .venv/bin/python manual/check_notebook_code.py     # the walk-throughs equal the scripts
 ```
 
-The notebooks overwrite some figures and `results/` files when run; check `git status` before you commit. Notebooks 04 and 05 skip their OpenFOAM cells without OpenFOAM (§2.5).
+The notebooks overwrite some figures and `results/` files when run; check `git status` before you commit. Notebook 02 redraws the P&ID fig27 only when `xelatex` and `pdftoppm` are installed (§2.4); without them it prints "xelatex not found: keeping the stored …" and keeps the committed figure. Under nbconvert, notebooks 03 and 05 take about 2.5 and 7 min and print nothing while their long cells run. Notebooks 04 and 05 skip their OpenFOAM cells without OpenFOAM (§2.5).
 
 ### 2.4 Report PDFs (goal 4)
 
@@ -135,5 +135,8 @@ Tested on 2026-12-20 with podman 5 on Fedora, in a clean `docker.io/library/ubun
 | TeX Live and font packages of §2.4; `latexmk -xelatex` of `report.tex` (95 pages, 41 s) and `report_ko.tex` (87 pages, 42 s), NanumMyeongjo embedded | passed |
 | CRLF failure of `run_all.sh` and the `sed` repair | reproduced with `sh`; the `git rm --cached` repair line was tried on a scratch repo (CRLF gone, status clean), not on this repository |
 | OpenFOAM route A | only the repository setup and that `openfoam2406-default` resolves (`apt-get install -s`); not installed, no case run |
+
+Second test, 2026-12-20, on the team laptop: WSL2 with Fedora (not Ubuntu), so the Ubuntu side ran in a podman `docker.io/library/ubuntu:24.04` container as root, with the working copy mounted instead of cloned. §2.1 apt line without `sudo` (45 s), §2.2 `uv` 0.14.0, Python 3.14.11, venv, `pip install` (30 s), import check: passed (the first `venv` call once failed with `No such file or directory: '.venv/bin/python3.14'`; the same command then worked and the failure did not come back). `sh calc/phase2/run_all.sh` with `refs/`: 4 min 45 s, `220 numbers checked, 0 failures`; in a copy without `refs/` (public release): 2 min 8 s, `compare_results.py` 0 files beyond 1e-6. `manual/check_notebook_code.py`: identical. Notebooks 02 (6 s, "xelatex not found: keeping the stored …") and 03 (121 s), and 05 in the release-like copy with `cfd_logs.tar.xz` restored, under `nbconvert`: passed. Not run: TeX, OpenFOAM.
+
 
 Not tested (no Windows machine here): `wsl --install`, the VS Code WSL extension and kernel selection, Docker Desktop integration, OneDrive and path-length behaviour, `\\wsl$` access, `explorer.exe` from Ubuntu, VHDX compaction, performance of `/mnt/c`, and the native-Windows remarks of §3 (reasoned from the scripts, not run). Systemd inside WSL is not needed by any step. Not run in the container either: `make_td_pid_fig.py` (needs xelatex and `pdftoppm`, both installed in the tests) and CFD solves.

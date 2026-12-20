@@ -68,3 +68,10 @@ refs/**/*.html
 # figure-sampling VTKs from the CFD runs (20-45 MB each; regenerate from the run, figures are committed as PNG) - user 11-22
 /cfd/*/*/postProcessing/fig*/**/*.vtk
 manual/manual*.typ
+
+# --- CFD solver logs and postProcessing/ (last rule, overrides the ! lines above). The public release leaves them out and
+#     ships them as the asset cfd_logs.tar.xz; restored there, they must not bury `git status` (stage 6a2: 1716 entries).
+#     In the full repository they are tracked, and ignore rules do not touch tracked files (make_release.py lists them with
+#     git ls-files). A NEW case's logs must be added with `git add -f cfd/<topic>/<case>/log.* cfd/<topic>/<case>/postProcessing`.
+/cfd/**/log.*
+/cfd/**/postProcessing/

@@ -36,6 +36,7 @@ Limits, the pessimistic check and the separate-loop comparison are in the report
 ## Reproduce
 
 ```bash
+sudo apt install -y git curl ca-certificates      # bare Ubuntu 24.04 has neither git nor curl (as root: without sudo)
 git clone https://github.com/sekyoung/ev-dielectric-cooling-tms && cd ev-dielectric-cooling-tms
 # Python 3.14 (developed with 3.14.8): python3.14 if the distribution has it; Ubuntu 24.04 has 3.12, so take it from uv
 curl -LsSf https://astral.sh/uv/install.sh | sh && ~/.local/bin/uv python install 3.14
@@ -48,7 +49,7 @@ sh calc/phase2/run_all.sh                       # whole Phase 2 chain, about 2.5
 
 Windows: use WSL2 with Ubuntu 24.04 and clone inside the Linux home (`~`), not under `/mnt/c` or with Git for Windows; see `manual/windows_setup.md`.
 LaTeX (Ubuntu packages, as in `.devcontainer/Dockerfile`): `texlive-xetex texlive-latex-extra texlive-pictures texlive-science
-texlive-lang-korean texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-nanum poppler-utils`.
+texlive-lang-korean texlive-bibtex-extra biber latexmk fonts-noto-cjk fonts-nanum poppler-utils`. Notebook 02 also uses `xelatex` to redraw the P&ID fig27; without TeX Live it keeps the stored figure.
 CFD: OpenFOAM v2406 (`docker.io/opencfd/openfoam-default:2406`, or natively `openfoam2406-default` from openfoam.com's Debian
 repository); each case runs with its `Allrun` (memory, cores and a 3-minute check case: `manual/manual.md` §3).
 Appendices D, E, G and H of the report give every CFD and system-model set-up.
@@ -69,7 +70,9 @@ curl -LO https://github.com/sekyoung/ev-dielectric-cooling-tms/releases/latest/d
   is not run (`tools/cfd_geometry.py status`); its stored results are used.
 - `cfd_logs.tar.xz`: the solver and mesh logs (`log.*`) and `postProcessing/` of the CFD cases (3047 files, 495 MB unpacked;
   host names and paths removed). The CFD post-processing scripts and the log cells of notebooks 04–05 read them; without them
-  the scripts print "no CFD solver output ... keeping stored ..." and leave `results/` unchanged.
+  the scripts print "no CFD solver output ... keeping stored ..." and leave `results/` unchanged. Git ignores the restored files, so
+  `git status` still shows only your own changes. Not every case has logs: 42 of the 142 inverter case folders were generated but
+  never solved, and `tools/cfd_case_cards.py` reads only git-tracked logs, so it keeps the stored case cards (`manual/manual.md` §3).
 
 Papers, datasheets, the course brief, product photos and figure crops from third-party sources are not redistributed
 (copyright of their owners); `THIRD_PARTY.md` lists them. The CFD image gallery of the Phase 1 working notes is also left out
