@@ -97,16 +97,16 @@ E6 구획 레인(기각), E7 = 6\,mm 구리 확산판 위의 E5로 행렬까지 
 63.8\,\si{\celsius}). AC-110과 AC-122: \code{calc/fluids.py}의 데이터시트 맞춤식. 2상 유체: $\rho$, $c_p$, $p_\mathrm{sat}$, $h_{fg}$와
 증기 밀도 $\rho_v$는 CoolProp 상태방정식, 액체 점도는 공급사 자료(R-1336mzz(Z)는 Chemours Opteon SF33, Novec~649는 3M
 데이터시트)에 맞춘 Andrade 식(\code{phase15\_r1336.py}, \code{phase15\_twophase.py}); Novec~649의 $k$는 단상으로 쓰지 않아
-필요하지 않았으므로 표시하지 않는다. 후보 선별과 안전/적합성 데이터는 \cref{sec:basis}(\cref{tab:fluid-cands}).}\label{tab:inv-fluids}
+필요하지 않았으므로 표시하지 않는다. 비고에는 안전성, 적합성, 선별 결과를 적었다.}\label{tab:inv-fluids}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}rrrr>{\raggedright\arraybackslash}X@{}}\toprule
 유체 & $\rho$ [kg/m$^3$] & $c_p$ [J/(kg\,K)] & $k$ [W/(m\,K)] & $\mu$ [mPa\,s] & 비고\\\midrule
-AC-110 \cite{ampcool} & 794 & 2307 & 0.134 & 3.36 & $>$60\,kV/2\,mm, 인화점 193\,\si{\celsius}, GWP~0, PFAS 없음\\
+AC-110 \cite{ampcool} & 794 & 2307 & 0.134 & 3.36 & $>$60\,kV/2\,mm, 인화점 193\,\si{\celsius}, GWP~0, PFAS 없음; $-57$--$\sim$150\,\si{\celsius}(잠정 [S36]); 씰은 FKM/HNBR, EPDM 불가(\cref{sec:materials}); \textbf{선정}\\
 WEG 50/50(참고) \cite{osman2024} & 1048 & 3519 & 0.420 & 1.20 & 전도성, 세라믹 절연 필요\\
-R245fa (D) (CoolProp) & 1221 & 1431 & 0.080 & 0.25 & $p_\mathrm{sat}=5.32$\,bar, $h_{fg}=166$\,kJ/kg, GWP~1030\\
-AC-122(재최적화 검토 전용) \cite{ampcool} & 765 & 2307 & 0.134 & 2.24 & 같은 데이터시트의 저점도 등급\\
-R-1336mzz(Z) (A2-Z, M2-Z, E7) & 1257 & 1305 & 0.077 & 0.25 & 2.74\,bar에서 포화 63.8\,\si{\celsius}, $h_{fg}=149$\,kJ/kg, $\rho_v=17.9$\,kg/m$^3$, $10^8$\,\si{\ohm}\,cm, GWP~2\\
-Novec~649 (A2-N, M2-N) & 1473 & 1140 & -- & 0.36 & 1.71\,bar에서 포화 65\,\si{\celsius}, $h_{fg}=83$\,kJ/kg, $\rho_v=21.2$\,kg/m$^3$\\\bottomrule
+R245fa (D) (CoolProp) & 1221 & 1431 & 0.080 & 0.25 & $p_\mathrm{sat}=5.32$\,bar, $h_{fg}=166$\,kJ/kg, GWP~1030, 불연성; DOE 25\,psig 상한 초과로 제외(\cref{app:inv-2ph})\\
+AC-122(재최적화 검토 전용) \cite{ampcool} & 765 & 2307 & 0.134 & 2.24 & 같은 데이터시트의 저점도 등급(40\,\si{\celsius}에서 5.02\,cSt, 인화점 163\,\si{\celsius}, 유동점 $<-50$\,\si{\celsius}); 민감도 케이스\\
+R-1336mzz(Z) (A2-Z, M2-Z, E7) & 1257 & 1305 & 0.077 & 0.25 & 2.74\,bar에서 포화 63.8\,\si{\celsius}, $h_{fg}=149$\,kJ/kg, $\rho_v=17.9$\,kg/m$^3$, $10^8$\,\si{\ohm}\,cm(통전 Cu에 대한 파괴 시험 없음), GWP~2, 불연성; HFO로 공용 오일 루프와 비적합; Phase~1 2상 최종 후보, 탈락(\cref{app:inv-2ph})\\
+Novec~649 (A2-N, M2-N) & 1473 & 1140 & -- & 0.36 & 1.71\,bar에서 포화 65\,\si{\celsius}, $h_{fg}=83$\,kJ/kg, $\rho_v=21.2$\,kg/m$^3$; PFAS 플루오로케톤; Zuber 임계 열유속 불합격($q''_\mathrm{CHF}/q''_\mathrm{die}=0.73$--0.86, D17), 탈락\\\bottomrule
 \end{tabularx}
 \end{table}
 65\,\si{\celsius}에서 AC-110은 WEG에 비해 열전도율이 0.32배, 점도가 2.8배, Prandtl 수가 5.7배이다.

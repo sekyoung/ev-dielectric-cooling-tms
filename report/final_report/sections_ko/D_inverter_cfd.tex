@@ -5,16 +5,7 @@
 모든 케이스는 OpenFOAM v2406(\code{chtMultiRegionSimpleFoam}, 정상 상태 복합 열전달)으로 풀었다 \cite{openfoam2406}. 모듈 케이스는 층류이며, 난류인 논문 재현 케이스는 표준 $k$--$\varepsilon$ \cite{launder1974} 또는 $k$--$\omega$ SST \cite{menter1994}를 쓴다. CFD 설정(소프트웨어, 지배 방정식, 형상과 해석 영역, 격자, 경계 조건, 물성, 수치 기법, 수렴 기준과 데이터 처리), 시행 기록 요약, 재현 방법은 매뉴얼 노트북 04에 있다. 이 부록에는 격자·물성 점검, 검증, 한계를 남긴다.
 
 \subsection{격자 수렴성과 물성 민감도}
-\begin{table}[!htbp]\centering\footnotesize
-\caption{표준(\code{c16}) 대 조밀(\code{c24}) 모듈 격자: 구리 최고 온도 [\si{\celsius}]와
-$\Delta p$ [kPa].}\label{tab:inv-gci}
-\begin{tabular}{@{}lrrrr@{}}\toprule
-설계, 유량 [L/min] & $T$ \code{c16} & $T$ \code{c24} & $\Delta p$ \code{c16} & $\Delta p$ \code{c24}\\\midrule
-\code{jetc} 1.67 / 3.33 / 6.67 & 176.1 / 156.4 / 144.3 & 171.5 / 148.9 / 135.5 & 0.27 / 0.91 / 3.24 & 0.26 / 0.86 / 3.06\\
-A + E 1.67 / 3.33 / 6.67 & 177.1 / 159.1 / 150.7 & 175.4 / 153.2 / 141.8 & 0.47 / 1.35 / 4.13 & 0.48 / 1.38 / 4.55\\
-Sung-type 3.33 / 6.67 & 231.3 / 205.3 & 222.0 / 186.7 & 6.55 / 25.56 & 5.50 / 21.25\\\bottomrule
-\end{tabular}
-\end{table}
+\Cref{tab:inv-sweeps}(\cref{app:inv-select})는 표준(\code{c16})과 조밀(\code{c24}) 모듈 격자를 나란히 보여 준다. 최대 구리 온도는 $T_\mathrm{Cu,max}=T_j-3.63$\,K이다.
 격자 세분화는 \code{jetc}와 A\,+\,E의 온도를 1.7--9\,K, Sung-type은 9--19\,K 낮추므로 해는 격자 독립이 아니다. 격자 수준이 둘뿐이며 격자 수렴 지수(GCI)는 주장하지 않는다. 순위는 바뀌지 않고,
 공통 정압 $\Delta p$ 1\,/\,3\,/\,10\,kPa에서 A\,+\,E에 대한 \code{jetc}의 우위는 8.5\,/\,8.0\,/\,9.6\,K에서
 12.3\,/\,9.9\,/\,10.2\,K로 커진다. 직선 영역의 F-2 격자에서 $a/28$을 $a/36$으로 세분하면 $R''$는
@@ -36,43 +27,8 @@ Sung-type 3.33 / 6.67 & 231.3 / 205.3 & 222.0 / 186.7 & 6.55 / 25.56 & 5.50 / 21
 \end{figure}
 
 \subsection{공개 측정값에 대한 검증}
-각 기준 문헌은 자체 형상, 유체, 열부하로 재현하였다(\cref{tab:inv-paperset}). 격자는
-\cref{tab:inv-pmesh}에 있다. 문헌값은 300\,dpi 그림 잘라내기에서 다시 디지타이즈하였다.
+각 기준 문헌은 자체 형상, 유체, 열부하로 재현하였다. 케이스 설정, 경계 조건, 격자는 매뉴얼 노트북 04 \S11에 있다. 문헌값은 300\,dpi 그림 잘라내기에서 다시 디지타이즈하였다. 난류 재현 케이스의 벽 $y^+$ 값은 보관하지 않았으므로 아래 SST 편차에서 벽 격자의 부적합과 천이 유동의 물리를 분리할 수 없다.
 
-\begin{table}[!htbp]\centering\footnotesize
-\caption{재현 케이스: 형상, 유체, 부하, 유동 모델. 가열 면은 균일 열유속; 외부 면은
-단열; 단위 셀 절단면은 \code{symmetry}; 출구는 1\,bar의 \code{inletOutlet}.}\label{tab:inv-paperset}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}\toprule
-케이스 & 형상과 해석 영역 & 유체($\rho$, $c_p$, $k$, $\mu$), 고체 $k$ & 부하, 입구, 모델\\\midrule
-Kemerli 등 \cite{kemerli2025} 자이로이드 & 단위 폭 채널, $a=1.6$\,mm, $H=4$\,mm, $L=10$\,mm, 바닥 0.4\,mm & AC-110: 783, 2326, 0.134, 3.4\,mPa\,s; Cu 387.6 & 50\,W/cm$^2$, 343.15\,K, 0.4\,m/s; 층류\\
-Osman 등 \cite{osman2024,osman2021thesis} 타원 핀 위 제트 & $7.25\times17.25$\,mm 셀의 1/4($8.2\times3.625$\,mm: 17.25\,mm 셀 피치가 아니라 16.4\,mm 방열판 길이의 절반); 핀 $D_h$ 1\,mm, $a/b=3$, $H$ 4\,mm, $S_L$ 1.58, $S_D$ 2.17\,mm, 핀 23개(배치는 추론, 접액 면적 $+3$\,\%); 0.8\,mm 바닥; 2.38\,mm 제트, 1\,mm 단부 슬롯 & WEG 50/50 65\,\si{\celsius}: 1048, 3519, 0.42, 1.2; Cu 383.5 & $5\times5$\,mm에 250\,W/cm$^2$, 338.15\,K; SST와 $k$--$\varepsilon$\\
-Moreno 등 \cite{moreno2022tpel} 휜 위 슬롯 제트 & $10\times10$\,mm 셀의 1/4, Cu 2\,mm; 휜 0.2\,mm, 채널 0.425\,mm, 높이 4\,mm; 슬롯 1.75\,mm; 소자 $5\times5$\,mm & AC-100 70\,\si{\celsius}: 761, 2326, 0.13, 2.5; Cu 390 & 50\,W/cm$^2$, 343.15\,K, 소자 12개당 1/2/4.1\,L/min; 층류\\
-You 등 \cite{you2024} TPMS 덕트 & $16\times16\times96$\,mm 덕트, 3\,mm AlSi10Mg 벽, 16\,mm 셀 여섯 개, 공극률 0.75, 50\,mm 연장부 & 물 25\,\si{\celsius}: 998.2, 4182, 0.6(가정), 0.89; 벽 103 & $22\times96$\,mm(추론)에 300\,kW/m$^2$, 0.1--0.4\,m/s; 층류, SST, $k$--$\varepsilon$\\
-Sung과 Mudawar \cite{sung2008single} 채널로 분사하는 제트 & $L$ 20의 1/4 단위 셀 $x=0$--10\,mm, $W$ 1.83, 채널 $1\times3$\,mm, $H_w$ 7.62; 0.39\,mm 제트 14개(등면적 정사각형 0.3456\,mm), 피치 1.43; 열유속은 $\times200/183$ 환산 & HFE-7100(CoolProp, 3M 데이터에 고정), 0\,\si{\celsius}: 1567.8, 1133, 0.074, 0.777; $-20$\,\si{\celsius}: 1614.1, 1093, 0.078, 1.061; Cu 390 & 50과 91\,W/cm$^2$; 273.15 / 253.15\,K; SST, $k$--$\varepsilon$\\
-Lee와 Kim \cite{leekim2024} 매니폴드 마이크로채널 & 매니폴드 반주기 $x=0$--500\,\si{\micro\metre}; 핀 $d$ 50, $H$ 75\,\si{\micro\metre}, 공극률 0.75; 자이로이드 $a=90$\,\si{\micro\metre}, 0.75 & 물 23\,\si{\celsius}: 997.6, 4182, 0.603, 0.932; Si 148 & 400\,W/cm$^2$, 296.15\,K, 50/150/300\,mL/min; 층류\\\bottomrule
-\end{tabularx}
-\end{table}
-\noindent 속도 입구는 \code{flowRateInletVelocity}(Osman, Moreno, You, 자이로이드 격자) 또는 균일
-\code{fixedValue}(Sung 제트, Lee와 Kim 도관)이다. 난류장: 입구 \code{fixedValue}, 벽은
-\code{kqR\-Wall\-Function}과 \code{epsilon\-Wall\-Function} / \code{nutk\-Wall\-Function} 또는
-\code{omega\-Wall\-Function} / \code{nutLowRe\-Wall\-Function}, 그리고 \code{compressible::\allowbreak alphat\-Wall\-Function}
-($\mathrm{Pr}_t=0.85$). 입구값 예: Osman 9.25\,cm$^3$/s: $U=2.079$\,m/s, $k=0.01621$\,m$^2$/s$^2$,
-$\varepsilon=2.036$\,m$^2$/s$^3$; Sung 50\,W/cm$^2$: $U=2.949$\,m/s, $k=0.0326$\,m$^2$/s$^2$, $\varepsilon=35.4$\,m$^2$/s$^3$. 난류 재현 케이스의 벽 $y^+$ 값은 보관하지 않았으므로 아래 SST 편차에서 벽 격자의 부적합과 천이 유동의 물리를 분리할 수 없다.
-
-\begin{table}[!htbp]\centering\footnotesize
-\caption{재현 케이스의 격자(유체 / 고체 셀).}\label{tab:inv-pmesh}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}Xrr@{}}\toprule
-케이스 & 해상도 & 셀 [천 개] & 최대 비직교성\\\midrule
-Sung 제트(\code{sungf\_q91\_re3050\_keps}) & \code{blockMesh}만 사용, 경사 분할; 제트에서 35\,\si{\micro\metre}, 바닥층 25셀이 $\times8$로 성장, 첫 셀 $\approx$3.5\,\si{\micro\metre} & 343 / 550 & 0\\
-Moreno 휜 & \code{blockMesh}, 휜과 채널 폭 방향 25\,\si{\micro\metre} & 297 / 233 & 0\\
-Osman 핀, 조밀 & 배경 67\,\si{\micro\metre}, 수준 1(33\,\si{\micro\metre}) & 826 / 730 & \ang{65.0}\\
-Osman 외곽 조건의 자이로이드 & $a/28=89$\,\si{\micro\metre}, 수준 1 (45) & 691 / 628 & \ang{64.3}\\
-Sung 외곽 조건의 자이로이드 & $a/20=125$\,\si{\micro\metre}, 수준 1 (62) & 203 / 371 & \ang{60.6}\\
-You 덕트(\code{you\_v0.2\_keps\_dx06}) & 배경 0.6\,mm, 수준 2 (0.15\,mm) & 1450 / 1840 & \ang{64.2}\\
-Lee와 Kim 핀 & 5\,\si{\micro\metre}, 수준 1 (2.5) & 56 / 38 & \ang{44.8}\\
-F-2 직선 영역(\code{F2f\_c28}) & $a/28$, 수준 1 & 441 / 404 & \ang{64.6}\\\bottomrule
-\end{tabularx}
-\end{table}
 
 \begin{table}[!htbp]\centering\footnotesize
 \caption{열전달: 본 CFD 대 기준값. ``한계''는 기준 문헌이 명시한(또는 그로부터 유도한)
@@ -110,7 +66,7 @@ Lee와 Kim 핀, 세 유량 & 0.85/3.85/11.8 vs 0.34/1.16/2.6\,kPa & $\times2.5/3
 \paragraph{Kemerli 압력 강하 배수.} 열전달은 논문의 한계 안에서 일치하지만 $\Delta p$는 Kemerli의 CFD 값의 약 세
 배이다(펌핑 동력 9.25 대 3.43\,mW, $\times2.7$; $\Delta p$로는 $\times3.0$이며 그들의 $\Delta p$는 셀 폭을 1.8\,mm로
 가정하여 펌핑 동력에서 역산하였다). 논문은 셀에 대해 모호하다: 초록은 1.6\,mm ``주기 폭'', 본문은 1.8\,mm 영역을
-제시하며 본 기준 계산은 1.6\,mm를 쓴다(\cref{tab:inv-paperset}). 그래서 셀 크기와 ``0.4\,m/s''의 해석을 바꾸어
+제시하며 본 기준 계산은 1.6\,mm를 쓴다(매뉴얼 노트북 04 \S11). 그래서 셀 크기와 ``0.4\,m/s''의 해석을 바꾸어
 보았다(\cref{tab:inv-kemvar}).
 \begin{table}[!htbp]\centering\footnotesize
 \caption{Kemerli 변형(\code{results/phase1/inverter/cfd\_F.json}, \code{kemerli\_variants}, \code{kemerli\_grid\_28\_40};
@@ -138,7 +94,7 @@ $T_j$ 정확도를 인용한다. 여기서 위의 자료로부터 이를 유도�
 \begin{enumerate}\itemsep0pt
 \item \emph{대상 양.} 입구 온도는 경계 조건이므로 오차를 접합--입구 상승 $\theta_j=T_j-T_\mathrm{in}$에 적용한다. 사이징점
 (조밀 격자, \cref{tab:inv-loopcheck}): $\theta_j=75.39-37.6=37.8$\,K($\theta_\mathrm{Cu}=T_\mathrm{Cu,max}-T_\mathrm{in}=36.3$\,K와
-다이--소결층 단차 1.5\,K. 항목~5의 한쪽 방향 이동은 $\theta_\mathrm{Cu}$에만 적용하는데, 다이--소결층 단차는 CFD 결과가 아니기 때문이다). 기준점(\code{jetc} \code{c24}, 3.33\,L/min, \cref{tab:inv-gci}): $\theta_j=152.5-65=87.5$\,K
+다이--소결층 단차 1.5\,K. 항목~5의 한쪽 방향 이동은 $\theta_\mathrm{Cu}$에만 적용하는데, 다이--소결층 단차는 CFD 결과가 아니기 때문이다). 기준점(\code{jetc} \code{c24}, 3.33\,L/min, \cref{tab:inv-sweeps}): $\theta_j=152.5-65=87.5$\,K
 ($\theta_\mathrm{Cu}=83.9$\,K).
 \item \emph{검증 항.} 조밀한 해상도로 재현한 두 실측 기준(\cref{tab:inv-val}: Osman 조밀 격자 $-17/-12.5/-9.5$\,\%, Moreno
 $-13/-11.2/-8.5$\,\%)에 대해 본 CFD의 열저항은 실측보다 $d=8.5$--17\,\%, 평균 12\,\% 낮다. 둘 다 중간 레이놀즈수의 액체 속
@@ -201,16 +157,11 @@ $\mathrm dT_j/\mathrm dT_\mathrm{in}=(166.99-119.61)/(85-40)=1.053$(40과 85\,\s
 
 \Cref{eq:inv-tj}은 다이당 113.4\,W, 입구 65\,\si{\celsius}, 일정 물성에 고정한 것이지만 루프의 인버터는 그 발열의
 약 41\,\%, 27\,K 낮고 점도가 높은 입구에서 작동한다. 루프 운전점(기본 모델, 외기 40\,\si{\celsius},
-\code{results/phase2/total\_design/loop\_model.json} \code{best})의 두 \code{jetc} 케이스로 이를 확인한다. 각 케이스는
-매뉴얼 노트북 04 \S3 및 매뉴얼 노트북 04 \S5의 \code{mod\_jetc\_q3.33} 케이스에서 매뉴얼 노트북 04 \S7의 항목만 바꾼 것으로,
-\code{tools/phase1/inverter/cfd\_case\_module.py}를 다음 인수로 실행하여 만든다.
-\begin{center}\code{jetc 3.33 24 visc=var tin=37.6 qdie=47.32}\quad 및\quad \code{jetc 3.33 16 visc=var tin=32.7 qdie=88.81}\end{center}
-(사이징점과 150\,kW). CFD 입력은 당시 수렴한 루프의 발열(다이당 47.32와 88.81\,W)이며, \cref{tab:inv-loopcheck}의
+\code{results/phase2/total\_design/loop\_model.json} \code{best})의 두 \code{jetc} 케이스로 이를 확인한다. 각 케이스는 \code{mod\_jetc\_q3.33} 모듈 케이스에서 다이 발열, 입구 온도, 점도 법칙만 바꾼 것이다(설정, 생성 인수, 해석 시간: 매뉴얼 노트북 04 \S7). CFD 입력은 당시 수렴한 루프의 발열(다이당 47.32와 88.81\,W)이며, \cref{tab:inv-loopcheck}의
 ``법칙'' 열은 같은 입력에서 \cref{eq:inv-tj}을 계산하므로 같은 조건의 비교이다(최종 수렴 루프 점, 곧 40.5\,\si{\celsius}의 47.1\,W와 34.1\,\si{\celsius}의 88.6\,W에서는
 법칙이 76.6과 101.4\,\si{\celsius}를 준다). 150\,kW 케이스는 \code{c16}으로만 해석하였다. 기록에 이유는
 없으며 \cref{tab:inv-loopcheck}의 \code{c24} 환산 행이 조밀 격자 해석을 대신한다(6 랭크에서 약 1.5\,h 소요 예상, 사이징점
 \code{c24} 해석은 5134\,s).
-케이스 설정은 매뉴얼 노트북 04 \S7에 있다.
 \noindent 다이는 $5\times5$\,mm 면적의 균일 열유속이다(다이와 소결층은 격자로 만들지 않으며 $T_j=T_\mathrm{Cu,max}+3.63\,\mathrm K\cdot Q_\mathrm{die}/113.0$\,W, 즉 다이와 소결층의 1차원 단차를 발열에 비례해 환산). 균일 열유속은 보수적 선택이 아니라 가정이다: 실제 다이는 중심이 더 뜨거우므로 국소 최고 온도가 다소 높을 것이다. 그 영향은
 정량화하지 않았으며 모든 최종 후보에 같다(\cref{tab:inv-limits}). 데이터 처리는 위의 수렴 및 데이터 처리 절과 같다: 후반부 평균, 다이당 $R_{\mathrm{th},j\text{-}f}=(T_{j,\max}-T_\mathrm{in})/Q_\mathrm{die}$.
 두 해석 모두 수렴하였다. 최고 온도 다이는 반복 250회에서 500회까지 0.001\,K 미만 변하며 에너지
@@ -219,7 +170,7 @@ $\mathrm dT_j/\mathrm dT_\mathrm{in}=(166.99-119.61)/(85-40)=1.053$(40과 85\,\s
 \begin{table}[!htbp]\centering\footnotesize
 \caption{루프 운전점에서 CFD 대 \cref{eq:inv-tj}(\code{results/phase1/inverter/cfd\_module.json}).
 150\,kW \code{c24} 환산: $T_\mathrm{Cu,max}-T_\mathrm{in}$에 65\,\si{\celsius} \code{jetc} 쌍의 \code{c24}/\code{c16} 비
-0.918을 곱함(\cref{tab:inv-gci}).}\label{tab:inv-loopcheck}
+0.918을 곱함(\cref{tab:inv-sweeps}).}\label{tab:inv-loopcheck}
 \begin{tabular}{@{}lrrrrrr@{}}\toprule
 운전점 & $T_\mathrm{Cu,max}$ & $T_j$ CFD & $T_j$ 법칙 & CFD $-$ 법칙 & $R_{\mathrm{th},j\text{-}f}$ CFD / 법칙 & 코어 $\Delta p$ CFD / 모델\\
  & [\si{\celsius}] & [\si{\celsius}] & [\si{\celsius}] & [K] & [K/W] & [kPa]\\\midrule

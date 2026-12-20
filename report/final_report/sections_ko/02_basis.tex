@@ -72,19 +72,8 @@ Prandtl 수 [--] & 171 & 107 & 58 & 40 & 10.1 \\
 사용 가능 온도 범위의 하한은 유동점이며 실질적으로는 냉간 시동 점도(\cref{sec:cold})가 제한한다. 확보한 자료에는
 막 온도(film temperature) 한계가 없으며, 제조사에 이를 요청한 상태이다. 막 온도는 뜨거운 벽에 닿는 오일층의 온도이다. 산화와 코킹은 벌크 온도보다 높은 이곳에서 시작한다. 우리가 읽을 수 있었던 AC-110이나 비슷한 절연 냉각유의 데이터시트 중 이 한계를 밝힌 것은 없다. 잠정 벽면 한계로 145--160~$^\circ$C를 사용한다. 이는 공학적 판단으로, 탄화수소 산화 속도는 10~K마다 대략 두 배가 되고 가벼운 합성 탄화수소(폴리알파올레핀, PAO) 성분은 약 150~$^\circ$C 이상에서 빠르게 증발하므로 인화점 193~$^\circ$C보다 30--50~K 낮게 잡았다.
 
-\begin{table}[!htbp]\centering\footnotesize
-\caption{Phase~1과 Phase~2에서 선별한 절연 냉각유 후보(단상 유체는 1~atm, 2상 후보는 포화 상태의 물성; 2상 전체 전달 물성은 \cref{tab:inv-fluids}).}\label{tab:fluid-cands}
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
-\toprule 후보 & 상 / $T$ 범위 & $\nu$(또는 $T_\mathrm{sat}$) & 절연성 & 안전, GWP, 적합성 & 역할 / 출처 \\ \midrule
-\textbf{AmpCool AC-110} & 단상, $-57$--$\sim150~^\circ$C(잠정 [S36]) & 8.11~cSt(40~$^\circ$C), 4.23~cSt(65~$^\circ$C, 맞춤값) & $>60$~kV/2~mm; $>10^{14}~\Omega$\,cm & 인화점 193~$^\circ$C, GWP~0, PFAS 없음; 씰은 FKM/HNBR(불소/수소화 니트릴 고무), 에틸렌프로필렌디엔 고무(EPDM) 불가(우리의 선택, \cref{sec:materials}) & \textbf{선정} \cite{ampcool} \\
-AmpCool AC-122 & 단상, 유동점 $<-50~^\circ$C & 5.02~cSt(40~$^\circ$C) & $>60$~kV/2~mm & 인화점 163~$^\circ$C, GWP~0, PFAS 없음; 탄화수소 & 민감도 \cite{ampcool} \\
-R-1336mzz(Z) (Opteon SF33) & 2상, 2.74~bar에서 $T_\mathrm{sat}=63.8~^\circ$C & $h_{fg}=149$~kJ/kg & $10^8~\Omega$\,cm(통전 Cu에 대한 파괴 시험 없음) & 불연성, GWP~2; HFO(불소계), 공용 오일 루프와 비적합 & Phase~1 2상 최종 후보, 탈락(\cref{app:inv-2ph}) \\
-R245fa & 2상, 5.32~bar에서 $T_\mathrm{sat}=65~^\circ$C & $h_{fg}=166$~kJ/kg & 절연성 HFC & 불연성, GWP~1030; DOE 25~psig 상한 초과 & Phase~1 선별 D, 제외(\cref{app:inv-2ph}) \\
-Novec 649 & 2상, 1~atm에서 $T_\mathrm{sat}=49~^\circ$C & 낮은 $h_{fg}$ & 높은 절연성 & PFAS / 플루오로케톤; Zuber CHF 불합격($q''_\mathrm{CHF}/q''_\mathrm{die}=0.73$--0.86 $<1$, 즉 소손; Phase~1 선별 D17) & Phase~1 선별, 탈락(\cref{app:inv-2ph}) \\
-\bottomrule
-\end{tabularx}
-\end{table}
+
+Phase~1에서 선별한 다른 후보(AC-122, R-1336mzz(Z), R245fa, Novec~649)의 물성과 각각의 탈락 이유는 \cref{tab:inv-fluids}에 있다.
 
 \paragraph{물--글리콜과의 비교.}
 65~$^\circ$C에서 AC-110은 WEG 50/50에 비해 열전도율이 0.32배, 점도가 2.8배, Prandtl 수가 5.7배이고 체적 열용량

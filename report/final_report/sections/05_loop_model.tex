@@ -75,11 +75,7 @@ Flows are motor / chiller / battery. The 150~kW rows carry the battery heat of t
 
 \subsection{Discussion}\label{sec:loop-disc}
 \begin{itemize}
-\item All six cases hold the 30~$^\circ$C battery inlet with the default models, at 25 and 40~$^\circ$C. This includes 150~kW held steady with the battery heat of the 30~s pulse (55~kW; about 4~\%
-chiller margin at 40~$^\circ$C).
-\item Under the safe-use rule, with every model pessimistic, 55~kW still holds the 30~$^\circ$C battery inlet but 100~kW does not (held inlet 30.5~$^\circ$C at 25~$^\circ$C, 39.5~$^\circ$C at 40~$^\circ$C, weakest-gap core 53.7~$^\circ$C against 52~$^\circ$C). The exceedance is disclosed and accepted in \cref{sec:safe}; every 100~kW claim that rests on the 30~$^\circ$C inlet or the 52~$^\circ$C core limit is made with the default models.
-\item At 150~kW with the full battery heat, there is no steady state at 40~$^\circ$C: the chiller is at
-capacity after 2.4~min and the battery inlet is 35.5~$^\circ$C at 30~min (\cref{sec:p150}). With every model pessimistic there is no steady state at 150~kW either, and it is acceptable only as a time-limited event (pessimistic \SI{60}{s} transient, \cref{sec:safe}).
+\item All six cases hold the 30~$^\circ$C battery inlet with the default models, including 150~kW with the battery heat of the 30~s pulse (about 4~\% chiller margin at 40~$^\circ$C); with every model pessimistic 100~kW does not, and 150~kW with the full battery heat has no steady state at 40~$^\circ$C and is a time-limited event (\cref{sec:safe,sec:p150}).
 \item $T_j\le102~^\circ$C in every case by the scaling law (76.6~$^\circ$C at the sizing point; the CFD check at a 37.6~$^\circ$C inlet gave 75.4~$^\circ$C), about 48~K below the 150~$^\circ$C target.
 \item P2 feeds the motor with cool battery oil. At 40~$^\circ$C the optimum then sends all
 inverter flow through the chiller ($x=0$). At 25~$^\circ$C the radiator is cheap, so 10--70~\% of the inverter flow goes

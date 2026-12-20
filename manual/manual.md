@@ -132,7 +132,7 @@ ls calc/phase1/*/cfd_*post*.py
 | `inverter/cfd_leekim_post.py`, `cfd_module_post.py`, `cfd_repro_post.py`, `cfd_sung_post.py`, `cfd_you_post.py` | `inverter/cfd_leekim.json`, `cfd_module.json`, `cfd_repro.json`, `cfd_sung.json`, `cfd_you.json` |
 | `inverter_deprecated/cfd_C1_post.py`, `cfd_E3_post.py` | `inverter_deprecated/cfd_C1.json`, `cfd_E3.json` |
 
-Notebooks `04_inverter_cfd.ipynb` (§10) and `05_battery.ipynb` (§10) run them (11 of 13 run from the archive) and print the key numbers.
+Notebooks `04_inverter_cfd.ipynb` (§10) and `05_battery.ipynb` (§10) run them (11 of 13 run from the archive) and print the key numbers. Set-up tables of the stored cases (cells, non-orthogonality, boundary conditions, properties, solver, run time) are generated from the case files by `tools/cfd_case_cards.py` (`--md <case>` for one case, `--json` → `results/cfd_case_cards.json`, `--check` self-test); notebooks 04 §11 and 05 §11 show them.
 
 The set-up (governing equations, geometry, meshes, boundary conditions, numerics, convergence, trial log) is in notebook 04 for the inverter and notebook 05 for the battery, which also runs the battery network, 2-D transient and Hele-Shaw models. Notebook 04 §1 regenerates and checks one mesh as a pipeline test.
 

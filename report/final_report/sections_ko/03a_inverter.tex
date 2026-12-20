@@ -70,22 +70,8 @@ $\Delta p$ [kPa] & 0.085 & 3.0 / 3.80 & 3.0 / 3.80 & 3.0 / 3.80\\
 \end{table}
 
 \paragraph{선정 설계.}
-행렬은 A\,+\,E를 1위로 두지만 \code{jetc}를 선정한다. 이는 팀 판단이다:
-\begin{itemize}\itemsep0pt
-\item \textbf{온도가 결정을 좌우하지 않는다:} 실현 가능한 세 설계 모두 사이징점에서 70\,K가 넘는 여유를 유지한다.
-\item \textbf{개발 잠재력:} 경사 격자와 적층 제조는 추가 최적화의 여지를 남기지만 기계 가공 핀에는 본 연구에서 그 여지를 두지 않았다. 이는 채점 기준이 아니다.
-\item \textbf{압력 강하:} \code{jetc}는 코어 정압 강하가 가장 낮지만, 제트의 동압을 세면 이 우위가 사라지므로 이는 약한 근거이다(매뉴얼 노트북 04 \S6.1).
-\end{itemize}
-A\,+\,E는 위험이 더 낮은 기계 가공 대안으로 남는다. 선정 형상은 바닥 0.5에서 덮개 0.8까지 공극률을 경사 배분한 높이 4\,mm의 F-2 자이로이드이며, 3\,mm 구리 패키지 위에 다이당 $1\times5$\,mm 슬롯 하나를 둔다(\cref{fig:inv-jetc}; 추가 도면은 \cref{fig:inv-iso,fig:inv-pkg}).
-
-\noindent 남은 위험(상세는 \cref{app:inv-risks}):
-\begin{itemize}\itemsep0pt
-\item 매니폴드가 설계되지 않았다(\cref{sec:inv-manifold});
-\item 두 실측 핀 방열판 시험에 대한 검증은 CFD가 온도를 낮게 예측함을 시사한다. 사이징점에서 접합 온도는 3--7\,K 더 뜨거울 수 있다(\cref{app:inv-tjacc});
-\item AC-110은 공개된 막 온도 한계가 없다;
-\item 적층 제조 격자에서의 분말 제거와 통전 구리의 절연은 검증되지 않았다;
-\item 패키지 E 구리 열확산판의 전기적 고/저전위측 분할과 대칭 유동 가정은 검증되지 않았다.
-\end{itemize}
+선정 형상은 바닥 0.5에서 덮개 0.8까지 공극률을 경사 배분한 높이 4\,mm의 F-2 자이로이드이며, 3\,mm 구리 패키지 위에 다이당 $1\times5$\,mm 슬롯 하나를 둔다(\cref{fig:inv-jetc}; 추가 도면은 \cref{fig:inv-iso,fig:inv-pkg}). 코어 정압 강하가 가장 낮다는 점은 약한 보조 근거일 뿐이다. 제트의 동압을 세면 이 우위가 사라진다(\cref{app:inv-bases}).
+남은 위험은 설계되지 않은 매니폴드(\cref{sec:inv-manifold}), 사이징점에서 접합 온도를 3--7\,K 낮게 예측할 수 있는 CFD(\cref{app:inv-tjacc}), 공개되지 않은 AC-110 막 온도 한계, 그리고 검증되지 않은 분말 제거, 통전 구리 절연, 패키지 E 열확산판의 고/저전위측 분할과 대칭 유동이다(\cref{app:inv-risks}).
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\textwidth]{fig23_jetc_views.png}

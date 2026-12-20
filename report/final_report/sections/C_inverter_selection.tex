@@ -102,17 +102,16 @@ carried to the matrix. The figure shows them as one panel.
 R-1336mzz(Z) at its 63.8\,\si{\celsius} saturation). AC-110 and AC-122: datasheet fits of \code{calc/fluids.py}. Two-phase fluids: CoolProp
 equation of state for $\rho$, $c_p$, $p_\mathrm{sat}$, $h_{fg}$ and the vapour density $\rho_v$; liquid viscosity from an Andrade fit to the
 supplier bulletins (Chemours Opteon SF33 for R-1336mzz(Z), 3M Novec~649 datasheet; \code{phase15\_r1336.py}, \code{phase15\_twophase.py});
-$k$ of Novec~649 was not needed (no single-phase use) and is not given. Candidate screening and safety/compatibility data are in
-\cref{sec:basis} (\cref{tab:fluid-cands}).}\label{tab:inv-fluids}
+$k$ of Novec~649 was not needed (no single-phase use) and is not given. Remarks give safety, compatibility and the screening outcome.}\label{tab:inv-fluids}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}rrrr>{\raggedright\arraybackslash}X@{}}\toprule
 Fluid & $\rho$ [kg/m$^3$] & $c_p$ [J/(kg\,K)] & $k$ [W/(m\,K)] & $\mu$ [mPa\,s] & remarks\\\midrule
-AC-110 \cite{ampcool} & 794 & 2307 & 0.134 & 3.36 & $>$60\,kV/2\,mm, flash 193\,\si{\celsius}, GWP~0, no PFAS\\
+AC-110 \cite{ampcool} & 794 & 2307 & 0.134 & 3.36 & $>$60\,kV/2\,mm, flash 193\,\si{\celsius}, GWP~0, no PFAS; $-57$ to $\sim$150\,\si{\celsius} (provisional [S36]); seals FKM/HNBR, no EPDM (\cref{sec:materials}); \textbf{selected}\\
 WEG 50/50 (ref.) \cite{osman2024} & 1048 & 3519 & 0.420 & 1.20 & conductive, requires ceramic insulation\\
-R245fa (D) (CoolProp) & 1221 & 1431 & 0.080 & 0.25 & $p_\mathrm{sat}=5.32$\,bar, $h_{fg}=166$\,kJ/kg, GWP~1030\\
-AC-122 (re-optimisation check only) \cite{ampcool} & 765 & 2307 & 0.134 & 2.24 & lower-viscosity grade of the same datasheet\\
-R-1336mzz(Z) (A2-Z, M2-Z, E7) & 1257 & 1305 & 0.077 & 0.25 & sat.\ 63.8\,\si{\celsius} at 2.74\,bar, $h_{fg}=149$\,kJ/kg, $\rho_v=17.9$\,kg/m$^3$, $10^8$\,\si{\ohm}\,cm, GWP~2\\
-Novec~649 (A2-N, M2-N) & 1473 & 1140 & -- & 0.36 & sat.\ 65\,\si{\celsius} at 1.71\,bar, $h_{fg}=83$\,kJ/kg, $\rho_v=21.2$\,kg/m$^3$\\\bottomrule
+R245fa (D) (CoolProp) & 1221 & 1431 & 0.080 & 0.25 & $p_\mathrm{sat}=5.32$\,bar, $h_{fg}=166$\,kJ/kg, GWP~1030, non-flammable; exceeds the DOE 25\,psig cap, gated (\cref{app:inv-2ph})\\
+AC-122 (re-optimisation check only) \cite{ampcool} & 765 & 2307 & 0.134 & 2.24 & lower-viscosity grade of the same datasheet (5.02\,cSt at 40\,\si{\celsius}, flash 163\,\si{\celsius}, pour $<-50$\,\si{\celsius}); sensitivity case\\
+R-1336mzz(Z) (A2-Z, M2-Z, E7) & 1257 & 1305 & 0.077 & 0.25 & sat.\ 63.8\,\si{\celsius} at 2.74\,bar, $h_{fg}=149$\,kJ/kg, $\rho_v=17.9$\,kg/m$^3$, $10^8$\,\si{\ohm}\,cm (no breakdown test on live Cu), GWP~2, non-flammable; HFO, incompatible with the shared oil loop; Phase~1 two-phase finalist, rejected (\cref{app:inv-2ph})\\
+Novec~649 (A2-N, M2-N) & 1473 & 1140 & -- & 0.36 & sat.\ 65\,\si{\celsius} at 1.71\,bar, $h_{fg}=83$\,kJ/kg, $\rho_v=21.2$\,kg/m$^3$; PFAS fluoroketone; fails Zuber critical heat flux ($q''_\mathrm{CHF}/q''_\mathrm{die}=0.73$--0.86, D17), rejected\\\bottomrule
 \end{tabularx}
 \end{table}
 Compared with WEG at 65\,\si{\celsius}, AC-110 has 0.32 times the conductivity, 2.8 times the viscosity and 5.7 times

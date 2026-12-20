@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="ko">
+<html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>04_inverter_cfd_ko</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
@@ -11175,6 +11175,327 @@ results/phase1/inverter/cfd_sung.json: 2 entries, first keys: ['measured_dT', 'r
 results/phase1/inverter/cfd_you.json: 3 entries, first keys: ['reference', 'N_SKIP', 'runs']
 results/phase1/inverter/cfd_repro.json: 3 entries, first keys: ['reference', 'runs', 'comparison']
 </pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=196366d9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="11-%EA%B2%80%EC%A6%9D-%EC%9E%AC%ED%98%84-%EC%BC%80%EC%9D%B4%EC%8A%A4:-%EC%84%A4%EC%A0%95%EA%B3%BC-%EA%B2%A9%EC%9E%90">11 검증 재현 케이스: 설정과 격자<a class="anchor-link" href="#11-%EA%B2%80%EC%A6%9D-%EC%9E%AC%ED%98%84-%EC%BC%80%EC%9D%B4%EC%8A%A4:-%EC%84%A4%EC%A0%95%EA%B3%BC-%EA%B2%A9%EC%9E%90">¶</a></h2><p>보고서(부록 D, "공개 측정값에 대한 검증")에서 옮긴 내용이다. 보고서에는 결과(표 <code>tab:inv-val</code>, <code>tab:inv-dpval</code>)가 남는다. 각 기준 문헌은 자체 형상, 유체, 열부하로 재현하였고, 문헌값은 300 dpi 그림 잘라내기에서 다시 디지타이즈하였다. 케이스 폴더: <code>cfd/inverter/</code>(이름은 격자 표와 같다).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2d65239a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><em>재현 케이스: 형상, 유체, 부하, 유동 모델. 가열 면은 균일 열유속; 외부 면은 단열; 단위 셀 절단면은 <code>symmetry</code>; 출구는 1 bar의 <code>inletOutlet</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>케이스</th>
+<th>형상과 해석 영역</th>
+<th>유체($\rho$, $c_p$, $k$, $\mu$), 고체 $k$</th>
+<th>부하, 입구, 모델</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kemerli 등 [kemerli2025] 자이로이드</td>
+<td>단위 폭 채널, $a=1.6$ mm, $H=4$ mm, $L=10$ mm, 바닥 0.4 mm</td>
+<td>AC-110: 783, 2326, 0.134, 3.4 mPa s; Cu 387.6</td>
+<td>50 W/cm$^2$, 343.15 K, 0.4 m/s; 층류</td>
+</tr>
+<tr>
+<td>Osman 등 [osman2024, osman2021thesis] 타원 핀 위 제트</td>
+<td>$7.25\times17.25$ mm 셀의 1/4($8.2\times3.625$ mm: 17.25 mm 셀 피치가 아니라 16.4 mm 방열판 길이의 절반); 핀 $D_h$ 1 mm, $a/b=3$, $H$ 4 mm, $S_L$ 1.58, $S_D$ 2.17 mm, 핀 23개(배치는 추론, 접액 면적 $+3$ %); 0.8 mm 바닥; 2.38 mm 제트, 1 mm 단부 슬롯</td>
+<td>WEG 50/50 65 °C: 1048, 3519, 0.42, 1.2; Cu 383.5</td>
+<td>$5\times5$ mm에 250 W/cm$^2$, 338.15 K; SST와 $k$–$\varepsilon$</td>
+</tr>
+<tr>
+<td>Moreno 등 [moreno2022tpel] 휜 위 슬롯 제트</td>
+<td>$10\times10$ mm 셀의 1/4, Cu 2 mm; 휜 0.2 mm, 채널 0.425 mm, 높이 4 mm; 슬롯 1.75 mm; 소자 $5\times5$ mm</td>
+<td>AC-100 70 °C: 761, 2326, 0.13, 2.5; Cu 390</td>
+<td>50 W/cm$^2$, 343.15 K, 소자 12개당 1/2/4.1 L/min; 층류</td>
+</tr>
+<tr>
+<td>You 등 [you2024] TPMS 덕트</td>
+<td>$16\times16\times96$ mm 덕트, 3 mm AlSi10Mg 벽, 16 mm 셀 여섯 개, 공극률 0.75, 50 mm 연장부</td>
+<td>물 25 °C: 998.2, 4182, 0.6(가정), 0.89; 벽 103</td>
+<td>$22\times96$ mm(추론)에 300 kW/m$^2$, 0.1–0.4 m/s; 층류, SST, $k$–$\varepsilon$</td>
+</tr>
+<tr>
+<td>Sung과 Mudawar [sung2008single] 채널로 분사하는 제트</td>
+<td>$L$ 20의 1/4 단위 셀 $x=0$–10 mm, $W$ 1.83, 채널 $1\times3$ mm, $H_w$ 7.62; 0.39 mm 제트 14개(등면적 정사각형 0.3456 mm), 피치 1.43; 열유속은 $\times200/183$ 환산</td>
+<td>HFE-7100(CoolProp, 3M 데이터에 고정), 0 °C: 1567.8, 1133, 0.074, 0.777; $-20$ °C: 1614.1, 1093, 0.078, 1.061; Cu 390</td>
+<td>50과 91 W/cm$^2$; 273.15 / 253.15 K; SST, $k$–$\varepsilon$</td>
+</tr>
+<tr>
+<td>Lee와 Kim [leekim2024] 매니폴드 마이크로채널</td>
+<td>매니폴드 반주기 $x=0$–500 µm; 핀 $d$ 50, $H$ 75 µm, 공극률 0.75; 자이로이드 $a=90$ µm, 0.75</td>
+<td>물 23 °C: 997.6, 4182, 0.603, 0.932; Si 148</td>
+<td>400 W/cm$^2$, 296.15 K, 50/150/300 mL/min; 층류</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d90e648f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>속도 입구는 <code>flowRateInletVelocity</code>(Osman, Moreno, You, 자이로이드 격자) 또는 균일 <code>fixedValue</code>(Sung 제트, Lee와 Kim 도관)이다. 난류장: 입구 <code>fixedValue</code>, 벽은 <code>kqRWallFunction</code>과 <code>epsilonWallFunction</code> / <code>nutkWallFunction</code> 또는 <code>omegaWallFunction</code> / <code>nutLowReWallFunction</code>, 그리고 <code>compressible::alphatWallFunction</code> ($\mathrm{Pr}_t=0.85$). 입구값 예: Osman 9.25 cm$^3$/s: $U=2.079$ m/s, $k=0.01621$ m$^2$/s$^2$, $\varepsilon=2.036$ m$^2$/s$^3$; Sung 50 W/cm$^2$: $U=2.949$ m/s, $k=0.0326$ m$^2$/s$^2$, $\varepsilon=35.4$ m$^2$/s$^3$.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40e6ed05">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>격자: 케이스 파일에서 생성.</strong> 아래 표는 <code>tools/cfd_case_cards.py</code>가 커밋된 케이스에서 만든다(셀 수와 비직교성은 저장된 checkMesh 로그, 해석 시간은 솔버 로그). 두 번째 표는 각 케이스의 전체 카드(경계 조건, 물성, 솔버)이다. 보고서는 유체 영역의 비직교성을 인용한다. 설계한 격자 해상도:</p>
+<ul>
+<li>Sung 제트: <code>blockMesh</code>만 사용, 경사 분할; 제트에서 35 µm, 바닥층 25셀이 ×8로 성장, 첫 셀 ≈3.5 µm</li>
+<li>Moreno 휜: <code>blockMesh</code>, 휜과 채널 폭 방향 25 µm</li>
+<li>Osman 핀, 조밀: 배경 67 µm, 수준 1(33 µm)</li>
+<li>Osman 외곽 조건의 자이로이드: $a/28=89$ µm, 수준 1 (45)</li>
+<li>Sung 외곽 조건의 자이로이드: $a/20=125$ µm, 수준 1 (62)</li>
+<li>You 덕트: 배경 0.6 mm, 수준 2 (0.15 mm)</li>
+<li>Lee와 Kim 핀: 5 µm, 수준 1 (2.5)</li>
+<li>F-2 직선 영역: $a/28$, 수준 1</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5a150467">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cfd_case_cards</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">CC</span>            <span class="c1"># tools/cfd_case_cards.py: reads the committed case files</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">cards</span> <span class="o">=</span> <span class="n">CC</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+<span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>                     <span class="c1"># copy without git: the stored cards</span>
+    <span class="n">cards</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">projpaths</span><span class="o">.</span><span class="n">res</span><span class="p">(</span><span class="s2">"cfd_case_cards.json"</span><span class="p">))</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Sung jets"</span><span class="p">,</span> <span class="s2">"inverter/sungf_q91_re3050_keps"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Moreno fins"</span><span class="p">,</span> <span class="s2">"inverter/moreno_q4.1_device"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Osman pins, fine"</span><span class="p">,</span> <span class="s2">"inverter/osman_q925_sst_dx067"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"gyroid in Osman envelope"</span><span class="p">,</span> <span class="s2">"inverter/G_osman_q9.25_c28"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"gyroid in Sung envelope"</span><span class="p">,</span> <span class="s2">"inverter/G_sung0k_q900"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"You duct"</span><span class="p">,</span> <span class="s2">"inverter/you_v0.2_keps_dx06"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"Lee and Kim pins"</span><span class="p">,</span> <span class="s2">"inverter/leekim_pins_q150"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"F-2 straight domain"</span><span class="p">,</span> <span class="s2">"inverter/F2f_c28"</span><span class="p">)]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cells</span><span class="p">(</span><span class="n">c</span><span class="p">):</span> <span class="k">return</span> <span class="s2">" / "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="s1">'cells'</span><span class="p">]</span><span class="o">/</span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">c</span><span class="p">[</span><span class="s2">"checkMesh"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">nonorth</span><span class="p">(</span><span class="n">c</span><span class="p">):</span> <span class="k">return</span> <span class="s2">" / "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="s1">'max_nonorth'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">c</span><span class="p">[</span><span class="s2">"checkMesh"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span><span class="p">[</span><span class="s2">"max_nonorth"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">hours</span><span class="p">(</span><span class="n">c</span><span class="p">):</span> <span class="n">t</span> <span class="o">=</span> <span class="n">c</span><span class="p">[</span><span class="s2">"solver"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"execution_time_s"</span><span class="p">);</span> <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t</span><span class="o">/</span><span class="mi">3600</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">t</span> <span class="k">else</span> <span class="s2">"?"</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"| case | folder | cells [k] (fluid / solid) | max non-orth. [°] (fluid / solid) | run time [h] |"</span><span class="p">,</span> <span class="s2">"|---|---|---|---|---|"</span><span class="p">]</span>
+<span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"| </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> | `cfd/</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">` | </span><span class="si">{</span><span class="n">cells</span><span class="p">(</span><span class="n">cards</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">nonorth</span><span class="p">(</span><span class="n">cards</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">hours</span><span class="p">(</span><span class="n">cards</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="si">}</span><span class="s2"> |"</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+<span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="n">CC</span><span class="o">.</span><span class="n">md</span><span class="p">(</span><span class="n">cards</span><span class="p">,</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">])))</span>   <span class="c1"># full cards: boundary conditions, properties, solver</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>case</th>
+<th>folder</th>
+<th>cells [k] (fluid / solid)</th>
+<th>max non-orth. [°] (fluid / solid)</th>
+<th>run time [h]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sung jets</td>
+<td><code>cfd/inverter/sungf_q91_re3050_keps</code></td>
+<td>343 / 550</td>
+<td>0.0 / 0.0</td>
+<td>0.41</td>
+</tr>
+<tr>
+<td>Moreno fins</td>
+<td><code>cfd/inverter/moreno_q4.1_device</code></td>
+<td>297 / 233</td>
+<td>0.0 / 0.0</td>
+<td>0.43</td>
+</tr>
+<tr>
+<td>Osman pins, fine</td>
+<td><code>cfd/inverter/osman_q925_sst_dx067</code></td>
+<td>826 / 730</td>
+<td>65.0 / 65.0</td>
+<td>1.58</td>
+</tr>
+<tr>
+<td>gyroid in Osman envelope</td>
+<td><code>cfd/inverter/G_osman_q9.25_c28</code></td>
+<td>691 / 628</td>
+<td>64.3 / 64.0</td>
+<td>0.84</td>
+</tr>
+<tr>
+<td>gyroid in Sung envelope</td>
+<td><code>cfd/inverter/G_sung0k_q900</code></td>
+<td>203 / 371</td>
+<td>60.6 / 64.2</td>
+<td>0.32</td>
+</tr>
+<tr>
+<td>You duct</td>
+<td><code>cfd/inverter/you_v0.2_keps_dx06</code></td>
+<td>1454 / 1844</td>
+<td>64.2 / 67.1</td>
+<td>4.08</td>
+</tr>
+<tr>
+<td>Lee and Kim pins</td>
+<td><code>cfd/inverter/leekim_pins_q150</code></td>
+<td>56 / 38</td>
+<td>44.8 / 64.7</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>F-2 straight domain</td>
+<td><code>cfd/inverter/F2f_c28</code></td>
+<td>441 / 404</td>
+<td>64.6 / 63.8</td>
+<td>0.54</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>case</th>
+<th>regions</th>
+<th>cells [k] (fluid/solid)</th>
+<th>max non-orth [°]</th>
+<th>mesh resolution</th>
+<th>key BCs</th>
+<th>fluid / solid props</th>
+<th>solver</th>
+<th>run time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inverter/F2f_c28</td>
+<td>fluid,solid</td>
+<td>441 / 404</td>
+<td>64.6 / 63.8</td>
+<td>blockMesh 168x28x54 dx [0.0893, 0.0893, 0.0889] mm; snappy solid ( 1 1 )</td>
+<td>T: inlet=fixedValue, outlet=inletOutlet; U: inlet=flowRateInletVelocity, outlet=inletOutlet; p: *=calculated; p_rgh: outlet=fixedValue; inlet U volumetricFlowRate constant 4.084967e-06</td>
+<td>fluid: ρ 793.7, Cp 2307, μ 0.003358, Pr 57.59; solid: κ 383.5</td>
+<td>chtMultiRegionSimpleFoam, end 800, dt 1; last 800 (log.cht)</td>
+<td>0.54 h</td>
+</tr>
+<tr>
+<td>inverter/G_osman_q9.25_c28</td>
+<td>fluid,solid</td>
+<td>691 / 628</td>
+<td>64.3 / 64.0</td>
+<td>blockMesh 184x41x54 dx [0.0891, 0.0884, 0.0889] mm; snappy solid ( 1 1 )</td>
+<td>T: inlet=fixedValue, outlet=inletOutlet; U: inlet=flowRateInletVelocity, outlet=inletOutlet; p: *=calculated; p_rgh: outlet=fixedValue; inlet U volumetricFlowRate constant 4.625000e-06</td>
+<td>fluid: ρ 1048, Cp 3519, μ 0.0012, Pr 10.05; solid: κ 383.5</td>
+<td>chtMultiRegionSimpleFoam, end 600, dt 1; last 600 (log.cht)</td>
+<td>0.84 h</td>
+</tr>
+<tr>
+<td>inverter/G_sung0k_q900</td>
+<td>fluid,solid</td>
+<td>203 / 371</td>
+<td>60.6 / 64.2</td>
+<td>blockMesh 160x20x85 dx [0.125, 0.125, 0.1249] mm; snappy solid ( 1 1 )</td>
+<td>T: inlet=fixedValue, outlet=inletOutlet; U: inlet=flowRateInletVelocity, outlet=inletOutlet; epsilon: inlet=fixedValue, outlet=inletOutlet; k: inlet=fixedValue, outlet=inletOutlet; p: *=calculated; p_rgh: outlet=fixedValue; inlet U volumetricFlowRate constant 2.613686e-06; epsilon value uniform 0.0228143; k value uniform 0.000455423</td>
+<td>fluid: ρ 1568, Cp 1133, μ 0.000777, Pr 11.94; solid: κ 390</td>
+<td>chtMultiRegionSimpleFoam, end 500, dt 1; last 500 (log.cht)</td>
+<td>0.32 h</td>
+</tr>
+<tr>
+<td>inverter/leekim_pins_q150</td>
+<td>fluid,solid</td>
+<td>56 / 38</td>
+<td>44.8 / 64.7</td>
+<td>blockMesh 23x9x17+23x9x15+33x9x17… graded; snappy lattice ( 1 1 )</td>
+<td>T: inlet=fixedValue, outlet=inletOutlet; U: inlet=fixedValue, outlet=inletOutlet; p: *=calculated; p_rgh: outlet=fixedValue; inlet U value uniform ( 0 0 -0.442478 )</td>
+<td>fluid: ρ 997.6, Cp 4182, μ 0.0009321, Pr 6.462; solid: κ 148</td>
+<td>chtMultiRegionSimpleFoam, end 1500, dt 1; last 1500 (log.cht)</td>
+<td>0.03 h</td>
+</tr>
+<tr>
+<td>inverter/moreno_q4.1_device</td>
+<td>fluid,solid</td>
+<td>297 / 233</td>
+<td>0.0 / 0.0</td>
+<td>blockMesh 10x200x10+41x200x10+10x200x40…</td>
+<td>T: inlet=fixedValue, outlet=inletOutlet; U: inlet=flowRateInletVelocity, outlet=inletOutlet; p: *=calculated; p_rgh: outlet=fixedValue; inlet U volumetricFlowRate constant 1.42361e-06</td>
+<td>fluid: ρ 761, Cp 2326, μ 0.0025, Pr 44.73; solid: κ 390</td>
+<td>chtMultiRegionSimpleFoam, end 3000, dt 1; last 3000 (log.cht)</td>
+<td>0.43 h</td>
+</tr>
+<tr>
+<td>inverter/osman_q925_sst_dx067</td>
+<td>fluid,solid</td>
+<td>826 / 730</td>
+<td>65.0 / 65.0</td>
+<td>blockMesh 123x54x72 dx [0.0667, 0.0671, 0.0667] mm; snappy pins ( 1 1 )</td>
+<td>T: inlet=fixedValue, outlet=inletOutlet; U: inlet=flowRateInletVelocity, outlet=inletOutlet; k: inlet=fixedValue, outlet=inletOutlet; omega: inlet=fixedValue, outlet=inletOutlet; p: *=calculated; p_rgh: outlet=fixedValue; inlet U volumetricFlowRate constant 2.3125e-06; k value uniform 0.0162116; omega value uniform 1395.33</td>
+<td>fluid: ρ 1048, Cp 3519, μ 0.0012, Pr 10.05; solid: κ 383.5</td>
+<td>chtMultiRegionSimpleFoam, end 600, dt 1; last 600 (log.cht)</td>
+<td>1.58 h</td>
+</tr>
+<tr>
+<td>inverter/sungf_q91_re3050_keps</td>
+<td>fluid,solid</td>
+<td>343 / 550</td>
+<td>0.0 / 0.0</td>
+<td>blockMesh 238x28x134 graded</td>
+<td>T: inlet=fixedValue, outlet=inletOutlet; U: inlet=fixedValue, outlet=inletOutlet; epsilon: inlet=fixedValue, outlet=inletOutlet; k: inlet=fixedValue, outlet=inletOutlet; p: *=calculated; p_rgh: outlet=fixedValue; inlet U value uniform ( 0 0 -5.13958 ); epsilon value uniform 187.651; k value uniform 0.0990574</td>
+<td>fluid: ρ 1614, Cp 1093, μ 0.001061, Pr 14.94; solid: κ 390</td>
+<td>chtMultiRegionSimpleFoam, end 500, dt 1; last 500 (log.cht)</td>
+<td>0.41 h</td>
+</tr>
+<tr>
+<td>inverter/you_v0.2_keps_dx06</td>
+<td>fluid,solid</td>
+<td>1454 / 1844</td>
+<td>64.2 / 67.1</td>
+<td>blockMesh 83x27x27+160x5x5+160x5x27…; snappy lattice ( 2 2 )</td>
+<td>T: inlet=fixedValue, outlet=inletOutlet; U: inlet=flowRateInletVelocity, outlet=inletOutlet; epsilon: inlet=fixedValue, outlet=inletOutlet; k: inlet=fixedValue, outlet=inletOutlet; p: *=calculated; p_rgh: outlet=fixedValue; inlet U volumetricFlowRate constant 5.120000e-05; epsilon value uniform 0.000269526; k value uniform 0.00015</td>
+<td>fluid: ρ 998.2, Cp 4182, μ 0.00089, Pr 6.203; solid: κ 103</td>
+<td>chtMultiRegionSimpleFoam, end 400, dt 1; last 400 (log.cht)</td>
+<td>4.08 h</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>

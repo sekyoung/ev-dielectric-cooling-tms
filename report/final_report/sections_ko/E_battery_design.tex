@@ -205,6 +205,18 @@ $\pm\SI{0.05}{mm}$ & 100 / 100\,\% & 0.889/0.908/0.924 & 235/275/332 & 0.928/0.9
 \end{table}
 
 \subsection{일반적인 냉각판과의 벤치마크}\label{app:battery-bench}
+\begin{table}[!htbp]\centering\footnotesize
+\caption{침지 대 업계의 일반적인 냉각판(\code{calc/phase1/battery/benchmark\_battery.py}). 지표 정의, 케이스, 침지 행의 재설계 전 매니폴드 $\Delta p$는 아래 목록에 있다. 구동 \SI{55}{kW} 편차 \SI{7.8}{K}(추정)는 $8.20-0.36\approx\SI{7.8}{K}$이다.}\label{tab:bat-bench}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+케이스 & $Q$ [W] & $\varepsilon$ & $\Delta T_{\mathrm{surf,max}}$ [K] & $R$ [K/W] & 편차 [K] & $\Delta p\dot V$ [W] & 코어 상승 [K]\\\midrule
+전형적 Al 판~\cite{boyd2022} & 1000 & 0.44 & 7.0 & $7.0\times10^{-3}$ & 5.4 & 0.19 & --\\
+동일, 핀 피치 \SI{5}{mm}~\cite{boyd2022} & 1000 & 0.58 & 5.3 & $5.3\times10^{-3}$ & 4.1 & 0.25 & --\\
+침지, 구동 \SI{55}{kW} & 2166 & 0.89 & 8.2 & $3.8\times10^{-3}$ & 7.8 (추정) & 0.045 & 8.6\\
+침지, 4.8\,C, \SI{600}{s} & 58\,860 & 0.73 & 24.2 & $4.1\times10^{-4}$ & -- & 49.5 & 33.9\\
+본 설계 AC-110 냉각판, 4.8\,C, \SI{600}{s} & 22\,980 & 0.22 & 30.6 & $1.3\times10^{-3}$ & -- & 13.9 & 58.1\\\bottomrule
+\end{tabular}
+\end{table}
 \Cref{tab:bat-bench}는 \cite{boyd2022}의 냉각판 지표로 계산한 것이다(스크립트
 \code{calc/phase1/battery/benchmark\_battery.py}, 결과 \code{results/phase1/battery/benchmark\_battery.json}).
 지표는 모두 냉각 표면 기준이다: $\varepsilon=(T_\mathrm{out}-T_\mathrm{in})/(T_\mathrm{surf,max}-T_\mathrm{in})$,
@@ -309,7 +321,7 @@ $Ri=Gr/Re^2$(Richardson 수, 관성 대비 부력), $Gr=g\beta\Delta T_{wf}D_h^3
 \subsubsection{단일 슬롯과 슬롯 세 개의 3-D 층류 CFD 점검}
 {\raggedright\code{tools/phase1/battery/cfd\_case\_batt\_spread.py}(케이스 \code{cfd/battery/batt\_spread\_*})와 \code{calc/phase1/battery/cfd\_batt\_spread\_post.py} $\to$ \code{results/phase1/battery/cfd\_batt\_spread.json}; 그림 \code{tools/phase1/battery/make\_gap\_spread\_cfd\_fig.py} $\to$ \code{gap\_spread\_cfd.png}.\par}
 
-\emph{설정과 격자.} 해석 영역은 간극 두께의 절반($429\times126\times\SI{1}{mm}$, $z=\SI{1}{mm}$ 중앙면 대칭)이며, 각 슬롯은 $10\times6\times\SI{10}{mm}$ 공급 플레넘에서 \SI{1}{mm} 판을 관통하는 정사각 덕트이고, \SI{8}{mm} 출구 연장부는 $p=0$, 모든 벽은 \code{noSlip}, AC-110은 \SI{32}{\degreeCelsius}(일정 물성, 층류, $g=0$)이다. 성긴 격자 \code{c}: 면내 \SI{1.0}{mm}(슬롯 근처 \SI{0.375}{mm}), 반간극 방향 5개($1+4$, 전체 \SI{2}{mm} 간극에 10개), \num{0.37}--\num{0.45}{M} 격자; 미세 격자 \code{f}: \SI{0.6}{mm}(슬롯 근처 \SI{0.25}{mm}), 반간극 방향 7개($2+5$, 전체 간극에 14개), \num{1.45}--\num{1.63}{M} 격자(끝단 슬롯은 성긴 격자만). 구동, 슬롯 세 개, 끝단 슬롯은 \code{simpleFoam}이 수렴하였다. \SI{120}{L/min} 중앙 슬롯은 \code{simpleFoam}이 수렴하지 않아 \code{pimpleFoam}($\mathrm{Co}\le 2$)을 \SI{0.5}{s}까지(성긴 격자, \SI{0.3}{s} 이후 정상), 그리고 성긴 격자 해에서 출발해 \SI{0.3}{s}까지(미세, 제트 끝이 아직 흔들림) 돌렸다.
+\emph{설정.} 반간극 3-D 층류 영역, \SI{32}{\degreeCelsius}의 AC-110, 성긴 격자(\num{0.37}--\num{0.45}{M} 셀)와 미세 격자(\num{1.45}--\num{1.63}{M})를 쓴다. 해석 영역, 경계 조건, 격자는 매뉴얼 노트북 05 \S11에 있다. \code{simpleFoam}은 \SI{120}{L/min}의 중앙 슬롯을 제외하고 수렴하였고, 중앙 슬롯은 과도 \code{pimpleFoam}으로 \SI{0.5}{s}(성긴 격자, \SI{0.3}{s} 후 정상)와 \SI{0.3}{s}(미세 격자, 제트 끝은 여전히 요동)까지 계산하였다.
 
 {\sloppy\noindent\emph{열 후처리와 결과.} 온도는 두 방식으로 평가하였다. (i)~균일 벽 열유속의 정상 \code{scalarTransportFoam}(오일 전도만 있고 셀 전도가 없어 정체 영역에서 비물리적인 최고 상승이 나오며, 재순환 위치를 보여 주는 용도), (ii)~CFD 속도를 간극 두께 방향으로 평균하여 \code{gap\_spread\_model.py}의 \SI{1}{mm} 격자에 무발산 투영한 뒤 Model~B로 \SI{600}{s}를 계산(아래 값은 \SI{30}{\celsius} 초과 상승에 $204/200$ 환산 적용). 구동(\SI{18}{L/min})에서 CFD는 Hele--Shaw를 확인한다. 출구 분포의 RMS 차이는 평균의 $0.02\times$, 정상 코어는 성긴 격자 \SI{43.5}{\degreeCelsius} / 미세 \SI{43.5}{\degreeCelsius}(보정 전 \SI{43.2}{}/\SI{43.3}{\degreeCelsius}, Hele--Shaw \SI{43.2}{\degreeCelsius}; \cref{tab:bat-spread-cfd,fig:bat-gap-spread-cfd})이다. 그러나 \SI{120}{L/min}에서는 중앙 슬롯 제트가 출구로 곧장 빠져(출구 유속 최대 평균의 $58\times$/$83\times$, 옆쪽 역류 $-0.05$/$-0.52\times$) \SI{600}{s} 코어를 \SI{57.4}{\degreeCelsius}/\SI{60.0}{\degreeCelsius}(\SI{33.3}{kW}), \SI{88.7}{\degreeCelsius}/\SI{94.2}{\degreeCelsius}(\SI{71.3}{kW}; 성긴→미세 $+5.5\text{ K}$로 격자 수렴하지 않았으며, 미세 격자 기준 \SI{65}{\degreeCelsius} 허용 발열을 약 \SI{39}{kW}로 낮춤)까지 올린다. $1\times\SI{1}{mm}$ 슬롯 세 개는 \SIrange{72}{78}{mm}까지 제트를 뻗으며 \SI{48.0}{\degreeCelsius}/\SI{48.8}{\degreeCelsius}(\SI{33.3}{kW}), \SI{68.5}{\degreeCelsius}/\SI{70.3}{\degreeCelsius}(\SI{71.3}{kW}, \SI{65}{\degreeCelsius} 초과)를 준다. 모든 케이스에서 CFD 슬롯 $\Delta p$는 슬롯 법칙(매뉴얼 노트북 05 \S7)의 $0.73\text{--}0.85\times$이다($1.5\times\SI{1.5}{mm}$ 슬롯 하나에서 성긴 격자 \SI{15.4}{kPa} / 미세 \SI{16.1}{kPa} 대 \SI{21.2}{kPa}; 슬롯 세 개에서 \SI{9.5}{}/\SI{9.8}{kPa} 대 \SI{12.4}{kPa}). 이는 $C_d$가 $0.61$이 아니라 $\approx 0.70$임을 뜻한다.\par}
 
@@ -366,7 +378,7 @@ $5\times\varnothing\SI{1.2}{mm}$, \SI{15}{mm} 플레넘 & 0.903 / 0.927(실패) 
 \end{tabular}}
 \end{table}
 
-\emph{다섯 후보의 CFD와 선정.} 다섯 후보를 같은 설정으로 \SI{120}{L/min}에서 3-D CFD로 계산하였다(원형 출구는 같은 면적의 정사각 \SI{1.063}{mm}, \SI{1.772}{mm}로 모델링; \code{five}는 반간극 방향 $5/7$개로 성긴 \num{0.51}{M} / 미세 \num{1.83}{M} 격자, 챔버 케이스 셋은 반간극 방향 $6/8$개로 성긴 \num{0.77}--\num{0.81}{M} / 미세 \num{2.47}--\num{2.48}{M} 격자; \cref{tab:bat-inlet-cfd,fig:bat-inlet-redesign}). \code{cfd\_batt\_spread\_post.py}에서 최약 간극 열은 고정 유량 계수 $f=0.93$(\code{F\_WEAK} $=0.93$, \code{chamberbig}과 \code{chamberoff}의 MC p5 $0.932$에 가까움; \code{five}는 MC p5 $=0.959$이지만 $f=1.0$에서 이미 \SI{65}{\degreeCelsius}를 넘음)을 쓴다. \SI{30}{\celsius} 초과 상승에 $204/200$ 환산을 적용하면 두 가지 물리 효과가 선정을 좌우한다.
+\emph{다섯 후보의 CFD와 선정.} 다섯 후보를 같은 설정으로 \SI{120}{L/min}에서 3-D CFD로 계산하였다(원형 출구는 같은 면적의 정사각 \SI{1.063}{mm}, \SI{1.772}{mm}로 모델링; 격자는 매뉴얼 노트북 05 \S11; \cref{tab:bat-inlet-cfd,fig:bat-inlet-redesign}). \code{cfd\_batt\_spread\_post.py}에서 최약 간극 열은 고정 유량 계수 $f=0.93$(\code{F\_WEAK} $=0.93$, \code{chamberbig}과 \code{chamberoff}의 MC p5 $0.932$에 가까움; \code{five}는 MC p5 $=0.959$이지만 $f=1.0$에서 이미 \SI{65}{\degreeCelsius}를 넘음)을 쓴다. \SI{30}{\celsius} 초과 상승에 $204/200$ 환산을 적용하면 두 가지 물리 효과가 선정을 좌우한다.
 \begin{enumerate}\itemsep1pt
 \item \emph{$\varnothing\SI{1.2}{mm}$ 출구가 실패하는 이유.} $\varnothing\SI{1.2}{mm}$ 출구 다섯 개는 \SI{1.73}{m/s}로 토출하여(추정 제트 침투 \SI{122}{mm}, CFD에서 10\,\% 속도까지 \SIrange{44}{47}{mm}) \SI{600}{s} 코어를 Hele--Shaw보다 \SIrange{1}{2}{K} 높게 유지하고 \SI{65}{\degreeCelsius}를 넘는다: 균등 공급(\code{five})에서 성긴 격자 \SI{65.8}{\degreeCelsius} / 미세 \SI{66.8}{\degreeCelsius}, 어긋난 리스트릭터(\code{chamberoff})에서 \SI{66.5}{\degreeCelsius} / \SI{66.7}{\degreeCelsius}($f=0.93$에서 \SI{67.1}{}/\SI{67.3}{\degreeCelsius}).
 \item \emph{출구 바로 아래 리스트릭터의 $2.5\times$ 효과.} \SI{1.6}{mm} 리스트릭터를 가운데 출구 바로 아래(\code{chamber}, $x=W/2$)에 두면 리스트릭터 제트가 그 구멍으로 곧장 빠진다. 출구 유량은 평균의 $0.63$, $0.63$, $2.48$, $0.63$, $0.63$배(가운데 $2.48\times$)가 되어 코어를 \SI{69.4}{\degreeCelsius}($f=0.93$에서 \SI{70.2}{\degreeCelsius})까지 올린다. 리스트릭터를 두 출구 사이($x=0.4W$)로 옮기면 다섯 출구가 모두 $1.000\pm0.002$(\code{chamberoff}), $0.99\text{--}1.01$(\code{chamberbig})로 고르게 된다.

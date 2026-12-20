@@ -132,7 +132,7 @@ ls calc/phase1/*/cfd_*post*.py
 | `inverter/cfd_leekim_post.py`, `cfd_module_post.py`, `cfd_repro_post.py`, `cfd_sung_post.py`, `cfd_you_post.py` | `inverter/cfd_leekim.json`, `cfd_module.json`, `cfd_repro.json`, `cfd_sung.json`, `cfd_you.json` |
 | `inverter_deprecated/cfd_C1_post.py`, `cfd_E3_post.py` | `inverter_deprecated/cfd_C1.json`, `cfd_E3.json` |
 
-노트북 `04_inverter_cfd_ko.ipynb`(§10)와 `05_battery_ko.ipynb`(§10)가 이 스크립트를 실행해 핵심 수치를 출력한다(13개 중 11개는 압축 파일에서 실행된다).
+노트북 `04_inverter_cfd_ko.ipynb`(§10)와 `05_battery_ko.ipynb`(§10)가 이 스크립트를 실행해 핵심 수치를 출력한다(13개 중 11개는 압축 파일에서 실행된다). 저장된 케이스의 설정 표(셀 수, 비직교성, 경계 조건, 물성, 솔버, 해석 시간)는 `tools/cfd_case_cards.py`가 케이스 파일에서 생성한다(한 케이스는 `--md <case>`, `--json` → `results/cfd_case_cards.json`, 자체 점검 `--check`). 노트북 04 §11과 05 §11이 이를 보여 준다.
 
 설정(지배 방정식, 형상, 격자, 경계 조건, 수치 기법, 수렴, 시행 기록)은 인버터는 노트북 04, 배터리는 노트북 05에 있다. 노트북 05는 배터리 네트워크, 2-D 과도, Hele-Shaw 모델도 실행한다. 노트북 04 §1은 격자 하나를 다시 만들어 검사하는 것으로 파이프라인을 시험한다.
 

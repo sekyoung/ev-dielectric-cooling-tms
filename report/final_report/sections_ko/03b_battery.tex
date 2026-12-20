@@ -101,7 +101,7 @@ $f_{\min}$, Monte Carlo p5(\SI{1.50}{mm} 재설계 입구, 18 / 120~L/min)$^b$ &
 이전 팩에서는 약 \SI{0.03}{mm}의 불균일한 슬롯 침적물이 \SI{0.5}{K}의 균일성 예산을 모두 소진하였으므로 오일의 미세 여과가 요구 조건이
 된다(\cref{sec:materials}).
 
-셀 모델의 구동 시 냉각유 온도 상승은 \SI{55}{kW}, \SI{25}{\degreeCelsius}에서 \SI{11}{L/min}일 때 \SI{6.7}{K}, 100~kW 사이징점에서 \SI{18}{L/min}일 때 \SI{10.5}{K}, \SI{55}{kW}, \SI{40}{\degreeCelsius}에서 \SI{4.1}{K}이다. \SI{100}{kW}에서는 상승폭이 \SI{10}{K} 선호치를 넘으며(\SI{25}{\degreeCelsius}에서 \SI{12.2}{K}), 비관 모델 조합에서도 그렇다(\cref{sec:safe}). Phase~2 루프, 과도, 고장 스크립트(\code{loop\_model.py}, \code{p150\_duration\_model.py}, \code{coldstart\_model.py}, \code{separate\_model.py}, \code{reliability\_model.py}, \code{model\_conservatism.py})는 D113/D114 입구와 귀환 쪽 재설계 후 다시 돌리지 않았다. \code{separate\_model.py}의 오일 부피·질량 집계만 이미 반영하였다(표~\ref{tab:sepmass}). 열·수력 결과는 여전히 재설계 전 \SI{8.06}{L} 헤더를 쓰고 단일 슬롯 Monte Carlo p5 최약 간극 계수 $f_{\mathrm{wc}}(V_\mathrm{bat})$를 보간한다(\cref{sec:error}; \SI{10}{L/min}에서 0.902, \SI{18}{L/min}에서 0.923, \SI{120}{L/min}에서 0.940). \SI{1.50}{mm} 재설계 입구는 \SI{18}{L/min}에서 0.912, \SI{120}{L/min}에서 0.932를 주며($C_d\in[0.60,0.80]$), D114 귀환 헤더 두 개는 이를 0.916 / 0.944로 올린다. 구동 유량의 압력 강하는 단일 슬롯과 \SI{16}{Pa} 이내로 유지되고(D113; D114 귀환 헤더 두 개와 확대한 Y 줄기에서는 그보다 \SIrange{13}{19}{Pa} 낮음), 따라서 정상 상태 루프 열 결과는 바뀌지 않는다(바뀌는 것은 오일 충전량, 질량, 예열 열용량, \SI{18}{L/min} 최약 간극 계수뿐이다; 매뉴얼 노트북 02 \S2 및 03 \S2). 가장 약한 간극은 55--\SI{100}{kW}에서 \SIrange{0.3}{1.1}{K}를 더한다(55~kW: \SI{25}{\degreeCelsius}에서 \SI{0.69}{K}, \SI{40}{\degreeCelsius}에서 \SI{0.34}{K}; 100~kW: \SI{25}{\degreeCelsius}에서 \SI{1.09}{K}, 사이징점에서 \SI{0.88}{K}). 따라서 \SI{0.5}{K} 선정 예산은 \SI{100}{kW}와 \SI{55}{kW}, \SI{25}{\degreeCelsius}에서 초과된다(\cref{app:battery-manifold}). 이 보간표는 별도의 Monte Carlo 평가(\SI{10}{L/min}에서 0.9017, \cref{app:battery-manifold}에서는 0.901)이며 \SI{52}{\degreeCelsius} 최약 간극 코어 검사에 쓰인다.
+셀 모델의 구동 시 냉각유 온도 상승은 \SI{55}{kW}, \SI{25}{\degreeCelsius}에서 \SI{11}{L/min}일 때 \SI{6.7}{K}, 100~kW 사이징점에서 \SI{18}{L/min}일 때 \SI{10.5}{K}, \SI{55}{kW}, \SI{40}{\degreeCelsius}에서 \SI{4.1}{K}이다. \SI{100}{kW}에서는 상승폭이 \SI{10}{K} 선호치를 넘으며(\SI{25}{\degreeCelsius}에서 \SI{12.2}{K}), 비관 모델 조합에서도 그렇다(\cref{sec:safe}). Phase~2 루프, 과도, 고장 스크립트(\code{loop\_model.py}, \code{p150\_duration\_model.py}, \code{coldstart\_model.py}, \code{separate\_model.py}, \code{reliability\_model.py}, \code{model\_conservatism.py})는 D113/D114 입구와 귀환 쪽 재설계 후 다시 돌리지 않았다. \code{separate\_model.py}의 오일 부피·질량 집계만 이미 반영하였다(\cref{app:sep-mass}). 열·수력 결과는 여전히 재설계 전 \SI{8.06}{L} 헤더를 쓰고 단일 슬롯 Monte Carlo p5 최약 간극 계수 $f_{\mathrm{wc}}(V_\mathrm{bat})$를 보간한다(\cref{sec:error}; \SI{10}{L/min}에서 0.902, \SI{18}{L/min}에서 0.923, \SI{120}{L/min}에서 0.940). \SI{1.50}{mm} 재설계 입구는 \SI{18}{L/min}에서 0.912, \SI{120}{L/min}에서 0.932를 주며($C_d\in[0.60,0.80]$), D114 귀환 헤더 두 개는 이를 0.916 / 0.944로 올린다. 구동 유량의 압력 강하는 단일 슬롯과 \SI{16}{Pa} 이내로 유지되고(D113; D114 귀환 헤더 두 개와 확대한 Y 줄기에서는 그보다 \SIrange{13}{19}{Pa} 낮음), 따라서 정상 상태 루프 열 결과는 바뀌지 않는다(바뀌는 것은 오일 충전량, 질량, 예열 열용량, \SI{18}{L/min} 최약 간극 계수뿐이다; 매뉴얼 노트북 02 \S2 및 03 \S2). 가장 약한 간극은 55--\SI{100}{kW}에서 \SIrange{0.3}{1.1}{K}를 더한다(55~kW: \SI{25}{\degreeCelsius}에서 \SI{0.69}{K}, \SI{40}{\degreeCelsius}에서 \SI{0.34}{K}; 100~kW: \SI{25}{\degreeCelsius}에서 \SI{1.09}{K}, 사이징점에서 \SI{0.88}{K}). 따라서 \SI{0.5}{K} 선정 예산은 \SI{100}{kW}와 \SI{55}{kW}, \SI{25}{\degreeCelsius}에서 초과된다(\cref{app:battery-manifold}). 이 보간표는 별도의 Monte Carlo 평가(\SI{10}{L/min}에서 0.9017, \cref{app:battery-manifold}에서는 0.901)이며 \SI{52}{\degreeCelsius} 최약 간극 코어 검사에 쓰인다.
 
 \subsubsection{루프에서의 발열과 셀--오일 열 경로}\label{sec:battery-heat}
 
@@ -156,27 +156,8 @@ T_{\mathrm{supply,max}}\approx 65 - 34.8\,\frac{Q}{\SI{71.3}{kW}}\quad[\si{\degr
 
 \subsubsection{냉각판과의 비교}\label{sec:battery-bench}
 
-냉각 부품 공급사의 CFD는 ``전형적인'' EV 알루미늄 냉각판($250\times500\times\SI{10}{mm}$, \SI{1}{kW}, \SI{5}{L/min}, \SI{20}{\degreeCelsius}의 30/70 WEG~\cite{boyd2022})을 제시한다. \SI{55}{kW} 구동 발열(\SI{2.17}{kW})의 본 침지 팩은 유용도(열교환기 유효도 $\varepsilon$)가 더 높고 열저항과 펌핑 동력이 더 낮다(\cref{tab:bat-bench,fig:bat-bench}). \SI{0.25}{m^2}의 판을 \SI{21.6}{m^2}의 접액 셀 면이 대신하기 때문이다. 단위 접액 면적당 열저항은 더 높다(\cref{app:battery-bench}). 냉각판의 2.2배 발열에서 표면 온도 상승(\SI{8.2}{K})은 냉각판(5.3--\SI{7.0}{K})보다 크고 편차(\SI{7.8}{K})도 냉각판(4.1--\SI{5.4}{K})보다 크다. 편차는 \SI{10}{L/min}에서 균일성 목표 \SI{5}{K}~\cite{boyd2022}를 넘는다. 급속 충전에서 \code{benchmark\_battery.py}의 수력 동력($\Delta p\dot V$) \SI{49.5}{W}(\SI{1.50}{mm} 재설계 입구에서는 \SI{50.4}{W})의 거의 전부는 균일화 리스트릭터에서 소비된다(간극만으로는 \SI{0.07}{W}). 이 비교는 참고용일 뿐이다. 기준은 다른 냉각유를 쓴 일반 냉각판의 모의이다.
+냉각 부품 공급사의 CFD는 ``전형적인'' EV 알루미늄 냉각판($250\times500\times\SI{10}{mm}$, \SI{1}{kW}, \SI{5}{L/min}, \SI{20}{\degreeCelsius}의 30/70 WEG~\cite{boyd2022})을 제시한다. \SI{55}{kW} 구동 발열(\SI{2.17}{kW})의 본 침지 팩은 유용도(열교환기 유효도 $\varepsilon$)가 더 높고 열저항과 펌핑 동력이 더 낮다(\cref{tab:bat-bench}). \SI{0.25}{m^2}의 판을 \SI{21.6}{m^2}의 접액 셀 면이 대신하기 때문이다. 단위 접액 면적당 열저항은 더 높다(\cref{app:battery-bench}). 냉각판의 2.2배 발열에서 표면 온도 상승(\SI{8.2}{K})은 냉각판(5.3--\SI{7.0}{K})보다 크고 편차(\SI{7.8}{K})도 냉각판(4.1--\SI{5.4}{K})보다 크다. 편차는 \SI{10}{L/min}에서 균일성 목표 \SI{5}{K}~\cite{boyd2022}를 넘는다. 급속 충전에서 \code{benchmark\_battery.py}의 수력 동력($\Delta p\dot V$) \SI{49.5}{W}(\SI{1.50}{mm} 재설계 입구에서는 \SI{50.4}{W})의 거의 전부는 균일화 리스트릭터에서 소비된다(간극만으로는 \SI{0.07}{W}). 이 비교는 참고용일 뿐이다. 기준은 다른 냉각유를 쓴 일반 냉각판의 모의이다.
 
-\begin{table}[!htbp]\centering\footnotesize
-\caption{침지와 업계 전형 냉각판의 비교
-(\code{calc/phase1/battery/benchmark\_battery.py}). 침지 행의 $\Delta p\dot V$는 재설계 전 팩 매니폴드를 포함하고(\SI{120}{L/min}에서 \SI{24.7}{kPa}; \SI{1.50}{mm} 재설계 입구에서는 \SI{25.2}{kPa} / \SI{50.4}{W}), 냉각판 행은 판 채널만 센다. 유용도 $\varepsilon=(T_{\mathrm{out}}-T_{\mathrm{in}})/(T_{\mathrm{surf,max}}-T_{\mathrm{in}})$; $R=(T_{\mathrm{surf,max}}-T_{\mathrm{in}})/Q$ (\cite{boyd2022}에 인쇄된 \SI{0.07}{K/W}는 그 문헌의 온도 값과 맞지 않아 \SI{0.007}{K/W}를 사용). 구동 \SI{55}{kW} 편차 \SI{7.8}{K}(추정)는 매니폴드의 최고 출구면 상승과 간극 입구 막 단차를 \SI{969}{W}에서 \SI{2166}{W}로 선형 환산한 $8.20-0.36\approx\SI{7.8}{K}$이다.}\label{tab:bat-bench}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lccccccc@{}}\toprule
-케이스 & $Q$ [W] & $\varepsilon$ & $\Delta T_{\mathrm{surf,max}}$ [K] & $R$ [K/W] & 편차 [K] & $\Delta p\dot V$ [W] & 코어 상승 [K]\\\midrule
-전형적 Al 판~\cite{boyd2022} & 1000 & 0.44 & 7.0 & $7.0\times10^{-3}$ & 5.4 & 0.19 & --\\
-동일, 핀 피치 \SI{5}{mm}~\cite{boyd2022} & 1000 & 0.58 & 5.3 & $5.3\times10^{-3}$ & 4.1 & 0.25 & --\\
-침지, 구동 \SI{55}{kW} & 2166 & 0.89 & 8.2 & $3.8\times10^{-3}$ & 7.8 (추정) & 0.045 & 8.6\\
-침지, 4.8\,C, \SI{600}{s} & 58\,860 & 0.73 & 24.2 & $4.1\times10^{-4}$ & -- & 49.5 & 33.9\\
-본 설계 AC-110 냉각판, 4.8\,C, \SI{600}{s} & 22\,980 & 0.22 & 30.6 & $1.3\times10^{-3}$ & -- & 13.9 & 58.1\\\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[!htbp]\centering
-\includegraphics[width=0.62\textwidth]{fig26_battery_benchmark.png}
-\caption{수력 동력에 대한 유용도: 공급사 냉각판~\cite{boyd2022}, 본 침지 설계, 본 냉각판
-CFD; 침지 점은 재설계 전 \SI{24.7}{kPa} 매니폴드(\SI{49.5}{W})와 균일 입구 단면을 사용한다.}\label{fig:bat-bench}
-\end{figure}
 
 \subsubsection{안전}\label{sec:battery-safety}
 

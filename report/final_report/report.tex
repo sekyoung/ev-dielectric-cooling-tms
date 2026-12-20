@@ -15,7 +15,9 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{xcolor}
 \usepackage{xurl}
-\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\usepackage[backend=biber,style=ieee,sorting=none,maxbibnames=3,minbibnames=1,isbn=false]{biblatex}
+\setlength{\bibitemsep}{0pt}
+\DeclareSourcemap{\maps[datatype=bibtex]{\map[overwrite]{\step[fieldsource=doi,final]\step[fieldset=url,null]}}}% URL only where no DOI
 \setcounter{biburllcpenalty}{7000}
 \setcounter{biburlucpenalty}{8000}
 \setcounter{biburlnumpenalty}{9000}
@@ -98,7 +100,6 @@ progress if it is running, and otherwise moves on to post-processing of the stor
 
 {\raggedright\footnotesize\printbibliography[heading=bibintoc]\par}
 
-\clearpage
 \appendix
 \crefalias{section}{appendix}
 \crefalias{subsection}{appendix}

@@ -20,7 +20,9 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{xcolor}
 \usepackage{xurl}
-\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\usepackage[backend=biber,style=ieee,sorting=none,maxbibnames=3,minbibnames=1,isbn=false]{biblatex}
+\setlength{\bibitemsep}{0pt}
+\DeclareSourcemap{\maps[datatype=bibtex]{\map[overwrite]{\step[fieldsource=doi,final]\step[fieldset=url,null]}}}% URL only where no DOI
 \setcounter{biburllcpenalty}{7000}
 \setcounter{biburlucpenalty}{8000}
 \setcounter{biburlnumpenalty}{9000}
@@ -121,7 +123,6 @@ Jupyter 노트북 다섯 개(옆에 HTML 사본)에 있으며, 본문에서는 `
 
 {\raggedright\footnotesize\printbibliography[heading=bibintoc]\par}
 
-\clearpage
 \appendix
 \crefalias{section}{appendix}
 \crefalias{subsection}{appendix}

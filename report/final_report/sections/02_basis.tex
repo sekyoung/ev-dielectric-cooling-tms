@@ -73,19 +73,8 @@ Materials & maker's material-compatibility warranty; assessment per interface in
 
 The usable temperature range is bounded below by the pour point and, in practice, by the cold-start viscosity (\cref{sec:cold}). Our sources give no film-temperature limit (the film is the oil layer touching a hot wall, where oxidation and coking start above the bulk temperature), and no AC-110 or comparable dielectric-coolant data sheet we could read states one; we have asked the maker. We use a provisional wall limit of 145--160~$^\circ$C. This is an engineering judgement, 30--50~K below the 193~$^\circ$C flash point, because hydrocarbon oxidation rates roughly double per 10~K and light synthetic hydrocarbon (polyalphaolefin, PAO) fractions evaporate quickly above about 150~$^\circ$C.
 
-\begin{table}[!htbp]\centering\footnotesize
-\caption{Dielectric coolant candidates screened across Phase~1 and Phase~2 (properties at 1~atm for single-phase fluids and at saturation for two-phase candidates; full two-phase transport properties in \cref{tab:inv-fluids}).}\label{tab:fluid-cands}
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
-\toprule Candidate & Phase / $T$ range & $\nu$ (or $T_\mathrm{sat}$) & Dielectric & Safety, GWP, compatibility & Role / source \\ \midrule
-\textbf{AmpCool AC-110} & single-phase, $-57$ to $\sim150~^\circ$C (provisional [S36]) & 8.11~cSt (40~$^\circ$C), 4.23~cSt (65~$^\circ$C, fit) & $>60$~kV/2~mm; $>10^{14}~\Omega$\,cm & Flash 193~$^\circ$C, GWP~0, PFAS-free; seals FKM/HNBR (fluoro-/hydrogenated nitrile rubber), no ethylene propylene diene rubber (EPDM; our choice, \cref{sec:materials}) & \textbf{Selected} \cite{ampcool} \\
-AmpCool AC-122 & single-phase, pour $<-50~^\circ$C & 5.02~cSt (40~$^\circ$C) & $>60$~kV/2~mm & Flash 163~$^\circ$C, GWP~0, PFAS-free; hydrocarbon & Sensitivity \cite{ampcool} \\
-R-1336mzz(Z) (Opteon SF33) & two-phase, $T_\mathrm{sat}=63.8~^\circ$C at 2.74~bar & $h_{fg}=149$~kJ/kg & $10^8~\Omega$\,cm (no breakdown test on live Cu) & Non-flammable, GWP~2; HFO (fluorinated), incompatible with shared oil loop & Phase~1 two-phase finalist, rejected (\cref{app:inv-2ph}) \\
-R245fa & two-phase, $T_\mathrm{sat}=65~^\circ$C at 5.32~bar & $h_{fg}=166$~kJ/kg & Dielectric HFC & Non-flammable, GWP~1030; exceeds DOE 25~psig cap & Phase~1 screening D, gated (\cref{app:inv-2ph}) \\
-Novec 649 & two-phase, $T_\mathrm{sat}=49~^\circ$C at 1~atm & Low $h_{fg}$ & High dielectric & PFAS / fluoroketone; fails Zuber critical heat flux (CHF) ($q''_\mathrm{CHF}/q''_\mathrm{die}=0.73$--0.86 $<1$, i.e.\ burnout; Phase~1 screening D17) & Phase~1 screened, rejected (\cref{app:inv-2ph}) \\
-\bottomrule
-\end{tabularx}
-\end{table}
+
+The other candidates screened in Phase~1 (AC-122, R-1336mzz(Z), R245fa, Novec~649), their properties and why each was dropped are in \cref{tab:inv-fluids}.
 
 \paragraph{Comparison with water--glycol.}
 At 65~$^\circ$C AC-110 has 0.32 times the conductivity of WEG 50/50, 2.8 times its viscosity, 5.7 times its Prandtl number and 0.50 times its volumetric heat capacity $\rho c_p$ (\cref{tab:fluid}), so for the same flow and surface it transfers heat less well and warms twice as fast. In return it insulates electrically: the fluid may touch live copper, which allows the ceramic-free inverter package and the immersed battery (\cref{sec:inverter,sec:battery}). Water--glycol results from the literature cannot be carried over without recalculation.
